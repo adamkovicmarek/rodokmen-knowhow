@@ -1,0 +1,188 @@
+# rodokmen-sk
+
+Claude Code skill, který **doplňuje veřejný plugin [rodokmen](https://github.com/sarsonj/rodokmen-skill) od J. Šaršona**
+(vyzkoušeno na verzích 0.7.0–0.10.2; 0.11.1 převzata 25. 11. 2026, její nové nástroje zatím nevyzkoušeny) o to, co jsme se naučili za necelých pět týdnů stavby rodokmenu z matrik (stav 29. 11. 2026):
+
+- **čtení uherských a slovenských matrik** – latinské, maďarské a řeckokatolické (cyrilice) formuláře, měsíce typu 7bris,
+  stavy colonus/zsellér, pasti rejstříků FamilySearch;
+- **zdroje mimo Čechy** – Slovensko, bývalé Uhry, vystěhovalci do USA, katastrální mapy a čísla domů, s cenami a datem;
+- **důkazní řetěz** – každý údaj osoby nese stav (doloženo matrikou / listinou / pravděpodobné / dedukce / od rodiny / cizí strom)
+  a **úroveň jistoty 1–7**, zápis nese, kolikrát a jak nezávisle byl přečten;
+- **čtení naslepo** – druhý čtenář, který opravdu nezná jména (anonymizovaná dávka + samostatný proces), a GPT přes Codex CLI
+  jako levný detektor míst k prověření;
+- **doplňkové kolo** – co projít mimo matriky po každé dávce (sčítání, mapy, kniha obce, tisk, legie, hřbitov);
+- **kontrolní seznam autonomního běhu** a pojistky pro pomocníky, kteří čtou obrázky;
+- **zadání kritika oběma směry** – nálezem je i podceněná opora; parte uložené v rodině dokládá příbuzného; nezávislost dokladů;
+  spory čtení kritik nerozhoduje;
+- **„není“ až po druhé cestě** – stupně ověření negativu 0–3 a seznam nenalezeného k opakování jiným postupem;
+- **fakta z nahrávek rozhovorů s rodinou** – kandidáti z doslovného přepisu, poslech, úroveň 5 jen pro řečené, kontrola úplnosti;
+- **sporná místa** – co rozhodne jiný doklad, síla doporučení, stránka pro uživatele, co se bez něj nedělá;
+- **žádosti a e-maily úřadům** – matriční úřad podle místa události, jeden e-mail na adresáta, kontrola duplicit;
+- **skripty**: kontrola návaznosti stromu, kontrola úrovní jistoty, podklad pro jejich přidělení, anonymizovaná dávka výřezů,
+  dávkové čtení GPT, uložení obrázku ze schránky.
+
+Ke každému pravidlu je datum a doklad, proč vzniklo. Vznikl v jednom rodinném projektu (česká a slovenská větev); příklady obcí
+a jmen jsou historické (zápisy starší 100 let) nebo vymyšlené.
+
+## Co je nového 26.–29. 11. 2026
+
+- **Dva nové návody:** `reference/sporna-mista.md` (nejdřív oddělit spory, které rozhodne jiný doklad – 7 z 61; síla doporučení
+  silné / slabé / žádné – 8 / 31 / 15 z 54; přejmenování a sloučení při ztrátě předků jen po verdiktu uživatele) a
+  `reference/zadosti-uradum.md` (matriční úřad podle místa události a přílohy vyhlášky 207/2001 Sb., jeden e-mail na adresáta,
+  kontrola duplicit v poště, forma podle toho, co uživatel skutečně odeslal).
+- **Noční běh:** kontrola průběhu jiným modelem po každé dávce (převzetí složek pomocníků, negativy, doplňkové kolo – našla
+  nepřevzaté výsledky, které oponentura obsahu nevidí); souběh po archivech; tempo limitu asi 1 % za minutu při 3–4 pomocnících;
+  strop limitu určuje uživatel v plánu běhu; přerušeného pomocníka probudit zprávou; odložit větev bez výtěžku; celá sada testů ne
+  souběžně se zapisovatelem; pomocník spory nerozhoduje; na noční dávku GPT a PERO nespoléhat; výzva k přihlášení × CAPTCHA.
+- **Negativy:** skrytý negativ „jediný / žádný jiný / první“ (nejčastější zásadní nález kritika), rejstřík není kniha, náhradní
+  cesty pro Slovensko, když FamilySearch stojí za CAPTCHA.
+- **Čtení naslepo:** pojistka proti vlastním hookům Claude Code v samostatném procesu (122 z 285 odpovědí vráceno k přepsání),
+  limit předplatného u GPT, nové nastavení PERO OCR (Handwritten + Universal Transformer, bez jazykového modelu) a jeho fronta.
+- **Zdroje:** první CAPTCHA na FamilySearch 27. 11. 2026, index MyHeritage není náhrada snímků, katalog ŠA Košice → objednávka
+  kopií, eBadatelna SOA Praha (jen v prohlížeči, výpadky 503), Porta fontium nástrojem pluginu, konec starého katalogu AHMP.
+- **Zkušenosti jiných uživatelů pluginu:** nový návod `reference/zkusenosti-jinych-uzivatelu.md` – výběr z hlášení, která uživatelé
+  napsali autorovi pluginu 24.–28. 11. 2026 a která vydaná verze 0.11.1 nenese (ztotožnění, rejstříky, sčítání v ARON,
+  FamilySearch, noční smyčka po kolech, podmínky SOA Třeboň, chyby nástrojů). Jsou to cizí tipy, sami jsme je neověřili.
+- **MyHeritage:** návrhy z cizích stromů do fronty k ověření v matrikách, ne jako hypotézy u osoby – postup a změřený výtěžek ve
+  znalostech `znalosti/genealogie/rodokmen/myheritage-shody.md`.
+
+## Co je nového 24.–25. 11. 2026
+
+- **Plugin 0.11.1:** co z něj přebíráme, zatím nevyzkoušeno (`folio.py`, `mista.py --souradnice`, pojistka `vyrez.py`, `cache.py z-chromu`), starý
+  katalog pražského archivu jen do 30. 11. 2026 a upozornění na pole `ged`/`uid` pro projekty s osobami mimo `osoby.py`.
+- **SKILL.md:** krok 7c (strojová kontrola úplnosti dávky a převzetí výsledků pomocníků, i při zastavení běhu) a 7d (dávka nejvýš
+  15 zápisů, sčítání 1921 před matrikou, zápis bez osoby je chyba, rejstřík není nezávislý doklad úrovně 1).
+- **Noční běh:** 3–4 souběžní pomocníci na nejsilnějším modelu (odhad – při 4–6 se limit předplatného vyčerpal dvakrát za noc), kvalita před úsporou, řídící konverzace čte jen závěry,
+  čas milníku z `date`, druhé kolo po doslovné opravě od kritika, co udělat při zastavení běhu.
+- **Nahrávky:** postup „kdo je kdo“ (`reference/fakta-z-nahravek.md`, oddíl 1b).
+
+## Co je nového od verze 8. 11. 2026 (stav 23. 11. 2026)
+
+- **Tři nové návody:** `reference/zadani-oponenta.md` (kritik dostával zadání jen proti přehánění – ze 154 zadání se jediné ptalo,
+  zda něco není podceněné, a opory z rodinného archivu shazoval), `reference/negativ-a-opakovani.md` („pramen není online“
+  po jednom dotazu se pětkrát ukázalo jako omyl; stupně ověření 0–3) a `reference/fakta-z-nahravek.md` (rozhovory s rodinou do stromu).
+- **SKILL.md:** nedotažené výsledky pomocníků na začátku každé dávky; řetězec obec → fara → panství → archiv před hledáním v nové obci;
+  rejstříky po sloupcích a ztotožnění podle `metodika.md` pluginu 0.10.x; výpis dopadu změny po dávce; skeny od rodiny (originál
+  mimo git, čísla skenů zachovat); kolize klíče u `zapis.py`; parte v rodině = příbuzný; jednička jen z nezávislých dokladů;
+  pravidlo pro sdílení know-how ven; kritik s čerstvým kontextem, nikdy slabší model (místo „jiný model“); nové řádky Častých chyb;
+  oddíl „Co jsme od druhého rodokmenu vědomě nepřevzali“.
+- **Reference:** dávka výřezů na pomocníka 35 → asi 20; negativ jen s datem uvnitř prošlého úseku; plošný průchod rejstříků
+  a čtení po sloupcích jako pojistky 6–10; rejstříky v knihách, data podle svátků, písařské pasti s čísly a tolerance věku
+  (`cteni-zapisu.md`); čtení naslepo s celou stranou, jedna rodina na dávku, pravidlo otazníku (`validace-druhym-modelem.md`);
+  místo na disku a seznam nenalezeného v nočním běhu; lhůta matričního úřadu po zápisech a druhopis (`zdroje-a-archivy.md`).
+- **Skript:** `kontrola_stromu.py` už nebere „† po 1850“ jako rok úmrtí (dávalo falešné „rodič zemřel před narozením dítěte“);
+  selftest má o kontrolu víc.
+- U nás se data od 7. 11. 2026 vedou jako wiki (soubor na osobu, obec, dům, pramen). Skill a skripty dál pracují s formátem pluginu
+  (`osoby.py`), protože s ním začíná každý; popis wiki je ve znalostech `znalosti/genealogie/rodokmen/data-a-web.md`.
+
+## Podmínky archivů a služeb – rozhodnutí je na vás
+
+Skill a znalosti popisují i postupy, které některé archivy a služby ve svých podmínkách omezují nebo zakazují: automatizované
+prohlížení badatelen, čtení stránek v přihlášeném prohlížeči agentem a u MyHeritage skripty a nástroje s umělou inteligencí
+vůbec (doslovné znění: `znalosti/genealogie/rodokmen/myheritage-shody.md`). Píšeme je jako zkušenost – co jsme zkusili, jak to
+proběhlo a na co jsme narazili. Není to svolení provozovatele, právní výklad ani doporučení. Jestli takovou cestu použijete,
+rozhodujete vy a nesete riziko (blokace adresy, zrušení placeného účtu, u MyHeritage podle podmínek i právní kroky); agent má
+podle skillu před prvním použitím říct znění podmínek a nabídnout cestu, při které na web nepřistupuje: čtete sami a jemu
+předáváte snímky obrazovky nebo uložené stránky. U MyHeritage není bez rizika ani ta – podmínky zakazují i používat obsah služby
+k provozu umělé inteligence; jestli se to týká uložených stránek, posuďte sami.
+Technické brzdy (blokace, CAPTCHA, hláška o omezení) skill neobchází.
+
+## Závislost: plugin rodokmen
+
+Bez pluginu skill nedává smysl – plugin zakládá projekt, drží formát dat, nástroje (`tools/zapis.py`, `vyrez.py`, ARON, Kramerius…)
+a web. Skill na začátku vždy nejdřív načte obecný skill `rodokmen:rodokmen`.
+
+Formát dat, se kterým skripty počítají (složka `data/` projektu pluginu):
+
+- `osoby.py` – slovník `P` podle Kekulého čísel (1 = výchozí osoba, otec 2n, matka 2n+1), u osoby `n`, `y`, `st`, `f`, `r`, `note`
+  (šablona pluginu) a **naše pole `x`**: `x=dict(st='doc', link='doc', udaje=[dict(u=2, t='sňatek 12. 9. 1809', z=['klic_zapisu'])])`.
+  Volitelně `sex="M"/"F"` pro kontrolu pohlaví podle Kekulého čísla.
+- `zaznamy.json` – seznam zápisů šablony (`klic`, `svazek`, `snimek`, `druh`, `datum`, `nazev`…) a **naše pole** `osoby`
+  (čísla osob v zápisu), `stav`, `stav_pozn`, `overeni` (`{"cteni": 2, "naslepo": true}`).
+- `prepisy.json` – přepisy zápisů šablony (`orig`, `cs`).
+
+Šablona naše pole podle našich zkoušek ignoruje (po změně verze pluginu ověř znovu: `web/src/data/site.json` vygenerovaný
+z dat s polem `x` a bez něj má být shodný). Na webu se tedy **neukážou** – to dělá naše vlastní rozšíření webu, které tady není.
+
+## Instalace
+
+1. Nainstaluj plugin rodokmen podle jeho README a založ si projekt (`novy_projekt.py`).
+2. Zkopíruj (nebo symlinkni) složku `skills/rodokmen-sk/` z tohoto repa do složky skillů Claude Code – osobní
+   (`~/.claude/skills/rodokmen-sk/`) nebo projektové (`.claude/skills/rodokmen-sk/` v projektu rodokmenu).
+3. Ověř, že skripty běží: `bash <složka skillu>/scripts/selftest.sh` → poslední řádek `SELFTEST PROŠEL (14 kontrol)`.
+4. Volitelně: Codex CLI přihlášený předplatným ChatGPT (pro `cti-vyrez-gpt.sh`), ImageMagick (pro `schranka_png.sh`).
+
+Požadavky: Python 3.9+ (jen standardní knihovna), bash; `schranka_png.sh` jen macOS + zsh + ImageMagick; `pdfimages`
+(balík poppler) na vytažení snímku z PDF, které FamilySearch stáhne u snímku otevřeného z rejstříku (`reference/brief-agent-snimky.md`, bod 4).
+
+## Použití
+
+V Claude Code v projektu rodokmenu: „pokračuj v rodokmenu", „přečti tenhle snímek", „ověř čtení zápisu", „zkontroluj strom",
+„jak jisté jsou údaje u pradědy", „připrav noční běh". Skill si načte plugin a pak sebe.
+
+Skripty jdou pustit i přímo (z kořene projektu pluginu; bez `-I`, importují sousední `spolecne.py`):
+
+```sh
+S=<složka skillu>/scripts
+python3 $S/over_osoby.py      --data data          # osoby.py obsahuje jen data, žádné číslo dvakrát
+python3 $S/kontrola_stromu.py --data data          # Kekulého čísla, roky rodičů a dětí, odkazy r ↔ zápisy (rc 1 = chyba)
+python3 $S/jistota_udaju.py   --data data          # pravidla úrovní jistoty 1–7 (rc 1 = porušení)
+python3 $S/podklad_jistot.py  --data data 8 9      # podklad pro přidělení úrovní osobám 8 a 9
+python3 $S/podklad_jistot.py  --data data --zbyva  # kdo úrovně ještě nemá
+python3 $S/slepa_davka.py <složka čtenáře mimo repo> <klíč.json> vyrezy/<klic>.jpg …   # dávka pro čtení naslepo
+bash    $S/cti-vyrez-gpt.sh <složka dávky s davka.tsv> <složka výřezů> [model]           # čtení GPT přes Codex CLI
+```
+
+Místo `--data` jde nastavit proměnnou `RODOKMEN_DATA`. Bez jednoho z nich skripty skončí s chybou (rc 2) – výchozí cestu nemají.
+
+## Co to neumí / limity
+
+- **Bez pluginu rodokmen nefunguje.** Postup zápisu nálezu, ARON, Kramerius, výřezy i web jsou v pluginu; tady je jen doplněk.
+  Psáno proti verzi 0.7.0, návody ověřené do 0.10.2 – změní-li autor formát `data/`, skripty a návody je potřeba ověřit znovu.
+- **Pole `x`, úrovně jistoty a ověření čtení se na webu šablony nezobrazí.** Naše stránky webu (doba, prameny, sourozenci,
+  americká větev, blok jistoty u osoby), záplaty šablony a skript pro její aktualizaci jsou svázané s jedním projektem a nejsou tu.
+- **Kontrola stromu je heuristika.** Roky bere regulárním výrazem z `y` a z faktů `f` (formát „* 14. 2. 1890“, „× 1835“,
+  „† 1870“); jiný zápis dat nepozná a mlčí. Hlídá jen přímou linii (`P`), boční příbuzné (`SIDE`) ne. Kontrola, zda zápis
+  v `r` osoby osobu opravdu jmenuje, běží jen u zápisů s naším polem `osoby`; bez něj (data čisté šablony) neběží a skript
+  vypíše jen souhrnný počet takových zápisů.
+- **Úroveň jistoty 1 hlídá stroj jen napůl:** pozná, že dva zápisy jsou z různých svazků nebo 5+ let od sebe, ale nepozná, jestli
+  potvrzující zápis nese právě ten údaj bez „(?)“. To musí ověřit člověk nebo kritik.
+- **Čtení naslepo je slepé jen tehdy, když ho pustíš jako samostatný proces mimo repozitář.** Podagent v téže konverzaci jména
+  vidí (zprávy commitů, seznam souborů, `CLAUDE.md`, paměť). Tvoje globální pokyny Claude Code čtenář dostane taky.
+- **GPT není nezávislý hlas, jen detektor.** 3. 11. 2026 chyboval u kurentu na 5 z 9 výřezů a u latinských formulářů na 4 z 5;
+  shoda tří čtení téhož výřezu se ukázala jako shodná chyba. Rozhoduje druhý zápis jinou rukou nebo třetí zvětšení snímku.
+- **Model `gpt-6-astra` je slug k 29. 10. 2026;** modely „Sol“ s předplatným ChatGPT v Codexu nešly. Jiný model dej třetím
+  argumentem nebo proměnnou `RODOKMEN_GPT_MODEL`. Výřezy posílá k OpenAI – jen zápisy starší 100 let.
+- **Ceny, adresy portálů a dostupnost fondů platí k datu u nich** (většinou 29. 10. – 5. 11. 2026). Adresy archivů se mění
+  (Archiv ČÚZK se 2026 stěhoval), před prvním použitím ověř.
+- **Čísla o souběhu jsou naše zkušenost, ne pravidla portálů:** ARON byl 6,5 h nedostupný v době, kdy běželi čtyři pomocníci
+  po pěti stahováních; padl i web archivu, příčinu neznáme – držíme nejvýš 2 souběžná stahování (se dvěma běžely další běhy bez
+  výpadku). U FamilySearch podle dokumentace pluginu hrozí blokace po ~1 000 požadavcích; za měsíc běhů jsme na ni
+  nenarazili, první CAPTCHA přišla 27. 11. 2026 po 20 minutách práce pomocníka. Pojistky pomocníků (dávka 10 celých stran / asi 20 výřezů) jsou převzaté a neměřené.
+- **`schranka_png.sh` je jen pro macOS** (osascript) a selftest ho jen syntakticky kontroluje. `cti-vyrez-gpt.sh` selftest
+  pouští s atrapou Codexu – skutečné volání modelu netestuje.
+- **Nic necommituje, neposílá ani nepublikuje.** Soukromí rodiny řeší pravidlo v `SKILL.md` (žijící do sdílených výstupů jen
+  jméno a rok), ne technická zábrana – před sdílením výstupu ho čti sám.
+
+## Soubory
+
+| Soubor | K čemu |
+|---|---|
+| `SKILL.md` | postup, pole `x`, úrovně jistoty, štítky výkladu doby, časté chyby |
+| `reference/cteni-zapisu.md` | tahák formulářů (latina, maďarština, cyrilice, kurent), pasti rejstříků, ověření identity |
+| `reference/zdroje-a-archivy.md` | Slovensko/Uhry, USA, Čechy: co kde je, ceny, registrace |
+| `reference/brief-agent-snimky.md` | zadání pro prohlížečového agenta a pojistky pomocníků čtoucích obrázky |
+| `reference/validace-druhym-modelem.md` | čtení naslepo, GPT přes Codex, PERO OCR |
+| `reference/doplnkove-kolo.md` | prameny mimo matriky po každé dávce |
+| `reference/cisla-domu-a-mapy.md` | od čísla domu k parcele a dnešní mapě |
+| `reference/nocni-beh.md` | kontrolní seznam autonomního běhu |
+| `reference/zadani-oponenta.md` | zadání kritika: nález oběma směry, váha opor z rodinného archivu, nezávislost dokladů |
+| `reference/negativ-a-opakovani.md` | „není“ až po druhé cestě: stupně ověření 0–3, cesty podle archivu, seznam nenalezeného |
+| `reference/fakta-z-nahravek.md` | fakta z nahrávek rozhovorů s rodinou do stromu |
+| `reference/sporna-mista.md` | sporná místa: co rozhodne jiný doklad, síla doporučení, stránka pro uživatele, zápis verdiktu |
+| `reference/zadosti-uradum.md` | žádosti a e-maily matrikám, archivům a obcím: komu psát, forma, kontrola duplicit |
+| `reference/zkusenosti-jinych-uzivatelu.md` | cizí, námi neověřené zkušenosti z hlášení uživatelů pluginu 24.–28. 11. 2026 |
+| `reference/sablony.md` | stavy údajů, zápis, protokol běhu, deník, žádost na matriku |
+| `scripts/*.py`, `*.sh` | skripty výš; `scripts/selftest.sh` = selftest na smyšlených datech |
+
+Garant: @adamkovicmarek. Vylepšení vítána – dej vědět, ať je převezmu i do svého projektu.

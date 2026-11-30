@@ -1,0 +1,850 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>Kniha rodu – ukázka podoby strany</title>
+<style>
+@page { size: 210mm 297mm; margin: 0; }
+* { box-sizing: border-box; }
+:root { --papir:#fbf8f1; --linka:#d9cfbd; --sedy:#6b6459; --ink:#26221c; }
+body { margin:0; background:#ddd7ca; color:var(--ink); font-family:"Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif; }
+.uvod { max-width:210mm; margin:0 auto; padding:10mm 2mm 2mm; font-family:-apple-system,"Helvetica Neue",sans-serif; font-size:14px; line-height:1.5; }
+.uvod h1 { font-size:22px; margin:0 0 6px; }
+.cedule { max-width:210mm; margin:9mm auto 2mm; font-family:-apple-system,"Helvetica Neue",sans-serif; font-size:13px; color:#3b362e; padding:0 2mm; }
+.cedule b { color:#000; }
+@media print { .uvod, .cedule { display:none; } body { background:#fff; } .strana { box-shadow:none !important; margin:0 !important; } }
+
+/* barvy rodů */
+.r-adam { --rod:#7a2e2e; } .r-lelek { --rod:#2f5d46; } .r-cihak { --rod:#2f4b6b; } .r-bacso { --rod:#8a5a1e; } .r-vojak { --rod:#5c5a34; }
+.r-cerman { --rod:#5a3f6b; } .r-doba2 { --rod:#7a3b2e; } .r-doba3 { --rod:#2f4b6b; } .r-neutral { --rod:#4a443a; }
+
+.strana { width:210mm; height:297mm; margin:0 auto; background:var(--papir); position:relative; overflow:hidden; page-break-after:always;
+  box-shadow:0 2px 14px rgba(0,0,0,.22); padding:17mm 16mm 16mm 24mm; }
+.strana.suda { padding:17mm 24mm 16mm 16mm; }
+.zahlavi { display:flex; justify-content:space-between; align-items:baseline; font-size:8pt; letter-spacing:.14em; text-transform:uppercase; color:var(--sedy);
+  border-bottom:.3mm solid var(--linka); padding-bottom:1.6mm; margin-bottom:6mm; }
+.zahlavi .rod { color:var(--rod); display:flex; align-items:center; gap:1.6mm; }
+.cislo { position:absolute; bottom:8mm; left:0; right:0; text-align:center; font-size:9pt; color:var(--sedy); }
+.sloupce { display:grid; grid-template-columns:120mm 42mm; column-gap:8mm; }
+p { font-size:10.6pt; line-height:1.5; margin:0; text-align:justify; hyphens:auto; }
+p + p { text-indent:1.3em; }
+h2 { font-size:21pt; font-weight:normal; margin:0 0 1mm; color:var(--rod); line-height:1.12; }
+h3 { font-size:14pt; font-weight:normal; margin:5mm 0 1.5mm; color:var(--rod); }
+.podtitul { font-style:italic; color:var(--sedy); font-size:10.5pt; margin:0 0 4.5mm; text-indent:0 !important; text-align:left; }
+sup { font-size:.66em; color:var(--rod); font-style:italic; line-height:0; }
+.iniciala::first-letter { float:left; font-size:45pt; line-height:.8; padding:1.7mm 2.2mm 0 0; color:var(--rod); font-family:"Hoefler Text","Iowan Old Style",Palatino,serif; }
+.vineta { display:block; width:72mm; height:8mm; margin:8mm auto 0; color:var(--rod); }
+.predel { height:5.6mm; }
+.predel + p { text-indent:0; }
+.kap { font-variant:small-caps; letter-spacing:.05em; }
+.orn { display:flex; align-items:center; justify-content:center; gap:3mm; margin:5mm 0 3mm; }
+.orn::before, .orn::after { content:""; width:24mm; border-top:.2mm solid currentColor; }
+.orn svg { width:5.5mm; height:5.5mm; }
+.ik { width:3.6mm; height:3.6mm; vertical-align:-.6mm; }
+
+/* okraj */
+.okraj { font-size:8.3pt; line-height:1.42; color:#3f392f; }
+.glosa { border-top:.25mm solid var(--rod); padding-top:1.4mm; margin-bottom:5mm; }
+.glosa b { font-variant:small-caps; letter-spacing:.04em; font-weight:normal; color:var(--rod); font-size:9.4pt; }
+.glosa .puv { font-style:italic; }
+.rodina { border-top:.25mm solid var(--rod); padding:1.4mm 0 0 0; margin-bottom:5mm; }
+.rodina .zn { display:block; font-variant:small-caps; letter-spacing:.04em; color:var(--rod); font-size:9.4pt; margin-bottom:.4mm; }
+.rodina q { font-style:italic; font-size:9.6pt; line-height:1.35; display:block; quotes:"„" "“"; }
+.rodina small { display:block; margin-top:.8mm; color:var(--sedy); font-size:7.6pt; }
+
+/* poznámky */
+.pata { margin-top:4mm; font-size:8pt; line-height:1.42; color:#3f392f; }
+.pata::before { content:""; display:block; width:38mm; border-top:.25mm solid var(--sedy); margin-bottom:1.6mm; }
+.pata i.p { color:var(--rod); }
+.pata span { display:block; margin-bottom:.6mm; }
+
+/* citát z listiny: odsazený odstavec, pramen pod ním */
+.citat { position:relative; margin:4.5mm 7mm 4.5mm; display:flex; flex-direction:column; }
+.citat .orig { order:1; font-style:italic; font-size:10.6pt; line-height:1.4; }
+.citat .cs { order:2; font-size:9.4pt; line-height:1.42; color:#3f392f; margin-top:.9mm; }
+.citat .cs b { font-weight:normal; font-style:italic; }
+.citat .jaz { order:3; font-size:8pt; color:var(--sedy); margin-top:1.1mm; }
+.citat .jaz::before { content:"— "; }
+
+/* rodinný list */
+.list { position:relative; border:.25mm solid var(--rod); padding:2.2mm 4.6mm 1mm; margin:5mm 0 3mm; font-size:8.8pt; line-height:1.4; }
+.list .hl { color:var(--rod); padding:1mm 0 .9mm; font-variant:small-caps; letter-spacing:.06em; font-size:9.4pt; display:flex; justify-content:space-between; border-bottom:.2mm solid var(--linka); }
+.list .hl span + span { color:var(--sedy); font-variant:normal; letter-spacing:0; font-style:italic; font-size:8.6pt; }
+.list .par { display:grid; grid-template-columns:1fr 9mm 1fr; padding:2mm 0 1mm; }
+.list .par .x { text-align:center; color:var(--rod); font-size:12pt; padding-top:.3mm; }
+.list .jm { font-size:10.8pt; }
+.list .d { color:#4a443a; }
+.list .dole { border-top:.2mm solid var(--linka); margin:1.2mm 0 0; padding:1.4mm 0 1.6mm; color:#4a443a; }
+.j { display:inline-block; width:3.5mm; height:3.5mm; border-radius:50%; background:var(--rod); color:#fff; font-size:7pt; text-align:center; line-height:3.5mm; vertical-align:.2mm; }
+.j.l { background:#fff; color:var(--rod); border:.3mm solid var(--rod); line-height:2.9mm; }
+.asi { font-style:italic; border-bottom:.3mm dotted var(--rod); }
+.asi::before { content:"asi "; font-style:normal; font-variant:small-caps; letter-spacing:.05em; color:var(--rod); }
+.asi.pr::before { content:"pravděpodobně "; }
+.asi.snad::before { content:"snad "; }
+.var { display:grid; grid-template-columns:1fr 1fr; gap:6mm; }
+.var .v { font-size:9.6pt; line-height:1.5; }
+.var .v h4 { margin:0 0 1.5mm; font-size:11pt; font-weight:normal; color:var(--rod); font-variant:small-caps; letter-spacing:.06em; }
+.var .v .uk { border-top:.45mm solid var(--rod); border-bottom:.25mm solid var(--rod); padding:2mm 0; margin-bottom:1.6mm; font-size:9.6pt; }
+.var .v .proc { font-size:8.6pt; color:#4a443a; }
+.slovo { font-size:7pt; letter-spacing:.1em; text-transform:uppercase; color:var(--rod); margin-left:1mm; }
+.slovo.s { color:#8b8372; }
+.pl { border-bottom:.35mm solid var(--rod); } .ca { border-bottom:.35mm dashed var(--rod); } .te { border-bottom:.35mm dotted var(--rod); }
+.tecky { color:var(--rod); letter-spacing:.08em; font-size:8pt; margin-left:1mm; }
+
+/* cesta k autorovi: řádek textu */
+.cesta { font-size:9pt; line-height:1.45; color:#4a443a; margin:0 0 5mm; }
+.cesta span { white-space:nowrap; }
+.cesta span.zde { font-variant:small-caps; letter-spacing:.04em; color:var(--rod); }
+.cesta i { font-style:normal; color:var(--sedy); padding:0 .6mm; }
+.cesta em { font-style:italic; color:var(--rod); margin-right:.6mm; }
+.cesta em::after { content:":"; }
+
+/* stromek: jména na lince, spojnice */
+.strom { display:flex; flex-direction:column; align-items:center; font-size:8.8pt; margin:2mm 0 1mm; }
+.strom .r { display:flex; gap:5mm; align-items:flex-end; }
+.strom .o { border-bottom:.25mm solid var(--rod); padding:.6mm 1.5mm .9mm; text-align:center; min-width:36mm; }
+.strom .o.zde { font-variant:small-caps; letter-spacing:.04em; color:var(--rod); border-bottom-width:.5mm; }
+.strom .o.nej { border-bottom-style:dashed; font-style:italic; }
+.strom .o small { display:block; color:var(--sedy); font-size:7.5pt; font-variant:normal; letter-spacing:0; font-style:normal; }
+.strom .c { width:.25mm; height:3.6mm; background:var(--rod); }
+.strom .sn { align-self:center; color:var(--rod); font-size:9.6pt; }
+
+/* tabulky */
+table.gen { width:100%; border-collapse:collapse; font-size:8.9pt; line-height:1.35; margin-top:3mm; }
+table.gen { border-top:.45mm solid var(--rod); border-bottom:.25mm solid var(--rod); }
+table.gen th { text-align:left; font-weight:normal; font-variant:small-caps; letter-spacing:.05em; color:var(--rod); border-bottom:.2mm solid var(--rod); padding:.9mm 1.6mm .8mm 0; }
+table.gen td { padding:1.2mm 1.6mm 1.2mm 0; vertical-align:top; }
+table.gen.uzka { margin-top:2mm; }
+table.gen.uzka td { padding:.65mm 1.6mm .65mm 0; }
+table.gen.uzka td:last-child { white-space:nowrap; }
+
+/* obrázky */
+figure { margin:4mm 0; }
+figure img { display:block; width:100%; }
+figcaption { font-size:8.3pt; line-height:1.4; color:#3f392f; margin-top:1.4mm; }
+figcaption b { font-weight:normal; color:var(--rod); font-variant:small-caps; letter-spacing:.04em; }
+.sire { grid-column:1 / -1; }
+.dvojice { display:grid; grid-template-columns:1fr 1fr; gap:6mm; }
+.mapa-in { position:relative; }
+.ik-mec { width:4.2mm; height:4.2mm; vertical-align:-.8mm; }
+.bod { position:absolute; width:5mm; height:5mm; margin:-2.5mm 0 0 -2.5mm; border-radius:50%; background:var(--rod); color:#fff; font-size:8pt; text-align:center; line-height:5mm; box-shadow:0 0 0 .4mm #fff; }
+
+/* titulní strana části */
+.titul { text-align:center; margin:2mm 0 5mm; }
+.titul .cast { font-size:9pt; letter-spacing:.34em; text-transform:uppercase; color:var(--sedy); }
+.titul h1 { font-size:32pt; font-weight:normal; margin:1.5mm 0 .5mm; color:var(--rod); }
+.titul .leta { font-size:15pt; letter-spacing:.12em; color:var(--ink); }
+.fakta { display:grid; grid-template-columns:26mm 1fr 1fr 1fr; gap:5mm; align-items:start; font-size:8.8pt; line-height:1.42; margin-top:4mm; }
+.fakta img { width:26mm; }
+.fakta.tri { grid-template-columns:1fr 1fr 1fr; }
+/* znaky: řada na úvodní straně části, znak u nadpisu, znak na okraji, přehled */
+.znaky { display:flex; justify-content:center; align-items:flex-start; gap:8mm; margin:4mm 0 0; }
+.titulni-mapa img { width:90%; margin:0 auto; }
+.znak-g img { float:left; height:11mm; margin:.6mm 2.2mm 0 0; }
+.znaky figure { margin:0; width:30mm; }
+.znaky img { display:block; width:auto; max-width:30mm; height:18mm; margin:0 auto; object-fit:contain; }
+.znaky figcaption { text-align:center; font-size:7.6pt; line-height:1.3; margin-top:1.2mm; }
+.nz { display:flex; justify-content:space-between; align-items:flex-start; gap:4mm; }
+.nz > div { flex:1; min-width:0; }
+.nz figure { margin:0; flex:none; width:16mm; }
+.nz img { display:block; width:auto; max-width:16mm; height:13mm; margin:0 auto; object-fit:contain; }
+.nz figcaption { text-align:center; font-size:7pt; line-height:1.25; margin-top:.8mm; }
+.znak-o { display:grid; grid-template-columns:1fr 1fr; gap:3mm; margin:0 0 1.5mm; }
+.znak-o img { display:block; width:100%; }
+.galerie { display:grid; grid-template-columns:repeat(6, 1fr); gap:3mm 4mm; margin:1mm 0 2mm; }
+.galerie figure { margin:0; }
+.galerie img { display:block; width:auto; max-width:100%; height:17mm; margin:0 auto; object-fit:contain; }
+.galerie figcaption { text-align:center; font-size:7.3pt; line-height:1.3; margin-top:1.2mm; }
+.galerie figcaption i { display:block; font-style:normal; color:var(--sedy); }
+.fakta b { display:block; font-weight:normal; font-variant:small-caps; letter-spacing:.06em; color:var(--rod); font-size:9.8pt; margin-bottom:.6mm; }
+
+/* osa: letopočet a věta, bez linky a teček */
+.osa { margin:2mm 0 2mm; }
+.osa div { display:grid; grid-template-columns:12mm 1fr; font-size:9.4pt; line-height:1.4; margin-bottom:1.3mm; }
+.osa b { font-weight:normal; color:var(--rod); font-style:normal; }
+.osa .nas { font-style:italic; }
+.osa-pozn { font-size:8.3pt; color:var(--sedy); text-indent:0 !important; margin:0 0 1mm; }
+
+/* tabulka údajů: linka nahoře a dole, bez rámečku */
+.ramecek { position:relative; border:.25mm solid var(--rod); padding:2.4mm 4.6mm 2.6mm; margin-top:4mm; font-size:8.8pt; line-height:1.42; }
+.ramecek .pozn { margin-top:1.4mm; font-size:8pt; color:#3f392f; }
+.okraj .ramecek { padding:2.8mm 2.8mm 2.2mm; margin-top:0; margin-bottom:5mm; }
+.ramecek .pozn i { color:var(--rod); }
+.ramecek h4 { margin:0 0 1.4mm; padding:.8mm 0 .9mm; border-bottom:.2mm solid var(--linka); font-size:9.4pt; font-weight:normal; font-variant:small-caps; letter-spacing:.06em; color:var(--rod); text-align:left; }
+.ramecek table { width:100%; border-collapse:collapse; }
+.ramecek td { padding:.6mm 1mm .6mm 0; vertical-align:top; }
+.ramecek td:first-child { white-space:nowrap; color:var(--rod); width:1%; padding-right:3mm; }
+
+/* znak pluku */
+.pluk { display:flex; gap:5mm; align-items:center; margin:0 0 4mm; }
+.pluk .stit { width:19mm; height:22mm; flex:none; }
+.pluk .nazev { font-size:14pt; color:var(--rod); line-height:1.15; }
+.pluk .nazev small { display:block; font-size:9pt; color:var(--sedy); font-style:italic; margin-top:.6mm; }
+
+/* legenda */
+.leg { display:grid; grid-template-columns:1fr 1fr; gap:2mm 8mm; font-size:9.3pt; line-height:1.4; }
+.leg div { display:grid; grid-template-columns:11mm 1fr; align-items:start; padding:1.1mm 0; }
+.leg .z { text-align:center; color:var(--rod); font-size:13pt; line-height:1; }
+.leg .z svg { width:5mm; height:5mm; }
+.barvy { display:grid; grid-template-columns:repeat(4,1fr); gap:1.6mm 2mm; margin:2mm 0 0; font-size:9pt; }
+.barvy div::before { content:""; display:inline-block; width:3.2mm; height:3.2mm; background:var(--b); margin-right:1.8mm; vertical-align:-.4mm; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="lipa" viewBox="0 0 24 24">
+      <path d="M12 22 C8 19 3 15.5 3 10.2 C3 6.8 5.6 4.6 8.4 4.6 C10 4.6 11.3 5.3 12 6.6 C12.7 5.3 14 4.6 15.6 4.6 C18.4 4.6 21 6.8 21 10.2 C21 15.5 16 19 12 22 Z" fill="currentColor"/>
+      <path d="M12 6.6 L12 1.2" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <path d="M12 7.5 L12 19 M12 11 L8 8.6 M12 11 L16 8.6 M12 14.5 L8.2 12.2 M12 14.5 L15.8 12.2" stroke="#fbf8f1" stroke-width=".8" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="dvojkriz" viewBox="0 0 24 24">
+      <path d="M10.6 1.5 h2.8 v4 h4.2 v2.8 h-4.2 v3.2 h6.2 v2.8 h-6.2 v8.2 h-2.8 v-8.2 h-6.2 v-2.8 h6.2 v-3.2 h-4.2 v-2.8 h4.2 z" fill="currentColor"/>
+    </symbol>
+    <symbol id="kolo" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="2"/>
+      <circle cx="12" cy="12" r="1.9" fill="currentColor"/>
+      <path d="M12 3.4 V20.6 M3.4 12 H20.6 M5.9 5.9 L18.1 18.1 M18.1 5.9 L5.9 18.1" stroke="currentColor" stroke-width="1.1"/>
+    </symbol>
+    <symbol id="dum" viewBox="0 0 24 24">
+      <path d="M3 11.5 L12 3.5 L21 11.5 V21 H14.2 V14.5 H9.8 V21 H3 Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="mec" viewBox="0 0 24 24">
+      <path d="M4 3 L18.5 17.5 M20 3 L5.5 17.5" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+      <path d="M14.6 18.9 L19.9 13.6 M9.4 18.9 L4.1 13.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+      <path d="M18.5 17.5 L21 20 M5.5 17.5 L3 20" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="stit" viewBox="0 0 38 44">
+      <path d="M2 2 H36 V24 C36 34 28 40 19 42.5 C10 40 2 34 2 24 Z" fill="#fffdf7" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M6 6 H32 V24 C32 31.6 26 36.4 19 38.6 C12 36.4 6 31.6 6 24 Z" fill="none" stroke="currentColor" stroke-width=".7"/>
+      <text x="19" y="27" text-anchor="middle" font-size="16" fill="currentColor" font-family="Iowan Old Style, Palatino, Georgia, serif">74</text>
+      <text x="19" y="12.5" text-anchor="middle" font-size="4.6" letter-spacing=".8" fill="currentColor" font-family="Iowan Old Style, Palatino, Georgia, serif">IR. NR.</text>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="uvod">
+  <h1>Kniha rodu – ukázka podoby strany</h1>
+  <p>Patnáct stran A4 ukazuje řád prvků knihy rodu: úvod části s&nbsp;mapou státu a&nbsp;znaky, popis doby s&nbsp;časovou osou, stranu rodu se stromkem, ves na katastrální a&nbsp;vojenské mapě, zápis z&nbsp;matriky s&nbsp;návodem, jak ho číst, výřez z&nbsp;obecní kroniky, dějiny domu, vojáky s&nbsp;mapou a&nbsp;služebním listem, stranu s&nbsp;fotografiemi z&nbsp;rodinné krabice, přehled znaků a&nbsp;stranu o&nbsp;mírách a&nbsp;penězích. Je to ukázka podoby, ne hotový text knihy: čísla stran odpovídají rozvržení knihy, proto na sebe nenavazují. Strany s&nbsp;rodinou z&nbsp;druhé půle 20.&nbsp;století v&nbsp;ukázce nejsou a&nbsp;řádek „cesta k&nbsp;autorovi“ je šablona bez jmen. Mapy, znaky a&nbsp;výřezy z&nbsp;archivů mají vlastní původ a&nbsp;práva, viz soubor PUVOD-OBRAZKU.md v&nbsp;této složce. Tisk: Soubor → Tisk, okraje „Žádné“, zapnout „Grafika na pozadí“.</p>
+</div>
+
+<div class="strana suda r-neutral">
+  <div class="zahlavi"><span class="rod">Úvod</span><span>Jak číst tuto knihu</span></div>
+  <h2>Značky, barvy a&nbsp;písmena</h2>
+  <p class="podtitul">Všechno, co v&nbsp;knize uvidíte opakovaně</p>
+
+  <h3 style="margin-top:2mm">Značky</h3>
+  <div class="leg">
+    <div><span class="z"><svg><use href="#lipa"/></svg></span><span><b>Lipový list</b> – česká větev rodiny. Stojí v&nbsp;záhlaví a&nbsp;na konci kapitoly.</span></div>
+    <div><span class="z"><svg><use href="#dvojkriz"/></svg></span><span><b>Dvojkříž</b> – slovenská větev rodiny.</span></div>
+    <div><span class="z"><svg><use href="#mec"/></svg></span><span><b>Voják.</b> U&nbsp;osoby, která sloužila; podrobnosti jsou v&nbsp;kapitole Vojáci.</span></div>
+    <div><span class="z"><svg><use href="#dum"/></svg></span><span><b>Místo.</b> Strana o&nbsp;vsi nebo domě s&nbsp;mapou.</span></div>
+    <div><span class="z">⚭</span><span><b>Sňatek.</b> Hvězdička značí narození, křížek úmrtí.</span></div>
+    <div><span class="z"><img src="obr/znaky/stat-kralovstvi-ceske-stit.png" alt="" style="height:5.4mm"></span><span><b>Znak.</b> Každou část knihy otevírají znaky států a&nbsp;zemí té doby. U&nbsp;nadpisu obce nebo útvaru stojí znak města či župy, ke kterým patřily. Všechny znaky jsou pohromadě na další straně.</span></div>
+  </div>
+
+  <h3>Jak jisté jsou údaje</h3>
+  <p style="text-indent:0">Hlavní text vypráví prostě a&nbsp;bez značek. Kde údaj nestojí na přímém dokladu, vede malé písmeno<sup>a</sup> k&nbsp;poznámce dole na straně: tam je napsáno, o&nbsp;co se údaj opírá a&nbsp;co mu chybí. Vzpomínka příbuzného stojí vždy zvlášť na okraji a&nbsp;se jménem toho, kdo ji řekl.</p>
+
+  <h3>Citace ze zápisů</h3>
+  <div class="citat">
+    <span class="jaz">Kniha oddaných Zdoba 1865, latinsky</span>
+    <div class="orig">„Coloni filius, miles cum licentia ducendi“</div>
+    <div class="cs"><b>Syn sedláka, voják s&nbsp;povolením k&nbsp;sňatku.</b> Slova zápisu necháváme v&nbsp;původní řeči a&nbsp;pravopisu; hned pod nimi je překlad a&nbsp;krátké vysvětlení.</div>
+  </div>
+
+  <h3>Barvy rodů</h3>
+  <p style="text-indent:0">Každý rod má svou barvu. Najdete ji v&nbsp;nadpisech, linkách, rámečcích a&nbsp;stejnou i&nbsp;na velkém stromu vloženém na konci knihy.</p>
+  <div class="barvy">
+    <div style="--b:#7a2e2e">Adamkovičovi</div>
+    <div style="--b:#8a5a1e">Bacsóovi a&nbsp;slovenské větve</div>
+    <div style="--b:#2f5d46">Lelkovi a&nbsp;Čelišovi</div>
+    <div style="--b:#2f4b6b">Čihákovi</div>
+    <div style="--b:#5a3f6b">Cermanovi</div>
+    <div style="--b:#9a4a2a">Špůrovi</div>
+    <div style="--b:#3f6b6b">Hátlovi</div>
+    <div style="--b:#5c5a34">Vojáci (kapitola)</div>
+  </div>
+
+  <h3>Okraj a&nbsp;poznámky</h3>
+  <p style="text-indent:0">Na okraji vedle textu stojí krátké vysvětlení dobových slov, například co byl chalupník nebo kolik měřil korec. Malé písmeno v&nbsp;textu<sup>a</sup> vede k&nbsp;poznámce dole na straně: tam je pramen a&nbsp;míra jistoty. Kdo chce jen příběh, poznámky číst nemusí.</p>
+  <div class="cislo">9</div>
+</div>
+
+<div class="strana suda r-neutral">
+  <div class="zahlavi"><span class="rod">Úvod</span><span>Znaky států, zemí a&nbsp;měst</span></div>
+  <h2>Pod kterými znaky rodina žila</h2>
+  <p class="podtitul">Státy se nad Brtví a&nbsp;Zdobou vystřídaly, vsi zůstaly na místě</p>
+  <h3 style="margin-top:1mm">Česká větev</h3>
+  <div class="galerie">
+    <figure><img src="obr/znaky/stat-kralovstvi-ceske-stit.png" alt="Království české"><figcaption>Království české<i>do roku 1918</i></figcaption></figure>
+    <figure><img src="obr/znaky/stat-rakouske-cisarstvi-1815.png" alt="Rakouské císařství"><figcaption>Rakouské císařství<i>znak z&nbsp;let 1815–1866</i></figcaption></figure>
+    <figure><img src="obr/znaky/stat-rakousko-uhersko-maly-1915.png" alt="Rakousko-Uhersko"><figcaption>Rakousko-Uhersko<i>společný znak z&nbsp;roku 1915</i></figcaption></figure>
+    <figure><img src="obr/znaky/stat-csr-1920-maly.png" alt="Československá republika"><figcaption>Československá republika<i>malý znak, 1920–1939 a&nbsp;1945–1960</i></figcaption></figure>
+    <figure><img src="obr/znaky/stat-csr-1920-stredni.png" alt="Československá republika"><figcaption>Československá republika<i>střední znak z&nbsp;roku 1920</i></figcaption></figure>
+    <figure><img src="obr/znaky/stat-protektorat-maly.png" alt="Protektorát Čechy a Morava"><figcaption>Protektorát Čechy a&nbsp;Morava<i>1939–1945</i></figcaption></figure>
+    <figure><img src="obr/znaky/stat-cssr-1960.png" alt="Československá socialistická republika"><figcaption>Československá socialistická republika<i>1960–1990</i></figcaption></figure>
+    <figure><img src="obr/znaky/stat-csfr-1990.png" alt="Česká a Slovenská Federativní Republika"><figcaption>Česká a&nbsp;Slovenská Federativní Republika<i>1990–1992</i></figcaption></figure>
+    <figure><img src="obr/znaky/stat-cr-maly.png" alt="Česká republika"><figcaption>Česká republika<i>malý znak, od roku 1993</i></figcaption></figure>
+    <figure><img src="obr/znaky/stat-cr-velky.png" alt="Česká republika"><figcaption>Česká republika<i>velký znak, od roku 1993</i></figcaption></figure>
+  </div>
+  <h3>Slovenská a&nbsp;americká větev</h3>
+  <div class="galerie">
+    <figure><img src="obr/znaky/stat-uhersko-maly-1896.png" alt="Uherské království"><figcaption>Uherské království<i>malý znak z&nbsp;let 1896–1915</i></figcaption></figure>
+    <figure><img src="obr/znaky/stat-abauj-torna.png" alt="Abovsko-turňanská župa"><figcaption>Abovsko-turňanská župa<i>Zdoba k&nbsp;ní patřila od roku 1882</i></figcaption></figure>
+    <figure><img src="obr/znaky/stat-uhersko-maly-1915.png" alt="Maďarské království"><figcaption>Maďarské království<i>Zdoba 1938–1945</i></figcaption></figure>
+    <figure><img src="obr/znaky/stat-sr.png" alt="Slovenská republika"><figcaption>Slovenská republika<i>dnešní znak</i></figcaption></figure>
+    <figure><img src="obr/znaky/stat-usa-great-seal.png" alt="Spojené státy americké"><figcaption>Spojené státy americké<i>velká pečeť</i></figcaption></figure>
+    <figure><img src="obr/znaky/stat-pensylvanie.png" alt="Pensylvánie"><figcaption>Pensylvánie<i>stát, kam odcházeli muži ze Zdoby</i></figcaption></figure>
+  </div>
+  <h3>Města</h3>
+  <div class="galerie">
+    <figure><img src="obr/znaky/mesto-horice.png" alt="Hořice"><figcaption>Hořice</figcaption></figure>
+    <figure><img src="obr/znaky/mesto-jicin.png" alt="Jičín"><figcaption>Jičín</figcaption></figure>
+    <figure><img src="obr/znaky/mesto-nova-paka.png" alt="Nová Paka"><figcaption>Nová Paka</figcaption></figure>
+    <figure><img src="obr/znaky/mesto-pecka.png" alt="Pecka"><figcaption>Pecka</figcaption></figure>
+    <figure><img src="obr/znaky/mesto-hostinne.png" alt="Hostinné"><figcaption>Hostinné</figcaption></figure>
+    <figure><img src="obr/znaky/mesto-dvur-kralove-do-2019.jpg" alt="Dvůr Králové nad Labem"><figcaption>Dvůr Králové nad Labem<i>podoba do roku 2019</i></figcaption></figure>
+    <figure><img src="obr/znaky/mesto-lazne-belohrad-1890.jpg" alt="Lázně Bělohrad"><figcaption>Lázně Bělohrad<i>kresba z&nbsp;roku 1890</i></figcaption></figure>
+    <figure><img src="obr/znaky/mesto-miletin-1901.jpg" alt="Miletín"><figcaption>Miletín<i>kresba z&nbsp;roku 1901</i></figcaption></figure>
+    <figure><img src="obr/znaky/mesto-jaromer-1898.jpg" alt="Jaroměř"><figcaption>Jaroměř<i>kresba z&nbsp;roku 1898</i></figcaption></figure>
+    <figure><img src="obr/znaky/mesto-praha-maly.png" alt="Praha"><figcaption>Praha<i>malý znak</i></figcaption></figure>
+    <figure><img src="obr/znaky/mesto-kosice.png" alt="Košice"><figcaption>Košice</figcaption></figure>
+  </div>
+  <h3>Vojsko</h3>
+  <div class="galerie">
+    <figure style="grid-column:span 2"><img src="obr/znaky/utvar-prapor-spolecna-armada-lic.png" alt="Prapor společné armády, líc" style="height:13mm"><figcaption>Prapor společné armády<i>líc, 1867–1918</i></figcaption></figure>
+    <figure style="grid-column:span 2"><img src="obr/znaky/utvar-prapor-spolecna-armada-rub.png" alt="Prapor společné armády, rub" style="height:13mm"><figcaption>Prapor společné armády<i>rub s&nbsp;Pannou Marií</i></figcaption></figure>
+  </div>
+  <p style="text-indent:0;font-size:9pt;color:#3f392f">Zdoba patřila v&nbsp;letech 1938–1945 Maďarsku, proto tu znak Slovenského státu není. U&nbsp;vsí stojí znak města nebo župy, ke kterým patřily farou, panstvím nebo úřadem. Pěší pluky vlastní znak neměly, nesly bílý prapor společné armády.</p>
+  <div class="cislo">10</div>
+</div>
+
+<div class="strana r-neutral">
+  <div class="zahlavi"><span class="rod">Úvod</span><span>Míry a&nbsp;peníze předků</span></div>
+  <div class="sloupce">
+    <div>
+      <h2>Kolik to bylo</h2>
+      <p class="podtitul">Jitra, korce, zlaté a&nbsp;koruny převedené na dnešní míry</p>
+      <p style="text-indent:0">Pole naši předkové měřili na jitra a&nbsp;korce, obilí na korce a&nbsp;měřice. Slovo korec tak znamenalo dvě míry: plochu pole i&nbsp;objem obilí. Jedno jitro měřilo necelých šest desetin hektaru. Korec pole byl polovinou jitra, asi 2&nbsp;900 metrů čtverečních, tedy zhruba dvě pětiny fotbalového hřiště. Do korce obilí se vešlo asi 93 litrů zrní.</p>
+      <p>Od 1.&nbsp;ledna 1876 se v&nbsp;rakouské i&nbsp;uherské polovině monarchie měřilo v&nbsp;metrech, litrech a&nbsp;kilogramech. Jan Neruda si v&nbsp;Národních listech z&nbsp;nových měr utahoval: muž z&nbsp;lidové písničky si už nedá holbu piva, ale 0,707362 litru, a&nbsp;matka, která synovi hrozí, že bude „šest stop pod zemí“, bude muset říkat „1.896484 metru“.</p>
+      <table class="gen uzka">
+        <tr><th style="width:44%">Stará míra</th><th>Kde a&nbsp;do kdy</th><th style="width:15%">Dnes</th></tr>
+        <tr><td>vídeňský sáh (šest stop)</td><td>Čechy od 1771, do 1875</td><td>1,896 m</td></tr>
+        <tr><td>pražský loket</td><td>Čechy, závazně od 1708</td><td>0,591 m</td></tr>
+        <tr><td>vídeňský loket</td><td>rakouské země od 1764, do 1875</td><td>0,777 m</td></tr>
+        <tr><td>jitro (1&nbsp;600 čtverečních sáhů)</td><td>katastry od roku 1785</td><td>0,575 ha</td></tr>
+        <tr><td>korec pole (půl jitra)</td><td>Čechy, do 1875</td><td>0,288 ha</td></tr>
+        <tr><td>uherský hold (1&nbsp;200 čtv. sáhů)</td><td>Uhry, 19.&nbsp;století</td><td>0,432 ha</td></tr>
+        <tr><td>korec obilí</td><td>Čechy, do 1875</td><td>asi 93 l</td></tr>
+        <tr><td>vídeňská měřice</td><td>monarchie, do 1875</td><td>61,5 l</td></tr>
+        <tr><td>holba piva (půl mázu)</td><td>Čechy, do 1875</td><td>0,71 l</td></tr>
+        <tr><td>vídeňská libra</td><td>monarchie, do 1875</td><td>0,56 kg</td></tr>
+        <tr><td>rakouská poštovní míle</td><td>monarchie, do 1875</td><td>7,59 km</td></tr>
+      </table>
+      <h3 style="margin-top:3.5mm">Peníze v&nbsp;kapse jedné generace</h3>
+      <p style="text-indent:0">Za života jedné generace se peníze v&nbsp;kapse našich předků několikrát změnily. Člověk, který se v&nbsp;Čechách narodil kolem roku 1880, platil zlatými a&nbsp;krejcary, od roku 1892 korunami a&nbsp;haléři, po roce 1919 okolkovanými a&nbsp;pak československými korunami. Za války počítal s&nbsp;protektorátními korunami. Na přelomu října a&nbsp;listopadu 1945 si směl vyměnit jen pět set korun a&nbsp;zbytek úspor zůstal na vázaném účtu. V&nbsp;červnu 1953 přepočítal stát mzdy a&nbsp;ceny pět ku jedné a&nbsp;vázané vklady z&nbsp;roku 1945 zrušil.</p>
+      <table class="gen uzka">
+        <tr><th style="width:36%">Měna</th><th style="width:25%">Od kdy</th><th>Převod</th></tr>
+        <tr><td>zlatý konvenční měny, 60 krejcarů</td><td>úřední měna 1816–1857</td><td>–</td></tr>
+        <tr><td>zlatý vídeňské měny (W.&nbsp;W.)</td><td>1811–1858</td><td>250 zlatých W.&nbsp;W. = 100 konvenčních</td></tr>
+        <tr><td>zlatý rakouské měny, 100 krejcarů</td><td>od 1.&nbsp;11.&nbsp;1857</td><td>1 konvenční zlatý = 1,05 nového</td></tr>
+        <tr><td>koruna, 100 haléřů</td><td>od srpna 1892</td><td>1 zlatý = 2 koruny</td></tr>
+        <tr><td>koruna československá</td><td>od 25.&nbsp;2.&nbsp;1919</td><td>okolkovaná koruna 1&nbsp;:&nbsp;1</td></tr>
+        <tr><td>koruna po reformě</td><td>od 1.&nbsp;6.&nbsp;1953</td><td>mzdy a&nbsp;ceny 5 starých = 1 nová</td></tr>
+      </table>
+    </div>
+    <div class="okraj" style="padding-top:26mm">
+      <div class="glosa"><b>Bankrot 1811</b><br>V&nbsp;březnu 1811 vyhlásil stát bankrot. Papírové bankocedule klesly na pětinu hodnoty, takže kdo měl úspory v&nbsp;papíru, přišel o&nbsp;čtyři pětiny. Ve smlouvách z&nbsp;dalších desetiletí proto u&nbsp;zlatých bývá zkratka W.&nbsp;W. pro vídeňskou měnu nebo C.&nbsp;M. pro konvenční měnu.</div>
+      <div class="glosa"><b>Pole podle výsevku</b><br>V&nbsp;Uhrách se plocha pole měřila výsevkem: köböl a&nbsp;mérő znamenaly plochu, kterou šlo osít jednou takovou mírou obilí. Šimon Podolský na začátku 17.&nbsp;století napsal, že na lán se vyselo 64 korců pšenice.</div>
+      <div class="glosa"><b>Pengő</b><br>Maďarsko zavedlo pengő zákonem z&nbsp;roku 1925, bankovky vyšly na konci roku 1926. Ves Zdoba patřila v&nbsp;letech 1938–1945 k&nbsp;Maďarsku. Od kterého dne se tam platilo v&nbsp;pengő, nevíme.</div>
+      <div class="glosa"><b>Co nevíme</b><br>Kolik stála kráva, chalupa nebo den práce nádeníka, jsme v&nbsp;odborném prameni zatím nenašli.</div>
+    </div>
+  </div>
+  <div class="cislo">11</div>
+</div>
+
+</body>
+</html>
+<div class="strana r-doba2">
+  <div class="titul">
+    <div class="cast">Část druhá</div>
+    <h1>Z&nbsp;poddaných občané</h1>
+    <div class="leta">1848 – 1914</div>
+  </div>
+  <figure style="margin:0" class="titulni-mapa">
+    <img src="obr/mapa-ru.svg" alt="Mapa Rakouska-Uherska s místy rodiny">
+    <figcaption><b>Rakousko-Uhersko kolem roku 1914.</b> Plná kolečka označují místa, kde naše rodina žila. Česká větev žila v&nbsp;Podkrkonoší v&nbsp;rakouské polovině říše, slovenská ve Zdobě u&nbsp;Košic v&nbsp;polovině uherské. Vzdušnou čarou je dělí asi 450 kilometrů. Až do roku 1918 je dělila i&nbsp;jiná vláda, jiné úřady a&nbsp;jiná úřední řeč.</figcaption>
+  </figure>
+  <div class="znaky">
+    <figure><img src="obr/znaky/stat-kralovstvi-ceske-stit.png" alt="Království české"><figcaption>Království české</figcaption></figure>
+    <figure><img src="obr/znaky/stat-rakousko-uhersko-cisarsky-1866.png" alt="Císařský orel, znak rakouské poloviny říše"><figcaption>Císařský orel, znak užívaný v&nbsp;letech 1866–1915</figcaption></figure>
+    <figure><img src="obr/znaky/stat-uhersko-maly-1896.png" alt="Uherské království, malý znak"><figcaption>Uherské království, malý znak z&nbsp;let 1896–1915</figcaption></figure>
+    <figure><img src="obr/znaky/stat-abauj-torna.png" alt="Abovsko-turňanská župa, kam patřila Zdoba"><figcaption>Abovsko-turňanská župa, kam Zdoba patřila od roku 1882</figcaption></figure>
+  </div>
+  <div class="fakta tri">
+    <div><b>Stát</b>Rakouské císařství, od roku 1867 Rakousko-Uhersko: dva státy s&nbsp;jedním panovníkem, společnou armádou a&nbsp;zahraniční politikou.</div>
+    <div><b>Panovník</b>František Josef I., císař rakouský a&nbsp;král český a&nbsp;uherský. Vládl od roku 1848 do roku 1916, celých 68 let.</div>
+    <div><b>Peníze a&nbsp;řeč</b>Zlatý, od roku 1892 koruna. Naše matriky jsou v&nbsp;Čechách psané česky a&nbsp;německy. Ve Zdobě je kněží psali latinsky nebo cyrilicí, od sedmdesátých let 19. století maďarsky.</div>
+  </div>
+  <p class="iniciala" style="margin-top:5mm"><span class="kap">Roku 1848</span> přestali být naši předkové poddanými. Do té doby patřil chalupník z&nbsp;Vřesníku i&nbsp;sedlák ze Zdoby k&nbsp;panství: z&nbsp;půdy odváděl dávky a&nbsp;chodil na robotu. Během jediné generace se z&nbsp;poddaných stali občané, kteří chodili k&nbsp;odvodu, posílali děti do školy a&nbsp;směli odejít, kam chtěli. Někteří té volnosti využili. Ze Zdoby odcházeli muži až do pensylvánských dolů.</p>
+  <div class="cislo">57</div>
+</div>
+
+<div class="strana suda r-doba2">
+  <div class="zahlavi"><span class="rod">Doba</span><span>Část II, 1848–1914</span></div>
+  <div class="sloupce">
+    <div>
+      <h2>Co ta doba změnila</h2>
+      <p class="podtitul">Robota, odvod, škola a&nbsp;cesta přes oceán</p>
+      <p class="iniciala"><span class="kap">Staré pořádky</span> nezmizely ze dne na den. Ještě v&nbsp;lednu 1850 musel svatbu Josefa Lelka z&nbsp;Vřesníku povolit vrchnostenský úřad panství Miletín.<sup>a</sup> Půda, na které rodina hospodařila, jí ale už patřila. Rodina ji mohla prodat, rozdělit nebo k&nbsp;ní přikoupit další. Roku 1877 koupili Čelišovi od obce Šárovcova Lhota kus pozemku <i>„k&nbsp;vystavení nového obytného baráku“</i>. Postavili na něm domek č.&nbsp;47.</p>
+      <p>Měnila se i&nbsp;vojna. Vojáky měla rodina už dřív: ve Zdobě se roku 1865 ženil Joannes Adamkovics jako <i>„miles cum licentia ducendi“</i>, voják s&nbsp;povolením k&nbsp;sňatku. Roku 1868 pak říše zavedla všeobecnou brannou povinnost.</p>
+
+      <h3>Osa doby</h3>
+      <p class="osa-pozn">Kurzívou jsou události naší rodiny.</p>
+      <div class="osa">
+        <div><b>1848</b> Zrušeno poddanství a&nbsp;robota v&nbsp;Čechách i&nbsp;v Uhrách.</div>
+        <div class="nas"><b>1850</b> Josef Lelek se ve Vřesníku žení potřetí, ještě s&nbsp;povolením vrchnosti.</div>
+        <div><b>1866</b> Prusko-rakouská válka. Bojiště u&nbsp;Jičína leží necelých dvacet kilometrů od Brtve.</div>
+        <div><b>1867</b> Rakousko-uherské vyrovnání: Zdoba a&nbsp;Brtev jsou od té chvíle ve dvou státech jedné říše.</div>
+        <div><b>1868</b> Všeobecná branná povinnost.</div>
+        <div><b>1869</b> Osmiletá povinná školní docházka v&nbsp;rakouské polovině říše.</div>
+        <div class="nas"><b>1877</b> Čelišovi kupují v&nbsp;Šárovcově Lhotě pozemek na domek č.&nbsp;47.</div>
+        <div class="nas"><b>1879</b> András Bacsó z&nbsp;Olšovan se žení. Poznámka u&nbsp;sňatku zmiňuje pěší pluk a&nbsp;propouštěcí list.</div>
+        <div><b>1892</b> Místo zlatých se začíná platit korunami: za jeden zlatý jsou dvě koruny.</div>
+        <div><b>1914</b> Válka. Bratři Hátlové z&nbsp;Brtve za ní slouží u&nbsp;pěšího pluku 74.</div>
+      </div>
+
+      <div class="ramecek" style="margin-top:5mm">
+        <h4>Míry a&nbsp;peníze, které v&nbsp;knize potkáte</h4>
+        <table>
+          <tr><td>sáh</td><td>1,9 metru</td><td style="white-space:nowrap;color:var(--rod);padding-left:5mm">hektar</td><td>100 arů, tedy 10 000 m²</td></tr>
+          <tr><td>čtvereční sáh</td><td>3,6 m²</td><td style="white-space:nowrap;color:var(--rod);padding-left:5mm">akr (USA)</td><td>0,4 hektaru</td></tr>
+          <tr><td>korec</td><td>800 čtv. sáhů, tedy 0,29 hektaru</td><td style="white-space:nowrap;color:var(--rod);padding-left:5mm">zlatý</td><td>100 krejcarů; do roku 1858 jich měl 60</td></tr>
+          <tr><td>jitro</td><td>2 korce, tedy 0,58 hektaru</td><td style="white-space:nowrap;color:var(--rod);padding-left:5mm">koruna</td><td>od 1892; zlatý = 2 koruny</td></tr>
+        </table>
+        <div style="margin-top:1.6mm">Chalupník měl nejvýš dvacet korců. To je necelých šest hektarů, asi osm fotbalových hřišť.</div>
+      </div>
+    </div>
+    <div class="okraj">
+      <div class="glosa"><b>Poddaný</b> žil na panství a&nbsp;podléhal jeho vrchnosti. Půdu užíval, ale úplně mu nepatřila. Platil z&nbsp;ní dávky a&nbsp;pracoval na panském, tedy robotoval.</div>
+      <div class="glosa"><b>Vrchnostenský úřad</b> byl kanceláří panství. Do roku 1850 vyřizoval to, co později okresní úřad a&nbsp;soud: svolení k&nbsp;sňatku, převody domů a&nbsp;pozůstalosti.</div>
+      <div class="glosa"><b>Korec</b> byl mírou pole, necelých 0,29 hektaru. Stejně se jmenovala míra obilí, asi 93 litry. V&nbsp;korcích zápisy udávají, kolik polí k&nbsp;chalupě patřilo.</div>
+    </div>
+  </div>
+  <div class="pata"><span><i class="p">a</i> Kniha oddaných farnosti Lázně Bělohrad 1842–1870; povolení je datováno 3.&nbsp;ledna 1850.</span></div>
+  <div class="cislo">58</div>
+</div>
+
+<div class="strana r-lelek">
+  <div class="zahlavi"><span class="rod"><svg class="ik"><use href="#lipa"/></svg> Lelkovi z&nbsp;Vřesníku</span><span>Část II, 1848–1914</span></div>
+  <div class="sloupce">
+    <div>
+      <h2>Vřesník: chalupa č.&nbsp;26</h2>
+      <p class="podtitul">Tři Josefové a&nbsp;jedno pole vedle Nálevkových</p>
+      <div class="cesta"><em>Cesta k&nbsp;autorovi knihy</em><span>Jméno Příjmení RRRR</span><i>⚭</i><span>Jméno Příjmení RRRR</span><i>–</i><span>Jméno Příjmení RRRR</span><i>–</i><span class="zde">Autor Knihy RRRR</span></div>
+
+      <p class="iniciala"><span class="kap">Lelkové žili ve Vřesníku</span> nejpozději od šedesátých let 18. století. Zápisy je vedou jako chalupníky: měli chalupu a&nbsp;pár korců polí. Ve vsi stáli pod sedláky, kteří měli grunt a&nbsp;potah. Nejstarší, koho známe jistě, je Jiří Lelek. Na podzim 1768 mu pokřtili syna Jiřího Josefa.<sup>a</sup></p>
+      <p>Josef si ve třiadvaceti vzal dvacetiletou Alžbětu, dceru Jana Nálevky z&nbsp;Vřesníku. Oba svědci, sousedé z&nbsp;Vřesníku, udělali místo podpisu tři křížky. Pole Lelků a&nbsp;Nálevků spolu sousedila ještě o&nbsp;půl století později, jak ukazuje mapa na protější straně.</p>
+
+      <div class="citat">
+        <span class="jaz">Kniha oddaných 1792, staročesky</span>
+        <div class="orig">„Pod: Mlad: chalup:“</div>
+        <div class="cs"><b>Poddaný, mládenec, chalupník.</b> Třemi zkratkami zapsal kněz to hlavní: že je ženich poddaný, že je svobodný a&nbsp;že jde o&nbsp;chalupníka. Zda chalupníkem byl on, nebo jeho otec, ze zápisu nepoznáme.</div>
+      </div>
+
+      <p>Jejich syn, zase Josef, hospodařil v&nbsp;č.&nbsp;26 a&nbsp;ženil se třikrát. První žena Anna mu brzy zemřela a&nbsp;po ní si vzal Kateřinu. V&nbsp;lednu 1850 si vzal třetí ženu, dvacetiletou Annu Heligrovou, dceru zemřelého Jana Heligra z&nbsp;Rohoznice. Jemu bylo třiačtyřicet.<sup>b</sup> Roku 1854 se jim narodil třetí Josef.</p>
+
+      <div class="list">
+        <div class="hl"><span>Rodinný list</span><span>rodiče Josefa (* 1854)</span></div>
+        <div class="par">
+          <div><div class="jm">Josef Lelek</div><div class="d">* 26. 2. 1806 Vřesník<br>chalupník, Vřesník č.&nbsp;26</div></div>
+          <div class="x">⚭</div>
+          <div><div class="jm">Anna Heligrová</div><div class="d">* 21. 11. 1829 Votuz č.&nbsp;10<br>dcera podruha Jana Heligra</div></div>
+        </div>
+        <div class="dole">⚭ 20. 1. 1850 Lázně Bělohrad; jeho třetí sňatek (1828 Anna Festová, 1832 Kateřina Nosková); rodem pokračuje syn Josef (* 1854)<sup>b</sup></div>
+      </div>
+    </div>
+    <div class="okraj">
+      <div class="strom" style="align-items:stretch; margin-bottom:5mm">
+        <div class="r" style="justify-content:center"><div class="o nej" style="min-width:0;width:100%">Jiří Lelek<small>doložen 1768</small></div></div>
+        <div class="c" style="align-self:center"></div>
+        <div class="r" style="justify-content:center"><div class="o" style="min-width:0;width:100%">Josef 1768<small>⚭ 1792 Alžběta Nálevková</small></div></div>
+        <div class="c" style="align-self:center"></div>
+        <div class="r" style="justify-content:center"><div class="o" style="min-width:0;width:100%">Josef 1806<small>⚭ 1850 Anna Heligrová</small></div></div>
+        <div class="c" style="align-self:center"></div>
+        <div class="r" style="justify-content:center"><div class="o" style="min-width:0;width:100%">Josef 1854<small>⚭ Anna Nejedlá</small></div></div>
+        <div class="c" style="align-self:center"></div>
+        <div class="r" style="justify-content:center"><div class="o" style="min-width:0;width:100%">František 1882<small>⚭ Josefa Čelišová</small></div></div>
+        <div class="c" style="align-self:center"></div>
+        <div class="r" style="justify-content:center"><div class="o" style="min-width:0;width:100%">Milada Lelková 1911<small>dcera Františka a&nbsp;Josefy</small></div></div>
+      </div>
+      <div class="glosa"><b>Chalupník</b> měl chalupu a&nbsp;menší kus pole, nejvýš dvacet korců, tedy necelých šest hektarů. Koně obvykle neměl, a&nbsp;tak robotoval pěšky. Ve vsi stál pod sedláky a&nbsp;nad domkáři.</div>
+      <div class="glosa"><b>Tři křížky</b> udělal do knihy ten, kdo se neuměl podepsat. Jméno k&nbsp;nim připsal kněz.</div>
+      <div class="glosa"><b>Podruh</b> neměl vlastní dům a&nbsp;bydlel v&nbsp;nájmu v&nbsp;cizím domě. Ve vsi stál nejníž.</div>
+    </div>
+  </div>
+  <div class="pata">
+    <span><i class="p">a</i> Pokřtěný Jiří Josef je pravděpodobně pozdější ženich Josef: shoduje se otec, ves i&nbsp;věk při sňatku.</span>
+    <span><i class="p">b</i> Kniha oddaných farnosti Lázně Bělohrad 1842–1870. Josefa (* 1854) k&nbsp;tomuto páru řadí rejstřík narozených: uvádí jména rodičů a&nbsp;číslo domu.</span>
+  </div>
+  <div class="cislo">61</div>
+</div>
+
+<div class="strana suda r-lelek">
+  <div class="zahlavi"><span class="rod"><svg class="ik"><use href="#dum"/></svg> Vřesník</span><span>Lelkovi, Nálevkovi, Hlavatí</span></div>
+  <div class="sloupce">
+    <div>
+      <h2>Vřesník na mapě z&nbsp;roku 1841</h2>
+      <p class="podtitul">Malá ves farnosti Lázně Bělohrad, panství Miletín</p>
+      <figure style="margin-top:0">
+        <div class="mapa-in">
+          <img src="obr/skica.jpg" alt="Indikační skica Vřesníku 1841">
+          <span class="bod" style="left:45%;top:19%">1</span>
+          <span class="bod" style="left:65%;top:67%">2</span>
+          <span class="bod" style="left:96.5%;top:77%">2</span>
+          <span class="bod" style="left:27%;top:89%">2</span>
+        </div>
+        <figcaption><b>Indikační skica stabilního katastru, 1841.</b> Podrobná mapa všech pozemků obce se jmény držitelů. <span class="j">1</span> Vpravo od značky je pole s&nbsp;nápisem „N° 6 Nalewka Joseph“. Patřilo Nálevkům, z&nbsp;jejichž rodu byla Alžběta. <span class="j">2</span> Tři pásy polí s&nbsp;nápisem „N° 26 Lellek Joseph“ patřily k&nbsp;chalupě Lelků. Roku 1841 je držel syn Josef, narozený 1806. Jeho otec zemřel už roku 1832.</figcaption>
+      </figure>
+      <p class="iniciala"><span class="kap">Na mapě je vidět,</span> že pole Lelků a&nbsp;Nálevků ležela hned vedle sebe. Pole tvoří dlouhé úzké pásy. Každý pás nese číslo domu a&nbsp;jméno hospodáře, a&nbsp;tak se mapa dá číst i&nbsp;jako seznam sousedů.</p>
+      <svg class="vineta" viewBox="0 0 72 8"><polygon points="2,4 27,3.72 27,4.28" fill="currentColor"/><polygon points="70,4 45,3.72 45,4.28" fill="currentColor"/><use href="#lipa" x="33" y="1" width="6" height="6"/></svg>
+    </div>
+    <div class="okraj">
+      <div class="ramecek" style="margin-bottom:5mm">
+        <h4>Naše domy ve vsi</h4>
+        <table>
+          <tr><td>č.&nbsp;26</td><td>Lelkovi, chalupníci</td></tr>
+          <tr><td>č.&nbsp;6</td><td>Nálevkovi, sedláci</td></tr>
+          <tr><td>č.&nbsp;33</td><td>Hlavatí</td></tr>
+        </table>
+      </div>
+      <div class="glosa"><b>Stabilní katastr</b> je soupis a&nbsp;zaměření veškeré půdy v&nbsp;říši. Stát ho pořídil kvůli dani. Čechy se mapovaly ve třicátých a&nbsp;čtyřicátých letech 19. století.</div>
+      <div class="glosa"><b>Dům č.&nbsp;26.</b> Sborník rodáků z&nbsp;roku 1985 píše, že domek č.&nbsp;26 koupil roku 1744 Jakub Lelek od Václava Lánského. Pramen sborník neuvádí a&nbsp;v matrikách jsme to neověřili.</div>
+      <div class="glosa"><b>Povodeň a&nbsp;sbírka.</b> V&nbsp;květnu 1897 přinesly noviny zprávu o&nbsp;průtrži mračen a&nbsp;povodni na Hořicku. Na podzim 1914 se ve Vřesníku vybralo 64,20 koruny pro Červený kříž.</div>
+      <div class="glosa"><b>Vojenská mapa.</b> Vřesník a&nbsp;okolí na vojenské mapě z&nbsp;let 1842–1852 jsou na následující straně.</div>
+      <div class="glosa"><div class="znak-o"><img src="obr/znaky/mesto-lazne-belohrad-1890.jpg" alt="Znak městyse Bělohradu, kresba z roku 1890"><img src="obr/znaky/mesto-miletin-1901.jpg" alt="Znak města Miletína, kresba z roku 1901"></div><b>Znaky.</b> Vlevo znak Bělohradu, kam Vřesník patřil farou, vpravo znak Miletína, sídla panství. Kresby jsou z&nbsp;let 1890 a&nbsp;1901.</div>
+    </div>
+  </div>
+  <div class="cislo">62</div>
+</div>
+
+<div class="strana r-lelek">
+  <div class="zahlavi"><span class="rod"><svg class="ik"><use href="#lipa"/></svg> Lelkovi z&nbsp;Vřesníku</span><span>Lelkovi, Nálevkovi</span></div>
+  <h2>Svatba v&nbsp;červenci 1792</h2>
+  <p class="podtitul">Nejstarší známá svatba Lelků a&nbsp;jak číst její zápis</p>
+  <figure style="margin:0 0 4mm">
+    <img src="obr/snatek1792.jpg" alt="Zápis sňatku Josefa Lelka a Alžběty Nálevkové 1792">
+    <figcaption><b>Kniha oddaných farnosti Lázně Bělohrad, oddíl Vřesník, strana 247.</b> Zápis z&nbsp;8.&nbsp;července 1792. Ženichovo jméno „Jozef Lelek“ stojí ve třetím sloupci zleva, nevěstino „Alžběta Nalewkowa“ uprostřed. Vpravo jsou u&nbsp;jmen svědků křížky místo podpisů.</figcaption>
+  </figure>
+  <div class="sloupce">
+    <div>
+      <p class="iniciala"><span class="kap">Zápis svatby</span> stojí v&nbsp;předtištěných sloupcích. Vlevo je měsíc a&nbsp;den, za nimi číslo domu a&nbsp;potom ženich: <i>„Jozef Lelek, Syn Giřjho Lelka“</i>. Tři čísla za jménem znamenají: katolík, třiadvacet let, svobodný. Stejné údaje má nevěsta, dvacetiletá Alžběta, dcera Jana Nálevky z&nbsp;Vřesníku.</p>
+      <p>Svědčili dva muži z&nbsp;Vřesníku. Ani jeden se neuměl podepsat: jejich jména napsal kněz a&nbsp;svědci k&nbsp;nim připojili po třech křížcích. Pod zápisem je podpis kněze, který snoubence oddal.</p>
+      <div class="citat">
+        <span class="jaz">Kniha oddaných 1792, latinsky</span>
+        <div class="orig">„Copul. Wencesl. Doležal Curatus“</div>
+        <div class="cs"><b>Oddal Václav Doležal, kurát.</b> Kurát spravoval farnost nebo její část: sloužil mše, křtil, oddával, pohřbíval a&nbsp;podepisoval zápisy v&nbsp;matrice.</div>
+      </div>
+    </div>
+    <div class="okraj">
+      <div class="ramecek" style="margin-bottom:5mm">
+        <h4>Skupiny sloupců zleva</h4>
+        <table>
+          <tr><td>1</td><td>měsíc a&nbsp;den</td></tr>
+          <tr><td>2</td><td>číslo domu</td></tr>
+          <tr><td>3</td><td>ženich a&nbsp;jeho otec</td></tr>
+          <tr><td>4</td><td>vyznání, věk, stav</td></tr>
+          <tr><td>5</td><td>nevěsta a&nbsp;její otec</td></tr>
+          <tr><td>6</td><td>vyznání, věk, stav</td></tr>
+          <tr><td>7</td><td>svědci a&nbsp;jejich stav</td></tr>
+        </table>
+      </div>
+      <div class="glosa"><b>Čísla domu.</b> Zápis z&nbsp;roku 1792 uvádí dům č.&nbsp;24, křest syna roku 1806 dům č.&nbsp;16 a&nbsp;od třicátých let 19. století vedou matriky Lelky v&nbsp;č.&nbsp;26. Zda se dům přečísloval, nebo se rodina stěhovala, nevíme.</div>
+    </div>
+  </div>
+  <figure style="margin:4mm 0 0">
+    <img src="obr/vresnik-2vm-2048.jpg" alt="Vřesník na mapě druhého vojenského mapování" style="height:68mm;width:100%;object-fit:cover;object-position:center 56%">
+    <figcaption><b>Vřesník na vojenské mapě z&nbsp;let 1842–1852.</b> Jméno vsi stojí vlevo, domy jsou zakreslené červeně vpravo od něj. Svahy vyznačuje šrafování. Jednotlivé chalupy mapa nerozlišuje; pole Lelků ukazuje katastrální skica na předchozí straně.</figcaption>
+  </figure>
+  <div class="cislo">63</div>
+</div>
+
+<div class="strana suda r-lelek">
+  <div class="zahlavi"><span class="rod"><svg class="ik"><use href="#dum"/></svg> Vřesník a&nbsp;Vidoň</span><span>Nálevkovi, Lelkovi, Špůrovi</span></div>
+  <div class="sloupce">
+    <div>
+      <h2>Požár v&nbsp;červnu 1888</h2>
+      <p class="podtitul">Co o&nbsp;vsi zapsal kronikář a&nbsp;co nakreslil zeměměřič</p>
+      <figure style="margin-top:0">
+        <img src="obr/kronika1888.jpg" alt="Kronika obce Vřesníku, zápis o požáru 1888">
+        <figcaption><b>Kronika obce Vřesníku, strana 2.</b> Zápis o&nbsp;požáru z&nbsp;noci na 26.&nbsp;června 1888. Na pátém řádku odstavce stojí „stavení Josefa Nálevky, č.&nbsp;6“.</figcaption>
+      </figure>
+      <p class="iniciala"><span class="kap">Kroniku Vřesníku</span> založila obec roku 1924 a&nbsp;první kronikář, řídící učitel František Novotný, do ní zpětně sepsal, co si ze vsi pamatoval. Začal ohněm. V&nbsp;noci na 26.&nbsp;června 1888 chytil nejdřív mlýn a&nbsp;kolem druhé hodiny ranní statek Jana Nálevky č.&nbsp;10. Odtud se oheň rozšířil na další dva statky a&nbsp;na stavení Josefa Nálevky č.&nbsp;6. Z&nbsp;rodu Nálevků pocházela Alžběta, která se roku 1792 vdala za Josefa Lelka.</p>
+      <div class="citat">
+        <span class="jaz">Kronika obce Vřesníku, zapsáno po roce 1924</span>
+        <div class="orig">„Okna k&nbsp;požáru obrácená byla v&nbsp;plamenech, břidlice na střeše žárem praskala.“</div>
+        <div class="cs"><b>Tak kronikář popsal školu,</b> u&nbsp;které už hořel plot a&nbsp;dřevník. Vysoká kamenná budova podle něj oheň vydržela a&nbsp;zabránila mu jít dál.</div>
+      </div>
+      <p>Dům č.&nbsp;26, kde Lelkové bydleli do roku 1882, kronika mezi vyhořelými nejmenuje. Před ohněm bylo podle kronikáře velké sucho a&nbsp;po něm dlouho pršelo.</p>
+      <figure style="margin:3mm 0 0">
+        <div class="mapa-in">
+          <img src="obr/vidon-skica.jpg" alt="Indikační skica Vidoně 1841">
+          <span class="bod" style="left:52%;top:64%">1</span>
+          <span class="bod" style="left:45%;top:36%">2</span>
+        </div>
+        <figcaption><b>Indikační skica Vidoně, 1841.</b> <span class="j">1</span> Pole s&nbsp;nápisem „N° 15 Spur Wenzl“ držel chalupník Václav Špůr z&nbsp;domu č.&nbsp;15. <span class="j">2</span> Sousední pole nese jméno Lellek. Který Lelek to byl, nevíme.</figcaption>
+      </figure>
+    </div>
+    <div class="okraj">
+      <div class="ramecek" style="margin-bottom:5mm">
+        <h4>Co shořelo roku 1888</h4>
+        <table>
+          <tr><td>mlýn</td><td>chytil kolem půlnoci</td></tr>
+          <tr><td>č.&nbsp;10</td><td>statek Jana Nálevky</td></tr>
+          <tr><td>č.&nbsp;11</td><td>statek a&nbsp;výměnek</td></tr>
+          <tr><td>č.&nbsp;9</td><td>statek</td></tr>
+          <tr><td>č.&nbsp;6</td><td>stavení Josefa Nálevky</td></tr>
+          <tr><td>č.&nbsp;8</td><td>domek zvoníka</td></tr>
+        </table>
+      </div>
+      <div class="glosa"><b>Obecní kronika.</b> Vést ji ukládal obcím zákon z&nbsp;roku 1920. Starší události proto kronikáři zapisovali zpětně, z&nbsp;paměti své a&nbsp;sousedů.</div>
+      <div class="glosa"><b>Co kronika neříká.</b> Lelky v&nbsp;části o&nbsp;letech 1883–1923 nejmenuje ani jednou. Kdy z&nbsp;Vřesníku odešli, přesně nevíme.</div>
+      <div class="glosa"><b>Vidoň</b> je sousední ves Vřesníku. Václav Špůr se tam roku 1809 oženil a&nbsp;v domě č.&nbsp;15 hospodařil ještě roku 1848, kdy mu zemřela žena Anna.</div>
+    </div>
+  </div>
+  <div class="cislo">64</div>
+</div>
+
+<div class="strana suda r-adam">
+  <div class="zahlavi"><span class="rod"><svg class="ik"><use href="#dvojkriz"/></svg> Zdoba</span><span>Adamkovičovi, Vasiľovi</span></div>
+  <div class="nz"><div>
+  <h2>Zdoba</h2>
+  <p class="podtitul">Maďarsky Izdoba, dnes část obce Sady nad Torysou, řeckokatolická ves šest kilometrů od Košic</p>
+  </div><figure><img src="obr/znaky/stat-abauj-torna.png" alt="Znak Abovsko-turňanské župy"><figcaption>župa Abov-Turňa</figcaption></figure></div>
+  <figure style="margin:0 0 5mm">
+    <img src="obr/zdoba-mapa.jpg" alt="Zdoba na mapě z let 1920–1934">
+    <figcaption><b>Zdoba na vojenské mapě z&nbsp;let 1920–1934.</b> Ves leží na pravém břehu Torysy; vlevo od zákrutu řeky je řada domů podél silnice od Košic. Na druhém břehu leží sousední Byster, se kterým je Zdoba dnes spojená v&nbsp;jednu obec.</figcaption>
+  </figure>
+  <div class="sloupce">
+    <div>
+      <p class="iniciala"><span class="kap">Zdoba stála</span> podle církevních příruček už roku 1337. Na začátku 18. století se však skoro vylidnila a&nbsp;teprve po roce 1720 sem přišli noví osadníci, většinou slovenští řeckokatolíci. Zda mezi nimi byli už Adamkovičové a&nbsp;Vasiľové, nevíme. Nejstarší zápis, který o&nbsp;rodině máme, je sňatek z&nbsp;roku 1833.</p>
+      <div class="citat">
+        <span class="jaz">Soupis z&nbsp;roku 1715, jak ho cituje župní monografie z&nbsp;roku 1896, maďarsky</span>
+        <div class="orig">„Zdobán a&nbsp;házak elhagyva állanak.“</div>
+        <div class="cs"><b>Ve Zdobě stojí domy opuštěné.</b></div>
+      </div>
+      <p>Půda patřila církvi: ve středověku benediktinům z&nbsp;Krásné, později jezuitům a&nbsp;v 19. století kněžskému semináři. Zděný kostel Nanebevzetí Panny Marie je z&nbsp;roku 1805. V&nbsp;noci na 30.&nbsp;září 1907 většina vsi shořela a&nbsp;psaly o&nbsp;tom noviny ve Vídni i&nbsp;v Praze. Adresář z&nbsp;roku 1929 jmenuje mezi zdobskými rolníky „Adamkovics Štefan“ a&nbsp;„Vaszily Ján“.</p>
+      <figure style="margin:3mm 0 0">
+        <img src="obr/pozar1907.jpg" alt="Zpráva o požáru Zdoby, Wiener Zeitung 1. 10. 1907">
+        <figcaption><b>Wiener Zeitung, 1.&nbsp;října 1907.</b> „V&nbsp;obci Izdoba vypukl včera večer požár, který trval do dnešního rána. Největší část obce lehla popelem.“</figcaption>
+      </figure>
+    </div>
+    <div class="okraj">
+      <div class="glosa"><b>Zdoba v&nbsp;číslech.</b> 1851: 291 obyvatel.<br>1896: 39 domů a&nbsp;332 obyvatel.<br>1907: 31 domů a&nbsp;363 obyvatel.<br>1929: 424 obyvatel.</div>
+      <div class="glosa"><b>Dvě vyznání.</b> Roku 1851 tu žilo 164 řeckokatolíků a&nbsp;102 římských katolíků.</div>
+      <div class="ramecek" style="margin-bottom:5mm">
+        <h4>Naše domy</h4>
+        <table>
+          <tr><td>č.&nbsp;2</td><td>Adamkovičovi 1860–1902</td></tr>
+          <tr><td>č.&nbsp;8</td><td>Adamkovičovi 1930</td></tr>
+          <tr><td>č.&nbsp;15, 9</td><td>Vasiľovi 1885 a&nbsp;1930</td></tr>
+          <tr><td>č.&nbsp;43</td><td>Adamkovičovi 1960</td></tr>
+        </table>
+      </div>
+      <div class="glosa"><b>Ke kterému státu patřila.</b> Do roku 1918 Uhry, pak Československo, v&nbsp;letech 1938–1945 Maďarsko, po válce znovu Československo, od roku 1993 Slovensko.</div>
+    </div>
+  </div>
+  <div class="cislo">74</div>
+</div>
+
+<div class="strana r-bacso">
+  <div class="zahlavi"><span class="rod"><svg class="ik"><use href="#dvojkriz"/></svg> Bacsóovi z&nbsp;Olšovan</span><span>Část II, 1848–1914</span></div>
+  <div class="sloupce">
+    <div>
+      <h2>Bacsóovi z&nbsp;Olšovan</h2>
+      <p class="podtitul">Sedláci od Košic, které známe jen z&nbsp;několika zápisů</p>
+      <div class="cesta"><em>Cesta k&nbsp;autorovi knihy</em><span>Jméno Příjmení RRRR</span><i>⚭</i><span>Jméno Příjmení RRRR</span><i>–</i><span>Jméno Příjmení RRRR</span><i>–</i><span class="zde">Autor Knihy RRRR</span></div>
+
+      <p class="iniciala"><span class="kap">András Bacsó,</span> sedlák z&nbsp;Olšovan, pochoval do roku 1891 dvě manželky. S&nbsp;druhou, Erzsébet Tóth z&nbsp;Nižné Hutky, měl dceru Barboru. Erzsébet zemřela 5.&nbsp;května 1891 na zánět mozku. Úmrtní zápis uvádí dvaatřicet let, podle křtu jí nebylo ani třicet. V&nbsp;domě zůstaly děti a&nbsp;Barboře byly tři nebo čtyři roky. Za šestadvacet dní, 31.&nbsp;května, stál András před oltářem potřetí. Dva roky nato zemřel i&nbsp;on.</p>
+
+      <div class="strom">
+        <div class="r"><div class="o nej">[…] Bacsó ⚭ […] Rusznák<small>Olšovany, jména zakrývá hřbet knihy</small></div><div class="o">János Tóth ⚭ Erzsébet Takács<small>Nižná Hutka č.&nbsp;45, sedláci</small></div></div>
+        <div class="c"></div>
+        <div class="r"><div class="o">András Bacsó<small>* 1852, † 1893, sedlák</small></div><span class="sn">⚭ 1879</span><div class="o">Erzsébet Tóth<small>* 1861, † 1891</small></div></div>
+        <div class="c"></div>
+        <div class="r"><div class="o">Barbora Bacsó 1887<small>dcera z&nbsp;druhého manželství</small></div></div>
+      </div>
+
+
+      <div class="citat">
+        <span class="jaz">Kniha zemřelých 1893, maďarsky</span>
+        <div class="orig">„Bacso András gkath. telkes … szívszélhűdés“</div>
+        <div class="cs"><b>András Bacsó, řeckokatolík, sedlák … srdeční mrtvice.</b> Podle zápisu mu bylo dvaačtyřicet. <i>Telkes</i> byl sedlák se selskou usedlostí a&nbsp;potahem.</div>
+      </div>
+    </div>
+    <div class="okraj">
+      <div class="glosa"><b>Colonus, telkes.</b> <span class="puv">Latinsky colonus, maďarsky telkes gazda.</span> Sedlák hospodařil na selské usedlosti a&nbsp;měl potah. Do roku 1848 z&nbsp;ní vrchnosti platil dávky a&nbsp;robotoval.</div>
+      <div class="glosa"><b>Zsellér.</b> <span class="puv">Latinsky inquilinus.</span> Podruh nebo domkář neměl selskou půdu, nanejvýš domek se zahradou. Živil se jako nádeník u&nbsp;sedláků.</div>
+      <div class="glosa"><b>Dvě vyznání.</b> András byl řeckokatolík, Erzsébet římská katolička. Sňatek z&nbsp;roku 1879 je zapsaný v&nbsp;knize nevěstiny farnosti, Andrásův křest a&nbsp;úmrtí v&nbsp;knihách farnosti Zdoba.</div>
+      <div class="glosa"><b>Voják.</b> Poznámka u&nbsp;sňatku zmiňuje u&nbsp;ženicha pěší pluk a&nbsp;propouštěcí list. Zda ho propustil pluk, nebo šlo o&nbsp;list od faráře, z&nbsp;ní nepoznáme. O&nbsp;jeho službě píše kapitola Vojáci. <svg class="ik-mec" style="color:var(--rod)"><use href="#mec"/></svg></div>
+    </div>
+    <figure class="sire" style="margin:4mm 0 0">
+      <img src="obr/bacso1893.jpg" alt="Úmrtní zápis András Bacsó 1893">
+      <figcaption><b>Kniha zemřelých řeckokatolické farnosti Zdoba, 1893.</b> Zápis z&nbsp;25.&nbsp;září o&nbsp;úmrtí Andráse Bacsó; jméno stojí ve třetím sloupci.</figcaption>
+    </figure>
+  </div>
+  <div class="cislo">88</div>
+</div>
+
+<div class="strana r-lelek">
+  <div class="zahlavi"><span class="rod"><svg class="ik"><use href="#dum"/></svg> Šárovcova Lhota č.&nbsp;47</span><span>Čelišovi, Lelkovi, Čihákovi</span></div>
+  <div class="sloupce">
+    <div>
+      <h2>Domek u&nbsp;potoka Javorky</h2>
+      <p class="podtitul">Šárovcova Lhota č.&nbsp;47, v&nbsp;rodině od roku 1877</p>
+      <figure style="margin-top:0">
+        <img src="obr/kresba47.jpg" alt="Kresba domu č. 47">
+        <figcaption><b>Dům č.&nbsp;47 na perokresbě</b> z&nbsp;obecní knihy domů Šárovcovy Lhoty. Kdo a&nbsp;kdy ho kreslil, kniha neuvádí.</figcaption>
+      </figure>
+      <p class="iniciala"><span class="kap">Na konci roku 1877</span> koupili manželé Josef a&nbsp;Kateřina Čelišovi od obce kousek obecního pozemku mezi cestou a&nbsp;potokem Javorkou. Měřil šedesát čtverečních sáhů, tedy asi 216 metrů čtverečních, a&nbsp;stál 42 zlatých. Josef se pod smlouvu podepsal, Kateřina udělala před soudem tři křížky. K&nbsp;potoku patřil i&nbsp;závazek: břeh museli kupci udržovat sami.</p>
+      <div class="citat">
+        <span class="jaz">Kupní smlouva, 29.&nbsp;prosince 1877</span>
+        <div class="orig">„… k&nbsp;vystavení nového obytného baráku …“</div>
+        <div class="cs"><b>Na stavbu nového domku.</b> Barák byl tehdy běžný název pro domek bez polí.</div>
+      </div>
+      <p>V&nbsp;domku se roku 1884 narodila Josefa Čelišová. Vzala si Františka Lelka z&nbsp;Vřesníku, pozdějšího železničáře, a&nbsp;roku 1922 koupili dům od její ovdovělé matky Marie. Marie si ve smlouvě vymínila, za jakých podmínek v&nbsp;něm dožije.</p>
+      <div class="citat">
+        <span class="jaz">Trhová smlouva, 26.&nbsp;ledna 1922</span>
+        <div class="orig">„… s&nbsp;právem chovati si v&nbsp;chlévě hospodářově kozu …“</div>
+        <div class="cs"><b>Výměnek Marie Čelišové:</b> teplý byt ve světnici s&nbsp;hospodáři, místo na postel a&nbsp;věci, koza v&nbsp;chlévě, vyprané a&nbsp;vyžehlené prádlo. Zemřela za tři měsíce, 25.&nbsp;dubna 1922.</div>
+      </div>
+    </div>
+    <div class="okraj">
+      <div class="ramecek" style="margin-bottom:5mm">
+        <h4>Dům v&nbsp;čase</h4>
+        <table>
+          <tr><td>1877</td><td>Čelišovi kupují pozemek</td></tr>
+          <tr><td>1884</td><td>narozena Josefa Čelišová</td></tr>
+          <tr><td>1911</td><td>ve Lhotě se narodila Milada Lelková</td></tr>
+          <tr><td>1921</td><td>sčítání: majitelka Marie Čelišová, v&nbsp;bytě Lelkovi se čtyřmi dětmi</td></tr>
+          <tr><td>1922</td><td>dům kupují Lelkovi</td></tr>
+          <tr><td>1971</td><td>parte Josefy Lelkové vydáno ve Lhotě</td></tr>
+          <tr><td>1992</td><td>parte Ladislava Čiháka vydáno ve Lhotě</td></tr>
+          <tr><td>2003</td><td>dům přechází na další generaci</td></tr>
+          <tr><td>dnes</td><td>dům stojí, lavička před ním také</td></tr>
+        </table>
+      </div>
+      <div class="glosa"><b>Výměnkem</b> se říkalo zaopatření, které si starý hospodář vymínil, když dům předával: byt, jídlo, topivo, někdy kus pole nebo zvíře. Zapisoval se do pozemkové knihy a&nbsp;zavazoval i&nbsp;další majitele.</div>
+      <div class="glosa"><b>Domkářka.</b> Tak smlouva z&nbsp;roku 1922 nazývá Marii Čelišovou: majitelka domku bez polí.</div>
+      <div class="glosa"><b>Rok stavby.</b> Obecní kniha domů píše, že dům postavil J. Čeliš roku 1870. Pozemek ale Čelišovi koupili až na konci roku 1877, takže dům je nejspíš z&nbsp;roku 1878.</div>
+    </div>
+  </div>
+  <div class="cislo">96</div>
+</div>
+
+<div class="strana r-doba3">
+  <div class="titul">
+    <div class="cast">Část třetí</div>
+    <h1>Válka a&nbsp;republika</h1>
+    <div class="leta">1914 – 1945</div>
+  </div>
+  <figure style="margin:0" class="titulni-mapa">
+    <img src="obr/mapa-csr.svg" alt="Mapa Československa s místy rodiny">
+    <figcaption><b>Československá republika, 1920.</b> Hranice mezi rakouskou a&nbsp;uherskou polovinou říše zmizela. Brtev a&nbsp;Zdoba, vzdušnou čarou 450 kilometrů od sebe, teď ležely v&nbsp;jedné republice.</figcaption>
+  </figure>
+  <div class="znaky">
+    <figure><img src="obr/znaky/stat-rakousko-uhersko-maly-1915.png" alt="Rakousko-Uhersko, společný znak z roku 1915"><figcaption>Rakousko-Uhersko, společný znak z&nbsp;roku 1915</figcaption></figure>
+    <figure><img src="obr/znaky/stat-csr-1920-maly.png" alt="Československá republika, malý znak z roku 1920"><figcaption>Československá republika, malý znak z&nbsp;roku 1920</figcaption></figure>
+    <figure><img src="obr/znaky/stat-protektorat-maly.png" alt="Protektorát Čechy a Morava, 1939–1945"><figcaption>Protektorát Čechy a&nbsp;Morava, 1939–1945</figcaption></figure>
+    <figure><img src="obr/znaky/stat-uhersko-maly-1915.png" alt="Maďarské království"><figcaption>Maďarské království, Zdoba k&nbsp;němu patřila 1938–1945</figcaption></figure>
+  </div>
+  <div class="fakta tri">
+    <div><b>Stát</b>Od 28.&nbsp;října 1918 Československá republika. Roku 1938 přišla o&nbsp;pohraničí, v&nbsp;březnu 1939 zanikla.</div>
+    <div><b>Hlava státu</b>Tomáš Garrigue Masaryk, prezident 1918–1935, po něm Edvard Beneš.</div>
+    <div><b>Peníze</b>Koruna československá, zavedená roku 1919.</div>
+  </div>
+  <p class="iniciala" style="margin-top:6mm"><span class="kap">Válka vzala</span> rodině z&nbsp;Brtve oba bratry Hátlovy. András Tóth ze slovenské větve se dostal až do zajateckého tábora v&nbsp;Tomsku na Sibiři.<sup>a</sup> Kdo se z&nbsp;války vrátil, přišel domů do jiného státu. Při sčítání roku 1921 už František Lelek ze Šárovcovy Lhoty pracoval u&nbsp;československých státních drah.</p>
+  <div class="pata"><span><i class="p">a</i> Zajatec András Tóth ze seznamu ztrát je pravděpodobně náš příbuzný: shoduje se jméno, ročník i&nbsp;obec.</span></div>
+  <div class="cislo">105</div>
+</div>
+
+<div class="strana suda r-vojak">
+  <div class="zahlavi"><span class="rod"><svg class="ik-mec"><use href="#mec"/></svg> Vojáci v&nbsp;rodině</span><span>Velká válka 1914–1918</span></div>
+  <div class="sloupce">
+    <div>
+      <h2>C. a&nbsp;k. pěší pluk č.&nbsp;74</h2>
+      <p class="podtitul">k. u. k. Infanterieregiment „Freiherr von Schönaich“ Nr. 74, doplňovací okres Jičín</p>
+      <p class="iniciala"><span class="kap">Z&nbsp;domu č.&nbsp;37 v&nbsp;Brtvi</span> narukovali za války dva bratři Hátlové, oba k&nbsp;jičínskému pluku 74. Domů se nevrátil ani jeden.<sup>a</sup> V&nbsp;srpnu 1914 odešel pluk na srbskou frontu. Mladší Josef u&nbsp;něj sloužil jako náhradní záložník 2. setniny. Ráno 6.&nbsp;září stál pluk u&nbsp;vsi Šašinci na polní mši, když srbská divize překročila Sávu. Pluk ji v&nbsp;kukuřičných polích odrazil. Boj stál 29. divizi, ke které pluk patřil, 146 mrtvých a&nbsp;933 raněných.</p>
+      <div class="citat">
+        <span class="jaz">Hlášení o&nbsp;raněných, říjen 1914, německy</span>
+        <div class="orig">„Schußwunde am Unterkiefer“</div>
+        <div class="cs"><b>Střelné zranění dolní čelisti.</b> Kde a&nbsp;kdy ji Josef utržil, hlášení neuvádí. Léčil se v&nbsp;záložní nemocnici v&nbsp;aradské dívčí škole, potom ve Vinze.</div>
+      </div>
+      <figure class="sire" style="margin:1mm 0 .5mm">
+        <div class="mapa-in"><img src="obr/mapa-pluk74.svg" alt="Mapa míst služby bratří Hátlových"><div style="position:absolute;right:3mm;top:3mm;text-align:center;font-size:6.6pt;line-height:1.2;color:#3f392f"><img src="obr/znaky/mesto-jicin.png" alt="Znak města Jičína" style="display:block;width:auto;height:12mm;margin:0 auto .7mm">znak Jičína</div></div>
+        <figcaption><b>Kudy vedla válka bratří Hátlových.</b> Plná čára: cesta pluku na srbskou frontu. Čárkovaně: Josefova cesta mezi lazarety. Hranice jsou zjednodušené.</figcaption>
+      </figure>
+      <p>Starší Jan byl zedník. V&nbsp;létě 1915 ho matrika pluku vede u&nbsp;náhradní setniny a&nbsp;21.&nbsp;července zemřel v&nbsp;záložní nemocnici v&nbsp;Chomutově na otok plic. Mladší Josef padl 1.&nbsp;září na Monte dei sei Busi u&nbsp;Doberda. Osmdesát dní po Janově smrti se narodila Janova dcera Marie. V&nbsp;rejstříku narozených má její otec před jménem křížek.</p>
+    </div>
+    <div class="okraj">
+      <div class="ramecek" style="margin-bottom:5mm">
+        <h4>Služební list Jana Hátla</h4>
+        <table>
+          <tr><td>narozen</td><td>27. 12. 1873 Brtev č.&nbsp;37</td></tr>
+          <tr><td>útvar</td><td>pěší pluk 74, 2. náhradní setnina</td></tr>
+          <tr><td>hodnost</td><td>pěšák („Inft.“), domobranec</td></tr>
+          <tr><td>smrt</td><td>21. 7. 1915 Chomutov, otok plic</td></tr>
+          <tr><td>hrob</td><td>Chomutov, 23. 7. 1915; dnes neevidován</td></tr>
+          <tr><td>památka</td><td>pomník v&nbsp;Brtvi</td></tr>
+          <tr><td>nevíme</td><td>kdy byl odveden a&nbsp;zda byl na frontě</td></tr>
+        </table>
+      </div>
+      <div class="glosa"><b>Náhradní záložník.</b> <span class="puv">Německy Ersatzreservist.</span> Takový muž byl u&nbsp;odvodu uznán schopným, v&nbsp;míru ale prošel jen osmitýdenním výcvikem. Za války nastupoval na místa padlých a&nbsp;raněných.</div>
+      <div class="glosa"><b>Náhradní setnina.</b> <span class="puv">Německy Ersatzkompanie.</span> Zůstávala doma v&nbsp;týlu, cvičila nováčky a&nbsp;uzdravené vojáky a&nbsp;posílala je na frontu.</div>
+      <div class="glosa"><b>Matrika pluku</b> vede padlého Josefa jako ženatého políra u&nbsp;9. setniny.</div>
+    </div>
+    <figure class="sire" style="margin:2.5mm 0 0">
+      <img src="obr/hatl1915.jpg" alt="Zápis o úmrtí Jana Hátla v matrice pluku" style="height:23mm;width:100%;object-fit:cover;object-position:top">
+      <figcaption><b>Matrika zemřelých pěšího pluku 74, 1915.</b> Řádek Jana Hátla: ročník 1873, zemřel 21.&nbsp;července 1915 v&nbsp;Chomutově.</figcaption>
+    </figure>
+  </div>
+  <div class="pata"><span><i class="p">a</i> Janovu smrt dokládá úmrtní zápis. Hlášení o&nbsp;raněných i&nbsp;matrika pluku vedou Josefa Hátleho z&nbsp;Brtve, ročník 1891. Je to pravděpodobně Janův bratr: obě jména nese pomník padlých v&nbsp;Brtvi. Rodiče matrika neuvádí a&nbsp;seznam ztrát u&nbsp;něj udává ročník 1881.</span></div>
+  <div class="cislo">112</div>
+</div>
+
+<div class="strana r-lelek">
+  <div class="zahlavi"><span class="rod"><svg class="ik"><use href="#lipa"/></svg> Lelkovi</span><span>Část III, 1900–1918</span></div>
+  <div class="sloupce">
+    <div>
+      <h2>Josefa a&nbsp;František Lelkovi</h2>
+      <p class="podtitul">Dvě fotografie, které rodina schovávala přes sto let, a&nbsp;doklad na rubu</p>
+      <div class="dvojice">
+        <figure style="margin:0 0 3mm"><img src="obr/josefa35.jpg" alt="Josefa Lelková, ateliér v Hořicích" style="height:60mm;width:auto;margin:0 auto"><figcaption><b>Josefa Lelková,</b> rozená Čelišová. Ateliér Jaroslava Mrázka v&nbsp;Hořicích. Dole přes šaty je vytlačená suchá pečeť dráhy.</figcaption></figure>
+        <figure style="margin:0 0 3mm"><img src="obr/vojak43.jpg" alt="Voják jízdy, ateliér Lukeš, Vysoké Mýto" style="height:60mm;width:auto;margin:0 auto"><figcaption><b>František Lelek,</b> Josefin muž, jako voják jízdy se šavlí.<sup>b</sup> Ateliér Josefa Lukeše ve Vysokém Mýtě.</figcaption></figure>
+      </div>
+      <p class="iniciala"><span class="kap">Na rubu fotografie</span> Josefy Lelkové je nalepený průkaz c.&nbsp;k. státních drah. Vydali ho ve Vídni 1.&nbsp;března 1913 pro paní Josefu a&nbsp;jmenuje i&nbsp;jejího muže Františka Lelka, dělníka na železničním svršku.<sup>a</sup>  Dole se podepsala česky, „Josefa Lelková“, i&nbsp;když formulář je německý a&nbsp;maďarský.</p>
+      <div class="citat">
+        <span class="jaz">Průkaz totožnosti státních drah, 1913, německy</span>
+        <div class="orig">„zum Nachweise der Identität bei Fahrten auf Eisenbahnen und Schiffen“</div>
+        <div class="cs"><b>K&nbsp;prokázání totožnosti při jízdách po železnici a&nbsp;lodí.</b> Pečeť dráhy přes fotografii a&nbsp;přes průkaz spojovala podobu se jménem.</div>
+      </div>
+      <figure style="margin:3mm 0 2mm">
+        <img src="obr/prukaz1913.jpg" alt="Průkaz totožnosti c. k. státních drah pro Josefu Lelkovou, 1913" style="height:42mm;width:auto;margin:0 auto">
+        <figcaption><b>Rub fotografie.</b> Fialové razítko „WIEN 1. III. 1913“ stojí uprostřed, podpis majitelky dole. Dvě čáry křížem průkaz zneplatnily. Úředník ho nejspíš přeškrtl, když přestal platit, a&nbsp;nechal ho rodině.</figcaption>
+      </figure>
+      <p>Průkaz je nejstarší doklad, že František pracoval u&nbsp;dráhy už před válkou. Fotografie je zároveň nejstarší Josefina podoba, kterou umíme datovat.</p>
+    </div>
+    <div class="okraj">
+      <div class="glosa"><b>Dělník na svršku.</b> <span class="puv">Německy Oberbauarbeiter.</span> Svršek jsou koleje, pražce a&nbsp;štěrk pod nimi. Dělníci je kladli, podbíjeli a&nbsp;opravovali.</div>
+      <div class="glosa"><b>Kabinetní fotografie</b> je snímek nalepený na tuhém kartonu se jménem ateliéru. Od sedmdesátých let 19. století do první světové války to byl běžný formát portrétů.</div>
+      <div class="glosa"><b>Jízda ve Vysokém Mýtě.</b> Fotografie vznikla ve Vysokém Mýtě. František Lelek byl později veden jako vojín v&nbsp;záloze tamního jezdeckého pluku.</div>
+      <div class="glosa"><b>Čísla na rubech.</b> Rodinné fotografie jsme při skenování očíslovali tužkou. Tyhle dvě mají čísla 35 a&nbsp;43.</div>
+    </div>
+  </div>
+  <div class="pata"><span><i class="p">a</i> Slovo „Oberbauarbeiter“ a&nbsp;německý tvar jména Josefine čteme na průkazu nejistě; psací písmo je přes ně přeškrtnuté.<br><i class="p">b</i> Jméno na fotografii ani na rubu není. Táž fotografie visí v&nbsp;domě č.&nbsp;47 ve vyřezávaném rámu vedle fotografie ženy, ve které rodina poznala Josefu. Pro Františka mluví i&nbsp;ateliér ve Vysokém Mýtě.</span></div>
+  <div class="cislo">121</div>
+</div>
+</body>
+</html>
