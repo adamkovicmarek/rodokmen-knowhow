@@ -1,6 +1,6 @@
 # Rodokmen s Claude Code – know-how a doplněk k pluginu rodokmen
 
-Zkušenosti z necelých pěti týdnů stavby rodokmenu z matrik s Claude Code (28. 10. – 30. 11. 2026) a skill `rodokmen-sk`, který doplňuje
+Zkušenosti z měsíce intenzivní stavby rodokmenu z matrik s Claude Code a skill `rodokmen-sk`, který doplňuje
 veřejný plugin [rodokmen od J. Šaršona](https://github.com/sarsonj/rodokmen-skill). Plugin zakládá projekt, drží formát dat,
 nástroje pro české archivy a rodinný web. Tady je to, co jsme k němu dopsali a co jsme se při práci naučili: Slovensko, bývalé
 Uhry, vystěhovalci do USA, FamilySearch, úrovně jistoty u každého údaje, čtení naslepo, práce s kritikem, noční běhy, rozhovory
