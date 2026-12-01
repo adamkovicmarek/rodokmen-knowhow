@@ -1,469 +1,843 @@
 #!/usr/bin/env python3
-"""Převod rukopisu kapitoly knihy rodu (Markdown kronikáře) na Typst pro šablonu sablona.typ.
+"""Převod rukopisu knihy rodu (Markdown se značkami) na Typst pro sablona.typ.
 
-Značky rukopisu (stejné dostává agent, který kapitolu píše):
-- `# Název` kapitola, `## Oddíl` oddíl, řádek `*…*` hned pod názvem = podtitul, řádek `rod: <jméno>` pod názvem
-  nebo podtitulem = barva rodu kapitoly (jméno z BARVY_RODU v sablona.typ), řádek `obdobi: 1848–1914` tamtéž = léta
-  kapitoly pro kontrolu znaků (kontrola_znaku.py; nesází se); první odstavec kapitoly dostane iniciálu,
-- poznámka `[^a]` v textu, definice `[^a]: text` pod odstavcem,
-- glosa `::: glosa [Heslo]` … `:::` a vzpomínka rodiny `::: vypravi` … `:::` (patří k nejbližšímu předchozímu odstavci),
-- citace `::: citat` s řádky `orig:`, `cs:`, `pramen:` … `:::`,
-- rámeček `::: ramecek <Nadpis>` … `:::` (řádek `a | b` = řádek tabulky, jinak odstavce),
-- rodinný list `::: rodinny-list` s řádky `muz:`, `zena:`, `snatek:`, `dum:`, `dite:` (opakovaný; `jméno | údaje`) … `:::`,
-- osa doby `::: osa` s řádky `1848 | text` (událost rodiny `rodina 1850 | text`) … `:::`,
-- cesta k autorovi `::: cesta` se jménem na řádek (`⚭ Jméno` = připojeno sňatkem) … `:::`,
-- začátek části `::: cast <Název>` s řádky `mapa: <soubor>` a `fakt: Heslo | text` (nejvýš tři) … `:::`,
-- jednořádkové: koncová viněta `::: vineta [<soubor znaku>]`, znak u nadpisu `::: znak <soubor> | <popisek s roky>`,
-- obrázek `![popisek](cesta od kořene projektu (--root)){sirka=170mm}` na vlastním řádku (plovoucí; `{sirka=170mm plovouci=ne}`
-  ho ukotví na místo v textu, např. pod nadpis oddílu),
-- `<!-- … -->` kotvy se nesázejí, oddíl `## Pro řídící session` a vše za ním se nesází,
-- uvnitř textu `**tučně**` a `*kurzíva*`.
-Neznámá značka, neuzavřený blok nebo rod mimo BARVY_RODU převod zastaví s číslem řádku.
+Kniha se skládá stranu po straně jako ukázka podoby: každá strana je blok pevné výšky a rukopis říká, co na ní stojí.
+Strana začíná nadpisem kapitoly `# Název`, začátkem části `::: cast Název` nebo předělem `---` (další strana téže
+kapitoly). Svislé mezery mezi bloky se počítají jako okraje v CSS ukázky: sousední okraje se slévají, větší vyhrává.
 
-Text se do Typstu vkládá jako řetězcové literály `#"…"`, takže znaky, které Typst čte jako
-syntaxi (#, $, *, _, @, <, >, [, ], `, ~, /, =, -), se vysází doslova; escapují se jen \\ a ".
-Za jednopísmennými předložkami a spojkami (v, k, s, z, o, u, a, i) a za „č.“ před číslem se
-mezera mění na nezlomitelnou (česká sazba).
+Hlavička kapitoly (hned pod `# Název`, nejdřív nepovinný podtitul `*…*`):
+  rod: rod-2                  barva rodu z BARVY_RODU v sablona.typ (bez řádku neutral)
+  zahlavi: Vlevo | Vpravo      živé záhlaví strany; ikona: cesta.svg [4.2mm] = ikona před levou částí
+  strana: 61                  číslo strany (bez řádku o jedna víc než předchozí); sudá strana = vnitřní okraj vpravo
+  okraje: suda | licha        okraje sudé nebo liché strany bez ohledu na číslo (jen první strana kapitoly)
+  okraj: ne                   bez postranního sloupce (celá šíře 170 mm); okraj-nahore: 26mm = odsazení postranního sloupce
+  iniciala: ne                první odstavec bez iniciály
+  obdobi: 1848–1914           nesází se, čte ho kontrola znaků
+Bloky: odstavec; `## Oddíl`; `![popisek](cesta){atributy}`; `::: druh …` … `:::` (seznam DRUHY); `[^a]: text` poznámka
+(značka poznámky je její jméno: `[^a]` → a). Atributy `{nahore=4mm dole=4mm}` za `## Oddíl`, za obrázkem a za řádkem `::: druh`
+mění okraj bloku. Na postranní sloupec jdou glosa, vypravi, ramecek-okraj a strom-okraj; obrázek a mapa se `sirka=170mm` jdou
+přes celou šíři, ostatní do hlavního sloupce. Řádkové značky: `**tučně**` (v odstavci s iniciálou kapitálky), `*kurzíva*`,
+`[^a]` odkaz na poznámku, `^a^` horní index, `{{1}}` číslo špendlíku, `{{ikona cesta.svg [4.2mm]}}`, `\\` na konci řádku.
+`<!-- … -->` je kotva (nesází se); oddíl `## Pro řídící session` a vše za ním se nesází.
+Chyba rukopisu (neznámá značka, neuzavřený blok, poznámka bez definice …) převod zastaví s číslem řádku.
 
-Použití: python3 md_na_typst.py <rukopis.md> <výstup.typ>
+Použití: python3 md_na_typst.py <rukopis.md> <výstup.typ> [--sablona <sablona.typ>]
 """
 
+import argparse
 import re
 import sys
-from dataclasses import dataclass, field
 from pathlib import Path
 
 NBSP = " "
-KONEC_SAZBY = re.compile(r"^##\s+Pro řídící session\s*$", re.MULTILINE)
-KOMENTAR = re.compile(r"<!--.*?-->", re.DOTALL)
-DEFINICE = re.compile(r"^\[\^([A-Za-z0-9]+)\]:\s*(.*)$")
-OBRAZEK = re.compile(r"^!\[(.*)\]\(([^)]+)\)(\{([^}]*)\})?\s*$")
-ODKAZ_POZNAMKY = re.compile(r"\[\^([A-Za-z0-9]+)\]")
-INLINE = re.compile(r"\*\*(.+?)\*\*|\*(.+?)\*|\[\^([A-Za-z0-9]+)\]")
-PREDLOZKA = re.compile(r"(?<![\w])([vkszouaiVKSZOUAI]) ")
-CISLO_DOMU = re.compile(r"\b(č\.|čp\.|s\.|sv\.|No) (?=\d)")
-ZNACKA = re.compile(r"^:::\s*(\S*)\s*(.*?)\s*$")
-ROD = re.compile(r"^rod:\s*(\S+)\s*$")
-OBDOBI = re.compile(r"^obdobi:\s*\d{4}\s*[–-]\s*\d{4}\s*$")
-SABLONA = Path(__file__).resolve().parent / "sablona.typ"
-BLOKOVE = {"glosa", "vypravi", "citat", "ramecek", "rodinny-list", "osa", "cesta", "cast"}
+PREDLOZKA = re.compile(r"(?<![\w.])([vkszouaiVKSZOUAI]) ")
+CISLO_DOMU = re.compile(r"(?<![\w])(č\.|c\.) (?=[\w])")
+MESICE = "ledna|února|března|dubna|května|června|července|srpna|září|října|listopadu|prosince"
+DEN = re.compile(rf"(?<![\d.])(\d{{1,2}}\.) (?=(?:{MESICE})\b)")
+
+KLICE_HLAVICKY = ("rod", "obdobi", "zahlavi", "ikona", "strana", "okraje", "okraj", "okraj-nahore", "iniciala")
+RE_KLIC = re.compile(r"^(" + "|".join(re.escape(k) for k in KLICE_HLAVICKY) + r"):\s*(.*?)\s*$")
+RE_BLOK = re.compile(r"^:::\s*([a-z-]+)\s*(.*?)\s*$")
+RE_ATRIBUTY = re.compile(r"\s*\{([^{}]*)\}\s*$")
+RE_OBRAZEK = re.compile(r"^!\[(.*)\]\(([^)\s]+)\)(?:\{([^{}]*)\})?\s*$")
+RE_POZNAMKA = re.compile(r"^\[\^([^\]]+)\]:\s*(.+)$")
+RE_DELKA = re.compile(r"^\d+(\.\d+)?mm$")
+RE_PODTITUL = re.compile(r"^\*[^*].*\*$")
+
 JEDNORADKOVE = {"vineta", "znak"}
-SLOV_INICIALY = 3
+DRUHY = {"cast", "citat", "glosa", "vypravi", "ramecek", "ramecek-okraj", "rodinny-list", "osa", "cesta", "strom",
+         "strom-okraj", "legenda", "barvy", "galerie", "poznamka", "tabulka", "mapa", "dvojice"} | JEDNORADKOVE
+NA_OKRAJ = {"glosa", "vypravi", "ramecek-okraj", "strom-okraj"}
+ATRIBUTY_OBRAZKU = {"sirka", "vyska", "vyrez", "nahore", "dole"}
 
 
 class ChybaRukopisu(ValueError):
-    """Rukopis porušuje značky kronikáře (chybějící poznámka, neuzavřená glosa…)."""
+    """Rukopis nejde převést; zpráva začíná „Řádek N:“, když je jasné kde."""
 
 
-@dataclass
-class Odstavec:
-    text: str
-    glosy: list = field(default_factory=list)
-    iniciala: bool = False
-    radek: int = 0
-
-
-@dataclass
-class Nadpis:
-    uroven: int
-    text: str
-
-
-@dataclass
-class Kapitola:
-    nazev: str
-    podtitul: str = None
-    rod: str = None
-
-
-@dataclass
-class Obrazek:
-    popisek: str
-    cesta: str
-    sirka_mm: float
-    plovouci: bool = True
-
-
-@dataclass
-class Znacka:
-    """Prvek řádu podoby knihy (citace, rámeček, rodinný list, osa, cesta, část, viněta, znak)."""
-    druh: str
-    hlavicka: str
-    radky: list
-    radek: int
-
-
+# --- šablona ---------------------------------------------------------------------------------------------------
 def barvy_rodu(sablona: str) -> dict:
-    """Slovník BARVY_RODU ze sablona.typ: jméno rodu → "#rrggbb"."""
-    blok = re.search(r"#let BARVY_RODU = \((.*?)\n\)", sablona, re.DOTALL)
-    barvy = dict(re.findall(r'"([^"]+)":\s*rgb\("(#[0-9a-fA-F]{6})"\)', blok.group(1))) if blok else {}
-    if not barvy:
-        raise ChybaRukopisu("V sablona.typ chybí slovník „#let BARVY_RODU = (…)“ s barvami rgb(\"#rrggbb\").")
-    return barvy
+    """Jména a barvy rodů ze slovníku BARVY_RODU v sablona.typ (pořadí jako v souboru)."""
+    m = re.search(r"#let BARVY_RODU = \((.*?)\n\)", sablona, re.S)
+    if not m:
+        raise ChybaRukopisu("V sablona.typ chybí slovník BARVY_RODU.")
+    return dict(re.findall(r'"([^"]+)":\s*rgb\("(#[0-9a-fA-F]{6})"\)', m.group(1)))
 
 
 def barva(sablona: str, nazev: str) -> str:
-    """Jedna pojmenovaná barva ze sablona.typ (INKOUST, SEDA, LINKA) jako "#rrggbb"."""
-    m = re.search(rf'#let {nazev} = rgb\("(#[0-9a-fA-F]{{6}})"\)', sablona)
-    if not m:
-        raise ChybaRukopisu(f"V sablona.typ chybí barva „#let {nazev} = rgb(\"#rrggbb\")“.")
-    return m.group(1)
+    """Barva konstanty šablony (#let NAZEV = … rgb("#…")); u podmíněné hodnoty poslední rgb na řádku."""
+    m = re.search(rf"^#let {re.escape(nazev)} = (.*)$", sablona, re.M)
+    hodnoty = re.findall(r'rgb\("(#[0-9a-fA-F]{6})"\)', m.group(1)) if m else []
+    if not hodnoty:
+        raise ChybaRukopisu(f"V sablona.typ chybí barva {nazev}.")
+    return hodnoty[-1]
 
 
+# --- text --------------------------------------------------------------------------------------------------------
 def nbsp(text: str) -> str:
-    """České nezlomitelné mezery za jednopísmennými předložkami a za „č.“ před číslem."""
+    """Nezlomitelná mezera za jednopísmennou předložkou a spojkou, za „č.“ a mezi dnem a měsícem."""
     text = CISLO_DOMU.sub(lambda m: m.group(1) + NBSP, text)
+    text = DEN.sub(lambda m: m.group(1) + NBSP, text)
     return PREDLOZKA.sub(lambda m: m.group(1) + NBSP, text)
 
 
-def typst_retezec(text: str) -> str:
-    """Typst řetězcový literál s českými nezlomitelnými mezerami."""
-    escap = nbsp(text).replace("\\", "\\\\").replace('"', '\\"')
-    return f'#"{escap}"'
+def q(t: str) -> str:
+    return '"' + t.replace("\\", "\\\\").replace('"', '\\"').replace(NBSP, "\\u{a0}") + '"'
 
 
-def inline(text: str, poznamky: dict, pouzite: set) -> str:
-    """Řádkový Markdown (tučně, kurzíva, odkazy na poznámky) → Typst markup."""
-    vystup, pozice = [], 0
-    for m in INLINE.finditer(text):
-        if m.start() > pozice:
-            vystup.append(typst_retezec(text[pozice:m.start()]))
-        if m.group(1) is not None:
-            vystup.append("#strong[" + inline(m.group(1), poznamky, pouzite) + "]")
-        elif m.group(2) is not None:
-            vystup.append("#emph[" + inline(m.group(2), poznamky, pouzite) + "]")
+def cesta_obr(c: str) -> str:
+    """Cesta obrázku od složky sazby → cesta od kořene projektu Typstu (--root = složka sazby)."""
+    return q("/" + c.lstrip("/"))
+
+
+def mm(hodnota: str, radek: int, co: str) -> float:
+    if not RE_DELKA.match(hodnota):
+        raise ChybaRukopisu(f"Řádek {radek}: {co} „{hodnota}“ – čekám délku v milimetrech, např. 4mm.")
+    return float(hodnota[:-2])
+
+
+def atributy(text: str, radek: int, povolene: set) -> dict:
+    """„sirka=170mm dole=3mm“ → slovník; neznámý atribut je chyba."""
+    vysledek = {}
+    for kus in text.split():
+        k, _, v = kus.partition("=")
+        if k not in povolene or not v:
+            raise ChybaRukopisu(f"Řádek {radek}: atribut „{kus}“ neznám – povolené jsou {', '.join(sorted(povolene))} "
+                                f"ve tvaru jmeno=hodnota (např. sirka=170mm, vyska=60mm, vyrez=56, nahore=3mm).")
+        vysledek[k] = v
+    return vysledek
+
+
+def odtrhni_atributy(text: str, radek: int, povolene: set) -> tuple:
+    m = RE_ATRIBUTY.search(text)
+    if not m:
+        return text, {}
+    return text[:m.start()], atributy(m.group(1), radek, povolene)
+
+
+# --- řádkový obsah: běhy (druh, hodnota, obaly) -------------------------------------------------------------------
+# druh "t" text, "k" hotový kód Typstu, "br" zalomení řádku; obaly = jména funkcí šablony (kurziva_, kap_ …)
+RE_RADKOVE = re.compile(r"\*\*(?P<b>.+?)\*\*|\*(?P<i>[^*\s](?:[^*]*[^*\s])?)\*|\[\^(?P<fn>[^\]]+)\]|\^(?P<sup>[a-z0-9]+)\^"
+                        r"|\{\{ikona (?P<ik>[^}\s]+)(?:\s+(?P<ikv>[\d.]+mm))?\}\}|\{\{(?P<pin>\d+)\}\}|(?P<br>\\\n)")
+TUCNE = {"glosa": "gb", "popisek": "fb", "osa": "rodb", "cs": "kurziva", "iniciala": "kap"}
+
+
+class Kontext:
+    """Poznámky kapitoly a odkazy na ně na právě sázené straně."""
+
+    def __init__(self):
+        self.definice = {}
+        self.na_strane = []
+        self.pouzite = set()
+
+    def odkaz(self, jmeno: str, radek: int) -> str:
+        if jmeno not in self.definice:
+            raise ChybaRukopisu(f"Řádek {radek}: odkaz [^{jmeno}] nemá v kapitole definici „[^{jmeno}]: text“.")
+        if jmeno not in self.na_strane:
+            self.na_strane.append(jmeno)
+        self.pouzite.add(jmeno)
+        return jmeno
+
+
+def behy(s: str, kde: str, ctx: Kontext, radek: int, obaly: tuple = ()) -> list:
+    ven, pos = [], 0
+    for m in RE_RADKOVE.finditer(s):
+        if m.start() > pos:
+            ven.append(("t", nbsp(s[pos:m.start()]), obaly))
+        if m["b"] is not None:
+            ven += behy(m["b"], kde, ctx, radek, obaly + (TUCNE.get(kde, "tucne"),))
+        elif m["i"] is not None:
+            ven += behy(m["i"], kde, ctx, radek, obaly + ("kurziva",))
+        elif m["fn"] is not None:
+            ven.append(("k", f"sup_(rod, {q(ctx.odkaz(m['fn'], radek))})", obaly))
+        elif m["sup"] is not None:
+            ven.append(("k", f"sup_(rod, {q(m['sup'])})", obaly))
+        elif m["ik"] is not None:
+            vel = float((m["ikv"] or "3.6mm")[:-2])
+            ven.append(("k", f"box(baseline: {vel * 0.19:.2f}mm, ikona({cesta_obr(m['ik'])}, rod, height: {vel}mm))", obaly))
+        elif m["pin"] is not None:
+            ven.append(("k", f"jcko(rod, {q(m['pin'])})", obaly))
         else:
-            klic = m.group(3)
-            if klic not in poznamky:
-                raise ChybaRukopisu(f"Poznámka [^{klic}] nemá definici „[^{klic}]: …“ – doplň ji do rukopisu.")
-            pouzite.add(klic)
-            vystup.append("#footnote[" + inline(poznamky[klic], poznamky, pouzite) + "]")
-        pozice = m.end()
-    if pozice < len(text):
-        vystup.append(typst_retezec(text[pozice:]))
-    return "".join(vystup)
+            ven.append(("br", "", obaly))
+        pos = m.end()
+    if pos < len(s):
+        ven.append(("t", nbsp(s[pos:]), obaly))
+    return ven
 
 
-def sirka_obrazku(atributy: str) -> float:
-    m = re.search(r"sirka\s*=\s*([\d.]+)\s*mm", atributy or "")
-    return float(m.group(1)) if m else 170.0
-
-
-def rozloz(md: str) -> tuple:
-    """Rukopis → (seznam bloků, slovník poznámek). Nesází kotvy ani oddíl pro řídící session."""
-    konec = KONEC_SAZBY.search(md)
-    if konec:
-        md = md[:konec.start()]
-    md = KOMENTAR.sub(lambda m: "\n" * m.group(0).count("\n"), md)   # čísla řádků v hláškách sedí s rukopisem
-    radky = md.splitlines()
-
-    poznamky, bloky, odstavec = {}, [], []
-    posledni_odstavec = None
-    ceka_iniciala = False
-    zacatek_odstavce = 0
-    i = 0
-
-    def uzavri():
-        nonlocal odstavec, posledni_odstavec, ceka_iniciala
-        if odstavec:
-            o = Odstavec(" ".join(s.strip() for s in odstavec), iniciala=ceka_iniciala, radek=zacatek_odstavce)
-            bloky.append(o)
-            posledni_odstavec = o
-            ceka_iniciala = False
-            odstavec = []
-
-    while i < len(radky):
-        radek = radky[i]
-        s = radek.strip()
-        if not s:
-            uzavri()
-        elif ROD.match(s):
-            if odstavec or not bloky or not isinstance(bloky[-1], Kapitola):
-                raise ChybaRukopisu(f"Řádek {i + 1}: „{s}“ patří hned pod název kapitoly (nebo pod podtitul).")
-            bloky[-1].rod = ROD.match(s).group(1)
-        elif OBDOBI.match(s):
-            if odstavec or not bloky or not isinstance(bloky[-1], Kapitola):
-                raise ChybaRukopisu(f"Řádek {i + 1}: „{s}“ patří hned pod název kapitoly (nebo pod podtitul).")
-        elif s.startswith(":::"):
-            uzavri()
-            druh, hlavicka = ZNACKA.match(s).groups()
-            cislo = i + 1
-            if druh not in BLOKOVE | JEDNORADKOVE:
-                povolene = ", ".join(sorted(BLOKOVE | JEDNORADKOVE))
-                raise ChybaRukopisu(f"Řádek {cislo}: neznámá značka „{s}“; povolené: {povolene}.")
-            obsah = []
-            if druh in BLOKOVE:
-                i += 1
-                while i < len(radky) and radky[i].strip() != ":::":
-                    if radky[i].strip().startswith(":::"):
-                        raise ChybaRukopisu(f"Řádek {i + 1}: značka „{radky[i].strip()}“ uvnitř bloku „::: {druh}“ "
-                                            f"z řádku {cislo} – blok nejdřív uzavři řádkem „:::“.")
-                    obsah.append(radky[i].strip())
-                    i += 1
-                if i >= len(radky):
-                    raise ChybaRukopisu(f"Řádek {cislo}: blok „::: {druh}“ není uzavřený řádkem „:::“.")
-            if druh in ("glosa", "vypravi"):
-                if posledni_odstavec is None:
-                    raise ChybaRukopisu(f"Řádek {cislo}: glosa stojí před prvním odstavcem – nemá k čemu patřit.")
-                posledni_odstavec.glosy.append((druh, hlavicka, "\n".join(obsah).strip()))
-            else:
-                bloky.append(Znacka(druh, hlavicka, obsah, cislo))
-        elif DEFINICE.match(s):
-            uzavri()
-            klic, text = DEFINICE.match(s).groups()
-            while i + 1 < len(radky) and radky[i + 1].startswith("    ") and radky[i + 1].strip():
-                i += 1
-                text += " " + radky[i].strip()
-            if klic in poznamky:
-                raise ChybaRukopisu(f"Poznámka [^{klic}] je definovaná dvakrát.")
-            poznamky[klic] = text
-        elif s.startswith("#"):
-            uzavri()
-            m = re.match(r"^(#+)\s+(.*)$", s)
-            if len(m.group(1)) == 1:
-                bloky.append(Kapitola(m.group(2).strip()))
-                ceka_iniciala = True
-            else:
-                bloky.append(Nadpis(len(m.group(1)), m.group(2).strip()))
-        elif OBRAZEK.match(s):
-            uzavri()
-            m = OBRAZEK.match(s)
-            for atribut in (m.group(4) or "").split():
-                if not re.fullmatch(r"sirka=[\d.]+mm|plovouci=ne", atribut):
-                    raise ChybaRukopisu(f"Řádek {i + 1}: neznámý atribut obrázku „{atribut}“; povolené: "
-                                        "sirka=<číslo>mm, plovouci=ne.")
-            bloky.append(Obrazek(m.group(1), m.group(2), sirka_obrazku(m.group(4)),
-                                 not re.search(r"plovouci\s*=\s*ne\b", m.group(4) or "")))
-        elif (re.fullmatch(r"\*[^*].*[^*]\*", s) and not odstavec and bloky and isinstance(bloky[-1], Kapitola)
-              and bloky[-1].podtitul is None):
-            bloky[-1].podtitul = s[1:-1]
-        else:
-            if not odstavec:
-                zacatek_odstavce = i + 1
-            odstavec.append(s)
-        i += 1
-    uzavri()
-    return bloky, poznamky
-
-
-def glosa_typst(text: str, t) -> str:
-    odstavce = [p for p in re.split(r"\n\s*\n", text) if p.strip()]
-    return "[" + "#parbreak()".join(t(" ".join(p.split())) for p in odstavce) + "]"
-
-
-def retezec(text: str) -> str:
-    """Typst řetězec v kódu (argument funkce), ne v textu."""
-    return '"' + text.replace("\\", "\\\\").replace('"', '\\"') + '"'
-
-
-def cesta_typst(cesta: str) -> str:
-    """Cesta k obrázku od kořene projektu (--root)."""
-    return retezec("/" + cesta.strip().lstrip("/"))
-
-
-def klicove_radky(z: Znacka, klice: tuple) -> list:
-    """Řádky bloku `klíč: hodnota` → [(klíč, hodnota)]; řádek bez klíče pokračuje předchozí hodnotou."""
-    vysledek = []
-    for n, r in enumerate(z.radky):
-        if not r:
+def srovnej(b: list) -> list:
+    """Sloučí bílé znaky jako prohlížeč: běhy mezer na jednu, pryč na začátku, na konci a za zalomením."""
+    ven, mezera = [], True
+    for druh, h, ob in b:
+        if druh != "t":
+            ven.append((druh, h, ob))
+            mezera = druh == "br"
             continue
-        m = re.match(r"^(\w+):\s*(.*)$", r)
-        if m and m.group(1) in klice:
-            vysledek.append([m.group(1), m.group(2)])
-        elif m or not vysledek:
-            raise ChybaRukopisu(f"Řádek {z.radek + 1 + n}: v bloku „::: {z.druh}“ čekám řádek "
-                                f"{', '.join(k + ':' for k in klice)} – „{r}“ mezi nimi není.")
-        else:
-            vysledek[-1][1] += " " + r
-    return [tuple(v) for v in vysledek]
+        h = re.sub(r"[ \t\r\n]+", " ", h)
+        if mezera:
+            h = h.lstrip(" ")
+        if not h:
+            continue
+        mezera = h.endswith(" ")
+        ven.append((druh, h, ob))
+    while ven and ven[-1][0] == "t" and ven[-1][1].strip(" ") == "":
+        ven.pop()
+    if ven and ven[-1][0] == "t":
+        ven[-1] = ("t", ven[-1][1].rstrip(" "), ven[-1][2])
+    return ven
 
 
-def nejvys_jednou(hodnoty: list, klic: str, z: Znacka) -> str:
-    vybrane = [h for k, h in hodnoty if k == klic]
-    if len(vybrane) > 1:
-        raise ChybaRukopisu(f"Řádek {z.radek}: v bloku „::: {z.druh}“ je řádek „{klic}:“ víckrát (smí jednou).")
-    return vybrane[0] if vybrane else None
+def beh_kod(druh: str, h: str, ob: tuple) -> str:
+    k = q(h) if druh == "t" else ("linebreak()" if druh == "br" else h)
+    for o in reversed(ob):
+        k = f"{o}_(rod, {k})"
+    return k
 
 
-def povinne(hodnoty: list, klic: str, z: Znacka) -> str:
-    hodnota = nejvys_jednou(hodnoty, klic, z)
-    if hodnota is None:
-        raise ChybaRukopisu(f"Řádek {z.radek}: v bloku „::: {z.druh}“ chybí řádek „{klic}:“.")
-    return hodnota
+def kod_behu(b: list) -> str:
+    kusy = [beh_kod(*x) for x in srovnej(b)]
+    if not kusy:
+        return '""'
+    return kusy[0] if len(kusy) == 1 else "(" + " + ".join(kusy) + ")"
 
 
-def dvojice(text: str, z: Znacka, co: str) -> tuple:
-    casti = [c.strip() for c in text.split("|", 1)]
-    if len(casti) != 2 or not all(casti):
-        raise ChybaRukopisu(f"Řádek {z.radek}: v bloku „::: {z.druh}“ čekám {co} oddělené svislítkem „|“, ne „{text}“.")
-    return casti[0], casti[1]
+def slova(b: list) -> list:
+    """Běhy → slova (v obyčejných mezerách); každé slovo je kód Typstu."""
+    ven, tady = [], []
+    for druh, h, ob in srovnej(b):
+        if druh != "t":
+            tady.append((druh, h, ob))
+            continue
+        for i, c in enumerate(h.split(" ")):
+            if i > 0:
+                if tady:
+                    ven.append(tady)
+                tady = []
+            if c:
+                tady.append(("t", c, ob))
+    if tady:
+        ven.append(tady)
+    return [beh_kod(*sl[0]) if len(sl) == 1 else "(" + " + ".join(beh_kod(*x) for x in sl) + ")" for sl in ven]
 
 
-def znacka_typst(z: Znacka, t) -> str:
-    """Prvek řádu podoby knihy → volání funkce šablony."""
-    if z.druh == "citat":
-        h = klicove_radky(z, ("orig", "cs", "pramen"))
-        orig, cs, pramen = povinne(h, "orig", z), nejvys_jednou(h, "cs", z), nejvys_jednou(h, "pramen", z)
-        return (f"#citat([{t(orig)}]" + (f", preklad: [{t(cs)}]" if cs else "")
-                + (f", pramen: [{t(pramen)}]" if pramen else "") + ")")
-    if z.druh == "ramecek":
-        if not z.hlavicka:
-            raise ChybaRukopisu(f"Řádek {z.radek}: rámeček potřebuje nadpis („::: ramecek Míry a peníze“).")
-        casti, tabulka, odstavec = [], [], []
-
-        def uzavri():
-            if tabulka:
-                casti.append("#ramecek_tabulka((" + "".join("(" + ", ".join(f"[{t(c.strip())}]" for c in r) + ",), "
-                                                            for r in tabulka) + "))")
-                tabulka.clear()
-            if odstavec:
-                casti.append(t(" ".join(odstavec)))
-                odstavec.clear()
-        for r in z.radky:
-            if not r:
-                uzavri()
-            elif " | " in r:
-                if odstavec:
-                    uzavri()
-                tabulka.append(r.split("|"))
+# --- rozklad rukopisu na položky ----------------------------------------------------------------------------------
+def polozky(md: str) -> list:
+    """Rukopis → [(druh, data, číslo řádku)] v pořadí; komentáře a oddíl pro řídící session pryč."""
+    md = re.sub(r"<!--.*?-->", lambda m: "\n" * m.group(0).count("\n"), md, flags=re.S)
+    radky = md.split("\n")
+    for i, r in enumerate(radky):
+        if r.strip() == "## Pro řídící session":
+            radky = radky[:i]
+            break
+    ven, i, hlavicka = [], 0, False
+    while i < len(radky):
+        r, n = radky[i].rstrip(), i + 1
+        s = r.strip()
+        if not s:
+            i += 1
+            continue
+        if s.startswith("# "):
+            ven.append(("kapitola", s[2:].strip(), n))
+            hlavicka = True
+            i += 1
+            continue
+        if hlavicka and RE_PODTITUL.match(s) and not any(d == "podtitul" for d, _, _ in ven[-1:]) \
+                and ven[-1][0] == "kapitola":
+            ven.append(("podtitul", s[1:-1], n))
+            i += 1
+            continue
+        if hlavicka and RE_KLIC.match(s):
+            ven.append(("klic", RE_KLIC.match(s).groups(), n))
+            i += 1
+            continue
+        hlavicka = False
+        if s == "---":
+            ven.append(("zlom", None, n))
+            i += 1
+        elif s.startswith("## "):
+            text, attr = odtrhni_atributy(s[3:].strip(), n, {"nahore", "dole"})
+            ven.append(("nadpis", (text, attr), n))
+            i += 1
+        elif RE_OBRAZEK.match(s):
+            ven.append(("obrazek", obrazek(s, n), n))
+            i += 1
+        elif RE_POZNAMKA.match(s):
+            jmeno, text = RE_POZNAMKA.match(s).groups()
+            ven.append(("poznamka", (jmeno, text), n))
+            i += 1
+        elif s.startswith(":::"):
+            m = RE_BLOK.match(s)
+            if not m or m.group(1) not in DRUHY:
+                raise ChybaRukopisu(f"Řádek {n}: neznámá značka „{s}“ – povolené: {', '.join('::: ' + d for d in sorted(DRUHY))}.")
+            druh = m.group(1)
+            arg, attr = odtrhni_atributy(m.group(2), n, {"nahore", "dole", "sirka"})
+            if druh == "cast":
+                hlavicka = False
+            obsah = []
+            if druh not in JEDNORADKOVE:
+                j = i + 1
+                while j < len(radky) and radky[j].strip() != ":::":
+                    obsah.append((j + 1, radky[j].rstrip()))
+                    j += 1
+                if j >= len(radky):
+                    raise ChybaRukopisu(f"Řádek {n}: blok „::: {druh}“ není uzavřený řádkem „:::“.")
+                i = j + 1
             else:
-                if tabulka:
-                    uzavri()
-                odstavec.append(r)
-        uzavri()
-        if not casti:
-            raise ChybaRukopisu(f"Řádek {z.radek}: rámeček „{z.hlavicka}“ je prázdný.")
-        return f"#ramecek([{t(z.hlavicka)}])[" + "#parbreak()".join(casti) + "]"
-    if z.druh == "rodinny-list":
-        h = klicove_radky(z, ("muz", "zena", "snatek", "dum", "dite"))
-
-        def osoba(text, oddelovac):
-            if "|" not in text:
-                return f"[{t(text)}]"
-            jmeno, udaje = dvojice(text, z, "jméno a údaje")
-            return f"[{t(jmeno)}{oddelovac}{t(udaje)}]"
-        muz, zena = osoba(povinne(h, "muz", z), "#linebreak()"), osoba(povinne(h, "zena", z), "#linebreak()")
-        snatek, dum = nejvys_jednou(h, "snatek", z), nejvys_jednou(h, "dum", z)
-        deti = [osoba(v, '#", "') for k, v in h if k == "dite"]
-        return (f"#rodinny_list({muz}, {zena}" + (f", snatek: [{t(snatek)}]" if snatek else "")
-                + (f", dum: [{t(dum)}]" if dum else "") + (", deti: (" + ", ".join(deti) + ",)" if deti else "") + ")")
-    if z.druh == "osa":
-        polozky = []
-        for n, r in enumerate(z.radky):
-            if not r:
-                continue
-            m = re.match(r"^(rodina\s+)?([^|]+?)\s*\|\s*(.+)$", r)
-            if not m:
-                raise ChybaRukopisu(f"Řádek {z.radek + 1 + n}: v ose čekám „1848 | text“ nebo „rodina 1850 | text“, ne „{r}“.")
-            rodina = "true" if m.group(1) else "false"
-            polozky.append(f"(rok: {retezec(m.group(2))}, text: [{t(m.group(3))}], rodina: {rodina}),")
-        if not polozky:
-            raise ChybaRukopisu(f"Řádek {z.radek}: osa doby je prázdná.")
-        return "#osa((" + " ".join(polozky) + "))"
-    if z.druh == "cesta":
-        jmena = []
-        for r in (r for r in z.radky if r):
-            m = re.match(r"^⚭\s*(.+)$", r)
-            jmena.append(f'("⚭", [{t(m.group(1))}])' if m else f"[{t(r)}]")
-        if not jmena:
-            raise ChybaRukopisu(f"Řádek {z.radek}: cesta k autorovi je prázdná.")
-        return "#cesta((" + ", ".join(jmena) + ",))"
-    if z.druh == "cast":
-        if not z.hlavicka:
-            raise ChybaRukopisu(f"Řádek {z.radek}: část knihy potřebuje název („::: cast Z poddaných občané“).")
-        h = klicove_radky(z, ("mapa", "fakt"))
-        mapa = nejvys_jednou(h, "mapa", z)
-        fakta = [dvojice(v, z, "heslo a text") for k, v in h if k == "fakt"]
-        if len(fakta) > 3:
-            raise ChybaRukopisu(f"Řádek {z.radek}: začátek části nese nejvýš tři údaje o době, tady jich je {len(fakta)}.")
-        return (f"#cast([{t(z.hlavicka)}]" + (f", mapa: {cesta_typst(mapa)}" if mapa else "")
-                + (", fakta: (" + "".join(f"([{t(a)}], [{t(b)}]), " for a, b in fakta) + ")" if fakta else "") + ")")
-    if z.druh == "vineta":
-        return f"#vineta(znak: {cesta_typst(z.hlavicka)})" if z.hlavicka else "#vineta()"
-    # znak
-    soubor, popisek = dvojice(z.hlavicka, z, "soubor znaku a popisek s roky")
-    return f"#znak({cesta_typst(soubor)}, [{t(popisek)}])"
-
-
-def glosy_typst(glosy: list, t) -> str:
-    vystup = []
-    for druh, heslo, text in glosy:
-        if druh == "vypravi":
-            vystup.append(f"#vypravi{glosa_typst(text, t)}")
-        elif heslo:
-            vystup.append(f"#glosa(heslo: [{t(heslo)}]){glosa_typst(text, t)}")
+                i += 1
+            ven.append(("blok", (druh, arg, attr, obsah), n))
         else:
-            vystup.append(f"#glosa{glosa_typst(text, t)}")
-    return "".join(vystup)
+            kusy = []
+            while i < len(radky) and radky[i].strip() and not radky[i].strip().startswith((":::", "## ", "# ", "![", "[^")) \
+                    and radky[i].strip() != "---":
+                if RE_KLIC.match(radky[i].strip()):
+                    raise ChybaRukopisu(f"Řádek {i + 1}: „{radky[i].strip()}“ patří hned pod název kapitoly (pod podtitul), "
+                                        f"ne do textu.")
+                kusy.append(radky[i].strip())
+                i += 1
+            ven.append(("odstavec", "\n".join(kusy), n))
+    return ven
 
 
-def iniciala_typst(o: Odstavec, t) -> str:
-    """První odstavec kapitoly: první slova (nejvýš tři, bez značek) nesou iniciálu a kapitálky."""
-    slova = o.text.split(" ")
-    k = 0
-    while k < min(SLOV_INICIALY, len(slova)) and not re.search(r"[*\[\]]", slova[k]):
-        k += 1
-    while k > 1 and PREDLOZKA.fullmatch(slova[k - 1] + " "):   # kapitálky nekončí předložkou („Od patentu z“)
-        k -= 1
-    if k == 0:
-        raise ChybaRukopisu(f"Řádek {o.radek}: první odstavec kapitoly nese iniciálu – musí začínat obyčejným slovem, "
-                            f"ne „{slova[0]}“.")
-    prvni, zbytek = " ".join(slova[:k]), " ".join(slova[k:])
-    mezera = ""
-    if zbytek:
-        mezera = nbsp(slova[k - 1] + " " + slova[k])[len(slova[k - 1])]
-    return f"#iniciala({retezec(nbsp(prvni))}, [{typst_retezec(mezera) if mezera else ''}{t(zbytek)}])"
+def obrazek(s: str, n: int) -> dict:
+    popisek, cesta, attr = RE_OBRAZEK.match(s).groups()
+    a = atributy(attr or "", n, ATRIBUTY_OBRAZKU)
+    if "sirka" in a and a["sirka"] not in ("170mm", "120mm"):
+        raise ChybaRukopisu(f"Řádek {n}: sirka={a['sirka']} – obrázek je buď přes celou šíři (sirka=170mm), nebo v hlavním "
+                            f"sloupci (sirka=120mm nebo bez atributu).")
+    for k in ("vyska", "nahore", "dole"):
+        if k in a:
+            mm(a[k], n, k)
+    if "vyrez" in a and not re.fullmatch(r"\d{1,3}", a["vyrez"]):
+        raise ChybaRukopisu(f"Řádek {n}: vyrez={a['vyrez']} – čekám polohu výřezu v procentech výšky snímku 0–100.")
+    if "vyrez" in a and "vyska" not in a:
+        raise ChybaRukopisu(f"Řádek {n}: vyrez potřebuje i vyska (obrázek oříznutý na pevnou výšku).")
+    return {"popisek": popisek, "cesta": cesta, "attr": a, "radek": n}
+
+
+# --- bloky ------------------------------------------------------------------------------------------------------
+def okraje(attr: dict, vychozi: tuple, n: int) -> tuple:
+    nah = mm(attr["nahore"], n, "nahore") if "nahore" in attr else vychozi[0]
+    dol = mm(attr["dole"], n, "dole") if "dole" in attr else vychozi[1]
+    return nah, dol
+
+
+def radky_klicu(obsah: list, klice: tuple, druh: str, n: int) -> list:
+    """Řádky bloku „klíč: hodnota“ → [(klíč, hodnota, řádek)]; jiný řádek je chyba."""
+    ven = []
+    for r, t in obsah:
+        if not t.strip():
+            continue
+        m = re.match(r"^([a-z-]+):\s*(.*)$", t.strip())
+        if not m or m.group(1) not in klice:
+            raise ChybaRukopisu(f"Řádek {r}: v bloku „::: {druh}“ čekám řádky {', '.join(k + ':' for k in klice)}, ne „{t.strip()}“.")
+        ven.append((m.group(1), m.group(2), r))
+    return ven
+
+
+def jeden(hodnoty: list, klic: str, druh: str, n: int, povinny: bool = True):
+    h = [x for x in hodnoty if x[0] == klic]
+    if len(h) > 1:
+        raise ChybaRukopisu(f"Řádek {h[1][2]}: v bloku „::: {druh}“ smí být řádek „{klic}:“ jen jednou.")
+    if not h and povinny:
+        raise ChybaRukopisu(f"Řádek {n}: v bloku „::: {druh}“ chybí řádek „{klic}:“.")
+    return h[0] if h else None
+
+
+def pole(t: str, r: int, kolik: tuple, co: str) -> list:
+    casti = [c.strip() for c in t.split("|")]
+    if len(casti) not in kolik:
+        raise ChybaRukopisu(f"Řádek {r}: {co} – čekám {' nebo '.join(map(str, kolik))} části oddělené „|“, ne „{t.strip()}“.")
+    return casti
+
+
+class Sazec:
+    """Převede položky jedné strany na kód Typstu."""
+
+    def __init__(self, rody: dict):
+        self.rody = rody
+        self.ctx = Kontext()
+
+    def r(self, text: str, kde: str, n: int) -> str:
+        return kod_behu(behy(text, kde, self.ctx, n))
+
+    # -- obrázky
+    def figura(self, o: dict, sirka_sloupce: bool = True) -> str:
+        a, c = o["attr"], cesta_obr(o["cesta"])
+        if "vyska" in a and "vyrez" in a:
+            telo = f'vyrez({c}, {a["vyska"]}, 0.5, {int(a["vyrez"]) / 100})'
+        elif "vyska" in a and "sirka" in a:
+            telo = f'vyrez({c}, {a["vyska"]}, 0.5, 0.5)'
+        elif "vyska" in a:
+            telo = f'align(center, obr({c}, height: {a["vyska"]}))'
+        else:
+            telo = f"obr({c}, width: 100%)"
+        popisek = self.r(o["popisek"], "popisek", o["radek"]) if o["popisek"].strip() else "none"
+        return f"figura({telo}, {popisek})"
+
+    def mapa(self, arg: str, obsah: list, n: int) -> str:
+        body, popisek = [], "none"
+        for r, t in obsah:
+            s = t.strip()
+            if not s:
+                continue
+            if s.startswith("bod:"):
+                c = s[4:].split()
+                if len(c) != 3:
+                    raise ChybaRukopisu(f"Řádek {r}: špendlík „{s}“ – čekám „bod: x y číslo“ (x a y v procentech šířky a výšky).")
+                body.append(f"(x: {float(c[0]) / 100}, y: {float(c[1]) / 100}, c: {q(c[2])})")
+            elif s.startswith("znak:"):
+                soubor, text = pole(s[5:], r, (2,), "znak v rohu mapy")
+                body.append(f'(vpravo: 3mm, nahore: 3mm, co: align(center, obr({cesta_obr(soubor)}, height: 12mm) + v(0.7mm) + '
+                            f'tb(6.6pt, 1.2, {self.r(text, "mapa", r)}, fill: POPIS, zarovnani: center)))')
+            elif s.startswith("popisek:"):
+                popisek = self.r(s[8:].strip(), "popisek", r)
+            else:
+                raise ChybaRukopisu(f"Řádek {r}: v bloku „::: mapa“ čekám řádky bod:, znak:, popisek:, ne „{s}“.")
+        if not arg:
+            raise ChybaRukopisu(f"Řádek {n}: „::: mapa“ potřebuje cestu k obrázku mapy na stejném řádku.")
+        c = cesta_obr(arg)
+        return f"figura(mapa({c}, rod, ({', '.join(body)}{',' if body else ''})), {popisek})"
+
+    # -- jednotlivé druhy bloků → (nahoře mm, kód, dole mm)
+    def blok(self, druh: str, arg: str, attr: dict, obsah: list, n: int, na_okraji: bool) -> tuple:
+        text = "\n".join(t for _, t in obsah)
+        if druh == "citat":
+            h = radky_klicu(obsah, ("orig", "cs", "pramen"), druh, n)
+            o, c, p = (jeden(h, k, druh, n) for k in ("orig", "cs", "pramen"))
+            return (*okraje(attr, (4.5, 4.5), n)[:1],
+                    f'citat(rod, {self.r(o[1], "orig", o[2])}, {self.r(c[1], "cs", c[2])}, {self.r(p[1], "pramen", p[2])})',
+                    okraje(attr, (4.5, 4.5), n)[1])
+        if druh == "glosa":
+            znaky = [pole(t.strip()[5:], r, (2,), "znak v glose")[0] for r, t in obsah if t.strip().startswith("znak:")]
+            radky = [(r, t) for r, t in obsah if not t.strip().startswith("znak:")]
+            zalom = bool(radky) and not radky[0][1].strip()
+            telo = "\n".join(t for _, t in radky).strip()
+            b = behy(telo, "glosa", self.ctx, n)
+            if arg:
+                b = [("k", f"gb_(rod, {q(nbsp(arg))})", ())] + ([("br", "", ())] if zalom else [("t", " ", ())]) + b
+            zn = f", znaky: ({', '.join(cesta_obr(z) for z in znaky)},)" if znaky else ""
+            return (*okraje(attr, (0, 5), n)[:1], f"glosa(rod, {kod_behu(b)}{zn})", okraje(attr, (0, 5), n)[1])
+        if druh == "vypravi":
+            kdo = [t.strip()[4:].strip() for _, t in obsah if t.strip().startswith("kdo:")]
+            if len(kdo) != 1:
+                raise ChybaRukopisu(f"Řádek {n}: „::: vypravi“ potřebuje jeden řádek „kdo: kdo a kdy to řekl“.")
+            telo = "\n".join(t for _, t in obsah if not t.strip().startswith("kdo:")).strip()
+            return (*okraje(attr, (0, 5), n)[:1], f'vypravi(rod, {self.r(telo, "vypravi", n)}, {self.r(kdo[0], "vypravi", n)})',
+                    okraje(attr, (0, 5), n)[1])
+        if druh in ("ramecek", "ramecek-okraj"):
+            if not arg:
+                raise ChybaRukopisu(f"Řádek {n}: rámeček potřebuje nadpis na řádku „::: {druh} Nadpis“.")
+            casti, tabulka, sloupcu = [], [], None
+            for r, t in obsah + [(0, "")]:
+                if "|" in t:
+                    bunky = pole(t, r, (2, 4), "řádek tabulky v rámečku")
+                    if sloupcu and len(bunky) != sloupcu:
+                        raise ChybaRukopisu(f"Řádek {r}: řádky tabulky v rámečku mají mít stejný počet sloupců.")
+                    sloupcu = len(bunky)
+                    tabulka += [self.r(b, "ramecek", r) for b in bunky]
+                    continue
+                if tabulka:
+                    casti.append(f"ramecek_tabulka(rod, {sloupcu}, ({', '.join(tabulka)},))")
+                    tabulka, sloupcu = [], None
+                if t.strip():
+                    casti.append(f'ramecek_text({self.r(t.strip(), "ramecek", r)})')
+            vych = (0, 5) if na_okraji else (4, 0)
+            kod = (f'ramecek(rod, {self.r(arg, "ramecek", n)}, {{\n' + "\n".join(casti) + "\n}"
+                   + (", na_okraji: true)" if na_okraji else ")"))
+            return (*okraje(attr, vych, n)[:1], kod, okraje(attr, vych, n)[1])
+        if druh == "rodinny-list":
+            h = radky_klicu(obsah, ("vpravo", "muz", "zena", "snatek"), druh, n)
+            vpravo, muz, zena, snatek = (jeden(h, k, druh, n) for k in ("vpravo", "muz", "zena", "snatek"))
+
+            def clovek(x):
+                casti = [c.strip() for c in x[1].split("|")]
+                udaje = "\\\n".join(casti[1:])
+                return f'({self.r(casti[0], "list", x[2])}, {self.r(udaje, "list", x[2])})'
+            return (*okraje(attr, (5, 3), n)[:1],
+                    f'rodinny_list(rod, {self.r(vpravo[1], "list", vpravo[2])}, {clovek(muz)}, {clovek(zena)}, '
+                    f'{self.r("⚭ " + snatek[1], "list", snatek[2])})', okraje(attr, (5, 3), n)[1])
+        if druh == "osa":
+            pol, pozn = [], None
+            for r, t in obsah:
+                s = t.strip()
+                if not s:
+                    continue
+                if s.startswith("pozn:"):
+                    pozn = self.r(s[5:].strip(), "osa", r)
+                    continue
+                m = re.match(r"^(rodina\s+)?([^|]+?)\s*\|\s*(.+)$", s)
+                if not m:
+                    raise ChybaRukopisu(f"Řádek {r}: v ose čekám „1848 | text“ nebo „rodina 1850 | text“, ne „{s}“.")
+                pol.append(f'({q(m.group(2))}, {self.r(m.group(3), "osa", r)}, {"true" if m.group(1) else "false"})')
+            kod = f"osa(rod, ({', '.join(pol)},))"
+            if pozn:
+                kod = f"osa_pozn({pozn}) + v(2mm) + {kod}"
+            return (*okraje(attr, (2, 2), n)[:1], kod, okraje(attr, (2, 2), n)[1])
+        if druh == "cesta":
+            kusy = []
+            for r, t in obsah:
+                s = t.strip()
+                if not s:
+                    continue
+                if kusy:
+                    kusy.append(q("⚭") if s.startswith("⚭") else q("–"))
+                kusy.append(self.r(s.lstrip("⚭").strip(), "cesta", r))
+            return (*okraje(attr, (0, 5), n)[:1], f"cesta(rod, ({', '.join(kusy)},))", okraje(attr, (0, 5), n)[1])
+        if druh in ("strom", "strom-okraj"):
+            natah = druh == "strom-okraj"
+            rady = []
+            for r, t in obsah:
+                s = t.strip()
+                if not s:
+                    continue
+                rada = []
+                for bunka in s.split("||"):
+                    bunka = bunka.strip()
+                    if "|" not in bunka and bunka.startswith("⚭"):
+                        rada.append(f'snatek_ve_stromu(rod, {self.r(bunka, "strom", r)})')
+                        continue
+                    druh_o = "nej" if bunka.startswith("? ") else ("zde" if bunka.startswith("! ") else "")
+                    bunka = bunka[2:] if druh_o else bunka
+                    jm, _, poz = bunka.partition("|")
+                    pozn = self.r(poz.strip(), "strom", r) if poz.strip() else "none"
+                    rada.append(f'osoba(rod, {self.r(jm.strip(), "strom", r)}, {pozn}, {q(druh_o)}, {"true" if natah else "false"})')
+                rady.append(f"({', '.join(rada)},)")
+            return (*okraje(attr, (2, 5) if natah else (2, 1), n)[:1], f"strom(rod, ({', '.join(rady)},))",
+                    okraje(attr, (2, 5) if natah else (2, 1), n)[1])
+        if druh == "legenda":
+            pol = []
+            for r, t in obsah:
+                if not t.strip():
+                    continue
+                z, txt = pole(t, r, (2,), "položka legendy")
+                if z.endswith(".svg"):
+                    zk = f"ikona({cesta_obr(z)}, rod, height: 5mm)"
+                elif z.endswith((".png", ".jpg", ".jpeg")):
+                    zk = f"obr({cesta_obr(z)}, height: 5.4mm)"
+                else:
+                    zk = f"ti(13pt, 1, {q(z)}, fill: rod)"
+                pol.append(f'({zk}, {self.r(txt, "legenda", r)})')
+            return (*okraje(attr, (0, 0), n)[:1], f"legenda(({', '.join(pol)},))", okraje(attr, (0, 0), n)[1])
+        if druh == "barvy":
+            pol = []
+            for r, t in obsah:
+                if not t.strip():
+                    continue
+                rod, txt = pole(t, r, (2,), "položka barev rodů")
+                if rod not in self.rody:
+                    raise ChybaRukopisu(f"Řádek {r}: rod „{rod}“ není v BARVY_RODU; povolená jména: {', '.join(self.rody)}.")
+                pol.append(f'(BARVY_RODU.at({q(rod)}), {self.r(txt, "barvy", r)})')
+            return (*okraje(attr, (2, 0), n)[:1], f"barvy(({', '.join(pol)},))", okraje(attr, (2, 0), n)[1])
+        if druh == "galerie":
+            pol = []
+            for r, t in obsah:
+                if not t.strip():
+                    continue
+                casti = pole(t, r, (2, 3, 4), "znak v galerii (soubor | název | podtitul | 2)")
+                dva = len(casti) == 4 and casti[3] == "2"
+                if len(casti) == 4 and not dva:
+                    raise ChybaRukopisu(f"Řádek {r}: čtvrtá část znaku v galerii smí být jen „2“ (přes dva sloupce).")
+                popisek = self.r(casti[1], "galerie", r)
+                if len(casti) >= 3 and casti[2]:
+                    popisek = f'{popisek} + linebreak() + sedy_(rod, {self.r(casti[2], "galerie", r)})'
+                k = f'znak_v_galerii({cesta_obr(casti[0])}, {popisek}{", vyska: 13mm" if dva else ""})'
+                pol.append(f"grid.cell(colspan: 2, {k})" if dva else k)
+            return (*okraje(attr, (1, 2), n)[:1], f"galerie(({', '.join(pol)},))", okraje(attr, (1, 2), n)[1])
+        if druh == "poznamka":
+            return (*okraje(attr, (0, 0), n)[:1], f'odstavec({self.r(text.strip(), "poznamka", n)}, vel: 9pt, fill: POPIS)',
+                    okraje(attr, (0, 0), n)[1])
+        if druh == "tabulka":
+            radky = [(r, t) for r, t in obsah if t.strip()]
+            if not radky or not radky[0][1].strip().startswith("sirky:"):
+                raise ChybaRukopisu(f"Řádek {n}: tabulka začíná řádkem „sirky: 44% 1fr auto“ (šířky sloupců; poslední "
+                                    f"auto = sloupec podle obsahu, nezalamuje se).")
+            sirky = radky[0][1].strip()[6:].split()
+            if sirky and sirky[-1] == "auto":
+                sirky = [s.replace("%", "fr") for s in sirky[:-1]] + ["auto"]
+            zahl = pole(radky[1][1], radky[1][0], (len(sirky),), "záhlaví tabulky") if len(radky) > 1 else []
+            if not zahl:
+                raise ChybaRukopisu(f"Řádek {n}: tabulka nemá záhlaví.")
+            telo = [pole(t, r, (len(sirky),), "řádek tabulky") for r, t in radky[2:]]
+            kod = (f"tabulka(rod, ({', '.join(sirky)},), ({', '.join(self.r(z, 'tabulka', n) for z in zahl)},), ("
+                   + ", ".join("(" + ", ".join(self.r(b, "tabulka", n) for b in rr) + ",)" for rr in telo) + ",))")
+            return (*okraje(attr, (2, 0), n)[:1], kod, okraje(attr, (2, 0), n)[1])
+        if druh == "mapa":
+            return (*okraje(attr, (4, 4), n)[:1], self.mapa(arg, obsah, n), okraje(attr, (4, 4), n)[1])
+        if druh == "dvojice":
+            obr_ = [obrazek(t.strip(), r) for r, t in obsah if t.strip()]
+            if len(obr_) != 2:
+                raise ChybaRukopisu(f"Řádek {n}: „::: dvojice“ nese právě dva obrázky.")
+            bunky = [f"{self.figura(o)} + v({okraje(o['attr'], (0, 3), o['radek'])[1]}mm)" for o in obr_]
+            return (*okraje(attr, (0, 0), n)[:1], f"grid(columns: (1fr, 1fr), column-gutter: 6mm, align: top, {', '.join(bunky)})",
+                    okraje(attr, (0, 0), n)[1])
+        if druh == "vineta":
+            znak = f", znak: {cesta_obr(arg)}" if arg else ""
+            return (*okraje(attr, (8, 0), n)[:1], f"vineta(rod{znak})", okraje(attr, (8, 0), n)[1])
+        raise ChybaRukopisu(f"Řádek {n}: značku „::: {druh}“ tady použít nejde.")
+
+
+# --- strany ------------------------------------------------------------------------------------------------------
+def tok(polozky_: list, je_okraj: bool = False) -> str:
+    """Položky (nahoře, kód, dole) pod sebou; sousední okraje se slévají (větší vyhrává), krajní zůstávají uvnitř."""
+    ven, pred_dole = [], None
+    for nah, k, dol in polozky_:
+        mez = nah if pred_dole is None else max(nah, pred_dole)
+        if mez:
+            ven.append(f"v({mez}mm)")
+        ven.append(k)
+        pred_dole = dol
+    if pred_dole:
+        ven.append(f"v({pred_dole}mm)")
+    return "block(width: 100%, {\n" + "\n".join(ven) + "\n})"
+
+
+class Strana:
+    """Jedna strana knihy: hlavička kapitoly (sdílená stranami téže kapitoly), poznámky kapitoly a bloky v pořadí rukopisu."""
+
+    def __init__(self, druh: str, cislo: int, kap: dict, ctx: Kontext, n: int):
+        self.druh, self.cislo, self.kap, self.ctx, self.radek = druh, cislo, kap, ctx, n
+        self.bloky = []
+        self.suda = None  # okraje sudé/liché strany; None = podle čísla strany
+
+
+def nova_kapitola(cast: bool) -> dict:
+    return {"rod": "neutral", "zahlavi": None, "ikona": None, "okraj": not cast, "okraj_nahore": "0mm",
+            "iniciala": True, "nazev": None, "podtitul": None, "cast": None}
+
+
+def klic_hlavicky(kap: dict, klic: str, hodnota: str, n: int, rody: dict) -> None:
+    if klic == "rod":
+        if hodnota not in rody:
+            raise ChybaRukopisu(f"Řádek {n}: rod „{hodnota}“ není v BARVY_RODU; povolená jména: {', '.join(rody)}.")
+        kap["rod"] = hodnota
+    elif klic == "zahlavi":
+        kap["zahlavi"] = pole(hodnota, n, (2,), "záhlaví (vlevo | vpravo)")
+    elif klic == "ikona":
+        c = hodnota.split()
+        vel = mm(c[1], n, "velikost ikony") if len(c) > 1 else 3.6
+        kap["ikona"] = f"ikona({cesta_obr(c[0])}, rod, height: {vel}mm)"
+    elif klic in ("okraj", "iniciala"):
+        if hodnota not in ("ne", "ano"):
+            raise ChybaRukopisu(f"Řádek {n}: „{klic}: {hodnota}“ – čekám ano nebo ne.")
+        kap[klic] = hodnota == "ano"
+    elif klic == "okraj-nahore":
+        mm(hodnota, n, "okraj-nahore")
+        kap["okraj_nahore"] = hodnota
+
+
+def rozdel_na_strany(pol: list, rody: dict) -> list:
+    """Položky rukopisu → strany; poznámky se přiřadí kapitole (definice může stát kdekoli v kapitole)."""
+    strany, kap, ctx, cislo = [], None, None, 0
+    for druh, data, n in pol:
+        if druh == "kapitola" or (druh == "blok" and data[0] == "cast"):
+            cast = druh == "blok"
+            kap, ctx = nova_kapitola(cast), Kontext()
+            if cast:
+                kap["cast"] = (data[1], data[2], data[3], n)
+            else:
+                kap["nazev"] = (data, n)
+            cislo += 1
+            strany.append(Strana("cast" if cast else "kapitola", cislo, kap, ctx, n))
+            if cast:
+                for k, h, r in radky_klicu(data[3], ("poradi", "leta", "rod", "strana", "mapa", "popisek", "znak", "fakt",
+                                                     "obdobi"), "cast", n):
+                    if k == "rod":
+                        klic_hlavicky(kap, k, h, r, rody)
+                    elif k == "strana":
+                        if not h.isdigit():
+                            raise ChybaRukopisu(f"Řádek {r}: „strana: {h}“ – čekám číslo strany.")
+                        cislo = strany[-1].cislo = int(h)
+            continue
+        if kap is None:
+            raise ChybaRukopisu(f"Řádek {n}: rukopis začíná textem – první musí být „# Název kapitoly“ nebo „::: cast Název“.")
+        if druh == "podtitul":
+            kap["podtitul"] = (data, n)
+        elif druh == "klic":
+            klic, hodnota = data
+            if klic == "strana":
+                if not hodnota.isdigit():
+                    raise ChybaRukopisu(f"Řádek {n}: „strana: {hodnota}“ – čekám číslo strany.")
+                cislo = strany[-1].cislo = int(hodnota)
+            elif klic == "okraje":
+                if hodnota not in ("suda", "licha"):
+                    raise ChybaRukopisu(f"Řádek {n}: „okraje: {hodnota}“ – čekám suda nebo licha.")
+                strany[-1].suda = hodnota == "suda"
+            else:
+                klic_hlavicky(kap, klic, hodnota, n, rody)
+        elif druh == "zlom":
+            if kap["cast"]:
+                raise ChybaRukopisu(f"Řádek {n}: strana části (::: cast) je jedna – další stranu začni kapitolou „# Název“.")
+            cislo += 1
+            strany.append(Strana("pokracovani", cislo, kap, ctx, n))
+        elif druh == "poznamka":
+            jmeno, text = data
+            if jmeno in ctx.definice:
+                raise ChybaRukopisu(f"Řádek {n}: poznámka [^{jmeno}] je v kapitole dvakrát.")
+            ctx.definice[jmeno] = (text, n)
+        else:
+            strany[-1].bloky.append((druh, data, n))
+    return strany
+
+
+def je_sire(druh: str, data) -> bool:
+    if druh == "obrazek":
+        return data["attr"].get("sirka") == "170mm"
+    return druh == "blok" and data[0] == "mapa" and data[2].get("sirka") == "170mm"
+
+
+def sazej_stranu(sazec: Sazec, s: Strana) -> str:
+    """Strana → `#strana(…)`: záhlaví, pak úseky přes celou šíři a sloupce (hlavní + okraj), nakonec poznámky."""
+    kap, ctx = s.kap, s.ctx
+    sazec.ctx = ctx
+    ctx.na_strane = []
+    polozky_strany = []
+    if kap["zahlavi"] and s.druh != "cast":
+        vl, vp = kap["zahlavi"]
+        polozky_strany.append((0, f'zahlavi(rod, {kap["ikona"] or "none"}, {sazec.r(vl, "zahlavi", s.radek)}, '
+                                  f'{sazec.r(vp, "zahlavi", s.radek)})', 6))
+    hlavicka = []
+    if s.druh == "kapitola":
+        nazev, n = kap["nazev"]
+        hlavicka.append((0, f"nadpis_kapitoly(rod, {sazec.r(nazev, 'nadpis', n)})", 1))
+        if kap["podtitul"]:
+            hlavicka.append((0, f"podtitul({sazec.r(kap['podtitul'][0], 'podtitul', kap['podtitul'][1])})", 4.5))
+    if s.druh == "cast":
+        polozky_strany += polozky_casti(sazec, kap)
+
+    bloky = list(s.bloky)
+    okraj_na_strane = kap["okraj"]
+    # nadpis vedle znaku obce (`::: znak` hned pod hlavičkou)
+    if hlavicka and bloky and bloky[0][0] == "blok" and bloky[0][1][0] == "znak":
+        _, (_, arg, attr, _), n = bloky.pop(0)
+        soubor, popisek = pole(arg, n, (2,), "znak u nadpisu (soubor | popisek s roky)")
+        polozky_strany.append((0, f"nadpis_se_znakem({tok(hlavicka)}, {cesta_obr(soubor)}, {sazec.r(popisek, 'znak', n)})", 0))
+        hlavicka = []
+    elif hlavicka and (not okraj_na_strane or (bloky and je_sire(bloky[0][0], bloky[0][1]))):
+        polozky_strany += hlavicka
+        hlavicka = []
+
+    hlavni, okraj, okraj_hotov = list(hlavicka), [], False
+    pred = None
+    prvni_odstavec = s.druh in ("kapitola", "cast") and kap["iniciala"]
+
+    def zavri_sloupce():
+        nonlocal hlavni, okraj_hotov
+        if not hlavni:
+            return
+        if okraj_na_strane:
+            polozky_strany.append((0, f"sloupce({tok(hlavni)}, {tok(okraj)}, okraj_nahore: {kap['okraj_nahore']})"
+                                  if not okraj_hotov else f"sloupce({tok(hlavni)}, [])", 0))
+            okraj_hotov = True
+        else:
+            polozky_strany.extend(hlavni)
+        hlavni = []
+
+    for druh, data, n in bloky:
+        if druh == "blok" and data[0] in NA_OKRAJ:
+            if not okraj_na_strane:
+                raise ChybaRukopisu(f"Řádek {n}: „::: {data[0]}“ patří na postranní sloupec, strana ho ale nemá (okraj: ne).")
+            okraj.append(sazec.blok(data[0], data[1], data[2], data[3], n, True))
+            continue
+        if druh == "blok" and data[0] == "znak":
+            raise ChybaRukopisu(f"Řádek {n}: „::: znak“ stojí hned pod hlavičkou kapitoly (vedle nadpisu).")
+        if druh == "odstavec":
+            odsad = pred == "odstavec"
+            if prvni_odstavec:
+                polozka = (0, iniciala_kod(sazec, data, n, odsad), 0)
+                prvni_odstavec = False
+            else:
+                polozka = (0, f'odstavec({sazec.r(data, "odstavec", n)}, odsad: {"true" if odsad else "false"})', 0)
+        elif druh == "nadpis":
+            text, attr = data
+            polozka = (*okraje(attr, (5, 1.5), n)[:1], f"oddil(rod, {sazec.r(text, 'nadpis', n)})", okraje(attr, (5, 1.5), n)[1])
+        elif druh == "obrazek":
+            polozka = (*okraje(data["attr"], (4, 4), n)[:1], sazec.figura(data), okraje(data["attr"], (4, 4), n)[1])
+        else:
+            polozka = sazec.blok(data[0], data[1], data[2], data[3], n, False)
+        pred = "odstavec" if druh == "odstavec" or (druh == "blok" and data[0] == "poznamka") else druh
+        if okraj_na_strane and je_sire(druh, data):
+            zavri_sloupce()
+            polozky_strany.append(polozka)
+        else:
+            hlavni.append(polozka)
+    if okraj and not okraj_hotov and not hlavni:
+        hlavni = [(0, "[]", 0)]
+    zavri_sloupce()
+
+    if ctx.na_strane:
+        pozn = ", ".join(f'({q(j)}, {sazec.r(ctx.definice[j][0], "pata", ctx.definice[j][1])})' for j in sorted(ctx.na_strane))
+        polozky_strany.append((4, f"pata(rod, ({pozn},))", 0))
+    suda = "true" if (s.cislo % 2 == 0 if s.suda is None else s.suda) else "false"
+    return (f"// ===== strana {s.cislo} (řádek {s.radek}) =====\n"
+            f'#strana({suda}, "{s.cislo}", {{\nlet rod = BARVY_RODU.at({q(kap["rod"])})\n{tok(polozky_strany)}\n}})\n')
+
+
+def iniciala_kod(sazec: Sazec, text: str, n: int, odsad: bool) -> str:
+    b = behy(text, "iniciala", sazec.ctx, n)
+    sl = slova(b)
+    b0 = srovnej(b)
+    if not sl or b0[0][0] != "t":
+        raise ChybaRukopisu(f"Řádek {n}: první odstavec kapitoly má začínat písmenem (iniciála).")
+    prvni_slovo = b0[0][1].split(" ")[0]
+    pismeno = prvni_slovo[0]
+    prvni = sl[0].replace(q(prvni_slovo), q(prvni_slovo[1:]), 1)
+    return f'iniciala(rod, {q(pismeno)}, ({", ".join([prvni] + sl[1:])},), odsad: {"true" if odsad else "false"})'
+
+
+def polozky_casti(sazec: Sazec, kap: dict) -> list:
+    """Strana části: štítek, název a léta, mapa doby s popiskem, znaky států a tři údaje o době."""
+    nazev, attr, obsah, n = kap["cast"]
+    h = radky_klicu(obsah, ("poradi", "leta", "rod", "strana", "mapa", "popisek", "znak", "fakt", "obdobi"), "cast", n)
+    poradi, leta = jeden(h, "poradi", "cast", n), jeden(h, "leta", "cast", n)
+    mapa_, popisek = jeden(h, "mapa", "cast", n, False), jeden(h, "popisek", "cast", n, False)
+    fakta_ = [x for x in h if x[0] == "fakt"]
+    if len(fakta_) > 3:
+        raise ChybaRukopisu(f"Řádek {fakta_[3][2]}: strana části nese nejvýš tři údaje o době (fakt:).")
+    ven = [(2, f'titul(rod, {q(poradi[1])}, {sazec.r(nazev, "nadpis", n)}, {q(leta[1])})', 5)]
+    if mapa_:
+        pop = sazec.r(popisek[1], "popisek", popisek[2]) if popisek else "none"
+        ven.append((0, f"titulni_mapa({cesta_obr(mapa_[1])}, {pop})", 0))
+    znaky = [(pole(x[1], x[2], (2,), "znak části (soubor | popisek)"), x[2]) for x in h if x[0] == "znak"]
+    if znaky:
+        kusy = [f"({cesta_obr(z)}, {sazec.r(p, 'znaky', r)})" for (z, p), r in znaky]
+        ven.append((4, f"znaky_casti(({', '.join(kusy)},))", 0))
+    if fakta_:
+        kusy = []
+        for x in fakta_:
+            heslo, text = pole(x[1], x[2], (2,), "údaj o době (Heslo | text)")
+            kusy.append(f"({q(heslo)}, {sazec.r(text, 'fakta', x[2])})")
+        ven.append((4, f"fakta(rod, ({', '.join(kusy)},))", okraje(attr, (0, 5), n)[1]))
+    else:
+        ven[-1] = (*ven[-1][:2], okraje(attr, (0, 5), n)[1])
+    return ven
 
 
 def preved(md: str, rody: dict = None) -> str:
-    """Čistá funkce: text rukopisu → text souboru .typ pro šablonu sablona.typ.
-    `rody` = povolená jména rodů (BARVY_RODU); bez něj se čtou ze sablona.typ vedle skriptu."""
+    """Rukopis → zdroj Typstu (strany voláním strana(…) ze sablona.typ)."""
     if rody is None:
-        rody = barvy_rodu(SABLONA.read_text(encoding="utf-8"))
-    bloky, poznamky = rozloz(md)
-    pouzite: set = set()
-
-    def t(text):
-        return inline(text, poznamky, pouzite)
-    vystup = ['// VYGENEROVÁNO skriptem md_na_typst.py – needitovat ručně, opravy patří do rukopisu.',
-              '#import "sablona.typ": *', ""]
-    for b in bloky:
-        if isinstance(b, Kapitola):
-            if b.rod is not None and b.rod not in rody:
-                raise ChybaRukopisu(f"Kapitola „{b.nazev}“: rod „{b.rod}“ není v BARVY_RODU (sablona.typ); "
-                                    f"povolená jména: {', '.join(rody)}.")
-            vystup.append(f"#kapitola([{t(b.nazev)}]" + (f", podtitul: [{t(b.podtitul)}]" if b.podtitul else "")
-                          + (f", rod: {retezec(b.rod)}" if b.rod else "") + ")\n")
-        elif isinstance(b, Nadpis):
-            znacky = "=" * b.uroven
-            vystup.append(f"{znacky} {t(b.text)}\n")
-        elif isinstance(b, Obrazek):
-            cesta = "/" + b.cesta.lstrip("/")
-            ukotveni = "" if b.plovouci else ", plovouci: false"
-            vystup.append(f'#obrazek("{cesta}", {b.sirka_mm}mm{ukotveni})[{t(b.popisek)}]\n')
-        elif isinstance(b, Znacka):
-            vystup.append(znacka_typst(b, t) + "\n")
-        else:
-            telo = iniciala_typst(b, t) if b.iniciala else t(b.text)
-            vystup.append(glosy_typst(b.glosy, t) + telo + "\n")
-    nepouzite = sorted(set(poznamky) - pouzite)
-    if nepouzite:
-        raise ChybaRukopisu("Definované, ale v textu nepoužité poznámky: " + ", ".join(nepouzite))
-    return "\n".join(vystup)
+        rody = barvy_rodu((Path(__file__).resolve().parent / "sablona.typ").read_text(encoding="utf-8"))
+    sazec = Sazec(rody)
+    strany = rozdel_na_strany(polozky(md), rody)
+    kod = ['#import "sablona.typ": *', ""] + [sazej_stranu(sazec, s) for s in strany]
+    for ctx in {id(s.ctx): s.ctx for s in strany}.values():
+        nepouzite = sorted((n, j) for j, (_, n) in ctx.definice.items() if j not in ctx.pouzite)
+        if nepouzite:
+            raise ChybaRukopisu(f"Řádek {nepouzite[0][0]}: poznámka [^{nepouzite[0][1]}] nemá v kapitole žádný odkaz.")
+    return "\n".join(kod)
 
 
 def main(argv: list) -> int:
-    if len(argv) != 3:
-        print("Použití: python3 md_na_typst.py <rukopis.md> <výstup.typ>", file=sys.stderr)
-        return 2
-    zdroj, cil = Path(argv[1]), Path(argv[2])
+    parser = argparse.ArgumentParser(description="Převod rukopisu knihy rodu na Typst.")
+    parser.add_argument("rukopis")
+    parser.add_argument("vystup")
+    parser.add_argument("--sablona", default=str(Path(__file__).resolve().parent / "sablona.typ"))
+    arg = parser.parse_args(argv[1:])
     try:
-        typ = preved(zdroj.read_text(encoding="utf-8"))
+        typ = preved(Path(arg.rukopis).read_text(encoding="utf-8"), barvy_rodu(Path(arg.sablona).read_text(encoding="utf-8")))
     except ChybaRukopisu as e:
-        print(f"{zdroj.name}: {e}", file=sys.stderr)
+        print(f"CHYBA {arg.rukopis}: {e}", file=sys.stderr)
         return 1
-    cil.write_text(typ, encoding="utf-8")
-    print(f"{zdroj.name} → {cil.name} ({len(typ.splitlines())} řádků)")
+    Path(arg.vystup).write_text(typ, encoding="utf-8")
     return 0
 
 

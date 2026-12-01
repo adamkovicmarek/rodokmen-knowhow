@@ -183,6 +183,41 @@ textu na stranu); řídí ho obrázky. Chce-li se kniha hutnější, je lepší 
 **Plovoucí obrázky vyřešily prázdné půlstrany** (třetí zkouška, 18. 11. 2026): široký obrázek, který se nevešel na zbytek strany,
 ve druhé zkoušce nechal půl strany prázdnou; v Typstu `figure` s `placement: auto` ho posune nahoru nebo dolů na stranu a text pokračuje nad ním nebo pod ním.
 
+### Sazba podle ukázky podoby (Typst, od 1. 12. 2026)
+
+Podobu knihy jsme ladili v HTML (ukázka podoby, oddíl níž) a sázet ji budeme Typstem. **Tisk HTML z prohlížeče na knihu nestačí:**
+Chrome při toku textu přes strany neumí poznámky pod čarou ani živé záhlaví (jméno kapitoly a rodu na každé straně) a text, který
+se do strany pevné výšky nevejde, tiše ořízne – nikdo se nedozví, že kus chybí. Šablona `sazba/sablona.typ` ve skillu
+`rodokmen-kniha` proto skládá stranu po straně jako ukázka: každá strana je blok pevné výšky a rukopis říká, co na ní stojí
+(nová strana kapitoly je `---`). Přetečení hlídá měřicí skript na hotovém PDF.
+
+**Sedm zjištění z převodu HTML ukázky do Typstu** (19 stran, uživatel výsledek schválil):
+
+1. Značka sňatku ⚭ potřebuje záložní písmo Apple Symbols hned za Iowan Old Style; jinak ji Typst vezme z jiného písma a rozhodí řádek.
+2. Výška řádku jako v prohlížeči: horní a dolní hrana písma (stoupání 1,036 em, klesání 0,329 em, zbytek řádkování napůl nahoru
+   a dolů), mezery mezi odstavci a řádky nulové a svislé mezery psané výslovně podle CSS – včetně slévání sousedních okrajů
+   (větší vyhrává), které převodní skript počítá sám.
+3. Odsazení prvního řádku: od Typstu 0.13 není text v bloku bez předělu odstavec, takže nastavení odsazení se neuplatní – odsazuje se mezerou na začátku.
+4. Fotky uložené naležato s příznakem otočení (EXIF): poměr stran až po otočení (`measure` na obrázku), jinak výřez ukáže jinou část snímku.
+5. Tabulka, jejíž poslední sloupec se nemá zalamovat: poslední sloupec podle obsahu (`auto`), ostatní poměrem.
+6. Poznámky hned pod textem strany (ne u paty), stromek na okraji s řádkováním okraje 1,42, zalomení strany nikdy uvnitř rámečku či jiného kontejneru.
+7. Strana = blok pevné výšky, aby obsah nepřetekl na další stranu a nerozhodil číslování.
+
+**Písma (rozhodnutí 1. 12. 2026, „Mac písma, jinak volné“):** šablona sází Iowan Old Style, iniciály Hoefler Text a značku ⚭
+Apple Symbols jako ukázka podoby. Když některé z nich v systému chybí (Linux, Windows), `sestav.sh` to jednou větou oznámí
+a sází volně šiřitelným Libertinus Serif, které má Typst vestavěné; vzhled se pak od ukázky mírně liší (jiná šíře písma, jiné
+zalomení řádků). Písma se do repozitáře nepřibalují – písma Applu šířit nesmíme. Mapy SVG z ukázky si písmo popisků berou
+ze systému (Iowan Old Style, Palatino, Georgia).
+
+**Přejímka strana po straně:** ukázková sazba šablony (15 stran) se porovnává s PDF ukázky podoby vedle sebe ve stejném měřítku;
+rozdíl smí být nejvýš v zalomení řádku nebo šířce sloupce, ostatní se vypisuje jménem. Měřicí skript na hotovém PDF kontroluje
+písmo (Iowan nebo Libertinus podle `pdffonts`), velikost hlavního textu 10,6 b. (výška slova z `pdftotext -bbox` je u Iowan Old Style
+1,365 × velikost, u Libertinus 1,14 ×), slova mimo sazební obrazec a řád čárové grafiky (nejvýš jeden rámeček na straně, žádné
+podbarvení, síly linek 0,2–0,45 mm, barvy jen z palety šablony).
+
+Oddíly „Jak sazba běží“ a „Rozvržení strany“ níž popisují třetí zkoušku z 18. 11. 2026 (11 b., plovoucí obrázky, glosy
+rozmisťované šablonou); rozměry a písma se od 1. 12. 2026 řídí ukázkou podoby a jsou popsané v hlavičce `sablona.typ`.
+
 ### Jak sazba běží (třetí zkouška, 33 stran A4 se dvěma kapitolami)
 
 Šablona, oba skripty a ukázková kapitola jsou ve skillu `rodokmen-kniha`, složka [`sazba/`](../sazba/) –

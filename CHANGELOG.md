@@ -11,10 +11,12 @@
   otázka, jak knihu udělat). Cesty v tabulce jsou relativní ke složce skillu.
 - **Popisy skillů** jmenují situace a věty uživatele, podle kterých se skill spouští. Výsledek zkoušky spouštění a její meze
   jsou na úvodní stránce, oddíl „Jak se skilly pouštějí“.
-- **Šablona sazby knihy:** šablona Typst nese hlavní prvky ukázky podoby, ne všechny – co chybí, říká
-  [README skillu](skills/rodokmen-kniha/README.md), oddíl Co neumí. Šablona se předělává, aby co nejvěrněji odpovídala
-  ukázce podoby; dnešní podoba je přechodná. Měření PDF měří i linky, výplně a barvy a přibyla kontrola
-  znaků proti evidenci (`sazba/kontrola_znaku.py`). Kontrola skillu: `SELFTEST PROŠEL (8 kontrol)`
+- **Šablona sazby knihy:** šablona Typst sází podobu ukázky podoby – všech 15 stran ukázky je vysázených šablonou
+  a srovnaných se vzorem strana po straně, rozdíly jsou jen v zalomení řádků. Na Macu sází písmy ukázky (Iowan Old Style,
+  Hoefler Text, Apple Symbols), jinde volně šiřitelným Libertinus Serif. Strany se rozvrhují v rukopisu
+  ([README skillu](skills/rodokmen-kniha/README.md), oddíl Co neumí). Měření PDF měří i linky, výplně a barvy a přibyla kontrola
+  znaků proti evidenci (`sazba/kontrola_znaku.py`). Na straně 121 ukázky je průkaz z roku 1913 po retuši škrtů (originál
+  zůstává vedle). Kontrola skillu: `SELFTEST PROŠEL (8 kontrol)`
   (bez Typstu 6); u `rodokmen-jistota` `SELFTEST PROŠEL (15 kontrol)`.
 - **Aktualizace z 1.0.0.** Pluginem: v Claude Code `/plugin marketplace update rodokmen-knowhow`, v terminálu
   `claude plugin update rodokmen-knowhow@rodokmen-knowhow` a restart Claude Code; automatickou aktualizaci zapnete v `/plugin`

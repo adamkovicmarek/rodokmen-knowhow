@@ -16,11 +16,12 @@ i bez něj, pokud máš osoby, zápisy s přepisem a karty doby v jiné podobě.
 - **kotvy v rukopisu** – čísla osob a klíče zápisů u každého odstavce, aby šlo po změně dat najít odstavce k přepsání;
 - **zadání pro pisatele kapitoly a kontrolní seznam kritika** (`reference/zadani-pisatele-kapitoly.md`);
 - **pravidla češtiny vyprávění** (`reference/cestina-vypraveni.md`);
-- **sazba v Typstu** – šablona A4 (hlavní sloupec 120 mm, postranní 42 mm na glosy, obrázky přes 170 mm) s řádem prvků
-  z [ukázky podoby](https://github.com/adamkovicmarek/rodokmen-knowhow/tree/main/znalosti/genealogie/rodokmen/kniha-sazba/ukazka-podoby)
-  (jeden druh rámečku, jedna podoba citace, glosy s heslem, koncová viněta, barva podle rodu), převod rukopisu z Markdownu,
-  měření hotového PDF včetně linek, výplní a barev a ukázka o šesti stranách se smyšleným rodem, která použije každý prvek
-  šablony (`sazba/`);
+- **sazba v Typstu** – šablona A4 (hlavní sloupec 120 mm, postranní 42 mm na glosy, obrázky přes 170 mm), která sází podobu
+  [ukázky podoby](https://github.com/adamkovicmarek/rodokmen-knowhow/tree/main/znalosti/genealogie/rodokmen/kniha-sazba/ukazka-podoby):
+  všech 15 stran ukázky je vysázených šablonou (`sazba/ukazka.md` → `sazba/ukazka.pdf`) a srovnaných se vzorem strana po
+  straně, rozdíly jsou jen v zalomení řádků. Převod rukopisu z Markdownu stranu po straně, měření hotového PDF (písmo,
+  přetékání, linky, výplně, barvy). Na Macu sází písmy ukázky (Iowan Old Style, Hoefler Text, Apple Symbols), jinde volně
+  šiřitelným Libertinus Serif (`sazba/`);
 - **kontrola znaků** – skript projde znaky v rukopisu proti evidenci (platnost od–do, území, původ, „nepoužívat, protože“)
   a hlásí znak mimo evidenci, zakázaný znak, rok v popisku mimo platnost, znak mimo období kapitoly nebo části, znak platný
   jen část období bez let v popisku a dva znaky téhož místa (`sazba/kontrola_znaku.py`, vzor evidence `sazba/znaky-vzor.json`).
@@ -29,11 +30,9 @@ i bez něj, pokud máš osoby, zápisy s přepisem a karty doby v jiné podobě.
 
 - Nehledá v matrikách a nezapisuje nálezy – to dělá plugin rodokmen a skill `rodokmen-jistota`.
 - Nepřepisuje rozhovory s rodinou – to dělá skill `rodokmen-rozhovory`.
-- **Šablona nenese celý řád ukázky podoby.** Stromek větve, řadu znaků států na začátku části, přehledovou stranu znaků a stranu
-  „Jak knihu číst“ zatím nemá – ty se sázejí ručně. Iniciála je zvýšená (stojí na prvním řádku), ne zapuštěná do dvou řádků
-  jako v HTML ukázce. Chybí také nápis „Část druhá“ s roky nad mapou části, popisek pod mapou části, větší jména manželů
-  v rodinném listu, jméno rodu v záhlaví každé strany (šablona ho má jen na liché) a heslo na začátku popisku obrázku.
-  Šablona se předělává, aby co nejvěrněji odpovídala ukázce podoby; dnešní podoba je přechodná.
+- **Strany se rozvrhují v rukopisu.** Každá strana je blok pevné výšky; co na ní stojí, říká rukopis (`---` = další strana)
+  a přetečení hlásí měření. Automatický tok textu přes strany, rejstřík a export pro tiskárnu šablona nemá. Bez písem
+  z Macu se zalomení řádků od ukázky podoby mírně liší.
 - **Tisk jsme jen zkoumali, nic neobjednali.** Export pro tiskárnu (PDF/X, CMYK, spadávka, hřbet obálky) jsme nezkoušeli;
   ceny a lhůty z průzkumu jsou ve znalostech
   ([znalosti/kniha-rodu.md](znalosti/kniha-rodu.md), oddíl Tisk).
@@ -45,9 +44,10 @@ i bez něj, pokud máš osoby, zápisy s přepisem a karty doby v jiné podobě.
 
 - Claude Code.
 - Pro sazbu: [Typst](https://typst.app) 0.15 nebo novější (příkazová řádka; na Macu `brew install typst`), Python 3.9+
-  (jen standardní knihovna), `pdftotext`, `pdfinfo` a `pdftocairo` z balíku poppler (na Macu `brew install poppler`;
-  `pdftocairo` převádí PDF na SVG pro měření linek, výplní a barev) a písmo Libertinus Serif
-  (Typst ho má vestavěné; jinak [alerque/libertinus](https://github.com/alerque/libertinus)).
+  (jen standardní knihovna), `pdftotext`, `pdfinfo`, `pdffonts` a `pdftocairo` z balíku poppler (na Macu `brew install poppler`;
+  `pdftocairo` převádí PDF na SVG pro měření linek, výplní a barev). Písma: na Macu Iowan Old Style, Hoefler Text a Apple
+  Symbols ze systému; když chybí, `sestav.sh` to řekne a sází písmem Libertinus Serif
+  (Typst ho má vestavěné; jinak [alerque/libertinus](https://github.com/alerque/libertinus)). Písma se nepřibalují.
 - Pro kontrolu znaků jen Python 3.9+ (standardní knihovna); Typst ani poppler nepotřebuje.
 - Doporučený cizí skill pro jazyk Typstu: [lucifer1004/claude-skill-typst](https://github.com/lucifer1004/claude-skill-typst)
   (jen odkaz, nepřibalujeme ho).
@@ -109,16 +109,17 @@ formátu a soukromí.“ Na sazbu hotové kapitoly: „Vysázej kapitolu `kapito
 | [`SKILL.md`](SKILL.md) | postup v sedmi krocích, zajímavosti, vojáci, povolání, vztahy, kotvy, sazba, časté chyby |
 | [`reference/cestina-vypraveni.md`](reference/cestina-vypraveni.md) | pravidla češtiny pro text knihy, hesla a karty doby |
 | [`reference/zadani-pisatele-kapitoly.md`](reference/zadani-pisatele-kapitoly.md) | zadání pro pisatele kapitoly a kontrolní seznam kritika |
-| [`sazba/sablona.typ`](sazba/sablona.typ) | rozvržení A4 a prvky řádu podoby: kapitola, citace, rámeček, rodinný list, glosy, viněta, část, cesta, osa, znak; barvy rodů |
+| [`sazba/sablona.typ`](sazba/sablona.typ) | rozvržení A4 a prvky ukázky podoby: strana, záhlaví, kapitola, iniciála, citace, rámeček, rodinný list, glosy, stromek, osa, mapa se špendlíky, část, znaky, viněta; barvy rodů |
 | [`sazba/vineta.svg`](sazba/vineta.svg) | koncová viněta (dvě zúžené linky), barvu dává šablona |
-| [`sazba/md_na_typst.py`](sazba/md_na_typst.py) | převod rukopisu (Markdown se značkami) na Typst |
-| [`sazba/mereni.py`](sazba/mereni.py) | měření hotového PDF: písmo, přetékání, glosy a obrázky; rámečky, výplně, síla linek a barvy |
-| [`sazba/kontrola_znaku.py`](sazba/kontrola_znaku.py) | kontrola znaků v rukopisu proti evidenci (šest pravidel; období z hlavičky `obdobi:` kapitoly nebo z názvu části) |
-| [`sazba/znaky-vzor.json`](sazba/znaky-vzor.json) | vzor evidence znaků: smyšlený znak ukázky a dva historické znaky, jeden s důvodem „nepoužívat“ |
-| [`sazba/test_sazba.py`](sazba/test_sazba.py), `sazba/test_data/` | testy značek, měření a kontroly znaků; rukopis dřívější ukázky z 1. 12. 2026 a jeho převod před řádem prvků |
-| [`sazba/sestav.sh`](sazba/sestav.sh) | celý běh jedním příkazem; spouštět jen v kopii složky `sazba/` |
-| [`sazba/ukazka.md`](sazba/ukazka.md), [`sazba/ukazka.typ`](sazba/ukazka.typ), [`sazba/ukazka.pdf`](sazba/ukazka.pdf) | ukázkový rukopis (smyšlený rod chalupníků 1780–1848, šest stran A4 s každým prvkem šablony), hlavní soubor a výsledek |
-| [`sazba/ukazka-obr/`](sazba/ukazka-obr/) | obrázky ukázky: schéma monarchie a schematická mapa smyšleného panství, smyšlený znak městyse, znak rodu do viněty |
+| [`sazba/md_na_typst.py`](sazba/md_na_typst.py) | převod rukopisu (Markdown se značkami) na Typst, stranu po straně |
+| [`sazba/mereni.py`](sazba/mereni.py) | měření hotového PDF: písmo, velikost textu, přetékání, čísla stran; rámečky, výplně, síla linek a barvy |
+| [`sazba/kontrola_znaku.py`](sazba/kontrola_znaku.py) | kontrola znaků v rukopisu proti evidenci (šest pravidel; období z hlavičky `obdobi:` kapitoly nebo z `leta:` části) |
+| [`sazba/znaky-vzor.json`](sazba/znaky-vzor.json) | vzor evidence znaků ukázky: historické znaky s platností, jeden s důvodem „nepoužívat“ |
+| [`sazba/test_sazba.py`](sazba/test_sazba.py) | testy značek, měření a kontroly znaků |
+| `sazba/test_data/` | dřívější ukázkový rukopis se smyšleným rodem (vzor věty o vojákovi v `SKILL.md`); testy ho nepoužívají |
+| [`sazba/sestav.sh`](sazba/sestav.sh) | celý běh jedním příkazem (volba písma, převod, sazba, měření); spouštět jen v kopii složky `sazba/` |
+| [`sazba/ukazka.md`](sazba/ukazka.md), [`sazba/ukazka.typ`](sazba/ukazka.typ), [`sazba/ukazka.pdf`](sazba/ukazka.pdf) | ukázkový rukopis (15 stran ukázky podoby, osoby z 18.–20. století), hlavní soubor a výsledek |
+| [`sazba/ukazka-obr/`](sazba/ukazka-obr/) | obrázky ukázky převzaté z ukázky podoby: mapy, výřezy z pramenů, fotografie, znaky, ikony |
 | [`sazba/PUVOD-OBRAZKU.md`](sazba/PUVOD-OBRAZKU.md) | původ a licence obrázků ukázky |
 | [`sazba/zastupny-obrazek.png`](sazba/zastupny-obrazek.png) | šedý obdélník místo skenu matriky |
 | `sazba/ukazka-kapitola.typ` | generovaný převodem, needitovat |
@@ -130,6 +131,7 @@ Zkušenosti, čísla a srovnání cest sazby:
 ## Licence
 
 Texty (`SKILL.md`, `README.md`, `reference/`, ukázkový rukopis) CC BY 4.0; skripty a šablona sazby (`scripts/`, `sazba/*.py`,
-`sazba/*.sh`, `sazba/*.typ`, `sazba/vineta.svg`, `sazba/ukazka-obr/`, `sazba/zastupny-obrazek.png`) MIT.
+`sazba/*.sh`, `sazba/*.typ`, `sazba/vineta.svg`, `sazba/zastupny-obrazek.png`) MIT. Obrázky v `sazba/ukazka-obr/` pod licencí
+repozitáře nejsou – původ a podmínky každého jsou v [`sazba/PUVOD-OBRAZKU.md`](sazba/PUVOD-OBRAZKU.md).
 
 Garant: @adamkovicmarek.

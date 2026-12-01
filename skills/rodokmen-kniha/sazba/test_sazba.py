@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Testy sazby: značky rukopisu → volání funkcí šablony (bez Typstu) a řád prvků v hotovém PDF (s Typstem).
+"""Testy sazby: značky rukopisu → volání funkcí šablony (bez Typstu), kontrola znaků a měření hotového PDF (s Typstem).
 
 Spuštění: python3 <cesta>/test_sazba.py   nebo   python3 -m pytest <cesta>/test_sazba.py -q
-Jen standardní knihovna. Testy s Typstem se bez něj (nebo bez pdftotext/pdftocairo) přeskočí; sazba běží v kopii
-složky sazba/ v dočasném adresáři, do složky skillu nic nezapisují. Typst mimo PATH: proměnná TYPST.
+Jen standardní knihovna (test otočené fotografie navíc Pillow, bez něj se přeskočí). Testy s Typstem se bez něj (nebo bez
+pdftotext, pdftocairo, pdffonts) přeskočí; sazba běží v kopii složky sazba/ v dočasném adresáři, do složky skillu nic
+nezapisují. Typst mimo PATH: proměnná TYPST.
 """
 
 import json
@@ -20,256 +21,243 @@ SAZBA = Path(__file__).resolve().parent
 sys.path.insert(0, str(SAZBA))
 
 from md_na_typst import ChybaRukopisu, barvy_rodu, preved  # noqa: E402
-from mereni import nazev_barvy, paleta, prvky_strany, strany_svg  # noqa: E402
+from mereni import mimo_obrazec, nazev_barvy, okraje_stran, paleta, prvky_strany, strany_svg  # noqa: E402
 from kontrola_znaku import ChybaEvidence, jednotky, nacti_evidenci, zkontroluj  # noqa: E402
 
 TYPST = os.environ.get("TYPST", "typst")
-MA_NASTROJE = all(shutil.which(n) for n in (TYPST, "pdftotext", "pdftocairo", "pdfinfo"))
+MA_NASTROJE = all(shutil.which(n) for n in (TYPST, "pdftotext", "pdftocairo", "pdffonts", "pdfinfo"))
 RODY = barvy_rodu((SAZBA / "sablona.typ").read_text(encoding="utf-8"))
+try:
+    from PIL import Image
+except ImportError:  # pragma: no cover
+    Image = None
 
 ODSTAVEC = ("Chalupník byl majitel chalupy s nejvýš dvaceti korci polí, o stupeň níž než sedlák, který držel grunt s polem "
             "a potahem. Oba svědci, chalupník a soused z téže vsi, se místo podpisu podepsali třemi křížky. ")
 
-VSECHNY_PRVKY = f"""::: cast Z poddaných občané
-mapa: zastupny-obrazek.png
-fakt: Stát | Rakouské císařství, od roku 1867 Rakousko-Uhersko.
-fakt: Panovník | František Josef I., vládl 1848–1916.
-fakt: Peníze a řeč | Zlatý, od roku 1892 koruna.
-:::
 
-# Vřesník
-
-*Tři Josefové a jedno pole*
-
-rod: rod-2
-
-::: cesta
-Jiří Lelek 1740
-⚭ Anna Nálevková 1745
-Josef Lelek 1769
-Autor Knihy RRRR
-:::
-
-## Ves pod lesem
-
-::: znak zastupny-obrazek.png | Znak obce, udělen 1998
-Lelkové žili ve Vřesníku nejpozději od šedesátých let 18. století.[^a] {ODSTAVEC * 3}
-
-[^a]: Kniha narozených farnosti, 1768.
-
-::: glosa Chalupník
-Majitel chalupy s nejvýš dvaceti korci polí.
-:::
-
-{ODSTAVEC * 3}
-
-::: vypravi
-Babička říkala, že pole u lesa bylo nejhorší ve vsi.
-:::
-
-::: citat
-orig: „Pod: Mlad: chalup:“
-cs: Poddaný, mládenec, chalupník.
-pramen: Kniha oddaných 1792, staročesky
-:::
-
-{ODSTAVEC * 2}
-
-::: ramecek Míry a peníze
-sáh | 1,9 metru
-korec | 800 čtverečních sáhů, tedy 0,29 hektaru
-Chalupník měl nejvýš dvacet korců.
-:::
-
-{ODSTAVEC * 6}
-
-{ODSTAVEC * 6}
-
-::: rodinny-list
-muz: Josef Lelek | * 26. 2. 1806 Vřesník, chalupník
-zena: Anna Heligrová | * 21. 11. 1829 Votuz č. 10
-snatek: 20. 1. 1850 Lázně Bělohrad
-dum: Vřesník č. 26
-dite: Josef | * 1854
-dite: Anna | * 1856
-:::
-
-::: osa
-1848 | Zrušeno poddanství a robota.
-rodina 1850 | Josef Lelek se žení potřetí.
-1868 | Všeobecná branná povinnost.
-:::
-
-{ODSTAVEC * 2}
-
-::: vineta
-"""
+def rukopis(telo: str, hlavicka: str = "") -> str:
+    return f"# Kapitola\n\n{hlavicka}První odstavec kapitoly.\n\n" + telo
 
 
-def rukopis(telo: str) -> str:
-    return "# Kapitola\n\nPrvní odstavec kapitoly.\n\n" + telo
+PRVNI = 'iniciala(rod, "P", ("rvní", "odstavec", "kapitoly.",), odsad: false)'
+
+
+def strany(typ: str) -> list:
+    """Výstup převodu → [(číslo, sudá, kód strany)]."""
+    return [(int(m.group(2)), m.group(1) == "true", m.group(3))
+            for m in re.finditer(r'#strana\((true|false), "(\d+)", \{\n(.*?)\n\}\)\n', typ, re.S)]
 
 
 class PrevodZnacek(unittest.TestCase):
-    """Každá značka rukopisu dá očekávané volání funkce šablony."""
+    """md_na_typst.py: každá značka rukopisu dá volání funkce šablony; chyba rukopisu zastaví převod s číslem řádku."""
 
-    def test_kapitola_s_podtitulem_a_rodem(self):
-        typ = preved("# Vřesník\n\n*Tři Josefové*\n\nrod: rod-2\n\nLelkové žili ve Vřesníku dlouho.\n", RODY)
-        self.assertIn('#kapitola([#"Vřesník"], podtitul: [#"Tři Josefové"], rod: "rod-2")', typ)
-        self.assertNotIn("\n= ", typ)
+    def test_kapitola_s_podtitulem_rodem_a_zahlavim(self):
+        typ = preved("# Vřesník\n\n*Tři Josefové*\n\nrod: rod-2\nzahlavi: Lelkovi | Část II\nstrana: 61\n\nText.\n", RODY)
+        self.assertIn('let rod = BARVY_RODU.at("rod-2")', typ)
+        self.assertIn('nadpis_kapitoly(rod, "Vřesník")', typ)
+        self.assertIn('podtitul("Tři Josefové")', typ)
+        self.assertIn('zahlavi(rod, none, "Lelkovi", "Část II")', typ)
+        self.assertEqual([(c, s) for c, s, _ in strany(typ)], [(61, False)])
 
-    def test_prvni_odstavec_kapitoly_nese_iniciala_a_tri_slova(self):
-        typ = preved("# Vřesník\n\nLelkové žili ve Vřesníku dlouho.\n\nDruhý odstavec.\n", RODY)
-        self.assertIn('#iniciala("Lelkové žili ve", [#" "#"Vřesníku dlouho."])', typ)
-        self.assertEqual(typ.count("#iniciala("), 1)
+    def test_predel_je_dalsi_strana_a_suda_strana_ma_paritu(self):
+        typ = preved("# K\n\nstrana: 61\n\nText.\n\n---\n\nDalší text.\n", RODY)
+        self.assertEqual([(c, s) for c, s, _ in strany(typ)], [(61, False), (62, True)])
 
-    def test_kapitalky_nekonci_predlozkou(self):
-        typ = preved("# A\n\nOd patentu z 1. listopadu platilo.\n", RODY)
-        self.assertIn('#iniciala("Od patentu", [#" "#"z\u00a01. listopadu platilo."])', typ)
+    def test_okraje_strany_nezavisle_na_cisle(self):
+        typ = preved("# K\n\nstrana: 9\nokraje: suda\n\nText.\n\n---\n\nDalší.\n\n# L\n\nstrana: 88\nokraje: licha\n\nTřetí.\n", RODY)
+        self.assertEqual([(c, s) for c, s, _ in strany(typ)], [(9, True), (10, True), (88, False)])
+        with self.assertRaisesRegex(ChybaRukopisu, "Řádek 4: .*suda nebo licha"):
+            preved("# K\n\nstrana: 9\nokraje: vnitrni\n\nText.\n", RODY)
+        # měření bere okraje z převedeného rukopisu: slovo u levého okraje sudé strany 9 nepřetéká
+        self.assertEqual(okraje_stran(typ), {1: True, 2: True, 3: False})
+        slovo = [(1, 16.5, 100, 30, 104, "Slovo")]
+        self.assertEqual(mimo_obrazec(slovo, {1: 9}, okraje_stran(typ)), [])
+        self.assertEqual(len(mimo_obrazec(slovo, {1: 9})), 1)
+
+    def test_prvni_odstavec_nese_inicialu_s_kapitalkami(self):
+        typ = preved("# K\n\n**Lelkové žili ve Vřesníku** nejpozději od roku 1768.\n\nDruhý odstavec.\n", RODY)
+        self.assertIn('iniciala(rod, "L", (', typ)
+        self.assertIn('kap_(rod, "elkové")', typ)
+        self.assertIn('odstavec("Druhý odstavec.", odsad: true)', typ)
+
+    def test_iniciala_ne(self):
+        typ = preved("# K\n\niniciala: ne\n\nPrvní odstavec.\n", RODY)
+        self.assertNotIn("iniciala(", typ)
+        self.assertIn('odstavec("První odstavec.", odsad: false)', typ)
+
+    def test_odstavec_po_oddilu_neni_odsazeny(self):
+        typ = preved(rukopis("## Oddíl\n\nText pod oddílem.\n"), RODY)
+        self.assertIn('oddil(rod, "Oddíl")', typ)
+        self.assertIn('odstavec("Text pod oddílem.", odsad: false)', typ)
+
+    def test_nezlomitelne_mezery(self):
+        typ = preved(rukopis("Bydlel v č. 26 a zemřel 3. ledna 1850 u Hořic.\n"), RODY)
+        self.assertIn("v\\u{a0}č.\\u{a0}26", typ)
+        self.assertIn("3.\\u{a0}ledna", typ)
+        self.assertIn("u\\u{a0}Hořic", typ)
 
     def test_citat(self):
-        typ = preved(rukopis("::: citat\norig: „Pod: Mlad:“\ncs: Poddaný, mládenec.\npramen: Kniha oddaných 1792\n:::\n"), RODY)
-        self.assertIn('#citat([#"„Pod: Mlad:“"], preklad: [#"Poddaný, mládenec."], pramen: [#"Kniha oddaných 1792"])', typ)
+        typ = preved(rukopis("::: citat\norig: „Pod: Mlad: chalup:“\ncs: *Poddaný, mládenec.*\npramen: Kniha oddaných 1792\n:::\n"), RODY)
+        self.assertIn('citat(rod, "„Pod: Mlad: chalup:“", kurziva_(rod, "Poddaný, mládenec."), "Kniha oddaných 1792")', typ)
 
     def test_citat_bez_originalu_je_chyba(self):
-        with self.assertRaisesRegex(ChybaRukopisu, "chybí řádek „orig:“"):
-            preved(rukopis("::: citat\ncs: Jen překlad.\n:::\n"), RODY)
+        with self.assertRaisesRegex(ChybaRukopisu, r"Řádek 5: v bloku „::: citat“ chybí řádek „orig:“"):
+            preved(rukopis("::: citat\ncs: Poddaný.\npramen: Kniha\n:::\n"), RODY)
 
-    def test_ramecek_s_tabulkou_a_odstavcem(self):
-        typ = preved(rukopis("::: ramecek Míry a peníze\nsáh | 1,9 metru\nkorec | 0,29 hektaru\nPoznámka pod tabulkou.\n:::\n"), RODY)
-        self.assertIn('#ramecek([#"Míry a\u00a0peníze"])[#ramecek_tabulka((([#"sáh"], [#"1,9 metru"],), '
-                      '([#"korec"], [#"0,29 hektaru"],), ))#parbreak()#"Poznámka pod tabulkou."]', typ)
+    def test_ramecek_s_tabulkou_a_textem_a_na_okraji(self):
+        typ = preved(rukopis("::: ramecek Míry\nsáh | 1,9 metru\nkorec | 0,29 hektaru\nChalupník měl dvacet korců.\n:::\n\n"
+                             "::: ramecek-okraj Naše domy\nč. 26 | Lelkovi\n:::\n"), RODY)
+        self.assertIn('ramecek(rod, "Míry", {\nramecek_tabulka(rod, 2, ("sáh", "1,9 metru", "korec", "0,29 hektaru",))\n'
+                      'ramecek_text("Chalupník měl dvacet korců.")\n})', typ)
+        self.assertIn('ramecek(rod, "Naše domy", {\nramecek_tabulka(rod, 2, ("č.\\u{a0}26", "Lelkovi",))\n}, na_okraji: true)', typ)
 
     def test_rodinny_list(self):
-        typ = preved(rukopis("::: rodinny-list\nmuz: Josef Lelek | * 1806\nzena: Anna Heligrová\nsnatek: 1850 Lázně Bělohrad\n"
-                             "dum: Vřesník č. 26\ndite: Josef | * 1854\ndite: Anna\n:::\n"), RODY)
-        self.assertIn('#rodinny_list([#"Josef Lelek"#linebreak()#"* 1806"], [#"Anna Heligrová"], '
-                      'snatek: [#"1850 Lázně Bělohrad"], dum: [#"Vřesník č.\u00a026"], '
-                      'deti: ([#"Josef"#", "#"* 1854"], [#"Anna"],))', typ)
+        typ = preved(rukopis("::: rodinny-list\nvpravo: rodiče Josefa\nmuz: Josef Lelek | * 1806 Vřesník | chalupník\n"
+                             "zena: Anna Heligrová | * 1829 Votuz\nsnatek: 20. 1. 1850 Lázně Bělohrad\n:::\n"), RODY)
+        self.assertIn('rodinny_list(rod, "rodiče Josefa", ("Josef Lelek", ("* 1806 Vřesník" + linebreak() + "chalupník")), '
+                      '("Anna Heligrová", "* 1829 Votuz"), "⚭ 20. 1. 1850 Lázně Bělohrad")', typ)
 
-    def test_glosa_s_heslem_bez_hesla_a_vypravi(self):
-        typ = preved(rukopis("Odstavec.\n\n::: glosa Chalupník\nMajitel chalupy.\n:::\n\n::: glosa\nBez hesla.\n:::\n\n"
-                             "::: vypravi\nBabička říkala.\n:::\n"), RODY)
-        self.assertIn('#glosa(heslo: [#"Chalupník"])[#"Majitel chalupy."]#glosa[#"Bez hesla."]#vypravi[#"Babička říkala."]'
-                      '#"Odstavec."', typ)
+    def test_glosa_s_heslem_se_zalomenim_a_bez(self):
+        typ = preved(rukopis("::: glosa Chalupník\nměl chalupu.\n:::\n\n::: glosa Znaky.\n\nVlevo znak.\nznak: a.jpg | A\n"
+                             "znak: b.jpg | B\n:::\n"), RODY)
+        self.assertIn('glosa(rod, (gb_(rod, "Chalupník") + " " + "měl chalupu."))', typ)
+        self.assertIn('glosa(rod, (gb_(rod, "Znaky.") + linebreak() + "Vlevo znak."), znaky: ("/a.jpg", "/b.jpg",))', typ)
 
-    def test_osa(self):
-        typ = preved(rukopis("::: osa\n1848 | Zrušeno poddanství.\nrodina 1850 | Josef se žení.\n:::\n"), RODY)
-        self.assertIn('#osa(((rok: "1848", text: [#"Zrušeno poddanství."], rodina: false), '
-                      '(rok: "1850", text: [#"Josef se žení."], rodina: true),))', typ)
+    def test_okraj_jde_do_postranniho_sloupce(self):
+        typ = preved(rukopis("::: glosa Heslo\nText glosy.\n:::\n"), RODY)
+        kod = strany(typ)[0][2]
+        self.assertRegex(kod, r"(?s)sloupce\(block\(width: 100%, \{\nnadpis_kapitoly.*?\}\), block\(width: 100%, \{\nglosa\(")
+
+    def test_okraj_ne_a_glosa_je_chyba(self):
+        with self.assertRaisesRegex(ChybaRukopisu, r"Řádek 6: „::: glosa“ patří na postranní sloupec"):
+            preved(rukopis("::: glosa Heslo\nText.\n:::\n", hlavicka="okraj: ne\n"), RODY)
+
+    def test_osa_s_poznamkou_a_rodinou(self):
+        typ = preved(rukopis("::: osa\npozn: Kurzívou jsou události naší rodiny.\n1848 | Zrušeno poddanství.\n"
+                             "rodina 1850 | Josef se žení.\n:::\n"), RODY)
+        self.assertIn('osa_pozn("Kurzívou jsou události naší rodiny.") + v(2mm) + osa(rod, (("1848", "Zrušeno poddanství.", false), '
+                      '("1850", "Josef se žení.", true),))', typ)
 
     def test_cesta(self):
-        typ = preved(rukopis("::: cesta\nJiří Lelek 1740\n⚭ Anna Nálevková 1745\nAutor Knihy RRRR\n:::\n"), RODY)
-        self.assertIn('#cesta(([#"Jiří Lelek 1740"], ("⚭", [#"Anna Nálevková 1745"]), [#"Autor Knihy RRRR"],))', typ)
+        typ = preved(rukopis("::: cesta\nJiří Lelek 1740\n⚭ Anna 1745\nJosef Lelek 1769\n:::\n"), RODY)
+        self.assertIn('cesta(rod, ("Jiří Lelek 1740", "⚭", "Anna 1745", "–", "Josef Lelek 1769",))', typ)
+
+    def test_strom_na_okraji_s_nejistym_predkem(self):
+        typ = preved(rukopis("::: strom-okraj\n? Jiří Lelek | doložen 1768\nJosef 1768 | ⚭ 1792\n:::\n"), RODY)
+        self.assertIn('osoba(rod, "Jiří Lelek", "doložen 1768", "nej", true)', typ)
+        self.assertIn('osoba(rod, "Josef 1768", "⚭ 1792", "", true)', typ)
+
+    def test_strom_se_snatkem(self):
+        typ = preved(rukopis("::: strom\nAndrás | * 1852 || ⚭ 1879 || Erzsébet | * 1861\nBarbora 1887\n:::\n"), RODY)
+        self.assertIn('snatek_ve_stromu(rod, "⚭ 1879")', typ)
+        self.assertIn('osoba(rod, "Barbora 1887", none, "", false)', typ)
 
     def test_cast(self):
-        typ = preved("::: cast Z poddaných občané\nmapa: obr/mapa.svg\nfakt: Stát | Rakousko.\nfakt: Panovník | František Josef I.\n"
-                     ":::\n\n# Kapitola\n\nText.\n", RODY)
-        self.assertIn('#cast([#"Z\u00a0poddaných občané"], mapa: "/obr/mapa.svg", '
-                      'fakta: (([#"Stát"], [#"Rakousko."]), ([#"Panovník"], [#"František Josef I."]), ))', typ)
+        typ = preved("::: cast Z poddaných občané\nporadi: Část druhá\nleta: 1848 – 1914\nrod: rod-1\nstrana: 57\n"
+                     "mapa: mapa.svg\npopisek: **Mapa.** Text.\nznak: z.png | Království české\n"
+                     "fakt: Stát | Rakousko.\nfakt: Panovník | František Josef I.\n:::\n\nRoku 1848 přestali být poddanými.\n", RODY)
+        self.assertIn('titul(rod, "Část druhá", "Z\\u{a0}poddaných občané", "1848 – 1914")', typ)
+        self.assertIn('titulni_mapa("/mapa.svg", (fb_(rod, "Mapa.") + " Text."))', typ)
+        self.assertIn('znaky_casti((("/z.png", "Království české"),))', typ)
+        self.assertIn('fakta(rod, (("Stát", "Rakousko."), ("Panovník", "František Josef I."),))', typ)
+        self.assertIn('iniciala(rod, "R", ', typ)
+        self.assertEqual([(c, s) for c, s, _ in strany(typ)], [(57, False)])
+        self.assertNotIn("sloupce(", typ)
 
-    def test_cast_s_ctyrmi_udaji_je_chyba(self):
-        with self.assertRaisesRegex(ChybaRukopisu, "nejvýš tři"):
-            preved("::: cast X\nfakt: a | b\nfakt: c | d\nfakt: e | f\nfakt: g | h\n:::\n", RODY)
+    def test_cast_se_ctyrmi_udaji_je_chyba(self):
+        with self.assertRaisesRegex(ChybaRukopisu, r"Řádek 7: strana části nese nejvýš tři údaje"):
+            preved("::: cast X\nporadi: Část\nleta: 1 – 2\nfakt: A | a\nfakt: B | b\nfakt: C | c\nfakt: D | d\n:::\n", RODY)
 
-    def test_vineta_a_znak(self):
-        typ = preved(rukopis("::: vineta\n\n::: vineta obr/lipa.svg\n\n::: znak obr/znak.png | Znak obce, od roku 1998\n"), RODY)
-        self.assertIn("#vineta()\n", typ)
-        self.assertIn('#vineta(znak: "/obr/lipa.svg")\n', typ)
-        self.assertIn('#znak("/obr/znak.png", [#"Znak obce, od roku 1998"])\n', typ)
+    def test_vineta_a_znak_u_nadpisu(self):
+        typ = preved("# Zdoba\n\n*Maďarsky Izdoba*\n\n::: znak z.png | župa Abov-Turňa, od roku 1882\n\nText.\n\n"
+                     "::: vineta ikony/lipa.svg\n", RODY)
+        self.assertIn('nadpis_se_znakem(block(width: 100%, {\nnadpis_kapitoly(rod, "Zdoba")', typ)
+        self.assertIn('"/z.png", "župa Abov-Turňa, od roku 1882")', typ)
+        self.assertIn('vineta(rod, znak: "/ikony/lipa.svg")', typ)
 
-    def test_neznama_znacka_zastavi_prevod_s_cislem_radku(self):
-        with self.assertRaisesRegex(ChybaRukopisu, r"^Řádek 5: neznámá značka „::: tabulka“"):
-            preved(rukopis("::: tabulka\na | b\n:::\n"), RODY)
+    def test_poznamky_pod_textem_strany_podle_pismene(self):
+        typ = preved("# K\n\nText.[^b] Další.[^a]\n\n[^a]: První.\n[^b]: Druhá.\n\n---\n\nBez poznámky.\n", RODY)
+        prvni, druha = (k for _, _, k in strany(typ))
+        self.assertIn('sup_(rod, "b")', prvni)
+        self.assertIn('pata(rod, (("a", "První."), ("b", "Druhá."),))', prvni)
+        self.assertNotIn("pata(", druha)
 
-    def test_neuzavreny_blok_hlasi_radek(self):
-        with self.assertRaisesRegex(ChybaRukopisu, r"Řádek 5: blok „::: ramecek“ není uzavřený"):
-            preved(rukopis("::: ramecek Nadpis\na | b\n"), RODY)
+    def test_poznamka_bez_definice_a_bez_odkazu_je_chyba(self):
+        with self.assertRaisesRegex(ChybaRukopisu, r"Řádek 5: odkaz \[\^a\] nemá v kapitole definici"):
+            preved(rukopis("Text.[^a]\n"), RODY)
+        with self.assertRaisesRegex(ChybaRukopisu, r"Řádek 5: poznámka \[\^a\] nemá v kapitole žádný odkaz"):
+            preved(rukopis("[^a]: Osiřelá.\n"), RODY)
 
-    def test_rod_mimo_barvy_rodu_vypise_povolena_jmena(self):
-        with self.assertRaises(ChybaRukopisu) as e:
-            preved("# Vřesník\n\nrod: lelkovi\n\nText.\n", RODY)
-        self.assertIn("„lelkovi“ není v BARVY_RODU", str(e.exception))
-        for jmeno in RODY:
-            self.assertIn(jmeno, str(e.exception))
-
-    def test_dva_ramecky_v_kapitole_projdou_prevodem(self):
-        typ = preved(rukopis("::: ramecek První\na | b\n:::\n\nText.\n\n::: ramecek Druhý\nc | d\n:::\n"), RODY)
-        self.assertEqual(typ.count("#ramecek("), 2)
-
-    def test_obdobi_v_hlavicce_kapitoly_se_nesazi(self):
-        typ = preved("# Kapitola\n\n*Podtitul*\n\nrod: rod-2\nobdobi: 1780–1848\n\nPrvní odstavec.\n", RODY)
-        self.assertNotIn("obdobi", typ)
-        self.assertNotIn("1780", typ)
-        self.assertIn('#iniciala("První odstavec.", [])', typ)
-
-    def test_obrazek_plovouci_a_ukotveny(self):
-        typ = preved(rukopis("![Mapa](mapa.svg){sirka=170mm}\n\n![Mapa](mapa.svg){sirka=170mm plovouci=ne}\n"), RODY)
-        self.assertIn('#obrazek("/mapa.svg", 170.0mm)[#"Mapa"]', typ)
-        self.assertIn('#obrazek("/mapa.svg", 170.0mm, plovouci: false)[#"Mapa"]', typ)
+    def test_obrazek_pres_celou_sirku_je_mimo_sloupce(self):
+        typ = preved(rukopis("![Popisek](mapa.jpg){sirka=170mm vyska=68mm vyrez=56 nahore=0mm dole=5mm}\n\nText.\n"), RODY)
+        kod = strany(typ)[0][2]
+        i_obr, i_sloupce = kod.index('vyrez("/mapa.jpg", 68mm, 0.5, 0.56)'), kod.rindex("sloupce(")
+        self.assertLess(i_obr, i_sloupce)
+        self.assertIn('vyrez("/mapa.jpg", 68mm, 0.5, 0.56), "Popisek")\nv(5.0mm)', kod)
 
     def test_neznamy_atribut_obrazku_je_chyba_s_cislem_radku(self):
-        for atributy in ("sirka=170mm plovoucí=ne", "sirka=170mm plovouci=false", "sirka=170 plovouci=ne", "výška=80mm"):
-            with self.subTest(atributy=atributy), self.assertRaisesRegex(ChybaRukopisu, r"^Řádek 5: .*sirka=<číslo>mm"):
-                preved("# Kapitola\n\nPrvní odstavec.\n\n![Mapa](mapa.svg){" + atributy + "}\n", RODY)
+        for atributy in ("sirka=170mm plovouci=ne", "sirka=100mm", "vyska=80", "vyrez=50"):
+            with self.subTest(atributy=atributy), self.assertRaisesRegex(ChybaRukopisu, r"^Řádek 5:"):
+                preved(rukopis(f"![Mapa](mapa.svg){{{atributy}}}\n"), RODY)
 
-    def test_obdobi_mimo_hlavicku_je_chyba(self):
-        with self.assertRaisesRegex(ChybaRukopisu, "Řádek 4: „obdobi: 1780–1848“ patří hned pod název"):
-            preved("# Kapitola\n\nPrvní odstavec\nobdobi: 1780–1848\n", RODY)
+    def test_tabulka_posledni_sloupec_podle_obsahu(self):
+        typ = preved(rukopis("::: tabulka\nsirky: 36% 25% auto\nMěna | Od kdy | Převod\nzlatý | 1857 | 100 krejcarů\n:::\n"), RODY)
+        self.assertIn("tabulka(rod, (36fr, 25fr, auto,), (", typ)
+
+    def test_mapa_se_spendliky_a_znakem(self):
+        typ = preved(rukopis("::: mapa skica.jpg\nbod: 25 23.5 1\nznak: jicin.png | okres Jičín\npopisek: **Skica.** {{1}} Pole.\n:::\n"), RODY)
+        self.assertIn('figura(mapa("/skica.jpg", rod, ((x: 0.25, y: 0.235, c: "1"), (vpravo: 3mm, nahore: 3mm', typ)
+        self.assertIn('jcko(rod, "1")', typ)
+
+    def test_neznama_znacka_zastavi_prevod_s_cislem_radku(self):
+        with self.assertRaisesRegex(ChybaRukopisu, r"^Řádek 5: neznámá značka „::: tajenka“"):
+            preved(rukopis("::: tajenka\nx\n:::\n"), RODY)
+
+    def test_neuzavreny_blok_hlasi_radek(self):
+        with self.assertRaisesRegex(ChybaRukopisu, r"^Řádek 5: blok „::: glosa“ není uzavřený"):
+            preved(rukopis("::: glosa Heslo\nText bez konce.\n"), RODY)
+
+    def test_rod_mimo_barvy_rodu_vypise_povolena_jmena(self):
+        with self.assertRaisesRegex(ChybaRukopisu, r"Řádek 3: rod „lelek“ není v BARVY_RODU; povolená jména: rod-1, rod-2"):
+            preved("# K\n\nrod: lelek\n\nText.\n", RODY)
+
+    def test_klic_hlavicky_v_textu_je_chyba(self):
+        with self.assertRaisesRegex(ChybaRukopisu, r"Řádek 6: „obdobi: 1848–1914“ patří hned pod název kapitoly"):
+            preved(rukopis("Text.\nobdobi: 1848–1914\n"), RODY)
+
+    def test_obdobi_v_hlavicce_se_nesazi(self):
+        typ = preved("# K\n\nobdobi: 1848–1914\n\nText.\n", RODY)
+        self.assertNotIn("1848–1914", typ)
 
     def test_vychozi_rody_jsou_obecna_jmena(self):
-        self.assertEqual(list(RODY), [f"rod-{n}" for n in range(1, 9)] + ["neutral"])
-        self.assertEqual(RODY["neutral"], "#4a443a")
+        self.assertEqual(list(RODY), [f"rod-{i}" for i in range(1, 9)] + ["doba", "neutral"])
 
     def test_barvy_rodu_jsou_rozlisitelne(self):
-        """Žádné dva rody (ani rod a neutral) nemají stejnou nebo skoro stejnou barvu (vzdálenost v RGB aspoň 25)."""
         def rgb(h):
-            return [int(h[i:i + 2], 16) for i in (1, 3, 5)]
-        jmena = list(RODY)
+            return tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
+        jmena = [j for j in RODY if j not in ("neutral", "doba")]  # doba = barva období ze vzoru, rodem v legendě není
         for i, a in enumerate(jmena):
             for b in jmena[i + 1:]:
                 vzdalenost = sum((x - y) ** 2 for x, y in zip(rgb(RODY[a]), rgb(RODY[b]))) ** 0.5
                 self.assertGreaterEqual(vzdalenost, 25, f"{a} {RODY[a]} a {b} {RODY[b]} jsou k nerozeznání")
 
-
-class DnesniUkazka(unittest.TestCase):
-    """Rukopis ukazka.md ze 1. 12. 2026 dá stejný převod jako před řádem prvků, kromě nových funkcí kapitola a iniciala."""
-
-    def test_stejny_vystup_krome_novych_funkci(self):
-        data = SAZBA / "test_data"
-        novy = preved((data / "ukazka-1-12-2026.md").read_text(encoding="utf-8"), RODY).splitlines()
-        stary = (data / "ukazka-1-12-2026-puvodni.typ").read_text(encoding="utf-8").splitlines()
-        kapitola = [r for r in novy if r.startswith("#kapitola(")]
-        iniciala = [r for r in novy if r.startswith("#iniciala(")]
-        self.assertEqual(len(kapitola), 1)
-        self.assertEqual(len(iniciala), 1)
-        nadpis = [r for r in stary if r.startswith("= ")]
-        podtitul = [r for r in stary if r.startswith("#podtitul[")]
-        self.assertEqual(kapitola[0], f"#kapitola([{nadpis[0][2:]}], podtitul: [{podtitul[0][len('#podtitul['):-1]}])")
-        # bez nových funkcí: starý výstup bez nadpisu, podtitulu (a prázdného řádku za ním) a prvního odstavce
-        i_pod = stary.index(podtitul[0])
-        prvni = next(r for r in stary[i_pod + 1:] if r and not r.startswith("="))
-        zbytek_stary = [r for k, r in enumerate(stary) if r not in (nadpis[0], podtitul[0], prvni) and k != i_pod + 1]
-        zbytek_novy = [r for r in novy if r not in (kapitola[0], iniciala[0])]
-        self.assertEqual(zbytek_novy, zbytek_stary)
-        # iniciála nese týž text jako starý první odstavec
-        m = re.fullmatch(r'#iniciala\("([^"]*)", \[#"( |\u00a0)"(.*)\]\)', iniciala[0])
-        self.assertIsNotNone(m)
-        self.assertEqual(f'#"{m.group(1)}{m.group(2)}' + m.group(3)[2:], prvni)
+    def test_ukazka_ma_patnact_stran_jako_ukazka_podoby(self):
+        typ = preved((SAZBA / "ukazka.md").read_text(encoding="utf-8"), RODY)
+        self.assertEqual([c for c, _, _ in strany(typ)], [9, 10, 11, 57, 58, 61, 62, 63, 64, 74, 88, 96, 105, 112, 121])
 
 
 class Vineta(unittest.TestCase):
-    def test_vineta_je_vlasova_linka(self):
-        """Zúžené linky viněty: nejsilnější místo 0,15–0,2 mm při šířce 72 mm (viewBox 72 = 72 mm)."""
+    def test_vineta_jsou_dve_zuzene_linky_v_barve_rodu(self):
+        """Viněta podle ukázky podoby: dvě zúžené linky (u středu 0,56 mm) při šířce 72 mm, barva currentColor."""
         svg = (SAZBA / "vineta.svg").read_text(encoding="utf-8")
         self.assertIn('viewBox="0 0 72 8"', svg)
         polygony = re.findall(r'points="([^"]+)"', svg)
         self.assertEqual(len(polygony), 2)
         for p in polygony:
             body = [tuple(map(float, b.split(","))) for b in p.split()]
-            sila = max(y for _, y in body) - min(y for _, y in body)
-            self.assertTrue(0.15 <= sila <= 0.2, f"viněta {sila} mm")
-        self.assertNotIn("<image", svg)
+            self.assertAlmostEqual(max(y for _, y in body) - min(y for _, y in body), 0.56)
+        self.assertEqual(svg.count('fill="currentColor"'), 2)
 
 
 class KontrolaZnaku(unittest.TestCase):
@@ -317,6 +305,23 @@ class KontrolaZnaku(unittest.TestCase):
         self.assertIn("období je 1780–1805", self.chyby(md)[0])
         self.assertEqual(jednotky(md)[2][1], (1780, 1805))
 
+    def test_znaky_na_strane_casti_s_obdobim_z_radku_leta(self):
+        md = ("::: cast Za poddanství {dole=6mm}\nporadi: Část první\nleta: 1780 – 1805\n"
+              "znak: mesto-lipno-1806.svg | Znak městyse\nznak: stat-b.png | Uhry\n:::\n")
+        chyby = self.chyby(md)
+        self.assertEqual(jednotky(md)[1][1], (1780, 1805))
+        self.assertEqual(len(chyby), 3, chyby)
+        self.assertIn("řádek 4 (část „Za poddanství“): období je 1780–1805", chyby[0])
+        self.assertIn("se nepoužívá", chyby[1])
+
+    def test_znak_v_mape_a_glose_se_kontroluje_galerie_ne(self):
+        md = ("# K\n\nobdobi: 1780–1805\n\n::: mapa m.jpg\nznak: neznamy-1.png | Znak\n:::\n\n::: glosa Znaky.\n"
+              "znak: neznamy-2.png | Znak\n:::\n\n::: galerie\nneznamy-3.png | Znak\n:::\n")
+        chyby = self.chyby(md)
+        self.assertEqual(len(chyby), 2, chyby)
+        self.assertIn("neznamy-1.png", chyby[0])
+        self.assertIn("neznamy-2.png", chyby[1])
+
     def test_5_dva_znaky_tehoz_mista(self):
         chyby = self.chyby("# K\n\n::: znak mesto-lipno-1806.svg | Znak 1806\n\n::: znak mesto-lipno-velky.svg | Velký znak 1806\n")
         self.assertEqual(len(chyby), 1)
@@ -346,7 +351,7 @@ class KontrolaZnaku(unittest.TestCase):
         evidence = nacti_evidenci((SAZBA / "znaky-vzor.json").read_text(encoding="utf-8"))
         md = (SAZBA / "ukazka.md").read_text(encoding="utf-8")
         self.assertEqual(zkontroluj(md, evidence), [])
-        self.assertGreaterEqual(sum(len(z) for _, _, z in jednotky(md)), 1)
+        self.assertEqual(sum(len(z) for _, _, z in jednotky(md)), 12)
 
     def test_prikazova_radka_vraci_1_pri_chybe(self):
         with tempfile.TemporaryDirectory() as d:
@@ -358,7 +363,7 @@ class KontrolaZnaku(unittest.TestCase):
         self.assertIn("1 chyb", vysledek.stdout)
 
 
-@unittest.skipUnless(MA_NASTROJE, "chybí typst, pdftotext nebo pdftocairo – testy sazby PDF přeskočeny")
+@unittest.skipUnless(MA_NASTROJE, "chybí typst, pdftotext, pdftocairo nebo pdffonts – testy sazby PDF přeskočeny")
 class SazbaPdf(unittest.TestCase):
     """Sazba v kopii složky sazba/ a měření hotového PDF (mereni.py)."""
 
@@ -366,103 +371,93 @@ class SazbaPdf(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.d = Path(self.tmp.name) / "sazba"
         shutil.copytree(SAZBA, self.d, ignore=shutil.ignore_patterns("__pycache__", "test_data", "*.pdf"))
+        self.env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1"}
 
     def tearDown(self):
         self.tmp.cleanup()
 
-    def sazej(self, kapitola_typ: str, kniha: str = "kniha") -> subprocess.CompletedProcess:
+    def sazej(self, kapitola_typ: str, *vstupy: str) -> subprocess.CompletedProcess:
         (self.d / "kapitola.typ").write_text(kapitola_typ, encoding="utf-8")
-        (self.d / "kniha.typ").write_text(f'#import "sablona.typ": *\n#show: {kniha}\n#include "kapitola.typ"\n', encoding="utf-8")
-        typst = [TYPST, "compile", "--root", str(self.d), str(self.d / "kniha.typ")]
-        for prikaz in (typst + [str(self.d / "kniha.pdf")],
-                       typst[:2] + ["--input", "bez-obrazku=1"] + typst[2:] + [str(self.d / "bez.pdf")]):
-            subprocess.run(prikaz, check=True, capture_output=True, text=True)
-        for stitek, soubor in (("glosa-sazba", "glosy.json"), ("obr-sazba", "obr.json")):
-            vystup = subprocess.run([TYPST, "eval", "--root", str(self.d), "--in", str(self.d / "kniha.typ"),
-                                     f"query(<{stitek}>).map(it => it.value)"], check=True, capture_output=True, text=True)
-            (self.d / soubor).write_text(vystup.stdout, encoding="utf-8")
-        return subprocess.run([sys.executable, str(self.d / "mereni.py"), str(self.d / "kniha.pdf"), str(self.d / "glosy.json"),
-                               str(self.d / "obr.json"), "--bez-obrazku", str(self.d / "bez.pdf")],
-                              capture_output=True, text=True, env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"})
+        (self.d / "kniha.typ").write_text('#import "sablona.typ": *\n#show: kniha\n#include "kapitola.typ"\n', encoding="utf-8")
+        vstup = [a for v in vstupy for a in ("--input", v)]
+        for navic, pdf in (([], "kniha.pdf"), (["--input", "bez-obrazku=1"], "bez.pdf")):
+            subprocess.run([TYPST, "compile", "--root", str(self.d), *vstup, *navic, str(self.d / "kniha.typ"), str(self.d / pdf)],
+                           check=True, capture_output=True, text=True)
+        return subprocess.run([sys.executable, str(self.d / "mereni.py"), str(self.d / "kniha.pdf"), "--bez-obrazku",
+                               str(self.d / "bez.pdf")], capture_output=True, text=True, env=self.env)
 
-    def test_rukopis_se_vsemi_prvky_projde_merenim(self):
-        typ = preved(VSECHNY_PRVKY, RODY)
-        for funkce in ("kapitola", "iniciala", "cast", "cesta", "znak", "glosa", "vypravi", "citat", "ramecek",
-                       "rodinny_list", "osa", "vineta"):
-            self.assertIn(f"#{funkce}", typ)
-        vysledek = self.sazej(typ)
+    def test_ukazka_se_sestavi_na_patnact_stran_a_projde_merenim(self):
+        vysledek = subprocess.run(["bash", str(self.d / "sestav.sh")], capture_output=True, text=True, env=self.env)
         self.assertEqual(vysledek.returncode, 0, vysledek.stdout + vysledek.stderr)
+        self.assertIn("Strany: 15", vysledek.stdout)
         self.assertIn("Nic nepřetéká", vysledek.stdout)
-        self.assertRegex(vysledek.stdout, r"rámečků 2 \(nejvíc na straně 1\)")
-        self.assertRegex(vysledek.stdout, r"ploch s výplní 0")
+        self.assertIn("ploch s výplní 0", vysledek.stdout)
+        self.assertEqual(vysledek.stderr, "")
 
-    def test_barva_knihy_plati_v_kapitole_bez_rodu(self):
-        typ = preved("# Kapitola\n\n" + ODSTAVEC * 6 + "\n\n::: ramecek Nadpis\na | b\n:::\n\n::: glosa Heslo\nText.\n:::\n", RODY)
-        vysledek = self.sazej(typ, kniha='kniha.with(rod: "rod-3")')
+    def test_bez_mac_pisem_sazi_libertinus_a_rekne_to(self):
+        typst = shutil.which(TYPST)
+        falesny = self.d / "typst-bez-mac-pisem"
+        falesny.write_text(f'#!/bin/bash\nif [ "$1" = fonts ]; then "{typst}" fonts | grep -v "^Iowan Old Style$"; '
+                           f'else exec "{typst}" "$@"; fi\n', encoding="utf-8")
+        falesny.chmod(0o755)
+        vysledek = subprocess.run(["bash", str(self.d / "sestav.sh")], capture_output=True, text=True,
+                                  env={**self.env, "TYPST": str(falesny)})
         self.assertEqual(vysledek.returncode, 0, vysledek.stdout + vysledek.stderr)
-        self.assertRegex(vysledek.stdout, r"barvy: INKOUST, LINKA, SEDA, rod-3\n")
+        self.assertIn("Písmo Iowan Old Style v systému chybí, sázím volně šiřitelným písmem Libertinus Serif", vysledek.stdout)
+        self.assertIn("hlavní text 10.6 b. (Libertinus Serif)", vysledek.stdout)
 
-    def test_cast_za_barevnou_kapitolou_ma_barvu_knihy(self):
-        typ =preved("# Kapitola\n\nrod: rod-2\n\n" + ODSTAVEC * 4 + "\n\n::: cast Další část\nfakt: Stát | Rakousko.\n:::\n", RODY)
-        vysledek = self.sazej(typ, kniha='kniha.with(rod: "rod-3")')
-        self.assertEqual(vysledek.returncode, 0, vysledek.stdout + vysledek.stderr)
-        povolene = paleta((self.d / "sablona.typ").read_text(encoding="utf-8"))
-        posledni = strany_svg(str(self.d / "bez.pdf"))[-1]
-        barvy = {nazev_barvy(styl["fill"], povolene) for druh, _, styl, _ in prvky_strany(posledni) if druh == "glyf"}
-        self.assertIn("rod-3", barvy)
-        self.assertNotIn("rod-2", barvy)
+    def test_pretekajici_strana_neprojde(self):
+        vysledek = self.sazej(preved(rukopis(ODSTAVEC * 40), RODY))
+        self.assertEqual(vysledek.returncode, 1, vysledek.stdout)
+        self.assertIn("leží mimo sazební obrazec", vysledek.stdout)
 
-    def test_znak_rodu_ve_vinete_ma_barvu_rodu(self):
-        """Znak SVG kreslený `currentColor` dostane ve vinětě barvu rodu kapitoly (bod 9: jiná barva v sazbě není)."""
-        (self.d / "znak-rodu.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10" width="10" '
-                                              'height="10"><path d="M1 1 H9 V9 H1 Z" fill="currentColor"/></svg>',
-                                              encoding="utf-8")
-        typ = preved("# Kapitola\n\nrod: rod-2\n\n" + ODSTAVEC + "\n\n::: vineta znak-rodu.svg\n", RODY)
-        vysledek = self.sazej(typ)
-        self.assertEqual(vysledek.returncode, 0, vysledek.stdout + vysledek.stderr)
-        povolene = paleta((self.d / "sablona.typ").read_text(encoding="utf-8"))
-        vyplne = {nazev_barvy(styl["fill"], povolene) for druh, _, styl, _ in prvky_strany(strany_svg(str(self.d / "kniha.pdf"))[0])
-                  if druh == "cesta" and styl.get("fill") not in (None, "none")}
-        self.assertIn("rod-2", vyplne)
-        self.assertFalse([b for b in vyplne if b not in povolene], vyplne)
+    def test_dva_ramecky_na_jedne_strane_neprojdou(self):
+        vysledek = self.sazej(preved(rukopis("::: ramecek První\na | b\n:::\n\nKrátký text.\n\n::: ramecek Druhý\nc | d\n:::\n"), RODY))
+        self.assertEqual(vysledek.returncode, 1, vysledek.stdout)
+        self.assertIn("2 rámečky", vysledek.stdout)
 
-    def test_ukotveny_obrazek_ma_odstup_popisku_od_textu(self):
-        """`plovouci=ne`: popisek se nesmí dotknout textu pod ním (figura bez placement nemá clearance)."""
-        typ = preved("# Kapitola\n\n" + ODSTAVEC + "\n\n## Oddíl\n\n"
-                     "![Popisek obrázku končí slovem Konecpopisku](zastupny-obrazek.png){sirka=100mm plovouci=ne}\n\n"
-                     "Zacatektextu pod obrázkem pokračuje dál.\n", RODY)
-        vysledek = self.sazej(typ)
-        self.assertEqual(vysledek.returncode, 0, vysledek.stdout + vysledek.stderr)
-        bbox = subprocess.run(["pdftotext", "-bbox", str(self.d / "kniha.pdf"), "-"], check=True,
-                              capture_output=True, text=True).stdout
-        slova = {m.group(5): (float(m.group(2)), float(m.group(4))) for m in
-                 re.finditer(r'<word xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="([\d.]+)">([^<]+)</word>', bbox)}
-        mezera = slova["Zacatektextu"][0] - slova["Konecpopisku"][1]
-        self.assertGreaterEqual(mezera, 8.0, f"mezera popisek–text {mezera:.1f} pt")
-
-    def test_podbarveny_ramecek_s_linkou_zleva_neprojde(self):
-        """Past z řádu (bod 2): podbarvený rámeček se silnější linkou zleva – pomocná šablona ho vyrobí, měření ho chytí."""
-        telo = (ODSTAVEC * 8) + "\n\n"
-        typ = ('#import "sablona.typ": *\n#kapitola([Past])\n' + telo
-               + '#block(width: 100%, fill: rgb("#f3eee4"), stroke: (left: 1mm + rgb("#7a2e2e")), inset: 3mm)[Podbarvený rámeček.]\n\n'
-               + telo)
+    def test_podbarveni_a_cizi_barva_neprojdou(self):
+        typ = preved(rukopis(ODSTAVEC), RODY).replace(PRVNI, 'block(width: 100%, fill: rgb("#f3eee4"), inset: 3mm)[Podbarvený rámeček.]')
+        self.assertIn("Podbarvený", typ)
         vysledek = self.sazej(typ)
         self.assertEqual(vysledek.returncode, 1, vysledek.stdout)
         self.assertIn("plocha s výplní", vysledek.stdout)
         self.assertIn("mimo paletu", vysledek.stdout)
 
-    def test_dva_ramecky_na_jedne_strane_neprojdou(self):
-        typ = preved(rukopis("::: ramecek První\na | b\n:::\n\nKrátký text.\n\n::: ramecek Druhý\nc | d\n:::\n"), RODY)
-        vysledek = self.sazej(typ)
-        self.assertEqual(vysledek.returncode, 1, vysledek.stdout)
-        self.assertIn("2 rámečky", vysledek.stdout)
-
     def test_silnejsi_linka_neprojde(self):
-        typ = ('#import "sablona.typ": *\n#kapitola([Linka])\n' + ODSTAVEC * 8
-               + '\n\n#line(length: 50mm, stroke: 0.5mm + INKOUST)\n\n' + ODSTAVEC * 4)
+        typ = preved(rukopis(ODSTAVEC), RODY).replace(PRVNI, "line(length: 50mm, stroke: 0.6mm + INKOUST)")
+        self.assertIn("0.6mm", typ)
         vysledek = self.sazej(typ)
         self.assertEqual(vysledek.returncode, 1, vysledek.stdout)
-        self.assertIn("má být vlasová", vysledek.stdout)
+        self.assertRegex(vysledek.stdout, r"linka 0\.(599|600) mm – povolené síly")
+
+    def test_znak_rodu_ve_vinete_ma_barvu_rodu(self):
+        (self.d / "znak-rodu.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10" width="10" '
+                                              'height="10"><path d="M1 1 H9 V9 H1 Z" fill="currentColor"/></svg>',
+                                              encoding="utf-8")
+        vysledek = self.sazej(preved(rukopis("::: vineta znak-rodu.svg\n", hlavicka="rod: rod-2\n"), RODY))
+        self.assertEqual(vysledek.returncode, 0, vysledek.stdout + vysledek.stderr)
+        povolene = paleta((self.d / "sablona.typ").read_text(encoding="utf-8"))
+        vyplne = {nazev_barvy(styl["fill"], povolene) for druh, _, styl, _ in prvky_strany(strany_svg(str(self.d / "kniha.pdf"))[0])
+                  if druh == "cesta" and styl.get("fill") not in (None, "none")}
+        self.assertIn("rod-2", vyplne)
+
+    @unittest.skipUnless(Image, "chybí Pillow – test otočené fotografie přeskočen")
+    def test_vyrez_otocene_fotografie_pocita_s_otocenim(self):
+        """Fotka uložená naležato s příznakem otočení (EXIF 6): výřez ukáže horní okraj otočeného snímku, ne jinou část."""
+        im = Image.new("RGB", (400, 100), (0, 0, 255))
+        im.paste((255, 0, 0), (0, 0, 100, 100))        # levý okraj uloženého snímku = po otočení o 90° doprava horní okraj
+        exif = Image.Exif()
+        exif[0x0112] = 6
+        im.save(self.d / "otocena.jpg", exif=exif.tobytes(), quality=95)
+        typ = ('#import "sablona.typ": *\n#set page(width: 40mm, height: 40mm, margin: 0mm)\n'
+               '#block(width: 40mm, vyrez("/otocena.jpg", 20mm, 0.5, 0))\n')
+        (self.d / "kniha.typ").write_text(typ, encoding="utf-8")
+        subprocess.run([TYPST, "compile", "--root", str(self.d), "--ppi", "72", str(self.d / "kniha.typ"), str(self.d / "v.png")],
+                       check=True, capture_output=True, text=True)
+        r, g, b = Image.open(self.d / "v.png").convert("RGB").getpixel((56, 5))
+        self.assertGreater(r, 200, (r, g, b))
+        self.assertLess(b, 80, (r, g, b))
 
 
 if __name__ == "__main__":

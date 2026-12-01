@@ -23,8 +23,8 @@ který píše jednu kapitolu, a kontrolní seznam kritika: [reference/zadani-pis
 - **Data rodokmenu:** osoby s čísly (Kekulého číslování, autor knihy = 1), zápisy s přepisem (v projektu pluginu rodokmen
   `data/osoby.py`, `data/zaznamy.json`, `data/prepisy.json` s poli `orig` a `cs`) a karty doby s prameny. Bez dat fungují
   pravidla psaní a šablona, ale kapitolu není z čeho psát.
-- **Sazba:** Typst 0.15 nebo novější (příkazová řádka), Python 3.9+, `pdftotext` (balík poppler) a písmo Libertinus Serif
-  (Typst ho má vestavěné). Doporučený cizí skill pro jazyk Typstu:
+- **Sazba:** Typst 0.15 nebo novější (příkazová řádka), Python 3.9+, `pdftotext`, `pdftocairo`, `pdffonts` (balík poppler);
+  písma Iowan Old Style, Hoefler Text a Apple Symbols (macOS), jinak volně šiřitelné Libertinus Serif, které má Typst vestavěné. Doporučený cizí skill pro jazyk Typstu:
   [lucifer1004/claude-skill-typst](https://github.com/lucifer1004/claude-skill-typst) – jen odkaz, s tímto skillem ho nepřibalujeme.
 - Kontrola, že sazba na tvém stroji běží: `bash <SKILL_DIR>/scripts/selftest.sh` (poslední řádek `SELFTEST PROŠEL (8 kontrol)`;
   bez Typstu, `pdftotext` nebo `pdftocairo` sazbu přeskočí a vypíše méně kontrol – bez Typstu 6).
@@ -59,14 +59,14 @@ Cesty v tabulce jsou relativní ke složce tohoto skillu (`<SKILL_DIR>`), ne ke 
    vztahy a jména; po opravě druhé kolo.
 6. **Sazba:** složku `<SKILL_DIR>/sazba/` zkopíruj do projektu knihy, v kopii nahraď `ukazka.md` vlastní kapitolou a tam spusť
    `bash sestav.sh`. Ve složce skillu se sazba nikdy nespouští – `sestav.sh` má natvrdo `ukazka.md` → `ukazka.pdf` a zapisuje vedle
-   sebe `ukazka-kapitola.typ`, `ukazka.pdf` a dva soubory JSON, takže by přepsal ukázku v instalaci skillu.
+   sebe `ukazka-kapitola.typ` a `ukazka.pdf`, takže by přepsal ukázku v instalaci skillu.
    ```bash
    mkdir -p <projekt knihy>/sazba
    cp -R <SKILL_DIR>/sazba/. <projekt knihy>/sazba/
    cp <rukopis kapitoly>.md <projekt knihy>/sazba/ukazka.md
    bash <projekt knihy>/sazba/sestav.sh
    ```
-7. **Měření hotového PDF a příprava tisku:** poslední řádek sazby „Nic nepřetéká; písmo hlavního textu 11 b.“, jinak oprava.
+7. **Měření hotového PDF a příprava tisku:** poslední řádek sazby „Nic nepřetéká; hlavní text 10.6 b. (…)“, jinak oprava.
    Pak věcná kontrola stran (znaky, mapy a fakta doby – oddíl Časté chyby), korektura autora a před tiskem otázka na soukromí.
    Export pro tiskárnu (PDF/X, CMYK, spadávka, hřbet) jsme nezkoušeli.
 
@@ -146,6 +146,19 @@ nemocnici ani propuštění zápis neuvádí.“ Sousedé u téhož pluku jsou d
   2 000 px (300 dpi). **Popisek a glosa tvrdí jen to, co je na obrázku nebo v dokladu vidět:** název úřadu na razítku není osoba,
   každé sloveso děje (vydal, podepsal, sloužil) potřebuje oporu v dokladu, cizí slovo se překládá podle slovníku, ne podle podoby.
   Dobu odvozenou z razítka, jazyka formuláře nebo ateliéru popisek říct smí, pokud nepředstírá přímý doklad.
+- **Úpravy obrázků uživateli sám navrhuj.** Při výběru obrázků kapitoly projdi každou fotku a každý sken a vypiš, co by šlo zlepšit;
+  ke každému návrhu řekni, co se změní a co se tím ztratí, a zeptej se, jestli to uživatel chce – bez souhlasu neupravuj nic.
+  Na co se dívat: utržený roh nebo díra · škrty a pozdější čmáranice přes doklad · snímek nakřivo (narovnat podle okraje karty nebo
+  řádků) · snímek otočený o čtvrt kruhu · okraj skeneru nebo stůl kolem dokladu (oříznout) · vybledlost, barevný nádech, slabý kontrast ·
+  skvrny, přehyby, prach a škrábance · odlesk nebo stín u fotky z mobilu (naskenovat znovu, retuš nepomůže) · malé rozlišení.
+  Výsledek ukaž před a po: zvětšený obrázek i celou stranu knihy. **Pravidla retuše:** původní sken se nemění, upravený soubor má nový
+  název; odstraní-li retuš stopu, která něco říká (škrt zneplatnění, přípis, razítko), popisek to řekne („Originál je křížem
+  přeškrtnutý, nejspíš když průkaz přestal platit. Pro knihu jsme škrty vyretušovali.“); obličej, razítko, podpis ani písmo se
+  nedokreslují z hlavy; písmo dopočítané pod škrtem je odhad pro vzhled – čte se vždy z původního skenu a nejistota čtení zůstává
+  v poznámce; výřezy matričních zápisů a celé strany knih jsou doklad a neretušují se; slabá místa retuše uživateli řekni.
+  Jak na škrty barevnou tužkou bez grafického programu: barvu papíru odhadni z okolí, podle podílu barevných složek odliš škrt od
+  černého tisku a hnědého inkoustu, škrt poznej jako dlouhý rovný tah (razítko a podpis téže barvy tak zůstanou), pod škrt vrať papír
+  z okolí se zrnem. Kde škrt kříží razítko nebo podpis stejné barvy, oddělit je spolehlivě nejde – tahy pod ním zůstanou přerušené.
 - **Listina se vytěží celá** z přepisu (`orig`, `cs`), ne z pole se shrnutím: z trhové smlouvy jdou do textu 60 čtverečních sáhů
   za 42 zlatých, tři křížky místo podpisu, výměnek vyjmenovaný položku po položce. Dobové obraty doslova v uvozovkách.
 
@@ -156,53 +169,69 @@ změní data (nový zápis, oprava čtení), stačí vypsat změněné osoby a z
 k přepsání pro další vydání. Data pro jedno vydání zmraz (značka verze v gitu) a do vytištění je neměň.
 
 ## Sazba
-Šablona a skripty jsou ve složce [sazba/](sazba/); spouští se jen v kopii (krok 6).
-- **Rozvržení strany (`sablona.typ`):** A4 oboustranně; hlavní sloupec 120 mm, 11 b., do bloku, dělení slov česky; postranní
-  sloupec 42 mm na vnější straně pro glosy a popisky (8,5 b.); široké obrázky a mapy 170 mm nebo celá strana, vysoký obrázek
-  s popiskem nejvýš 205 mm; obrázky plovoucí (`figure` s `placement: auto`), aby nevznikaly prázdné půlstrany; poznámky pod čarou
-  písmeny od začátku v každé kapitole; kapitola začíná na nové straně.
-- **`md_na_typst.py`** převede rukopis na Typst. Značky: `# Název` kapitola, `## Oddíl`, řádek `*…*` pod názvem = podtitul,
-  `[^a]` a `[^a]: text` poznámka, `::: glosa` … `:::` glosa k předchozímu odstavci, `![popisek](cesta){sirka=170mm}` obrázek
-  (cesta od složky sazby; plovoucí, s `{sirka=170mm plovouci=ne}` ukotvený na místě, např. pod nadpisem oddílu; jiný atribut zastaví převod s číslem řádku), `<!-- … -->` kotva, oddíl `## Pro řídící session` a vše za ním se nesází. Text vkládá jako řetězce,
-  za jednopísmenné předložky dává nezlomitelnou mezeru; chyba rukopisu (poznámka bez definice, neuzavřená glosa) převod zastaví.
-- **`mereni.py`** změří hotové PDF přes `pdftotext -bbox`: velikost písma hlavního textu, nic mimo sazební obrazec, glosy a obrázky
-  na místě. Velikost a šířku tvrď jen z hotového PDF, ne ze zdrojového souboru. U Libertinus Serif je výška slova 1,14 × velikost
-  písma; pro jiné písmo poměr změř znovu a přepiš `POMER_VYSKA`. Řád prvků měří na druhé sazbě bez obrázků (`--input bez-obrazku=1`,
-  čte ji `pdftocairo -svg`): nejvýš jeden rámeček na straně, žádná výplň, linky 0,25 mm (záhlaví, glosa, obrys rámečku) a vlasové
-  0,15–0,2 mm, barvy jen z palety šablony.
-- **`sestav.sh`** udělá vše jedním příkazem: převod, obě sazby PDF, polohy glos a obrázků, měření. Typst mimo `PATH`:
-  `TYPST=/cesta/k/typst bash sestav.sh`. Testy značek a měření: `python3 sazba/test_sazba.py`.
-- **Prvky řádu podoby knihy** (znalosti `kniha-rodu.md`, oddíl „Podoba strany – jeden řád prvků“; šablona je nese od 1. 12. 2026):
+Šablona a skripty jsou ve složce [sazba/](sazba/); spouští se jen v kopii (krok 6). Sází se **Typstem**, ne tiskem HTML
+z prohlížeče: Chrome při toku přes strany neumí poznámky pod čarou ani živé záhlaví a text, který se do strany pevné výšky
+nevejde, tiše ořízne. Závazný vzor podoby je ukázka podoby knihy (znalosti `kniha-sazba/ukazka-podoby/`, 15 stran); ukázková
+sazba šablony (`sazba/ukazka.md` → `ukazka.pdf`) sází tytéž strany. Sedm zjištění z převodu HTML do Typstu (⚭ z Apple Symbols,
+výška řádku jako v prohlížeči, odsazení mezerou, výřez otočené fotky, tabulka s posledním sloupcem `auto`, poznámky pod textem
+strany, strana jako blok pevné výšky) a výklad: `znalosti/kniha-rodu.md`, oddíl „Sazba podle ukázky podoby“.
+- **Rozvržení (`sablona.typ`):** A4, sazební obrazec 170 mm (vnitřní okraj 24 mm, vnější 16 mm, nahoře 17 mm, dole 16 mm);
+  hlavní sloupec 120 mm, 10,6 b. s řádkem 15,9 b. (1,5), do bloku, dělení slov česky; postranní sloupec 42 mm vpravo (glosy 8,8–9,4 b., rámeček a stromek na okraji)
+  nebo celá šíře; poznámky písmeny hned pod textem strany. **Strana je blok pevné výšky** – co stojí na které straně, říká rukopis
+  (`---` = další strana kapitoly); nic nepřeteče na další stranu, přetečení hlásí `mereni.py`.
+- **Písma:** Iowan Old Style, iniciály Hoefler Text, ⚭ Apple Symbols (macOS). **Když Mac písma chybí, `sestav.sh` vypíše „Písmo …
+  v systému chybí, sázím volně šiřitelným písmem Libertinus Serif“ a sází jím** (Typst ho má vestavěné; zalomení řádků se pak
+  od ukázky liší). Písma se do repozitáře nepřibalují. Ručně: `typst compile --input pismo=volne …`. Mapy SVG nesou vlastní
+  písmo (v ukázce Iowan Old Style), volba písma sazby na jejich popisky nepůsobí.
+- **`md_na_typst.py`** převede rukopis na Typst (značky v tabulce níž a v hlavičce skriptu). Hlavička kapitoly pod `# Název`
+  a `*podtitul*`: `rod:`, `zahlavi: Vlevo | Vpravo`, `ikona: soubor.svg`, `strana: 61` (sudá strana = vnitřní okraj vpravo),
+  `okraje: suda | licha` (okraje sudé nebo liché strany bez ohledu na číslo – když má strana v knize stát jinde, než říká její
+  číslo, např. po vložené příloze), `okraj: ne`, `okraj-nahore:`, `iniciala: ne`, `obdobi:`. Obrázek `![popisek](cesta){sirka=170mm vyska=68mm vyrez=56}`
+  (bez `sirka=170mm` v hlavním sloupci; `vyrez` = poloha výřezu v % výšky). Svislé mezery jsou jako okraje CSS ukázky a sousední
+  se slévají; atributy `{nahore=3mm dole=0mm}` za obrázkem, `## Oddíl` nebo řádkem `::: …` je mění. Poznámka `[^a]` nese písmeno,
+  které se vytiskne. Chyba rukopisu (neznámá značka nebo atribut, neuzavřený blok, poznámka bez definice či bez odkazu, rod mimo
+  `BARVY_RODU`) převod zastaví s číslem řádku.
+- **`mereni.py`** změří hotové PDF: písmo (`pdffonts`), velikost hlavního textu 10,6 b. (výška slova z `pdftotext -bbox` je
+  u Iowan Old Style 1,365 × velikost, u Libertinus 1,14 ×), slova mimo sazební obrazec, číslo každé strany; na druhé sazbě bez
+  obrázků (`--input bez-obrazku=1`, `pdftocairo -svg`) nejvýš jeden rámeček na straně (0,25 mm), žádné podbarvení, linky jen
+  0,2 / 0,25 / 0,3 / 0,4 / 0,45 mm, barvy jen z palety šablony. Velikost tvrď jen z hotového PDF. Okraje stran s `okraje:`
+  zná z převedeného rukopisu (`--kapitola`, `sestav.sh` ho předá).
+- **`sestav.sh`** udělá vše jedním příkazem (volba písma, převod, obě sazby, měření). Typst mimo `PATH`: `TYPST=/cesta/k/typst bash sestav.sh`.
+  Testy: `python3 sazba/test_sazba.py`.
+- **Přejímka strana po straně:** po změně šablony vykresli ukázku i PDF ukázky podoby (`pdftoppm -r 80`) a porovnej je vedle sebe;
+  rozdíl smí být nejvýš zalomení řádku nebo šířka sloupce, jiný rozdíl vypiš jménem.
+- **Prvky řádu podoby knihy** (znalosti `kniha-rodu.md`, oddíl „Podoba strany – jeden řád prvků“):
 
   | Značka v rukopisu | Prvek (funkce šablony) | Kdy použít |
   |---|---|---|
-  | `# Název`, pod ním `*podtitul*`, `rod: rod-2` a `obdobi: 1848–1914` | `kapitola` + `iniciala` u prvního odstavce | každá kapitola; barva rodu z `BARVY_RODU`, bez `rod:` barva knihy; `obdobi:` se nesází, čte ho kontrola znaků |
-  | `::: cast Název 1848–1914` (`mapa:`, `fakt: Heslo \| text` nejvýš 3×) | `cast` | začátek části knihy: mapa tehdejšího státu a tři údaje o době; roky v názvu čte kontrola znaků |
+  | `# Název`, `*podtitul*`, hlavička | `nadpis_kapitoly`, `podtitul`, `zahlavi`; `iniciala` u prvního odstavce (`**slova**` kapitálkami) | každá kapitola; barva rodu z `BARVY_RODU` |
+  | `::: cast Název` (`poradi:`, `leta:`, `rod:`, `mapa:`, `popisek:`, `znak:`, `fakt: Heslo \| text` nejvýš 3×) | `titul`, `titulni_mapa`, `znaky_casti`, `fakta` | strana začátku části: mapa státu, znaky a tři údaje o době |
   | `::: cesta` (jméno na řádek, `⚭ Jméno`) | `cesta` | pod nadpisem kapitoly rodu, od předka k autorovi |
-  | `::: znak soubor \| popisek s roky` | `znak` (na okraji) | u nadpisu obce nebo útvaru; jen znak z evidence, popisek s roky platnosti |
-  | `::: glosa Heslo` … `:::` | `glosa` | poznámka na okraji k předchozímu odstavci (heslo kapitálkami) |
-  | `::: vypravi` … `:::` | `vypravi` | vzpomínka z nahrávky, odlišená od dokladů |
+  | `::: znak soubor \| popisek s roky` hned pod hlavičkou | `nadpis_se_znakem` | znak obce nebo župy vedle nadpisu; jen znak z evidence |
+  | `::: glosa Heslo` (`znak:` řádky) · `::: vypravi` (`kdo:`) | `glosa`, `vypravi` | na postranním sloupci strany |
   | `::: citat` (`orig:`, `cs:`, `pramen:`) | `citat` | jediná podoba citace z listiny |
-  | `::: ramecek Nadpis` (`a \| b` = řádek tabulky) | `ramecek` | tabulka nebo přehled (míry, dům v čase), ne běžný text |
-  | `::: rodinny-list` (`muz:`, `zena:`, `snatek:`, `dum:`, `dite:`) | `rodinny_list` | karta manželů; počítá se jako rámeček |
-  | `::: osa` (`1848 \| text`, `rodina 1850 \| text`) | `osa` | prostý seznam let; události rodiny kurzívou |
+  | `::: ramecek Nadpis` / `::: ramecek-okraj Nadpis` (`a \| b` = řádek tabulky) | `ramecek` | tabulka nebo přehled, v hlavním sloupci nebo na okraji |
+  | `::: rodinny-list` (`vpravo:`, `muz:`, `zena:` = `jméno \| údaj \| údaj`, `snatek:`) | `rodinny_list` | karta manželů; počítá se jako rámeček |
+  | `::: osa` (`pozn:`, `1848 \| text`, `rodina 1850 \| text`) | `osa` | seznam let; události rodiny kurzívou |
+  | `::: strom-okraj` (`? jméno \| pozn.` = nejistý předek) · `::: strom` (`\|\|` mezi osobami, `⚭ 1879`) | `strom` | stromek větve na okraji nebo v textu |
+  | `::: mapa soubor` (`bod: x y číslo`, `znak:`, `popisek:` s `{{1}}`) | `mapa` | mapa nebo skica s očíslovanými špendlíky |
+  | `::: tabulka` (`sirky: 44% 1fr auto`, záhlaví, řádky) · `::: legenda` · `::: barvy` · `::: galerie` · `::: dvojice` · `::: poznamka` | `tabulka`, `legenda`, `barvy`, `galerie` … | úvodní strany (značky, barvy rodů, znaky, míry) a dvojice fotografií |
   | `::: vineta` nebo `::: vineta soubor-znaku` | `vineta` | jednou na konci kapitoly |
 
-  Neznámá značka nebo rod mimo `BARVY_RODU` převod zastaví s číslem řádku. Jména rodů (`rod-1` … `rod-8`, `neutral`) a jejich
-  barvy uživatel přepíše na jednom místě, ve slovníku `BARVY_RODU` v `sablona.typ`.
+  Jména rodů (`rod-1` … `rod-8`, `doba` pro úvod části a stránky o době, `neutral`) a jejich barvy uživatel přepíše na jednom místě, ve slovníku `BARVY_RODU` v `sablona.typ`.
 - **`kontrola_znaku.py`** (`python3 sazba/kontrola_znaku.py <evidence.json> <rukopis.md>`, rc 1 = chyba) projde značky
-  `::: znak` proti evidenci znaků (vzor `sazba/znaky-vzor.json`: soubor, platnost od–do, území, původ, licence,
-  `nepouzivat_proto`): znak mimo evidenci, zakázaný znak, rok v popisku mimo platnost, znak mimo období kapitoly nebo části,
-  znak platný jen část období bez let v popisku, dva znaky téhož místa. Období bere z řádku `obdobi:` kapitoly, jinak z roků
-  v názvu části; **u kapitoly bez období a mimo část neproběhnou pravidla o období (znak mimo období, znak platný jen část období bez let)** – proto každé kapitole se znakem `obdobi:` dej.
+  `::: znak` a řádky `znak:` v blocích `cast`, `mapa` a `glosa` proti evidenci znaků (vzor `sazba/znaky-vzor.json`: soubor,
+  platnost od–do, území, původ, licence, `nepouzivat_proto`): znak mimo evidenci, zakázaný znak, rok v popisku mimo platnost,
+  znak mimo období kapitoly nebo části, znak platný jen část období bez let v popisku, dva znaky téhož místa. Období bere z řádku
+  `obdobi:` kapitoly, jinak z řádku `leta:` části; přehledovou galerii znaků nekontroluje. **U kapitoly bez období a mimo část
+  neproběhnou pravidla o období** – proto každé kapitole se znakem `obdobi:` dej.
 - **Zákazy řádu:** nový druh prvku jen pro nový druh obsahu (druhá podoba citace nebo rámečku čte čtenář jako jiný význam);
   žádný podbarvený rámeček se silnější linkou zleva, žádné podbarvení, stíny ani zaoblené rohy; rámeček jen jeden druh a na straně
   nejvýš jeden (rodinný list se počítá); předěl uvnitř kapitoly je prázdný řádek, jediná ozdoba je koncová viněta.
-- **V šabloně zatím není, sází se ručně:** stromek větve (bod 10 řádu), řada znaků států na začátku části a přehledová strana
-  znaků (bod 14), strana „Jak knihu číst“ (bod 9), iniciála zapuštěná do dvou řádků (bod 8; šablona sází zvýšenou iniciálu
-  na prvním řádku). Proti ukázce podoby dále chybí: nápis „Část druhá“ a roky na vlastním řádku nad mapou části, popisek pod
-  mapou části, větší jména manželů v rodinném listu, jméno rodu v záhlaví každé strany (šablona ho má jen na liché straně,
-  na sudé „Kniha rodu“) a heslo kapitálkami na začátku popisku obrázku.
+- **V šabloně zatím není:** automatický tok dlouhé kapitoly přes strany – rozdělení na strany (`---`) dělá pisatel nebo řídící
+  podle měření (přetečení hlásí `mereni.py`); rejstřík; export pro tiskárnu (PDF/X, CMYK, spadávka). Prvky ukázky podoby (stromek,
+  znaky na straně části, galerie znaků, strana „Jak knihu číst“, zapuštěná iniciála, záhlaví s rodem na každé straně) šablona
+  od 1. 12. 2026 sází.
 
 ## Hotovo je, když
 Každé tvrzení kapitoly je buď v datech, nebo v kartě doby, nebo v poznámce jako otázka; všechny zajímavosti kapitoly jsou
@@ -221,7 +250,7 @@ na otázku o soukromí.
 | Obrázek nečitelný v tisku | z 267 obrázků 91 pod 2 000 px pro šířku 170 mm | kontrola rozlišení před sazbou; fotka dokladu mobilem se skenuje znovu |
 | Velikost písma tvrzená ze zdroje | tiskový export prohlížeče zmenšil celý dokument na 66 % a „písmo zvětšeno“ zaznělo třikrát | měřit hotové PDF (`mereni.py`) |
 | Jazyková úprava změní fakt | z „rejstříku narozených“ se stal „křestní zápis“, z nájmu v cizím domě „u sedláka“ | po úpravě porovnat verze po větách a každé změněné jméno, číslo a pramen ověřit ve zdroji |
-| Prázdné půlstrany | široký obrázek, který se nevešel, nechal půl strany prázdnou | plovoucí obrázky (`placement: auto`) |
+| Prázdné půlstrany nebo přetečení | široký obrázek, který se nevešel, nechal půl strany prázdnou | rozvrhnout stranu v rukopisu (`---`, menší `vyska=`) a změřit `mereni.py` |
 
 Sazbu nespouštěj ve složce skillu: `sestav.sh` by přepsal `ukazka.pdf` a vedle něj zapsal generované soubory – jen v kopii složky
 `sazba/` (krok 6).

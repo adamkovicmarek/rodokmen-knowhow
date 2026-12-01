@@ -1,12 +1,72 @@
 [
   {
-    "soubor": "mesto-hradiste-pod-hurkou-1806.svg",
-    "nazev": "Znak městyse Hradiště pod Hůrkou (smyšlený)",
-    "platnost_od": 1806,
-    "platnost_do": null,
-    "uzemi": "smyšlený městys Hradiště pod Hůrkou v Čechách",
-    "puvod": "vlastní kresba pro ukázku šablony (ukazka-obr/), licence jako šablona sazby; městys i udělení znaku roku 1806 jsou smyšlené",
-    "licence": "MIT",
+    "soubor": "stat-kralovstvi-ceske-stit.png",
+    "nazev": "Znak Království českého – štít se lvem (jednoduchá podoba)",
+    "platnost_od": null,
+    "platnost_do": 1918,
+    "uzemi": "Království české (Čechy)",
+    "puvod": "Wikimedia Commons, autor SirFranzPaul, https://upload.wikimedia.org/wikipedia/commons/2/2d/Arms_of_the_Kingdom_of_Bohemia.svg",
+    "licence": "CC0",
+    "nepouzivat_proto": null
+  },
+  {
+    "soubor": "stat-rakousko-uhersko-cisarsky-1866.png",
+    "nazev": "Císařský znak (dvouhlavý orel) užívaný v Rakousku-Uhersku před rokem 1915",
+    "platnost_od": 1866,
+    "platnost_do": 1915,
+    "uzemi": "Rakouské císařství, od roku 1867 Rakousko-Uhersko",
+    "puvod": "Wikimedia Commons, autor Sodacan, https://upload.wikimedia.org/wikipedia/commons/2/28/Imperial_Coat_of_Arms_of_the_Empire_of_Austria.svg",
+    "licence": "CC BY-SA 3.0",
+    "nepouzivat_proto": null
+  },
+  {
+    "soubor": "stat-uhersko-maly-1896.png",
+    "nazev": "Malý znak Uherského království s korunou (podoba 1896–1915)",
+    "platnost_od": 1896,
+    "platnost_do": 1915,
+    "uzemi": "Uherské království (slovenská větev ukázky ve Zdobě)",
+    "puvod": "Wikimedia Commons, autor Thommy, https://upload.wikimedia.org/wikipedia/commons/1/14/Coat_of_arms_of_Hungary_%281896-1915%29.svg",
+    "licence": "Public domain",
+    "nepouzivat_proto": null
+  },
+  {
+    "soubor": "stat-uhersko-maly-1915.png",
+    "nazev": "Malý znak Uherského království se svatoštěpánskou korunou (podoba z roku 1915)",
+    "platnost_od": 1915,
+    "platnost_do": 1946,
+    "uzemi": "Uherské, od roku 1920 Maďarské království; Zdoba k němu patřila 1938–1945",
+    "puvod": "Wikimedia Commons, autor József Sebestyén, https://upload.wikimedia.org/wikipedia/commons/1/1d/Coat_of_arms_of_Hungary_%281915-1918%2C_1919-1946%2C_1990%29.svg",
+    "licence": "Public domain",
+    "nepouzivat_proto": null
+  },
+  {
+    "soubor": "stat-abauj-torna.png",
+    "nazev": "Historický znak Abovsko-turňanské župy (Abaúj-Torna vármegye)",
+    "platnost_od": 1882,
+    "platnost_do": 1950,
+    "uzemi": "Abovsko-turňanská župa Uherského království; Zdoba k ní patřila od roku 1882 do roku 1918 a v letech 1938–1945",
+    "puvod": "Wikimedia Commons, autor Madboy74, https://upload.wikimedia.org/wikipedia/commons/5/57/Coa_Hungary_County_Aba%C3%BAj-Torna_%28Historical%29.svg",
+    "licence": "Public domain",
+    "nepouzivat_proto": null
+  },
+  {
+    "soubor": "stat-rakousko-uhersko-maly-1915.png",
+    "nazev": "Malý společný znak Rakousko-Uherska (podoba 1915)",
+    "platnost_od": 1915,
+    "platnost_do": 1918,
+    "uzemi": "Rakousko-Uhersko",
+    "puvod": "Wikimedia Commons, autor Felipe Fidelis Tobias, https://upload.wikimedia.org/wikipedia/commons/1/1f/Lesser_Coat_of_arms_of_Austria-Hungary_%281915%29.svg",
+    "licence": "CC BY-SA 4.0",
+    "nepouzivat_proto": null
+  },
+  {
+    "soubor": "stat-csr-1920-maly.png",
+    "nazev": "Malý státní znak Československé republiky (zákon č. 252/1920 Sb.)",
+    "platnost_od": 1920,
+    "platnost_do": 1960,
+    "uzemi": "Československo; v letech 1939–1945 neplatil (Protektorát Čechy a Morava, Slovenský stát, území připojená k Německu a Maďarsku)",
+    "puvod": "Wikimedia Commons, autor Shazz, https://upload.wikimedia.org/wikipedia/commons/1/1f/Lesser_coat_of_arms_of_Czechoslovakia_%281918-1938_and_1945-1961%29.svg",
+    "licence": "CC BY-SA 3.0",
     "nepouzivat_proto": null
   },
   {
@@ -20,13 +80,53 @@
     "nepouzivat_proto": null
   },
   {
-    "soubor": "stat-uhersko-maly-1896.png",
-    "nazev": "Malý znak Uherského království s korunou (podoba 1896–1915)",
-    "platnost_od": 1896,
-    "platnost_do": 1915,
-    "uzemi": "Uherské království",
-    "puvod": "Wikimedia Commons, autor Thommy, https://upload.wikimedia.org/wikipedia/commons/1/14/Coat_of_arms_of_Hungary_%281896-1915%29.svg",
+    "soubor": "stat-protektorat-maly.png",
+    "nazev": "Menší znak Protektorátu Čechy a Morava",
+    "platnost_od": 1939,
+    "platnost_do": 1945,
+    "uzemi": "Protektorát Čechy a Morava",
+    "puvod": "Wikimedia Commons, autor Fornax, derivative work ARvєδuι +, https://upload.wikimedia.org/wikipedia/commons/a/a0/Lesser_arms_of_Bohemia_and_Moravia_%281939-1945%29.svg",
     "licence": "Public domain",
-    "nepouzivat_proto": "rod v ukázce žil v Čechách, ne v Uhrách – znak Uherského království na jeho strany nepatří"
+    "nepouzivat_proto": null
+  },
+  {
+    "soubor": "stat-slovensky-stat-1939.png",
+    "nazev": "Znak Slovenského státu (1939–1945)",
+    "platnost_od": 1939,
+    "platnost_do": 1945,
+    "uzemi": "Slovenský stát; Zdoba k němu nepatřila",
+    "puvod": "soubor v ukázce není – položka ukazuje zápis důvodu „nepoužívat“",
+    "licence": null,
+    "nepouzivat_proto": "Zdoba patřila v letech 1938–1945 Maďarsku, ne Slovenskému státu – jeho znak na strany rodu nepatří"
+  },
+  {
+    "soubor": "mesto-lazne-belohrad-1890.jpg",
+    "nazev": "Znak městyse Bělohradu (dnes Lázně Bělohrad), kresba Ottova slovníku naučného",
+    "platnost_od": null,
+    "platnost_do": null,
+    "uzemi": "Bělohrad; farnost Vřesníku",
+    "puvod": "Wikimedia Commons, neznámý autor, https://upload.wikimedia.org/wikipedia/commons/d/de/%C4%8C._512._Znak_m%C4%9Bstyse_B%C4%9Blohradu.jpg",
+    "licence": "Public domain",
+    "nepouzivat_proto": null
+  },
+  {
+    "soubor": "mesto-miletin-1901.jpg",
+    "nazev": "Znak města Miletína, kresba Ottova slovníku naučného",
+    "platnost_od": null,
+    "platnost_do": null,
+    "uzemi": "Miletín; sídlo panství, kam Vřesník patřil",
+    "puvod": "Wikimedia Commons, neznámý autor, https://upload.wikimedia.org/wikipedia/commons/9/96/%C4%8C._2766._Znak_m%C4%9Bsta_Milet%C3%ADna.jpg",
+    "licence": "Public domain",
+    "nepouzivat_proto": null
+  },
+  {
+    "soubor": "mesto-jicin.png",
+    "nazev": "Znak města Jičín",
+    "platnost_od": null,
+    "platnost_do": null,
+    "uzemi": "Jičín; doplňovací okres pěšího pluku 74",
+    "puvod": "Wikimedia Commons, (of code) cs:User:-xfi-, https://upload.wikimedia.org/wikipedia/commons/5/5a/Jicin_CoA_CZ.svg",
+    "licence": "Public domain",
+    "nepouzivat_proto": null
   }
 ]

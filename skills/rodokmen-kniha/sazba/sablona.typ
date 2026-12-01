@@ -1,27 +1,29 @@
-// Šablona knihy rodu: A4, hlavní sloupec 120 mm na 11 b., postranní sloupec 42 mm (glosy), obrázky přes 170 mm jako plovoucí
-// figury, poznámky pod čarou písmeny od a v každé kapitole. Od 1. 12. 2026 nese řád prvků z ukázky podoby knihy
-// (znalosti kniha-rodu.md, oddíl „Podoba strany – jeden řád prvků“): jeden druh rámečku, jedna podoba citace, glosy s heslem,
-// koncová viněta, barva podle rodu, linky jedné síly.
-// Kapitoly (soubory .typ) generuje md_na_typst.py z rukopisů; tenhle soubor importuje hlavní soubor knihy (např. ukazka.typ)
-// a použije ho přes `#show: kniha` nebo `#show: kniha.with(rod: "rod-2")`.
-// `typst compile --input bez-obrazku=1 …` vysází totéž, jen místo obrázků a SVG nechá prázdné místo téže velikosti
-// (pro měření linek, výplní a barev v mereni.py).
+// Šablona knihy rodu podle schválené ukázky podoby (znalosti kniha-sazba/ukazka-podoby, index.html a ukazka-podoby.pdf).
+// Strana A4 je blok pevné výšky: sazba strany nikdy nepřeteče na další stranu, přetečení chytí mereni.py.
+// Sazební obrazec 170 mm (vnitřní okraj 24 mm, vnější 16 mm, nahoře 17 mm, dole 16 mm); v něm hlavní sloupec 120 mm
+// a postranní sloupec 42 mm vpravo (glosy, rámečky a stromek na okraji), nebo celá šíře 170 mm.
+// Míry, písma a barvy jsou opsané ze stylu ukázky; svislé mezery mezi bloky píše md_na_typst.py výslovně (jako okraje CSS).
+// Písmo: Iowan Old Style, iniciála Hoefler Text, značka sňatku Apple Symbols (macOS). `--input pismo=volne` (sestav.sh ho
+// předá sám, když Mac písma chybí) sází volně šiřitelným Libertinus Serif, které má Typst vestavěné.
+// `--input bez-obrazku=1` vysází totéž bez obrázků, ikon a podbarvení strany (pro měření linek, výplní a barev v mereni.py).
+// `--input tisk=1` dá bílý papír (podbarvení strany je jen pro obrazovku, tiskárna by ho tiskla).
+// Kapitoly (soubory .typ) generuje md_na_typst.py z rukopisu; tenhle soubor importuje hlavní soubor knihy (ukazka.typ).
 
-#let VNITRNI = 20mm
-#let SIRKA_TEXT = 120mm
-#let MEZERA = 8mm
-#let SIRKA_BOK = 42mm
-#let VNEJSI = 20mm + SIRKA_BOK + MEZERA   // 70 mm
-#let SIRKA_SIROKA = SIRKA_TEXT + MEZERA + SIRKA_BOK   // 170 mm
-#let HORNI = 24mm
-#let DOLNI = 26mm
-#let MAX_VYSKA_OBR = 205mm   // obrázek + popisek se vejde do sazebního obrazce (297 − 24 − 26 = 247 mm)
-#let MEZI_GLOSAMI = 3mm
+#let BEZ_OBRAZKU = sys.inputs.at("bez-obrazku", default: "0") == "1"
+#let VOLNE_PISMO = sys.inputs.at("pismo", default: "mac") == "volne"
+#let TISK = sys.inputs.at("tisk", default: "0") == "1"
+
+#let PISMO = if VOLNE_PISMO { ("Libertinus Serif",) } else { ("Iowan Old Style", "Apple Symbols") }
+#let PISMO_INICIALY = if VOLNE_PISMO { "Libertinus Serif" } else { "Hoefler Text" }
 
 // --- barvy: jediné, které kniha smí mít (mereni.py je čte odsud) ------------------------------------------
-#let INKOUST = rgb("#26221c")   // text
-#let SEDA = rgb("#6b6459")      // popisky, záhlaví, čísla stran, pramen citace
-#let LINKA = rgb("#d9cfbd")     // vlasová linka pod nadpisem rámečku a pod záhlavím
+#let INKOUST = rgb("#26221c")      // text
+#let SEDA = rgb("#6b6459")         // záhlaví, čísla stran, podtitul, pramen citace
+#let POPIS = rgb("#3f392f")        // okraj, popisky obrázků, poznámky, překlad citace
+#let UDAJE = rgb("#4a443a")        // údaje v rodinném listu a cesta k autorovi
+#let LINKA = rgb("#d9cfbd")        // linka pod záhlavím, pod nadpisem rámečku a v rodinném listu
+#let BILA = rgb("#ffffff")         // číslo a lem špendlíku na mapě
+#let PAPIR = if TISK { BILA } else { rgb("#fbf8f1") }
 // Barvy rodů: jména si uživatel přepíše tady (jedno místo); rukopis je volá hlavičkou `rod: <jméno>`.
 #let BARVY_RODU = (
   "rod-1": rgb("#7a2e2e"),
@@ -30,16 +32,11 @@
   "rod-4": rgb("#8a5a1e"),
   "rod-5": rgb("#5c5a34"),
   "rod-6": rgb("#5a3f6b"),
-  "rod-7": rgb("#3f7a7a"),
-  "rod-8": rgb("#8a3f5c"),
+  "rod-7": rgb("#3f6b6b"),
+  "rod-8": rgb("#9a4a2a"),
+  "doba": rgb("#7a3b2e"),   // úvod části a stránky o době
   "neutral": rgb("#4a443a"),
 )
-
-// --- linky: dvě síly a nic jiného -------------------------------------------------------------------------
-#let SILA = 0.25mm   // záhlaví, linka glosy, obrys rámečku
-#let VLAS = 0.18mm   // vlasová linka: pod nadpisem rámečku, oddělovač poznámek pod čarou (viněta má 0,2 mm v kresbě)
-
-#let BEZ_OBRAZKU = sys.inputs.at("bez-obrazku", default: "0") == "1"
 
 #let barva_rodu(jmeno) = {
   if jmeno not in BARVY_RODU {
@@ -48,340 +45,298 @@
   BARVY_RODU.at(jmeno)
 }
 
-#let rod_knihy = state("rod-knihy", BARVY_RODU.at("neutral"))
-#let rod_kapitoly = state("rod-kapitoly", none)   // none = platí barva knihy
-
-// Barva rodu v místě volání (potřebuje context).
-#let barva_tady() = {
-  let r = rod_kapitoly.get()
-  if r == none { rod_knihy.get() } else { r }
+// --- řádek jako v prohlížeči --------------------------------------------------------------------------------
+// Řádek = lh × velikost, písmo uprostřed (stoupání 1,036 em, klesání 0,329 em, zbytek řádkování napůl nahoru a dolů);
+// mezery mezi odstavci a řádky jsou nulové, svislé mezery píše převod výslovně.
+#let tx(s, lh, body) = {
+  set text(size: s, top-edge: (1.036 + (lh - 1.365) / 2) * 1em, bottom-edge: -(0.329 + (lh - 1.365) / 2) * 1em)
+  body
 }
+#let ti(s, lh, body, fill: INKOUST) = { set text(fill: fill); tx(s, lh, body) }
+#let tb(s, lh, body, fill: INKOUST, zarovnani: left, styl: "normal", do_bloku: false, deleni: false) = block(width: 100%, {
+  set align(zarovnani)
+  set par(justify: do_bloku)
+  set text(fill: fill, style: styl, hyphenate: deleni)
+  tx(s, lh, body)
+})
 
-// Obrázek, nebo v sazbě bez obrázků prázdné místo téže velikosti.
-#let obr_nebo_misto(obr) = if BEZ_OBRAZKU {
-  let s = measure(obr)
-  box(width: s.width, height: s.height)
-} else { obr }
+// --- řádkové obaly (první parametr je barva rodu) ---------------------------------------------------------
+#let kurziva_(rod, x) = text(style: "italic", x)
+#let ip_(rod, x) = text(style: "italic", fill: rod, x)
+#let tucne_(rod, x) = text(weight: "bold", x)
+#let sedy_(rod, x) = text(fill: SEDA, x)
+#let rodb_(rod, x) = text(fill: rod, x)
+#let kap_(rod, x) = smallcaps(text(tracking: 0.05em, x))
+#let kap4_(rod, x) = smallcaps(text(tracking: 0.04em, fill: rod, x))
+#let kap6_(rod, x) = smallcaps(text(tracking: 0.06em, fill: rod, x))
+#let gb_(rod, x) = text(size: 9.4pt, kap4_(rod, x))
+#let fb_(rod, x) = kap4_(rod, x)
+#let sup_(rod, x) = text(size: 0.66em, baseline: -0.5em, fill: rod, style: "italic", x)
+// číslo špendlíku v textu popisku
+#let jcko(rod, c) = box(baseline: 1.9pt, width: 3.5mm, height: 3.5mm, radius: 50%, fill: rod,
+  align(center + horizon, text(size: 7pt, fill: BILA, top-edge: "cap-height", bottom-edge: "baseline", c)))
 
-// --- glosy a znaky na okraji: v textu jen značka, sázejí se v popředí strany do postranního sloupce ---------
-#let glosa(heslo: none, body) = context [#metadata((druh: "glosa", heslo: heslo, body: body, barva: barva_tady()))<glosa>]
-
-#let vypravi(body) = context [#metadata((druh: "vypravi", heslo: [Vypráví rodina], body: body, barva: barva_tady()))<glosa>]
-
-// Znak obce, panství, župy nebo útvaru: patří k nadpisu, stojí na okraji vedle něj; popisek říká roky platnosti.
-#let znak(cesta, popisek) = context [#metadata((druh: "znak", cesta: cesta, body: popisek, barva: barva_tady()))<glosa>]
-
-#let glosa_blok(m) = block(width: SIRKA_BOK, {
-  set par(justify: false, first-line-indent: 0em, leading: 0.5em, spacing: 0.6em)
-  if m.druh == "znak" {
-    set align(center)
-    obr_nebo_misto(image(m.cesta, height: 13mm))
-    v(0.8mm)
-    text(size: 7pt, fill: SEDA, m.body)
-  } else {
-    set text(size: 8.5pt, fill: INKOUST)
-    line(length: SIRKA_BOK, stroke: SILA + m.barva)
-    v(1.4mm, weak: false)
-    if m.heslo != none {
-      text(size: 9.4pt, fill: m.barva, tracking: 0.04em, smallcaps(m.heslo))
-      if m.druh == "vypravi" { parbreak() } else { h(0.5em) }
+// --- obrázky ------------------------------------------------------------------------------------------------
+// V sazbě bez obrázků zůstane místo téže velikosti (hide), aby se nic neposunulo.
+#let obr(cesta, ..args) = if BEZ_OBRAZKU { hide(image(cesta, ..args)) } else { image(cesta, ..args) }
+// Ikona SVG kreslená barvou currentColor v barvě rodu.
+#let ikona(cesta, rod, ..args) = {
+  let svg = bytes(read(cesta).replace("currentColor", rod.to-hex()))
+  if BEZ_OBRAZKU { hide(image(svg, format: "svg", ..args)) } else { image(svg, format: "svg", ..args) }
+}
+// Obrázek oříznutý na pevnou výšku (jako object-fit: cover); px, py = poloha výřezu 0–1.
+// Poměr stran se měří až na obrázku otočeném podle příznaku EXIF (measure), jinak by výřez ukázal jinou část snímku.
+#let vyrez(cesta, vyska, px, py) = layout(sz => {
+  let m = measure(image(cesta))
+  let pomer = m.width / m.height
+  let w = sz.width
+  let (iw, ih) = if w / vyska > pomer { (w, w / pomer) } else { (vyska * pomer, vyska) }
+  box(width: w, height: vyska, clip: true, place(top + left, dx: (w - iw) * px, dy: (vyska - ih) * py,
+    obr(cesta, width: iw, height: ih)))
+})
+// Mapa s očíslovanými špendlíky; znacky: (x: 0–1, y: 0–1, c: "1") nebo (vpravo:, nahore:, co:) pro znak v rohu.
+#let mapa(cesta, rod, znacky) = layout(sz => {
+  let m = measure(image(cesta))
+  let pomer = m.width / m.height
+  let w = sz.width
+  let hh = w / pomer
+  box(width: w, height: hh, {
+    obr(cesta, width: w, height: hh)
+    for z in znacky {
+      if "c" in z {
+        place(top + left, dx: z.x * w - 2.5mm, dy: z.y * hh - 2.5mm,
+          circle(radius: 2.5mm, fill: rod, stroke: 0.4mm + BILA,
+            align(center + horizon, text(size: 8pt, fill: BILA, top-edge: "cap-height", bottom-edge: "baseline", z.c))))
+      } else {
+        place(top + right, dx: -z.vpravo, dy: z.nahore, box(width: 13mm, z.co))
+      }
     }
-    if m.druh == "vypravi" { emph(m.body) } else { m.body }
+  })
+})
+// Obrázek s popiskem (popisek 8,3 b., heslo kapitálkami v barvě rodu).
+#let figura(obrazek, popisek) = block(width: 100%, {
+  obrazek
+  if popisek != none {
+    v(1.4mm)
+    tb(8.3pt, 1.4, popisek, fill: POPIS)
   }
 })
 
-// Rozmístění glos na straně: každá začíná u svého odstavce, neleze do předchozí glosy ani do širokého obrázku;
-// co by přeteklo dolní okraj, se posune nahoru.
-#let rozmisti_glosy() = context {
-  let p = here().page()
-  let x = if calc.odd(p) { VNITRNI + SIRKA_TEXT + MEZERA } else { 20mm }
-  let spodek = page.height - DOLNI
-  let znacky = query(<glosa>).filter(m => m.location().page() == p)
-  if znacky.len() == 0 { return }
-  let zac = query(<obr-z>).filter(m => m.location().page() == p).map(m => m.location().position().y)
-  let kon = query(<obr-k>).filter(m => m.location().page() == p).map(m => m.location().position().y)
-  let prekazky = zac.zip(kon)
-  let polozky = ()
-  let dole = 0pt
-  for m in znacky {
-    let blok = glosa_blok(m.value)
-    let h = measure(blok).height
-    let y = calc.max(m.location().position().y - 2.5mm, dole + MEZI_GLOSAMI, HORNI)
-    for (a, b) in prekazky {
-      if y < b + MEZI_GLOSAMI and y + h > a - MEZI_GLOSAMI { y = b + MEZI_GLOSAMI }
-    }
-    polozky.push((y: y, h: h, blok: blok))
-    dole = y + h
-  }
-  // zpětný průchod: nic pod dolní okraj
-  let strop = spodek
-  let upravene = ()
-  for it in polozky.rev() {
-    let y = calc.min(it.y, strop - it.h)
-    upravene.push((..it, y: y))
-    strop = y - MEZI_GLOSAMI
-  }
-  for it in upravene.rev() {
-    place(top + left, dx: x, dy: it.y, it.blok)
-    [#metadata((strana: p, y: it.y, h: it.h, x: x))<glosa-sazba>]
-  }
-}
-
-// --- obrázky: plovoucí figura; široký (přes 120 mm) vybíhá do postranního sloupce na vnější straně ----------
-// `plovouci: false` obrázek ukotví na místo v textu (např. pod nadpis oddílu, ke kterému patří);
-// ukotvená figura nemá odstup od textu (clearance platí jen pro plovoucí), proto blok s odstupem 1,5em jako u plovoucí.
-#let obrazek_figura(cesta, sirka, popisek, plovouci) = figure(
-  placement: if plovouci { auto } else { none },
-  kind: "obrazek",
-  supplement: none,
-  numbering: none,
-  gap: 0pt,
-  context {
-    let p = here().page()
-    let siroky = sirka > SIRKA_TEXT
-    let w = calc.min(sirka, SIRKA_SIROKA)
-    let dx = if siroky and calc.even(p) { -(SIRKA_BOK + MEZERA) } else { 0pt }
-    let popis = block(width: w, {
-      set text(size: 8.5pt, fill: INKOUST)
-      set par(justify: false, first-line-indent: 0em, leading: 0.5em)
-      align(left, popisek)
-    })
-    let hp = measure(popis).height
-    let obr = image(cesta, width: w)
-    let hi = measure(obr).height
-    let obr = if hi + hp + 1.5mm > MAX_VYSKA_OBR { image(cesta, height: MAX_VYSKA_OBR - hp - 1.5mm) } else { obr }
-    let poz = here().position()
-    let wo = measure(obr).width
-    let ho = measure(obr).height
-    [#metadata((strana: p, x: poz.x + dx + (w - wo) / 2, y: poz.y, w: wo, h: ho + 1.5mm + hp, w_popis: w, x_popis: poz.x + dx))<obr-sazba>]
-    // figura obsah centruje; 170mm blok v 120mm sloupci by vyjel o 25 mm doleva – proto zarovnat vlevo
-    align(left, block(width: SIRKA_TEXT, move(dx: dx, block(width: w, {
-      if siroky [#metadata(none)<obr-z>]
-      align(center, obr_nebo_misto(obr))
-      v(1.5mm)
-      popis
-      if siroky [#metadata(none)<obr-k>]
-    }))))
+// --- strana ------------------------------------------------------------------------------------------------
+// Blok pevné výšky; sudá strana má vnitřní okraj vpravo. Číslo strany 8 mm od spodního kraje.
+#let strana(suda, cislo, telo) = page(
+  width: 210mm, height: 297mm, fill: if BEZ_OBRAZKU { none } else { PAPIR },
+  margin: (top: 17mm, bottom: 16mm, left: if suda { 16mm } else { 24mm }, right: if suda { 24mm } else { 16mm }),
+  foreground: place(bottom + center, dy: -8mm, tx(9pt, 1.365, text(font: PISMO, fill: SEDA, cislo))),
+  {
+    set text(font: PISMO, lang: "cs", fill: INKOUST, hyphenate: false)
+    set par(leading: 0pt, spacing: 0pt, justify: false)
+    set block(spacing: 0pt)
+    set grid(row-gutter: 0pt)
+    block(width: 100%, height: 100%, breakable: false, tx(10.6pt, 1.365, telo))
   },
 )
-#let obrazek(cesta, sirka, popisek, plovouci: true) = {
-  let f = obrazek_figura(cesta, sirka, popisek, plovouci)
-  if plovouci { f } else { block(above: 1.5em, below: 1.5em, f) }
+
+// Hlavní soubor knihy: `#show: kniha` (jazyk a písmo pro všechno mimo strany).
+#let kniha(body) = {
+  set document(title: "Kniha rodu")
+  set text(font: PISMO, lang: "cs")
+  body
 }
 
-// Blok přes 170 mm (sloupec + mezera + postranní sloupec), na sudé straně vybíhá doleva.
-#let siroky_blok(obsah) = context {
-  let dx = if calc.even(here().page()) { -(SIRKA_BOK + MEZERA) } else { 0pt }
-  align(left, block(width: SIRKA_TEXT, move(dx: dx, block(width: SIRKA_SIROKA, obsah))))
-}
-
-#let podtitul_blok(body) = {
-  set par(first-line-indent: 0em, justify: false)
-  block(above: 0mm, below: 9mm, text(size: 12.5pt, style: "italic", fill: SEDA, body))
-}
-#let podtitul = podtitul_blok   // starší název; kapitola() má parametr téhož jména
-
-// --- prvky řádu podoby knihy --------------------------------------------------------------------------------
-
-// Začátek kapitoly: vždy stejný (název, podtitul kurzívou). Barva rodu kapitoly: `rod` (jméno z BARVY_RODU),
-// bez něj barva z `kniha(rod:)`. Vkládá nadpis úrovně 1 – z něj berou název záhlaví stran.
-#let kapitola(nazev, podtitul: none, rod: none) = {
-  pagebreak(weak: true)
-  rod_kapitoly.update(if rod == none { none } else { barva_rodu(rod) })
-  heading(level: 1, nazev)
-  if podtitul != none { podtitul_blok(podtitul) }
-}
-
-// První odstavec kapitoly: iniciála v barvě rodu, první slova (nejvýš tři) kapitálkami, pak zbytek odstavce.
-#let iniciala(slova, zbytek) = context {
-  let b = barva_tady()
-  let znaky = slova.clusters()
-  par(first-line-indent: 0em)[#box(text(size: 26pt, fill: b, top-edge: "cap-height", bottom-edge: "baseline", znaky.first()))#smallcaps(znaky.slice(1).join(default: ""))#zbytek]
-}
-
-// Citace z listiny: jediná podoba. Odsazený blok, originál kurzívou 10,6 b., pod ním překlad, pod ním pramen 8 b.;
-// bez linky, znaku a rámečku.
-#let citat(orig, preklad: none, pramen: none) = block(above: 4.5mm, below: 4.5mm, inset: (left: 7mm, right: 7mm), width: 100%, {
-  set par(first-line-indent: 0em, justify: false, leading: 0.5em, spacing: 1.2mm)
-  text(size: 10.6pt, style: "italic", orig)
-  if preklad != none { parbreak(); text(size: 9.4pt, preklad) }
-  if pramen != none { parbreak(); text(size: 8pt, fill: SEDA, [— #pramen]) }
+#let zahlavi(rod, ikona, vlevo, vpravo) = block(width: 100%, stroke: (bottom: 0.3mm + LINKA), inset: (bottom: 1.6mm + 0.3mm), {
+  set text(tracking: 0.14em, fill: SEDA)
+  tx(8pt, 1.365, grid(columns: (1fr, auto), align: bottom,
+    text(fill: rod, if ikona != none { box(baseline: 0.8mm, ikona) + h(1.6mm) } + upper(vlevo)),
+    upper(vpravo)))
 })
 
-// Rámeček: jediný druh. Jedna linka 0,25 mm v barvě rodu, bez výplně, nadpis kapitálkami s vlasovou linkou.
-// Na straně nejvýš jeden (hlídá mereni.py); patří do něj tabulka nebo přehled, ne běžný text.
-#let ramecek(nadpis, body) = context {
-  let b = barva_tady()
-  block(width: 100%, stroke: SILA + b, inset: (x: 4.6mm, top: 2.4mm, bottom: 2.6mm), above: 5mm, below: 5mm, breakable: false, {
-    set par(first-line-indent: 0em, justify: false, leading: 0.5em, spacing: 1.4mm)
-    set text(size: 8.8pt)
-    block(below: 1.6mm, {
-      text(size: 9.4pt, fill: b, tracking: 0.06em, smallcaps(nadpis))
-      v(0.9mm, weak: false)
-      line(length: 100%, stroke: VLAS + LINKA)
+// Postranní sloupec vedle hlavního; okraj_nahore = odsazení okraje od horní hrany sloupců.
+#let sloupce(hlavni, okraj, okraj_nahore: 0mm) = grid(columns: (120mm, 42mm), column-gutter: 8mm, align: top + left,
+  hlavni, v(okraj_nahore) + okraj)
+
+// --- nadpisy a odstavce -------------------------------------------------------------------------------------
+#let nadpis_kapitoly(rod, x) = tb(21pt, 1.12, x, fill: rod)
+#let podtitul(x) = tb(10.5pt, 1.5, x, fill: SEDA, styl: "italic", deleni: true)
+#let oddil(rod, x) = tb(14pt, 1.365, x, fill: rod)
+
+#let odstavec(body, odsad: false, vel: 10.6pt, fill: INKOUST) = block(width: 100%, {
+  set text(hyphenate: true, fill: fill)
+  // od Typstu 0.13 není text v bloku bez předělu odstavec a odsazení prvního řádku se neuplatní: odsazuje se mezerou
+  tx(vel, 1.5, par(justify: true, if odsad { h(1.3em) } + body))
+})
+
+// Iniciála: písmeno přes tři řádky, text ho obtéká (první tři řádky užší), pak plná šířka.
+// kusy = slova odstavce (první slovo bez prvního písmene).
+#let iniciala(rod, pismeno, kusy, odsad: false) = context {
+  let P = text(font: PISMO_INICIALY, size: 45pt, fill: rod, top-edge: "cap-height", bottom-edge: "baseline", pismeno)
+  let ph = measure(P).height
+  let sw = measure(P).width + 2.2mm
+  let radek = 15.9pt
+  let sloz(a, b) = {
+    if odsad and a == 0 { h(1.3em) }
+    kusy.slice(a, b).join([ ])
+  }
+  layout(sz => {
+    let w = sz.width - sw
+    let vys(k) = measure(block(width: w, odstavec(sloz(0, k)))).height
+    let n = kusy.len()
+    let k = n
+    if vys(n) > 3 * radek + 0.5pt {
+      let (od, do) = (1, n)
+      k = 1
+      while od <= do {
+        let s = calc.quo(od + do, 2)
+        if vys(s) <= 3 * radek + 0.5pt { k = s; od = s + 1 } else { do = s - 1 }
+      }
+    }
+    block(width: 100%, {
+      place(top + left, dy: 32.77pt - ph, P)
+      pad(left: sw, odstavec(sloz(0, k) + if k < n { linebreak(justify: true) }))
+      if k < n { odstavec(sloz(k, n)) }
     })
-    body
   })
 }
 
-// Řádky tabulky v rámečku: první buňka v barvě rodu.
-#let ramecek_tabulka(radky) = context {
-  let b = barva_tady()
-  let cols = calc.max(..radky.map(r => r.len()))
-  grid(
-    columns: (auto,) + (1fr,) * (cols - 1),
-    column-gutter: 3mm,
-    row-gutter: 1.2mm,
-    ..radky.map(r => r.enumerate().map(((i, c)) => if i == 0 { text(fill: b, c) } else { c }) + ((none,) * (cols - r.len()))).flatten(),
-  )
-}
+// --- okraj ------------------------------------------------------------------------------------------------
+#let linka_nad(rod, body) = block(width: 100%, stroke: (top: 0.25mm + rod), inset: (top: 1.4mm + 0.25mm), body)
+// Glosa: heslo kapitálkami a text 8,3 b. pod linkou v barvě rodu; znaky = dva obrázky nad textem.
+#let glosa(rod, body, znaky: none) = linka_nad(rod, {
+  if znaky != none {
+    grid(columns: (1fr, 1fr), column-gutter: 3mm, ..znaky.map(z => obr(z, width: 100%)))
+    v(1.5mm)
+  }
+  tb(8.3pt, 1.42, body, fill: POPIS)
+})
+// Vzpomínka z nahrávky, odlišená od dokladů: citát kurzívou a kdo ji řekl.
+#let vypravi(rod, citat, kdo) = linka_nad(rod, tb(9.4pt, 1.42, kap4_(rod, "Vypráví rodina"), fill: rod) + v(0.4mm)
+  + tb(9.6pt, 1.35, ["„] + citat + ["“], styl: "italic", fill: POPIS) + v(0.8mm)
+  + tb(7.6pt, 1.42, kdo, fill: SEDA))
 
-// Rodinný list: karta manželů s daty, domem a sňatkem; kreslí týž rámeček (počítá se do stropu jednoho na stranu).
-#let rodinny_list(muz, zena, snatek: none, dum: none, deti: ()) = context {
-  let b = barva_tady()
-  ramecek([Rodinný list], {
-    grid(columns: (1fr, 9mm, 1fr), muz, align(center, text(size: 12pt, fill: b, [⚭])), zena)
-    if snatek != none or dum != none or deti.len() > 0 {
-      v(1.2mm)
-      line(length: 100%, stroke: VLAS + LINKA)
-      v(0.6mm)
-      if snatek != none [⚭ #snatek]
-      if dum != none { parbreak(); [Dům: #dum] }
-      if deti.len() > 0 { parbreak(); [Děti: #deti.join([; ])] }
-    }
+// --- bloky hlavního textu -------------------------------------------------------------------------------------
+#let citat(rod, orig, cs, pramen, kurziva: true) = pad(left: 7mm, right: 7mm,
+  tb(10.6pt, 1.4, orig, styl: if kurziva { "italic" } else { "normal" }) + v(0.9mm)
+  + tb(9.4pt, 1.42, cs, fill: POPIS) + v(1.1mm)
+  + tb(8pt, 1.365, "— " + pramen, fill: SEDA))
+
+#let ramecek_h(rod, x) = block(width: 100%, stroke: (bottom: 0.2mm + LINKA), inset: (top: 0.8mm, bottom: 0.9mm + 0.2mm),
+  tb(9.4pt, 1.42, kap6_(rod, x), fill: rod)) + v(1.4mm)
+// Rámeček: jediný druh, obrys 0,25 mm v barvě rodu; na okraji užší vnitřní okraj.
+#let ramecek(rod, nadpis, obsah, na_okraji: false) = block(width: 100%, stroke: 0.25mm + rod,
+  inset: if na_okraji { (x: 2.8mm, top: 2.8mm, bottom: 2.2mm) } else { (x: 4.6mm, top: 2.4mm, bottom: 2.6mm) }, {
+  ramecek_h(rod, nadpis)
+  obsah
+})
+// Řádek tabulky v rámečku: popisky v barvě rodu, u čtyř sloupců třetí odsazený 5 mm.
+#let ramecek_tabulka(rod, sloupcu, bunky) = grid(columns: if sloupcu == 2 { (auto, 1fr) } else { (auto, 1fr, auto, 1fr) },
+  align: top + left,
+  ..bunky.enumerate().map(((i, b)) => {
+    let s = calc.rem(i, sloupcu)
+    let popisek = s == 0 or s == 2
+    pad(top: 0.6mm, bottom: 0.6mm, left: if s == 2 { 5mm } else { 0mm }, right: if s == 0 { 3mm } else { 1mm },
+      ti(8.8pt, 1.42, if popisek { box(b) } else { b }, fill: if popisek { rod } else { INKOUST }))
+  }))
+#let ramecek_text(x) = v(1.6mm) + tb(8.8pt, 1.42, x)
+
+#let rodinny_list(rod, vpravo, muz, zena, dole) = {
+  let clovek(jmeno, udaje) = block(tb(10.8pt, 1.4, jmeno) + tb(8.8pt, 1.4, udaje, fill: UDAJE))
+  block(width: 100%, stroke: 0.25mm + rod, inset: (x: 4.6mm + 0.25mm, top: 2.2mm + 0.25mm, bottom: 1mm + 0.25mm), {
+    block(width: 100%, stroke: (bottom: 0.2mm + LINKA), inset: (top: 1mm, bottom: 0.9mm + 0.2mm),
+      grid(columns: (1fr, auto), align: bottom,
+        ti(9.4pt, 1.4, kap6_(rod, "Rodinný list"), fill: rod),
+        ti(8.6pt, 1.4, text(style: "italic", vpravo), fill: SEDA)))
+    pad(top: 2mm, bottom: 1mm, grid(columns: (1fr, 9mm, 1fr), align: top,
+      clovek(..muz), pad(top: 0.3mm, align(center, ti(12pt, 1.4, "⚭", fill: rod))), clovek(..zena)))
+    v(1.2mm)
+    block(width: 100%, stroke: (top: 0.2mm + LINKA), inset: (top: 1.4mm + 0.2mm, bottom: 1.6mm),
+      tb(8.8pt, 1.4, dole, fill: UDAJE))
   })
 }
 
-// Koncová viněta kapitoly: dvě zúžené linky (vineta.svg) v barvě rodu, uprostřed znak rodu (nepovinný). Znak v SVG
-// kreslený barvou `currentColor` dostane barvu rodu stejně jako linky; jiný obrázek se vloží, jak je.
-#let vineta(znak: none) = context {
-  let b = barva_tady()
-  let kresba = read("vineta.svg").replace("currentColor", b.to-hex())
-  block(above: 8mm, width: 100%, align(center, box(width: 72mm, height: 8mm, {
-    obr_nebo_misto(image(bytes(kresba), format: "svg", width: 72mm, height: 8mm))
-    if znak != none {
-      let obr = if lower(znak).ends-with(".svg") {
-        image(bytes(read(znak).replace("currentColor", b.to-hex())), format: "svg", height: 6mm)
-      } else { image(znak, height: 6mm) }
-      place(center + horizon, obr_nebo_misto(obr))
-    }
-  })))
-}
-
-// Začátek části knihy: nová strana, název, mapa tehdejšího státu přes 170 mm a tři údaje o době (pole dvojic (heslo, text)).
-// Část má barvu knihy: barva předchozí kapitoly se tu ruší.
-#let cast(nazev, mapa: none, fakta: ()) = {
-  pagebreak(weak: true)
-  rod_kapitoly.update(none)
-  [#metadata(none)<cast-strana>]
-  context {
-    let b = barva_tady()
-    set par(first-line-indent: 0em, justify: false)
-    v(10mm)
-    siroky_blok(align(center, text(size: 32pt, fill: b, nazev)))
-    v(6mm)
-    if mapa != none {
-      let obr = image(mapa, width: SIRKA_SIROKA)
-      let obr = if measure(obr).height > 150mm { image(mapa, height: 150mm) } else { obr }
-      siroky_blok(align(center, obr_nebo_misto(obr)))
-      v(5mm)
-    }
-    if fakta.len() > 0 {
-      siroky_blok(grid(
-        columns: (1fr,) * fakta.len(),
-        column-gutter: 5mm,
-        ..fakta.map(((heslo, text_)) => {
-          set par(leading: 0.5em)
-          text(size: 9.8pt, fill: b, tracking: 0.06em, smallcaps(heslo))
-          linebreak()
-          text(size: 8.8pt, text_)
-        }),
-      ))
-    }
+// Cesta od předka k autorovi: kusy = (jméno, oddělovač, jméno, …); poslední jméno je autor.
+#let cesta(rod, kusy) = tb(9pt, 1.45, {
+  text(style: "italic", fill: rod, "Cesta k\u{a0}autorovi knihy:") + h(0.6mm)
+  for (i, k) in kusy.enumerate() {
+    if calc.odd(i) { h(0.6mm) + text(fill: SEDA, k) + h(0.6mm) + sym.zws }
+    else if i == kusy.len() - 1 { box(kap4_(rod, k)) }
+    else { box(k) }
   }
-}
+}, fill: UDAJE)
 
-// Cesta k autorovi: řádek jmen od předka k autorovi knihy pod nadpisem kapitoly rodu. Prvek pole je jméno, nebo
-// dvojice ("⚭", jméno), když se jméno připojuje sňatkem.
-#let cesta(jmena) = context {
-  let b = barva_tady()
-  block(above: 0mm, below: 5mm, {
-    set par(first-line-indent: 0em, justify: false)
-    set text(size: 9pt)
-    text(style: "italic", fill: b)[Cesta k autorovi knihy:]
-    for (i, j) in jmena.enumerate() {
-      let (spoj, jmeno) = if type(j) == array { j } else { ("–", j) }
-      if i > 0 { text(fill: SEDA, [ #spoj ]) } else [ ]
-      if i == jmena.len() - 1 { box(text(fill: b, tracking: 0.04em, smallcaps(jmeno))) } else { box(jmeno) }
-    }
-  })
-}
+// Osa doby: položky (rok, text, rodina); události rodiny kurzívou.
+#let osa(rod, polozky) = block(width: 100%, {
+  for (rok, t, rodina) in polozky {
+    grid(columns: (12mm, 1fr), tb(9.4pt, 1.4, rok, fill: rod), tb(9.4pt, 1.4, t, styl: if rodina { "italic" } else { "normal" }))
+    v(1.3mm)
+  }
+})
+#let osa_pozn(x) = tb(8.3pt, 1.5, x, fill: SEDA, do_bloku: true, deleni: true)
 
-// Osa doby: prostý seznam let; události rodiny kurzívou, bez podbarvení. Prvek: (rok: "1848", text: [...], rodina: false).
-#let osa(polozky) = context {
-  let b = barva_tady()
-  block(above: 2mm, below: 3mm, {
-    set par(first-line-indent: 0em, justify: false, leading: 0.5em)
-    if polozky.any(p => p.rodina) {
-      block(below: 1.5mm, text(size: 8.3pt, fill: SEDA)[Kurzívou jsou události naší rodiny.])
-    }
-    grid(
-      columns: (12mm, 1fr),
-      row-gutter: 1.3mm,
-      ..polozky.map(p => (text(size: 9.4pt, fill: b, p.rok), text(size: 9.4pt, if p.rodina { emph(p.text) } else { p.text }))).flatten(),
-    )
-  })
-}
+// Tabulka: horní linka 0,45 mm, spodní 0,25 mm v barvě rodu, záhlaví kapitálkami.
+// sirky = šířky sloupců (poslední "auto" se nezalamuje), zahlavi a radky = obsah buněk.
+#let tabulka(rod, sirky, zahlavi, radky) = block(width: 100%, stroke: (top: 0.45mm + rod, bottom: 0.25mm + rod),
+  inset: (top: 0.45mm, bottom: 0.25mm),
+  grid(columns: sirky, align: top + left,
+    ..zahlavi.map(z => grid.cell(stroke: (bottom: 0.2mm + rod), pad(top: 0.9mm, bottom: 0.8mm, right: 1.6mm,
+      ti(8.9pt, 1.35, kap6_(rod, z), fill: rod)))),
+    ..radky.map(r => r.enumerate().map(((i, b)) => pad(top: 0.65mm, bottom: 0.65mm, right: 1.6mm,
+      ti(8.9pt, 1.35, if i == r.len() - 1 { box(b) } else { b })))).flatten()))
 
-// --- celá kniha ---------------------------------------------------------------------------------------
-#let kniha(rod: "neutral", dokument) = {
-  set page(
-    paper: "a4",
-    margin: (inside: VNITRNI, outside: VNEJSI, top: HORNI, bottom: DOLNI),
-    header: context {
-      let p = here().page()
-      let tady = query(heading.where(level: 1)).filter(h => h.location().page() == p)
-      let cast_tady = query(<cast-strana>).filter(m => m.location().page() == p)
-      if tady.len() > 0 or cast_tady.len() > 0 { return }
-      let pred = query(selector(heading.where(level: 1)).before(here()))
-      let nazev = if pred.len() > 0 { upper(pred.last().body) } else { [] }
-      let dx = if calc.even(p) { -(SIRKA_BOK + MEZERA) } else { 0pt }
-      move(dx: dx, block(width: SIRKA_SIROKA, {
-        set text(size: 8.5pt, tracking: 0.5pt)
-        if calc.odd(p) [#h(1fr) #text(fill: barva_tady(), nazev)] else [#text(fill: SEDA)[KNIHA RODU] #h(1fr)]
-        v(1.6mm, weak: false)
-        line(length: 100%, stroke: SILA + LINKA)
-      }))
-    },
-    footer: context {
-      let p = here().page()
-      set text(size: 9pt, fill: SEDA)
-      if calc.odd(p) [#h(1fr) #p] else [#p #h(1fr)]
-    },
-    foreground: rozmisti_glosy(),
-  )
-  set text(font: "Libertinus Serif", size: 11pt, lang: "cs", hyphenate: true, fill: INKOUST)
-  set par(justify: true, leading: 0.68em, first-line-indent: 1.3em, spacing: 0.68em)
-  set footnote(numbering: "a")
-  set footnote.entry(gap: 0.45em, clearance: 1em, separator: line(length: 38mm, stroke: VLAS + SEDA))
-  show footnote.entry: it => {
-    set text(size: 8.5pt)
-    set par(first-line-indent: 0em, leading: 0.5em, justify: true)
-    it
+// Strom rodu: řady osob (osoba(…) nebo snatek_ve_stromu(…)) spojené svislou linkou; natah = osoby přes celou šíři sloupce.
+#let osoba(rod, jmeno, pozn, druh, natah) = context {
+  let obsah = {
+    set align(center)
+    let j = ti(8.8pt, 1.365, jmeno, fill: if druh == "zde" { rod } else { INKOUST })
+    if druh == "zde" { smallcaps(text(tracking: 0.04em, j)) } else if druh == "nej" { text(style: "italic", j) } else { j }
+    if pozn != none { linebreak(); ti(7.5pt, 1.365, pozn, fill: SEDA) }
   }
-  show heading.where(level: 1): it => {
-    pagebreak(weak: true)
-    counter(footnote).update(0)
-    set par(first-line-indent: 0em, justify: false)
-    v(18mm)
-    text(size: 9pt, tracking: 1.2pt, fill: SEDA)[KAPITOLA]
-    v(3mm)
-    block(below: 6mm, context text(size: 26pt, weight: "regular", fill: barva_tady(), it.body))
-  }
-  show heading.where(level: 2): it => {
-    set par(justify: false)
-    block(above: 6mm, below: 2.5mm, sticky: true, context text(size: 13.5pt, weight: "semibold", fill: barva_tady(), it.body))
-  }
-  rod_knihy.update(barva_rodu(rod))
-  dokument
+  let cara = if druh == "zde" { 0.5mm + rod } else if druh == "nej" { (paint: rod, thickness: 0.25mm, dash: "dashed") } else { 0.25mm + rod }
+  let w = if natah { 100% } else { calc.max(36mm, measure(obsah).width + 3mm) }
+  box(width: w, stroke: (bottom: cara), inset: (x: 1.5mm, top: 0.6mm, bottom: 0.9mm + 0.25mm), obsah)
 }
+#let snatek_ve_stromu(rod, x) = grid.cell(align: horizon, ti(9.6pt, 1.365, x, fill: rod))
+#let strom(rod, rady) = block(width: 100%, {
+  for (i, r) in rady.enumerate() {
+    if i > 0 { align(center, rect(width: 0.25mm, height: 3.6mm, fill: rod)) }
+    align(center, grid(columns: r.len(), column-gutter: 5mm, align: bottom, ..r))
+  }
+})
+
+// Legenda značek: (značka, text) ve dvou sloupcích.
+#let legenda(polozky) = grid(columns: (1fr, 1fr), column-gutter: 8mm, row-gutter: 2mm, align: top,
+  ..polozky.map(((z, t)) => pad(y: 1.1mm, grid(columns: (11mm, 1fr), align(center, z), tb(9.3pt, 1.4, t)))))
+#let barvy(polozky) = grid(columns: 4 * (1fr,), column-gutter: 2mm, row-gutter: 1.6mm,
+  ..polozky.map(((b, t)) => tb(9pt, 1.365, box(baseline: 0.4mm, rect(width: 3.2mm, height: 3.2mm, fill: b)) + h(1.8mm) + t)))
+
+// Galerie znaků: 6 sloupců, obrázek 17 mm (prapor přes dva sloupce 13 mm), popisek 7,3 b.
+#let znak_v_galerii(cesta, popisek, vyska: 17mm) = block(width: 100%,
+  obr(cesta, width: 100%, height: vyska, fit: "contain") + v(1.2mm) + tb(7.3pt, 1.3, popisek, fill: POPIS, zarovnani: center))
+#let galerie(polozky) = grid(columns: 6 * (1fr,), column-gutter: 4mm, row-gutter: 3mm, align: top, ..polozky)
+
+// Nadpis kapitoly vedle znaku obce nebo útvaru.
+#let nadpis_se_znakem(levy, cesta, popisek) = grid(columns: (1fr, 16mm), column-gutter: 4mm, align: top, levy,
+  block(width: 100%, obr(cesta, width: 16mm, height: 13mm, fit: "contain") + v(0.8mm)
+    + tb(7pt, 1.25, popisek, fill: POPIS, zarovnani: center)))
+
+// --- strana části ---------------------------------------------------------------------------------------------
+#let titul(rod, poradi, nazev, leta) = align(center,
+  tb(9pt, 1.365, text(tracking: 0.34em, upper(poradi)), fill: SEDA, zarovnani: center) + v(1.5mm)
+  + tb(32pt, 1.365, nazev, fill: rod, zarovnani: center) + v(0.5mm)
+  + tb(15pt, 1.365, text(tracking: 0.12em, leta), zarovnani: center))
+#let titulni_mapa(cesta, popisek) = figura(align(center, obr(cesta, width: 90%)), popisek)
+#let znaky_casti(polozky) = align(center, grid(columns: polozky.len() * (30mm,), column-gutter: 8mm, align: top,
+  ..polozky.map(((cesta, popisek)) => block(width: 100%, obr(cesta, width: 30mm, height: 18mm, fit: "contain") + v(1.2mm)
+    + tb(7.6pt, 1.3, popisek, fill: POPIS, zarovnani: center)))))
+#let fakta(rod, polozky) = grid(columns: (1fr, 1fr, 1fr), column-gutter: 5mm, align: top,
+  ..polozky.map(((h, t)) => tb(9.8pt, 1.42, kap6_(rod, h), fill: rod) + v(0.6mm) + tb(8.8pt, 1.42, t)))
+
+// --- poznámky a viněta -----------------------------------------------------------------------------------------
+// Poznámky hned pod textem strany: čára 38 mm, značka kurzívou v barvě rodu.
+#let pata(rod, polozky) = block(width: 100%, line(length: 38mm, stroke: 0.25mm + SEDA) + v(1.6mm)
+  + polozky.map(((z, t)) => tb(8pt, 1.42, ip_(rod, z) + " " + t, fill: POPIS)).join(v(0.6mm)) + v(0.6mm))
+
+// Koncová viněta: dvě zúžené linky (vineta.svg) a uprostřed znak rodu 6 mm.
+#let vineta(rod, znak: none) = align(center, box(width: 72mm, height: 8mm, {
+  ikona("vineta.svg", rod, width: 72mm, height: 8mm)
+  if znak != none { place(top + left, dx: 33mm, dy: 1mm, ikona(znak, rod, width: 6mm, height: 6mm)) }
+}))

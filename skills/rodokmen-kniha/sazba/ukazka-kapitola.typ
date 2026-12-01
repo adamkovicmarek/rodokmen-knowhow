@@ -1,68 +1,488 @@
-// VYGENEROVÁNO skriptem md_na_typst.py – needitovat ručně, opravy patří do rukopisu.
 #import "sablona.typ": *
 
-#cast([#"Za poddanství 1780–1848"], mapa: "/ukazka-obr/mapa-monarchie.svg", fakta: (([#"Stát"], [#"Habsburská monarchie, od roku 1804 Rakouské císařství. Čechy jsou jednou z jeho zemí."]), ([#"Panovník"], [#"Josef II. (1780–1790), Leopold II. (1790–1792), František II. (od 1792; od 1804 jako rakouský císař František I., do 1835), Ferdinand I. (1835–1848)."]), ([#"Peníze a řeč"], [#"Zlatý po šedesáti krejcarech. Úřady úřadují německy, matriky se píšou latinsky, německy nebo česky."]), ))
+// ===== strana 9 (řádek 6) =====
+#strana(true, "9", {
+let rod = BARVY_RODU.at("neutral")
+block(width: 100%, {
+zahlavi(rod, none, "Úvod", "Jak číst tuto knihu")
+v(6mm)
+nadpis_kapitoly(rod, "Značky, barvy a\u{a0}písmena")
+v(1mm)
+podtitul("Všechno, co v\u{a0}knize uvidíte opakovaně")
+v(4.5mm)
+oddil(rod, "Značky")
+v(1.5mm)
+legenda(((ikona("/ukazka-obr/ikony/lipa.svg", rod, height: 5mm), (tucne_(rod, "Lipový list") + " – česká větev rodiny. Stojí v\u{a0}záhlaví a\u{a0}na konci kapitoly.")), (ikona("/ukazka-obr/ikony/dvojkriz.svg", rod, height: 5mm), (tucne_(rod, "Dvojkříž") + " – slovenská větev rodiny.")), (ikona("/ukazka-obr/ikony/mec.svg", rod, height: 5mm), (tucne_(rod, "Voják.") + " U\u{a0}osoby, která sloužila; podrobnosti jsou v\u{a0}kapitole Vojáci.")), (ikona("/ukazka-obr/ikony/dum.svg", rod, height: 5mm), (tucne_(rod, "Místo.") + " Strana o\u{a0}vsi nebo domě s\u{a0}mapou.")), (ti(13pt, 1, "⚭", fill: rod), (tucne_(rod, "Sňatek.") + " Hvězdička značí narození, křížek úmrtí.")), (obr("/ukazka-obr/znaky/stat-kralovstvi-ceske-stit.png", height: 5.4mm), (tucne_(rod, "Znak.") + " Každou část knihy otevírají znaky států a\u{a0}zemí té doby. U\u{a0}nadpisu obce nebo útvaru stojí znak města či župy, ke kterým patřily. Všechny znaky jsou pohromadě na další straně.")),))
+v(5mm)
+oddil(rod, "Jak jisté jsou údaje")
+v(1.5mm)
+odstavec(("Hlavní text vypráví prostě a\u{a0}bez značek. Kde údaj nestojí na přímém dokladu, vede malé písmeno" + sup_(rod, "a") + " k\u{a0}poznámce dole na straně: tam je napsáno, o\u{a0}co se údaj opírá a\u{a0}co mu chybí. Vzpomínka příbuzného stojí vždy zvlášť na okraji a\u{a0}se jménem toho, kdo ji řekl."), odsad: false)
+v(5mm)
+oddil(rod, "Citace ze zápisů")
+v(4.5mm)
+citat(rod, "„Coloni filius, miles cum licentia ducendi“", (kurziva_(rod, "Syn sedláka, voják s\u{a0}povolením k\u{a0}sňatku.") + " Slova zápisu necháváme v\u{a0}původní řeči a\u{a0}pravopisu; hned pod nimi je překlad a\u{a0}krátké vysvětlení."), "Kniha oddaných Zdoba 1865, latinsky")
+v(5mm)
+oddil(rod, "Barvy rodů")
+v(1.5mm)
+odstavec("Každý rod má svou barvu. Najdete ji v\u{a0}nadpisech, linkách, rámečcích a\u{a0}stejnou i\u{a0}na velkém stromu vloženém na konci knihy.", odsad: false)
+v(2mm)
+barvy(((BARVY_RODU.at("rod-1"), "Adamkovičovi"), (BARVY_RODU.at("rod-4"), "Bacsóovi a\u{a0}slovenské větve"), (BARVY_RODU.at("rod-2"), "Lelkovi a\u{a0}Čelišovi"), (BARVY_RODU.at("rod-3"), "Čihákovi"), (BARVY_RODU.at("rod-6"), "Cermanovi"), (BARVY_RODU.at("rod-8"), "Špůrovi"), (BARVY_RODU.at("rod-7"), "Hátlovi"), (BARVY_RODU.at("rod-5"), "Vojáci (kapitola)"),))
+v(5mm)
+oddil(rod, "Okraj a\u{a0}poznámky")
+v(1.5mm)
+odstavec(("Na okraji vedle textu stojí krátké vysvětlení dobových slov, například co byl chalupník nebo kolik měřil korec. Malé písmeno v\u{a0}textu" + sup_(rod, "a") + " vede k\u{a0}poznámce dole na straně: tam je pramen a\u{a0}míra jistoty. Kdo chce jen příběh, poznámky číst nemusí."), odsad: false)
+})
+})
 
-#kapitola([#"Hradiště pod Hůrkou: chalupa č. 12"], podtitul: [#"Smyšlený rod Kořínků – podruh a dva chalupníci pod lesem"], rod: "rod-2")
+// ===== strana 10 (řádek 58) =====
+#strana(true, "10", {
+let rod = BARVY_RODU.at("neutral")
+block(width: 100%, {
+zahlavi(rod, none, "Úvod", "Znaky států, zemí a\u{a0}měst")
+v(6mm)
+nadpis_kapitoly(rod, "Pod kterými znaky rodina žila")
+v(1mm)
+podtitul("Státy se nad Brtví a\u{a0}Zdobou vystřídaly, vsi zůstaly na místě")
+v(4.5mm)
+oddil(rod, "Česká větev")
+v(1.5mm)
+galerie((znak_v_galerii("/ukazka-obr/znaky/stat-kralovstvi-ceske-stit.png", "Království české" + linebreak() + sedy_(rod, "do roku 1918")), znak_v_galerii("/ukazka-obr/znaky/stat-rakouske-cisarstvi-1815.png", "Rakouské císařství" + linebreak() + sedy_(rod, "znak z\u{a0}let 1815–1866")), znak_v_galerii("/ukazka-obr/znaky/stat-rakousko-uhersko-maly-1915.png", "Rakousko-Uhersko" + linebreak() + sedy_(rod, "společný znak z\u{a0}roku 1915")), znak_v_galerii("/ukazka-obr/znaky/stat-csr-1920-maly.png", "Československá republika" + linebreak() + sedy_(rod, "malý znak, 1920–1939 a\u{a0}1945–1960")), znak_v_galerii("/ukazka-obr/znaky/stat-csr-1920-stredni.png", "Československá republika" + linebreak() + sedy_(rod, "střední znak z\u{a0}roku 1920")), znak_v_galerii("/ukazka-obr/znaky/stat-protektorat-maly.png", "Protektorát Čechy a\u{a0}Morava" + linebreak() + sedy_(rod, "1939–1945")), znak_v_galerii("/ukazka-obr/znaky/stat-cssr-1960.png", "Československá socialistická republika" + linebreak() + sedy_(rod, "1960–1990")), znak_v_galerii("/ukazka-obr/znaky/stat-csfr-1990.png", "Česká a\u{a0}Slovenská Federativní Republika" + linebreak() + sedy_(rod, "1990–1992")), znak_v_galerii("/ukazka-obr/znaky/stat-cr-maly.png", "Česká republika" + linebreak() + sedy_(rod, "malý znak, od roku 1993")), znak_v_galerii("/ukazka-obr/znaky/stat-cr-velky.png", "Česká republika" + linebreak() + sedy_(rod, "velký znak, od roku 1993")),))
+v(5mm)
+oddil(rod, "Slovenská a\u{a0}americká větev")
+v(1.5mm)
+galerie((znak_v_galerii("/ukazka-obr/znaky/stat-uhersko-maly-1896.png", "Uherské království" + linebreak() + sedy_(rod, "malý znak z\u{a0}let 1896–1915")), znak_v_galerii("/ukazka-obr/znaky/stat-abauj-torna.png", "Abovsko-turňanská župa" + linebreak() + sedy_(rod, "Zdoba k\u{a0}ní patřila od roku 1882")), znak_v_galerii("/ukazka-obr/znaky/stat-uhersko-maly-1915.png", "Maďarské království" + linebreak() + sedy_(rod, "Zdoba 1938–1945")), znak_v_galerii("/ukazka-obr/znaky/stat-sr.png", "Slovenská republika" + linebreak() + sedy_(rod, "dnešní znak")), znak_v_galerii("/ukazka-obr/znaky/stat-usa-great-seal.png", "Spojené státy americké" + linebreak() + sedy_(rod, "velká pečeť")), znak_v_galerii("/ukazka-obr/znaky/stat-pensylvanie.png", "Pensylvánie" + linebreak() + sedy_(rod, "stát, kam odcházeli muži ze Zdoby")),))
+v(5mm)
+oddil(rod, "Města")
+v(1.5mm)
+galerie((znak_v_galerii("/ukazka-obr/znaky/mesto-horice.png", "Hořice"), znak_v_galerii("/ukazka-obr/znaky/mesto-jicin.png", "Jičín"), znak_v_galerii("/ukazka-obr/znaky/mesto-nova-paka.png", "Nová Paka"), znak_v_galerii("/ukazka-obr/znaky/mesto-pecka.png", "Pecka"), znak_v_galerii("/ukazka-obr/znaky/mesto-hostinne.png", "Hostinné"), znak_v_galerii("/ukazka-obr/znaky/mesto-dvur-kralove-do-2019.jpg", "Dvůr Králové nad Labem" + linebreak() + sedy_(rod, "podoba do roku 2019")), znak_v_galerii("/ukazka-obr/znaky/mesto-lazne-belohrad-1890.jpg", "Lázně Bělohrad" + linebreak() + sedy_(rod, "kresba z\u{a0}roku 1890")), znak_v_galerii("/ukazka-obr/znaky/mesto-miletin-1901.jpg", "Miletín" + linebreak() + sedy_(rod, "kresba z\u{a0}roku 1901")), znak_v_galerii("/ukazka-obr/znaky/mesto-jaromer-1898.jpg", "Jaroměř" + linebreak() + sedy_(rod, "kresba z\u{a0}roku 1898")), znak_v_galerii("/ukazka-obr/znaky/mesto-praha-maly.png", "Praha" + linebreak() + sedy_(rod, "malý znak")), znak_v_galerii("/ukazka-obr/znaky/mesto-kosice.png", "Košice"),))
+v(5mm)
+oddil(rod, "Vojsko")
+v(1.5mm)
+galerie((grid.cell(colspan: 2, znak_v_galerii("/ukazka-obr/znaky/utvar-prapor-spolecna-armada-lic.png", "Prapor společné armády" + linebreak() + sedy_(rod, "líc, 1867–1918"), vyska: 13mm)), grid.cell(colspan: 2, znak_v_galerii("/ukazka-obr/znaky/utvar-prapor-spolecna-armada-rub.png", "Prapor společné armády" + linebreak() + sedy_(rod, "rub s\u{a0}Pannou Marií"), vyska: 13mm)),))
+v(2mm)
+odstavec("Zdoba patřila v\u{a0}letech 1938–1945 Maďarsku, proto tu znak Slovenského státu není. U\u{a0}vsí stojí znak města nebo župy, ke kterým patřily farou, panstvím nebo úřadem. Pěší pluky vlastní znak neměly, nesly bílý prapor společné armády.", vel: 9pt, fill: POPIS)
+})
+})
 
-#cesta(([#"Václav Kořínek 1782"], [#"Jan Kořínek 1809"], ("⚭", [#"Marie Vlčková 1812"]), [#"Josef Kořínek 1840"], [#"Jméno Příjmení RRRR"], [#"Autor Knihy RRRR"],))
+// ===== strana 11 (řádek 119) =====
+#strana(false, "11", {
+let rod = BARVY_RODU.at("neutral")
+block(width: 100%, {
+zahlavi(rod, none, "Úvod", "Míry a\u{a0}peníze předků")
+v(6mm)
+sloupce(block(width: 100%, {
+nadpis_kapitoly(rod, "Kolik to bylo")
+v(1mm)
+podtitul("Jitra, korce, zlaté a\u{a0}koruny převedené na dnešní míry")
+v(4.5mm)
+odstavec("Pole naši předkové měřili na jitra a\u{a0}korce, obilí na korce a\u{a0}měřice. Slovo korec tak znamenalo dvě míry: plochu pole i\u{a0}objem obilí. Jedno jitro měřilo necelých šest desetin hektaru. Korec pole byl polovinou jitra, asi 2 900 metrů čtverečních, tedy zhruba dvě pětiny fotbalového hřiště. Do korce obilí se vešlo asi 93 litrů zrní.", odsad: false)
+odstavec("Od 1.\u{a0}ledna 1876 se v\u{a0}rakouské i\u{a0}uherské polovině monarchie měřilo v\u{a0}metrech, litrech a\u{a0}kilogramech. Jan Neruda si v\u{a0}Národních listech z\u{a0}nových měr utahoval: muž z\u{a0}lidové písničky si už nedá holbu piva, ale 0,707362 litru, a\u{a0}matka, která synovi hrozí, že bude „šest stop pod zemí“, bude muset říkat „1.896484 metru“.", odsad: true)
+v(2mm)
+tabulka(rod, (44%, 1fr, 15%,), ("Stará míra", "Kde a\u{a0}do kdy", "Dnes",), (("vídeňský sáh (šest stop)", "Čechy od 1771, do 1875", "1,896 m",), ("pražský loket", "Čechy, závazně od 1708", "0,591 m",), ("vídeňský loket", "rakouské země od 1764, do 1875", "0,777 m",), ("jitro (1 600 čtverečních sáhů)", "katastry od roku 1785", "0,575 ha",), ("korec pole (půl jitra)", "Čechy, do 1875", "0,288 ha",), ("uherský hold (1 200 čtv. sáhů)", "Uhry, 19. století", "0,432 ha",), ("korec obilí", "Čechy, do 1875", "asi 93 l",), ("vídeňská měřice", "monarchie, do 1875", "61,5 l",), ("holba piva (půl mázu)", "Čechy, do 1875", "0,71 l",), ("vídeňská libra", "monarchie, do 1875", "0,56 kg",), ("rakouská poštovní míle", "monarchie, do 1875", "7,59 km",),))
+v(3.5mm)
+oddil(rod, "Peníze v\u{a0}kapse jedné generace")
+v(1.5mm)
+odstavec("Za života jedné generace se peníze v\u{a0}kapse našich předků několikrát změnily. Člověk, který se v\u{a0}Čechách narodil kolem roku 1880, platil zlatými a\u{a0}krejcary, od roku 1892 korunami a\u{a0}haléři, po roce 1919 okolkovanými a\u{a0}pak československými korunami. Za války počítal s\u{a0}protektorátními korunami. Na přelomu října a\u{a0}listopadu 1945 si směl vyměnit jen pět set korun a\u{a0}zbytek úspor zůstal na vázaném účtu. V\u{a0}červnu 1953 přepočítal stát mzdy a\u{a0}ceny pět ku jedné a\u{a0}vázané vklady z\u{a0}roku 1945 zrušil.", odsad: false)
+v(2mm)
+tabulka(rod, (36fr, 25fr, auto,), ("Měna", "Od kdy", "Převod",), (("zlatý konvenční měny, 60 krejcarů", "úřední měna 1816–1857", "–",), ("zlatý vídeňské měny (W. W.)", "1811–1858", "250 zlatých W. W. = 100 konvenčních",), ("zlatý rakouské měny, 100 krejcarů", "od 1. 11. 1857", "1 konvenční zlatý = 1,05 nového",), ("koruna, 100 haléřů", "od srpna 1892", "1 zlatý = 2 koruny",), ("koruna československá", "od 25. 2. 1919", "okolkovaná koruna 1 : 1",), ("koruna po reformě", "od 1. 6. 1953", "mzdy a\u{a0}ceny 5 starých = 1 nová",),))
+}), block(width: 100%, {
+glosa(rod, (gb_(rod, "Bankrot 1811") + linebreak() + "V\u{a0}březnu 1811 vyhlásil stát bankrot. Papírové bankocedule klesly na pětinu hodnoty, takže kdo měl úspory v\u{a0}papíru, přišel o\u{a0}čtyři pětiny. Ve smlouvách z\u{a0}dalších desetiletí proto u\u{a0}zlatých bývá zkratka W. W. pro vídeňskou měnu nebo C. M. pro konvenční měnu."))
+v(5mm)
+glosa(rod, (gb_(rod, "Pole podle výsevku") + linebreak() + "V\u{a0}Uhrách se plocha pole měřila výsevkem: köböl a\u{a0}mérő znamenaly plochu, kterou šlo osít jednou takovou mírou obilí. Šimon Podolský na začátku 17. století napsal, že na lán se vyselo 64 korců pšenice."))
+v(5mm)
+glosa(rod, (gb_(rod, "Pengő") + linebreak() + "Maďarsko zavedlo pengő zákonem z\u{a0}roku 1925, bankovky vyšly na konci roku 1926. Ves Zdoba patřila v\u{a0}letech 1938–1945 k\u{a0}Maďarsku. Od kterého dne se tam platilo v\u{a0}pengő, nevíme."))
+v(5mm)
+glosa(rod, (gb_(rod, "Co nevíme") + linebreak() + "Kolik stála kráva, chalupa nebo den práce nádeníka, jsme v\u{a0}odborném prameni zatím nenašli."))
+v(5mm)
+}), okraj_nahore: 26mm)
+})
+})
 
-#znak("/ukazka-obr/mesto-hradiste-pod-hurkou-1806.svg", [#"Znak městyse, udělený roku 1806 (smyšlený)"])
+// ===== strana 57 (řádek 183) =====
+#strana(false, "57", {
+let rod = BARVY_RODU.at("doba")
+block(width: 100%, {
+v(2mm)
+titul(rod, "Část druhá", "Z\u{a0}poddaných občané", "1848 – 1914")
+v(5mm)
+titulni_mapa("/ukazka-obr/mapa-ru.svg", (fb_(rod, "Rakousko-Uhersko kolem roku 1914.") + " Plná kolečka označují místa, kde naše rodina žila. Česká větev žila v\u{a0}Podkrkonoší v\u{a0}rakouské polovině říše, slovenská ve Zdobě u\u{a0}Košic v\u{a0}polovině uherské. Vzdušnou čarou je dělí asi 450 kilometrů. Až do roku 1918 je dělila i\u{a0}jiná vláda, jiné úřady a\u{a0}jiná úřední řeč."))
+v(4mm)
+znaky_casti((("/ukazka-obr/znaky/stat-kralovstvi-ceske-stit.png", "Království české"), ("/ukazka-obr/znaky/stat-rakousko-uhersko-cisarsky-1866.png", "Císařský orel, znak užívaný v\u{a0}letech 1866–1915"), ("/ukazka-obr/znaky/stat-uhersko-maly-1896.png", "Uherské království, malý znak z\u{a0}let 1896–1915"), ("/ukazka-obr/znaky/stat-abauj-torna.png", "Abovsko-turňanská župa, kam Zdoba patřila od roku 1882"),))
+v(4mm)
+fakta(rod, (("Stát", "Rakouské císařství, od roku 1867 Rakousko-Uhersko: dva státy s\u{a0}jedním panovníkem, společnou armádou a\u{a0}zahraniční politikou."), ("Panovník", "František Josef I., císař rakouský a\u{a0}král český a\u{a0}uherský. Vládl od roku 1848 do roku 1916, celých 68 let."), ("Peníze a řeč", "Zlatý, od roku 1892 koruna. Naše matriky jsou v\u{a0}Čechách psané česky a\u{a0}německy. Ve Zdobě je kněží psali latinsky nebo cyrilicí, od sedmdesátých let 19. století maďarsky."),))
+v(5mm)
+iniciala(rod, "R", (kap_(rod, "oku"), kap_(rod, "1848"), "přestali", "být", "naši", "předkové", "poddanými.", "Do", "té", "doby", "patřil", "chalupník", "z\u{a0}Vřesníku", "i\u{a0}sedlák", "ze", "Zdoby", "k\u{a0}panství:", "z\u{a0}půdy", "odváděl", "dávky", "a\u{a0}chodil", "na", "robotu.", "Během", "jediné", "generace", "se", "z\u{a0}poddaných", "stali", "občané,", "kteří", "chodili", "k\u{a0}odvodu,", "posílali", "děti", "do", "školy", "a\u{a0}směli", "odejít,", "kam", "chtěli.", "Někteří", "té", "volnosti", "využili.", "Ze", "Zdoby", "odcházeli", "muži", "až", "do", "pensylvánských", "dolů.",), odsad: false)
+})
+})
 
-#glosa(heslo: [#"Podruh"])[#"bydlel v cizím domě v nájmu a neměl vlastní dům ani pole. Stál ve vsi nejníž, pod domkářem a chalupníkem."]#iniciala("Kořínkové žili", [#" "#"v Hradišti pod Hůrkou nejpozději od osmdesátých let 18. století."#footnote[#"Všechny osoby, místa a zápisy v této ukázce jsou smyšlené. Dobové údaje (patenty, panovníci, míry a měna) jsou skutečné a v knize by je dokládala karta doby s pramenem."]#" Nejstarší, koho z nich známe, je Jan Kořínek, podruh, kterému se v září 1782 narodil syn Václav. Podruh neměl vlastní dům ani pole. Bydlel u hospodáře v nájmu, pracoval u něj a u sousedů za mzdu a za byt a s rodinou se stěhoval tam, kde byla práce. Že se syn podruha jednou stane chalupníkem s vlastním číslem domu, nebylo samozřejmé."])
+// ===== strana 58 (řádek 201) =====
+#strana(true, "58", {
+let rod = BARVY_RODU.at("doba")
+block(width: 100%, {
+zahlavi(rod, none, "Doba", "Část II, 1848–1914")
+v(6mm)
+sloupce(block(width: 100%, {
+nadpis_kapitoly(rod, "Co ta doba změnila")
+v(1mm)
+podtitul("Robota, odvod, škola a\u{a0}cesta přes oceán")
+v(4.5mm)
+iniciala(rod, "S", (kap_(rod, "taré"), kap_(rod, "pořádky"), "nezmizely", "ze", "dne", "na", "den.", "Ještě", "v\u{a0}lednu", "1850", "musel", "svatbu", "Josefa", "Lelka", "z\u{a0}Vřesníku", "povolit", "vrchnostenský", "úřad", "panství", ("Miletín." + sup_(rod, "a")), "Půda,", "na", "které", "rodina", "hospodařila,", "jí", "ale", "už", "patřila.", "Rodina", "ji", "mohla", "prodat,", "rozdělit", "nebo", "k\u{a0}ní", "přikoupit", "další.", "Roku", "1877", "koupili", "Čelišovi", "od", "obce", "Šárovcova", "Lhota", "kus", "pozemku", kurziva_(rod, "„k\u{a0}vystavení"), kurziva_(rod, "nového"), kurziva_(rod, "obytného"), (kurziva_(rod, "baráku“") + "."), "Postavili", "na", "něm", "domek", "č.\u{a0}47.",), odsad: false)
+odstavec(("Měnila se i\u{a0}vojna. Vojáky měla rodina už dřív: ve Zdobě se roku 1865 ženil Joannes Adamkovics jako " + kurziva_(rod, "„miles cum licentia ducendi“") + ", voják s\u{a0}povolením k\u{a0}sňatku. Roku 1868 pak říše zavedla všeobecnou brannou povinnost."), odsad: true)
+v(5mm)
+oddil(rod, "Osa doby")
+v(2mm)
+osa_pozn("Kurzívou jsou události naší rodiny.") + v(2mm) + osa(rod, (("1848", "Zrušeno poddanství a\u{a0}robota v\u{a0}Čechách i\u{a0}v\u{a0}Uhrách.", false), ("1850", "Josef Lelek se ve Vřesníku žení potřetí, ještě s\u{a0}povolením vrchnosti.", true), ("1866", "Prusko-rakouská válka. Bojiště u\u{a0}Jičína leží necelých dvacet kilometrů od Brtve.", false), ("1867", "Rakousko-uherské vyrovnání: Zdoba a\u{a0}Brtev jsou od té chvíle ve dvou státech jedné říše.", false), ("1868", "Všeobecná branná povinnost.", false), ("1869", "Osmiletá povinná školní docházka v\u{a0}rakouské polovině říše.", false), ("1877", "Čelišovi kupují v\u{a0}Šárovcově Lhotě pozemek na domek č.\u{a0}47.", true), ("1879", "András Bacsó z\u{a0}Olšovan se žení. Poznámka u\u{a0}sňatku zmiňuje pěší pluk a\u{a0}propouštěcí list.", true), ("1892", "Místo zlatých se začíná platit korunami: za jeden zlatý jsou dvě koruny.", false), ("1914", "Válka. Bratři Hátlové z\u{a0}Brtve za ní slouží u\u{a0}pěšího pluku 74.", false),))
+v(5.0mm)
+ramecek(rod, "Míry a\u{a0}peníze, které v\u{a0}knize potkáte", {
+ramecek_tabulka(rod, 4, ("sáh", "1,9 metru", "hektar", "100 arů, tedy 10 000 m²", "čtvereční sáh", "3,6 m²", "akr (USA)", "0,4 hektaru", "korec", "800 čtv. sáhů, tedy 0,29 hektaru", "zlatý", "100 krejcarů; do roku 1858 jich měl 60", "jitro", "2 korce, tedy 0,58 hektaru", "koruna", "od 1892; zlatý = 2 koruny",))
+ramecek_text("Chalupník měl nejvýš dvacet korců. To je necelých šest hektarů, asi osm fotbalových hřišť.")
+})
+}), block(width: 100%, {
+glosa(rod, (gb_(rod, "Poddaný") + " " + "žil na panství a\u{a0}podléhal jeho vrchnosti. Půdu užíval, ale úplně mu nepatřila. Platil z\u{a0}ní dávky a\u{a0}pracoval na panském, tedy robotoval."))
+v(5mm)
+glosa(rod, (gb_(rod, "Vrchnostenský úřad") + " " + "byl kanceláří panství. Do roku 1850 vyřizoval to, co později okresní úřad a\u{a0}soud: svolení k\u{a0}sňatku, převody domů a\u{a0}pozůstalosti."))
+v(5mm)
+glosa(rod, (gb_(rod, "Korec") + " " + "byl mírou pole, necelých 0,29 hektaru. Stejně se jmenovala míra obilí, asi 93 litry. V\u{a0}korcích zápisy udávají, kolik polí k\u{a0}chalupě patřilo."))
+v(5mm)
+}), okraj_nahore: 0mm)
+v(4mm)
+pata(rod, (("a", "Kniha oddaných farnosti Lázně Bělohrad 1842–1870; povolení je datováno 3.\u{a0}ledna 1850."),))
+})
+})
 
-#"Křestní zápis je psaný latinsky, jak bylo tehdy na mnoha farách zvykem. Farář do něj zapsal jen to nejnutnější: jméno dítěte, jména rodičů, stav otce a den narození a křtu. Kmotry jmenoval až na konci zápisu."
+// ===== strana 61 (řádek 252) =====
+#strana(false, "61", {
+let rod = BARVY_RODU.at("rod-2")
+block(width: 100%, {
+zahlavi(rod, ikona("/ukazka-obr/ikony/lipa.svg", rod, height: 3.6mm), "Lelkovi z\u{a0}Vřesníku", "Část II, 1848–1914")
+v(6mm)
+sloupce(block(width: 100%, {
+nadpis_kapitoly(rod, "Vřesník: chalupa č.\u{a0}26")
+v(1mm)
+podtitul("Tři Josefové a\u{a0}jedno pole vedle Nálevkových")
+v(4.5mm)
+cesta(rod, ("Jméno Příjmení RRRR", "⚭", "Jméno Příjmení RRRR", "–", "Jméno Příjmení RRRR", "–", "Autor Knihy RRRR",))
+v(5mm)
+iniciala(rod, "L", (kap_(rod, "elkové"), kap_(rod, "žili"), kap_(rod, "ve"), kap_(rod, "Vřesníku"), "nejpozději", "od", "šedesátých", "let", "18.", "století.", "Zápisy", "je", "vedou", "jako", "chalupníky:", "měli", "chalupu", "a\u{a0}pár", "korců", "polí.", "Ve", "vsi", "stáli", "pod", "sedláky,", "kteří", "měli", "grunt", "a\u{a0}potah.", "Nejstarší,", "koho", "známe", "jistě,", "je", "Jiří", "Lelek.", "Na", "podzim", "1768", "mu", "pokřtili", "syna", "Jiřího", ("Josefa." + sup_(rod, "a")),), odsad: false)
+odstavec("Josef si ve třiadvaceti vzal dvacetiletou Alžbětu, dceru Jana Nálevky z\u{a0}Vřesníku. Oba svědci, sousedé z\u{a0}Vřesníku, udělali místo podpisu tři křížky. Pole Lelků a\u{a0}Nálevků spolu sousedila ještě o\u{a0}půl století později, jak ukazuje mapa na protější straně.", odsad: true)
+v(4.5mm)
+citat(rod, "„Pod: Mlad: chalup:“", (kurziva_(rod, "Poddaný, mládenec, chalupník.") + " Třemi zkratkami zapsal kněz to hlavní: že je ženich poddaný, že je svobodný a\u{a0}že jde o\u{a0}chalupníka. Zda chalupníkem byl on, nebo jeho otec, ze zápisu nepoznáme."), "Kniha oddaných 1792, staročesky")
+v(4.5mm)
+odstavec(("Jejich syn, zase Josef, hospodařil v\u{a0}č.\u{a0}26 a\u{a0}ženil se třikrát. První žena Anna mu brzy zemřela a\u{a0}po ní si vzal Kateřinu. V\u{a0}lednu 1850 si vzal třetí ženu, dvacetiletou Annu Heligrovou, dceru zemřelého Jana Heligra z\u{a0}Rohoznice. Jemu bylo třiačtyřicet." + sup_(rod, "b") + " Roku 1854 se jim narodil třetí Josef."), odsad: false)
+v(5mm)
+rodinny_list(rod, "rodiče Josefa (* 1854)", ("Josef Lelek", ("* 26. 2. 1806 Vřesník" + linebreak() + "chalupník, Vřesník č.\u{a0}26")), ("Anna Heligrová", ("* 21. 11. 1829 Votuz č.\u{a0}10" + linebreak() + "dcera podruha Jana Heligra")), ("⚭ 20. 1. 1850 Lázně Bělohrad; jeho třetí sňatek (1828 Anna Festová, 1832 Kateřina Nosková); rodem pokračuje syn Josef (* 1854)" + sup_(rod, "b")))
+v(3mm)
+}), block(width: 100%, {
+v(2mm)
+strom(rod, ((osoba(rod, "Jiří Lelek", "doložen 1768", "nej", true),), (osoba(rod, "Josef 1768", "⚭ 1792 Alžběta Nálevková", "", true),), (osoba(rod, "Josef 1806", "⚭ 1850 Anna Heligrová", "", true),), (osoba(rod, "Josef 1854", "⚭ Anna Nejedlá", "", true),), (osoba(rod, "František 1882", "⚭ Josefa Čelišová", "", true),), (osoba(rod, "Milada Lelková 1911", "dcera Františka a\u{a0}Josefy", "", true),),))
+v(5mm)
+glosa(rod, (gb_(rod, "Chalupník") + " " + "měl chalupu a\u{a0}menší kus pole, nejvýš dvacet korců, tedy necelých šest hektarů. Koně obvykle neměl, a\u{a0}tak robotoval pěšky. Ve vsi stál pod sedláky a\u{a0}nad domkáři."))
+v(5mm)
+glosa(rod, (gb_(rod, "Tři křížky") + " " + "udělal do knihy ten, kdo se neuměl podepsat. Jméno k\u{a0}nim připsal kněz."))
+v(5mm)
+glosa(rod, (gb_(rod, "Podruh") + " " + "neměl vlastní dům a\u{a0}bydlel v\u{a0}nájmu v\u{a0}cizím domě. Ve vsi stál nejníž."))
+v(5mm)
+}), okraj_nahore: 0mm)
+v(4mm)
+pata(rod, (("a", "Pokřtěný Jiří Josef je pravděpodobně pozdější ženich Josef: shoduje se otec, ves i\u{a0}věk při sňatku."), ("b", "Kniha oddaných farnosti Lázně Bělohrad 1842–1870. Josefa (* 1854) k\u{a0}tomuto páru řadí rejstřík narozených: uvádí jména rodičů a\u{a0}číslo domu."),))
+})
+})
 
-#citat([#"„Wenceslaus, filius legitimus Joannis Kořínek, inquilini, et Annae, conjugis ejus, natus et baptizatus est die 14. Septembris anni 1782.“"], preklad: [#"Václav, manželský syn Jana Kořínka, podruha, a Anny, jeho manželky, se narodil a byl pokřtěn 14. září roku 1782."], pramen: [#"Kniha narozených farnosti Hradiště pod Hůrkou 1770–1800, s. 41 (smyšlený zápis)"])
+// ===== strana 62 (řádek 312) =====
+#strana(true, "62", {
+let rod = BARVY_RODU.at("rod-2")
+block(width: 100%, {
+zahlavi(rod, ikona("/ukazka-obr/ikony/dum.svg", rod, height: 3.6mm), "Vřesník", "Lelkovi, Nálevkovi, Hlavatí")
+v(6mm)
+sloupce(block(width: 100%, {
+nadpis_kapitoly(rod, "Vřesník na mapě z\u{a0}roku 1841")
+v(1mm)
+podtitul("Malá ves farnosti Lázně Bělohrad, panství Miletín")
+v(4.5mm)
+figura(mapa("/ukazka-obr/skica.jpg", rod, ((x: 0.45, y: 0.19, c: "1"), (x: 0.65, y: 0.67, c: "2"), (x: 0.965, y: 0.77, c: "2"), (x: 0.27, y: 0.89, c: "2"),)), (fb_(rod, "Indikační skica stabilního katastru, 1841.") + " Podrobná mapa všech pozemků obce se jmény držitelů. " + jcko(rod, "1") + " Vpravo od značky je pole s\u{a0}nápisem „N° 6 Nalewka Joseph“. Patřilo Nálevkům, z\u{a0}jejichž rodu byla Alžběta. " + jcko(rod, "2") + " Tři pásy polí s\u{a0}nápisem „N° 26 Lellek Joseph“ patřily k\u{a0}chalupě Lelků. Roku 1841 je držel syn Josef, narozený 1806. Jeho otec zemřel už roku 1832."))
+v(4mm)
+iniciala(rod, "N", (kap_(rod, "a"), kap_(rod, "mapě"), kap_(rod, "je"), kap_(rod, "vidět,"), "že", "pole", "Lelků", "a\u{a0}Nálevků", "ležela", "hned", "vedle", "sebe.", "Pole", "tvoří", "dlouhé", "úzké", "pásy.", "Každý", "pás", "nese", "číslo", "domu", "a\u{a0}jméno", "hospodáře,", "a\u{a0}tak", "se", "mapa", "dá", "číst", "i\u{a0}jako", "seznam", "sousedů.",), odsad: false)
+v(8mm)
+vineta(rod, znak: "/ukazka-obr/ikony/lipa.svg")
+}), block(width: 100%, {
+ramecek(rod, "Naše domy ve vsi", {
+ramecek_tabulka(rod, 2, ("č.\u{a0}26", "Lelkovi, chalupníci", "č.\u{a0}6", "Nálevkovi, sedláci", "č.\u{a0}33", "Hlavatí",))
+}, na_okraji: true)
+v(5mm)
+glosa(rod, (gb_(rod, "Stabilní katastr") + " " + "je soupis a\u{a0}zaměření veškeré půdy v\u{a0}říši. Stát ho pořídil kvůli dani. Čechy se mapovaly ve třicátých a\u{a0}čtyřicátých letech 19. století."))
+v(5mm)
+glosa(rod, (gb_(rod, "Dům č.\u{a0}26.") + " " + "Sborník rodáků z\u{a0}roku 1985 píše, že domek č.\u{a0}26 koupil roku 1744 Jakub Lelek od Václava Lánského. Pramen sborník neuvádí a\u{a0}v\u{a0}matrikách jsme to neověřili."))
+v(5mm)
+glosa(rod, (gb_(rod, "Povodeň a\u{a0}sbírka.") + " " + "V\u{a0}květnu 1897 přinesly noviny zprávu o\u{a0}průtrži mračen a\u{a0}povodni na Hořicku. Na podzim 1914 se ve Vřesníku vybralo 64,20 koruny pro Červený kříž."))
+v(5mm)
+glosa(rod, (gb_(rod, "Vojenská mapa.") + " " + "Vřesník a\u{a0}okolí na vojenské mapě z\u{a0}let 1842–1852 jsou na následující straně."))
+v(5mm)
+glosa(rod, (gb_(rod, "Znaky.") + " " + "Vlevo znak Bělohradu, kam Vřesník patřil farou, vpravo znak Miletína, sídla panství. Kresby jsou z\u{a0}let 1890 a\u{a0}1901."), znaky: ("/ukazka-obr/znaky/mesto-lazne-belohrad-1890.jpg", "/ukazka-obr/znaky/mesto-miletin-1901.jpg",))
+v(5mm)
+}), okraj_nahore: 0mm)
+})
+})
 
-== #"Chalupa č. 12"
+// ===== strana 63 (řádek 361) =====
+#strana(false, "63", {
+let rod = BARVY_RODU.at("rod-2")
+block(width: 100%, {
+zahlavi(rod, ikona("/ukazka-obr/ikony/lipa.svg", rod, height: 3.6mm), "Lelkovi z\u{a0}Vřesníku", "Lelkovi, Nálevkovi")
+v(6mm)
+nadpis_kapitoly(rod, "Svatba v\u{a0}červenci 1792")
+v(1mm)
+podtitul("Nejstarší známá svatba Lelků a\u{a0}jak číst její zápis")
+v(4.5mm)
+figura(obr("/ukazka-obr/snatek1792.jpg", width: 100%), (fb_(rod, "Kniha oddaných farnosti Lázně Bělohrad, oddíl Vřesník, strana 247.") + " Zápis z\u{a0}8.\u{a0}července 1792. Ženichovo jméno „Jozef Lelek“ stojí ve třetím sloupci zleva, nevěstino „Alžběta Nalewkowa“ uprostřed. Vpravo jsou u\u{a0}jmen svědků křížky místo podpisů."))
+v(4mm)
+sloupce(block(width: 100%, {
+iniciala(rod, "Z", (kap_(rod, "ápis"), kap_(rod, "svatby"), "stojí", "v\u{a0}předtištěných", "sloupcích.", "Vlevo", "je", "měsíc", "a\u{a0}den,", "za", "nimi", "číslo", "domu", "a\u{a0}potom", "ženich:", kurziva_(rod, "„Jozef"), kurziva_(rod, "Lelek,"), kurziva_(rod, "Syn"), kurziva_(rod, "Giřjho"), (kurziva_(rod, "Lelka“") + "."), "Tři", "čísla", "za", "jménem", "znamenají:", "katolík,", "třiadvacet", "let,", "svobodný.", "Stejné", "údaje", "má", "nevěsta,", "dvacetiletá", "Alžběta,", "dcera", "Jana", "Nálevky", "z\u{a0}Vřesníku.",), odsad: false)
+odstavec("Svědčili dva muži z\u{a0}Vřesníku. Ani jeden se neuměl podepsat: jejich jména napsal kněz a\u{a0}svědci k\u{a0}nim připojili po třech křížcích. Pod zápisem je podpis kněze, který snoubence oddal.", odsad: true)
+v(4.5mm)
+citat(rod, "„Copul. Wencesl. Doležal Curatus“", (kurziva_(rod, "Oddal Václav Doležal, kurát.") + " Kurát spravoval farnost nebo její část: sloužil mše, křtil, oddával, pohřbíval a\u{a0}podepisoval zápisy v\u{a0}matrice."), "Kniha oddaných 1792, latinsky")
+v(4.5mm)
+}), block(width: 100%, {
+ramecek(rod, "Skupiny sloupců zleva", {
+ramecek_tabulka(rod, 2, ("1", "měsíc a\u{a0}den", "2", "číslo domu", "3", "ženich a\u{a0}jeho otec", "4", "vyznání, věk, stav", "5", "nevěsta a\u{a0}její otec", "6", "vyznání, věk, stav", "7", "svědci a\u{a0}jejich stav",))
+}, na_okraji: true)
+v(5mm)
+glosa(rod, (gb_(rod, "Čísla domu.") + " " + "Zápis z\u{a0}roku 1792 uvádí dům č.\u{a0}24, křest syna roku 1806 dům č.\u{a0}16 a\u{a0}od třicátých let 19. století vedou matriky Lelky v\u{a0}č.\u{a0}26. Zda se dům přečísloval, nebo se rodina stěhovala, nevíme."))
+v(5mm)
+}), okraj_nahore: 0mm)
+v(4mm)
+figura(vyrez("/ukazka-obr/vresnik-2vm-2048.jpg", 68mm, 0.5, 0.56), (fb_(rod, "Vřesník na vojenské mapě z\u{a0}let 1842–1852.") + " Jméno vsi stojí vlevo, domy jsou zakreslené červeně vpravo od něj. Svahy vyznačuje šrafování. Jednotlivé chalupy mapa nerozlišuje; pole Lelků ukazuje katastrální skica na předchozí straně."))
+v(4mm)
+})
+})
 
-#glosa(heslo: [#"Chalupník"])[#"měl chalupu a nejvýš dvacet korců polí, o stupeň níž než sedlák, který držel grunt s polem a potahem. Robotoval pěšky."]#"Roku 1806 koupil Václav Kořínek chalupu č. 12 na konci městyse, kde cesta odbočuje k Habrovci. K chalupě patřilo necelých dvanáct korců polí, tedy asi tři a půl hektaru, a kus louky u Olešnice."#footnote[#"Smlouva o koupi je v gruntovní knize panství Hůrka, sv. 3, fol. 112 (smyšlený pramen). Výměra v korcích je z popisu chalupy ve smlouvě; přepočet na hektary je náš."]#" Na koně to nestačilo, a tak robotoval pěšky. Téhož roku se oženil s Kateřinou, dcerou domkáře z Jalovčí, a o tři roky později se jim narodil syn Jan."
+// ===== strana 64 (řádek 398) =====
+#strana(true, "64", {
+let rod = BARVY_RODU.at("rod-2")
+block(width: 100%, {
+zahlavi(rod, ikona("/ukazka-obr/ikony/dum.svg", rod, height: 3.6mm), "Vřesník a\u{a0}Vidoň", "Nálevkovi, Lelkovi, Špůrovi")
+v(6mm)
+sloupce(block(width: 100%, {
+nadpis_kapitoly(rod, "Požár v\u{a0}červnu 1888")
+v(1mm)
+podtitul("Co o\u{a0}vsi zapsal kronikář a\u{a0}co nakreslil zeměměřič")
+v(4.5mm)
+figura(obr("/ukazka-obr/kronika1888.jpg", width: 100%), (fb_(rod, "Kronika obce Vřesníku, strana 2.") + " Zápis o\u{a0}požáru z\u{a0}noci na 26.\u{a0}června 1888. Na pátém řádku odstavce stojí „stavení Josefa Nálevky, č.\u{a0}6“."))
+v(4mm)
+iniciala(rod, "K", (kap_(rod, "roniku"), kap_(rod, "Vřesníku"), "založila", "obec", "roku", "1924", "a\u{a0}první", "kronikář,", "řídící", "učitel", "František", "Novotný,", "do", "ní", "zpětně", "sepsal,", "co", "si", "ze", "vsi", "pamatoval.", "Začal", "ohněm.", "V\u{a0}noci", "na", "26.\u{a0}června", "1888", "chytil", "nejdřív", "mlýn", "a\u{a0}kolem", "druhé", "hodiny", "ranní", "statek", "Jana", "Nálevky", "č.\u{a0}10.", "Odtud", "se", "oheň", "rozšířil", "na", "další", "dva", "statky", "a\u{a0}na", "stavení", "Josefa", "Nálevky", "č.\u{a0}6.", "Z\u{a0}rodu", "Nálevků", "pocházela", "Alžběta,", "která", "se", "roku", "1792", "vdala", "za", "Josefa", "Lelka.",), odsad: false)
+v(4.5mm)
+citat(rod, "„Okna k\u{a0}požáru obrácená byla v\u{a0}plamenech, břidlice na střeše žárem praskala.“", (kurziva_(rod, "Tak kronikář popsal školu,") + " u\u{a0}které už hořel plot a\u{a0}dřevník. Vysoká kamenná budova podle něj oheň vydržela a\u{a0}zabránila mu jít dál."), "Kronika obce Vřesníku, zapsáno po roce 1924")
+v(4.5mm)
+odstavec("Dům č.\u{a0}26, kde Lelkové bydleli do roku 1882, kronika mezi vyhořelými nejmenuje. Před ohněm bylo podle kronikáře velké sucho a\u{a0}po něm dlouho pršelo.", odsad: false)
+v(3.0mm)
+figura(mapa("/ukazka-obr/vidon-skica.jpg", rod, ((x: 0.52, y: 0.64, c: "1"), (x: 0.45, y: 0.36, c: "2"),)), (fb_(rod, "Indikační skica Vidoně, 1841.") + " " + jcko(rod, "1") + " Pole s\u{a0}nápisem „N° 15 Spur Wenzl“ držel chalupník Václav Špůr z\u{a0}domu č.\u{a0}15. " + jcko(rod, "2") + " Sousední pole nese jméno Lellek. Který Lelek to byl, nevíme."))
+}), block(width: 100%, {
+ramecek(rod, "Co shořelo roku 1888", {
+ramecek_tabulka(rod, 2, ("mlýn", "chytil kolem půlnoci", "č.\u{a0}10", "statek Jana Nálevky", "č.\u{a0}11", "statek a\u{a0}výměnek", "č.\u{a0}9", "statek", "č.\u{a0}6", "stavení Josefa Nálevky", "č.\u{a0}8", "domek zvoníka",))
+}, na_okraji: true)
+v(5mm)
+glosa(rod, (gb_(rod, "Obecní kronika.") + " " + "Vést ji ukládal obcím zákon z\u{a0}roku 1920. Starší události proto kronikáři zapisovali zpětně, z\u{a0}paměti své a\u{a0}sousedů."))
+v(5mm)
+glosa(rod, (gb_(rod, "Co kronika neříká.") + " " + "Lelky v\u{a0}části o\u{a0}letech 1883–1923 nejmenuje ani jednou. Kdy z\u{a0}Vřesníku odešli, přesně nevíme."))
+v(5mm)
+glosa(rod, (gb_(rod, "Vidoň") + " " + "je sousední ves Vřesníku. Václav Špůr se tam roku 1809 oženil a\u{a0}v\u{a0}domě č.\u{a0}15 hospodařil ještě roku 1848, kdy mu zemřela žena Anna."))
+v(5mm)
+}), okraj_nahore: 0mm)
+})
+})
 
-#vypravi[#"Prý se v chalupě č. 12 až do první války topilo jen dřevem z Hůrky. Děti ho nosily z lesa na zádech, a kdo přinesl nejvíc, dostal večer první kus chleba."]#"Václav hospodařil na čísle dvanáct dvacet šest let. Ze zápisů o jeho dětech víme, že vedle polí bral i práci v panském lese na Hůrce: ve dvou křestních zápisech je otec nazván „chalupník a dřevař“. Zda dřevo kácel, nebo jen svážel, zápisy neříkají."
+// ===== strana 74 (řádek 446) =====
+#strana(true, "74", {
+let rod = BARVY_RODU.at("rod-1")
+block(width: 100%, {
+zahlavi(rod, ikona("/ukazka-obr/ikony/dvojkriz.svg", rod, height: 3.6mm), "Zdoba", "Adamkovičovi, Vasiľovi")
+v(6mm)
+nadpis_se_znakem(block(width: 100%, {
+nadpis_kapitoly(rod, "Zdoba")
+v(1mm)
+podtitul("Maďarsky Izdoba, dnes část obce Sady nad Torysou, řeckokatolická ves šest kilometrů od Košic")
+v(4.5mm)
+}), "/ukazka-obr/znaky/stat-abauj-torna.png", "župa Abov-Turňa, od roku 1882")
+figura(obr("/ukazka-obr/zdoba-mapa.jpg", width: 100%), (fb_(rod, "Zdoba na vojenské mapě z\u{a0}let 1920–1934.") + " Ves leží na pravém břehu Torysy; vlevo od zákrutu řeky je řada domů podél silnice od Košic. Na druhém břehu leží sousední Byster, se kterým je Zdoba dnes spojená v\u{a0}jednu obec."))
+v(5.0mm)
+sloupce(block(width: 100%, {
+iniciala(rod, "Z", (kap_(rod, "doba"), kap_(rod, "stála"), "podle", "církevních", "příruček", "už", "roku", "1337.", "Na", "začátku", "18.", "století", "se", "však", "skoro", "vylidnila", "a\u{a0}teprve", "po", "roce", "1720", "sem", "přišli", "noví", "osadníci,", "většinou", "slovenští", "řeckokatolíci.", "Zda", "mezi", "nimi", "byli", "už", "Adamkovičové", "a\u{a0}Vasiľové,", "nevíme.", "Nejstarší", "zápis,", "který", "o\u{a0}rodině", "máme,", "je", "sňatek", "z\u{a0}roku", "1833.",), odsad: false)
+v(4.5mm)
+citat(rod, "„Zdobán a\u{a0}házak elhagyva állanak.“", kurziva_(rod, "Ve Zdobě stojí domy opuštěné."), "Soupis z\u{a0}roku 1715, jak ho cituje župní monografie z\u{a0}roku 1896, maďarsky")
+v(4.5mm)
+odstavec("Půda patřila církvi: ve středověku benediktinům z\u{a0}Krásné, později jezuitům a\u{a0}v\u{a0}19. století kněžskému semináři. Zděný kostel Nanebevzetí Panny Marie je z\u{a0}roku 1805. V\u{a0}noci na 30.\u{a0}září 1907 většina vsi shořela a\u{a0}psaly o\u{a0}tom noviny ve Vídni i\u{a0}v\u{a0}Praze. Adresář z\u{a0}roku 1929 jmenuje mezi zdobskými rolníky „Adamkovics Štefan“ a\u{a0}„Vaszily Ján“.", odsad: false)
+v(3.0mm)
+figura(obr("/ukazka-obr/pozar1907.jpg", width: 100%), (fb_(rod, "Wiener Zeitung, 1.\u{a0}října 1907.") + " „V\u{a0}obci Izdoba vypukl včera večer požár, který trval do dnešního rána. Největší část obce lehla popelem.“"))
+}), block(width: 100%, {
+glosa(rod, (gb_(rod, "Zdoba v\u{a0}číslech.") + " " + "1851: 291 obyvatel." + linebreak() + "1896: 39 domů a\u{a0}332 obyvatel." + linebreak() + "1907: 31 domů a\u{a0}363 obyvatel." + linebreak() + "1929: 424 obyvatel."))
+v(5mm)
+glosa(rod, (gb_(rod, "Dvě vyznání.") + " " + "Roku 1851 tu žilo 164 řeckokatolíků a\u{a0}102 římských katolíků."))
+v(5mm)
+ramecek(rod, "Naše domy", {
+ramecek_tabulka(rod, 2, ("č.\u{a0}2", "Adamkovičovi 1860–1902", "č.\u{a0}8", "Adamkovičovi 1930", "č.\u{a0}15, 9", "Vasiľovi 1885 a\u{a0}1930", "č.\u{a0}43", "Adamkovičovi 1960",))
+}, na_okraji: true)
+v(5mm)
+glosa(rod, (gb_(rod, "Ke kterému státu patřila.") + " " + "Do roku 1918 Uhry, pak Československo, v\u{a0}letech 1938–1945 Maďarsko, po válce znovu Československo, od roku 1993 Slovensko."))
+v(5mm)
+}), okraj_nahore: 0mm)
+})
+})
 
-== #"Rok cholery"
+// ===== strana 88 (řádek 493) =====
+#strana(false, "88", {
+let rod = BARVY_RODU.at("rod-4")
+block(width: 100%, {
+zahlavi(rod, ikona("/ukazka-obr/ikony/dvojkriz.svg", rod, height: 3.6mm), "Bacsóovi z\u{a0}Olšovan", "Část II, 1848–1914")
+v(6mm)
+sloupce(block(width: 100%, {
+nadpis_kapitoly(rod, "Bacsóovi z\u{a0}Olšovan")
+v(1mm)
+podtitul("Sedláci od Košic, které známe jen z\u{a0}několika zápisů")
+v(4.5mm)
+cesta(rod, ("Jméno Příjmení RRRR", "⚭", "Jméno Příjmení RRRR", "–", "Jméno Příjmení RRRR", "–", "Autor Knihy RRRR",))
+v(5mm)
+iniciala(rod, "A", (kap_(rod, "ndrás"), kap_(rod, "Bacsó,"), "sedlák", "z\u{a0}Olšovan,", "pochoval", "do", "roku", "1891", "dvě", "manželky.", "S\u{a0}druhou,", "Erzsébet", "Tóth", "z\u{a0}Nižné", "Hutky,", "měl", "dceru", "Barboru.", "Erzsébet", "zemřela", "5.\u{a0}května", "1891", "na", "zánět", "mozku.", "Úmrtní", "zápis", "uvádí", "dvaatřicet", "let,", "podle", "křtu", "jí", "nebylo", "ani", "třicet.", "V\u{a0}domě", "zůstaly", "děti", "a\u{a0}Barboře", "byly", "tři", "nebo", "čtyři", "roky.", "Za", "šestadvacet", "dní,", "31.\u{a0}května,", "stál", "András", "před", "oltářem", "potřetí.", "Dva", "roky", "nato", "zemřel", "i\u{a0}on.",), odsad: false)
+v(2mm)
+strom(rod, ((osoba(rod, "[…] Bacsó ⚭ […] Rusznák", "Olšovany, jména zakrývá hřbet knihy", "nej", false), osoba(rod, "János Tóth ⚭ Erzsébet Takács", "Nižná Hutka č.\u{a0}45, sedláci", "", false),), (osoba(rod, "András Bacsó", "* 1852, † 1893, sedlák", "", false), snatek_ve_stromu(rod, "⚭ 1879"), osoba(rod, "Erzsébet Tóth", "* 1861, † 1891", "", false),), (osoba(rod, "Barbora Bacsó 1887", "dcera z\u{a0}druhého manželství", "", false),),))
+v(4.5mm)
+citat(rod, "„Bacso András gkath. telkes … szívszélhűdés“", (kurziva_(rod, "András Bacsó, řeckokatolík, sedlák … srdeční mrtvice.") + " Podle zápisu mu bylo dvaačtyřicet. " + kurziva_(rod, "Telkes") + " byl sedlák se selskou usedlostí a\u{a0}potahem."), "Kniha zemřelých 1893, maďarsky")
+v(4.5mm)
+}), block(width: 100%, {
+glosa(rod, (gb_(rod, "Colonus, telkes.") + " " + kurziva_(rod, "Latinsky colonus, maďarsky telkes gazda.") + " Sedlák hospodařil na selské usedlosti a\u{a0}měl potah. Do roku 1848 z\u{a0}ní vrchnosti platil dávky a\u{a0}robotoval."))
+v(5mm)
+glosa(rod, (gb_(rod, "Zsellér.") + " " + kurziva_(rod, "Latinsky inquilinus.") + " Podruh nebo domkář neměl selskou půdu, nanejvýš domek se zahradou. Živil se jako nádeník u\u{a0}sedláků."))
+v(5mm)
+glosa(rod, (gb_(rod, "Dvě vyznání.") + " " + "András byl řeckokatolík, Erzsébet římská katolička. Sňatek z\u{a0}roku 1879 je zapsaný v\u{a0}knize nevěstiny farnosti, Andrásův křest a\u{a0}úmrtí v\u{a0}knihách farnosti Zdoba."))
+v(5mm)
+glosa(rod, (gb_(rod, "Voják.") + " " + "Poznámka u\u{a0}sňatku zmiňuje u\u{a0}ženicha pěší pluk a\u{a0}propouštěcí list. Zda ho propustil pluk, nebo šlo o\u{a0}list od faráře, z\u{a0}ní nepoznáme. O\u{a0}jeho službě píše kapitola Vojáci. " + box(baseline: 0.80mm, ikona("/ukazka-obr/ikony/mec.svg", rod, height: 4.2mm))))
+v(5mm)
+}), okraj_nahore: 0mm)
+v(4.0mm)
+figura(obr("/ukazka-obr/bacso1893.jpg", width: 100%), (fb_(rod, "Kniha zemřelých řeckokatolické farnosti Zdoba, 1893.") + " Zápis z\u{a0}25.\u{a0}září o\u{a0}úmrtí Andráse Bacsó; jméno stojí ve třetím sloupci."))
+})
+})
 
-#"V létě 1832 přišla do Hradiště cholera. V červenci a srpnu zapsal farář do knihy zemřelých jednatřicet jmen; u Václava Kořínka stojí 9. srpna a v kolonce nemoci jedno slovo, „Cholera“."#footnote[#"Kniha zemřelých farnosti Hradiště pod Hůrkou 1784–1850, s. 203 (smyšlený pramen). Počet zemřelých je sečtený z téže knihy za červenec a srpen 1832."]#" Bylo mu necelých padesát let. Chalupu převzal syn Jan, kterému bylo třiadvacet, a o dva roky později se oženil."
+// ===== strana 96 (řádek 542) =====
+#strana(false, "96", {
+let rod = BARVY_RODU.at("rod-2")
+block(width: 100%, {
+zahlavi(rod, ikona("/ukazka-obr/ikony/dum.svg", rod, height: 3.6mm), "Šárovcova Lhota č.\u{a0}47", "Čelišovi, Lelkovi, Čihákovi")
+v(6mm)
+sloupce(block(width: 100%, {
+nadpis_kapitoly(rod, "Domek u\u{a0}potoka Javorky")
+v(1mm)
+podtitul("Šárovcova Lhota č.\u{a0}47, v\u{a0}rodině od roku 1877")
+v(4.5mm)
+figura(obr("/ukazka-obr/kresba47.jpg", width: 100%), (fb_(rod, "Dům č.\u{a0}47 na perokresbě") + " z\u{a0}obecní knihy domů Šárovcovy Lhoty. Kdo a\u{a0}kdy ho kreslil, kniha neuvádí."))
+v(4mm)
+iniciala(rod, "N", (kap_(rod, "a"), kap_(rod, "konci"), kap_(rod, "roku"), kap_(rod, "1877"), "koupili", "manželé", "Josef", "a\u{a0}Kateřina", "Čelišovi", "od", "obce", "kousek", "obecního", "pozemku", "mezi", "cestou", "a\u{a0}potokem", "Javorkou.", "Měřil", "šedesát", "čtverečních", "sáhů,", "tedy", "asi", "216", "metrů", "čtverečních,", "a\u{a0}stál", "42", "zlatých.", "Josef", "se", "pod", "smlouvu", "podepsal,", "Kateřina", "udělala", "před", "soudem", "tři", "křížky.", "K\u{a0}potoku", "patřil", "i\u{a0}závazek:", "břeh", "museli", "kupci", "udržovat", "sami.",), odsad: false)
+v(4.5mm)
+citat(rod, "„… k\u{a0}vystavení nového obytného baráku …“", (kurziva_(rod, "Na stavbu nového domku.") + " Barák byl tehdy běžný název pro domek bez polí."), "Kupní smlouva, 29.\u{a0}prosince 1877")
+v(4.5mm)
+odstavec("V\u{a0}domku se roku 1884 narodila Josefa Čelišová. Vzala si Františka Lelka z\u{a0}Vřesníku, pozdějšího železničáře, a\u{a0}roku 1922 koupili dům od její ovdovělé matky Marie. Marie si ve smlouvě vymínila, za jakých podmínek v\u{a0}něm dožije.", odsad: false)
+v(4.5mm)
+citat(rod, "„… s\u{a0}právem chovati si v\u{a0}chlévě hospodářově kozu …“", (kurziva_(rod, "Výměnek Marie Čelišové:") + " teplý byt ve světnici s\u{a0}hospodáři, místo na postel a\u{a0}věci, koza v\u{a0}chlévě, vyprané a\u{a0}vyžehlené prádlo. Zemřela za tři měsíce, 25.\u{a0}dubna 1922."), "Trhová smlouva, 26.\u{a0}ledna 1922")
+v(4.5mm)
+}), block(width: 100%, {
+ramecek(rod, "Dům v\u{a0}čase", {
+ramecek_tabulka(rod, 2, ("1877", "Čelišovi kupují pozemek", "1884", "narozena Josefa Čelišová", "1911", "ve Lhotě se narodila Milada Lelková", "1921", "sčítání: majitelka Marie Čelišová, v\u{a0}bytě Lelkovi se čtyřmi dětmi", "1922", "dům kupují Lelkovi", "1971", "parte Josefy Lelkové vydáno ve Lhotě", "1992", "parte Ladislava Čiháka vydáno ve Lhotě", "2003", "dům přechází na další generaci", "dnes", "dům stojí, lavička před ním také",))
+}, na_okraji: true)
+v(5mm)
+glosa(rod, (gb_(rod, "Výměnkem") + " " + "se říkalo zaopatření, které si starý hospodář vymínil, když dům předával: byt, jídlo, topivo, někdy kus pole nebo zvíře. Zapisoval se do pozemkové knihy a\u{a0}zavazoval i\u{a0}další majitele."))
+v(5mm)
+glosa(rod, (gb_(rod, "Domkářka.") + " " + "Tak smlouva z\u{a0}roku 1922 nazývá Marii Čelišovou: majitelka domku bez polí."))
+v(5mm)
+glosa(rod, (gb_(rod, "Rok stavby.") + " " + "Obecní kniha domů píše, že dům postavil J. Čeliš roku 1870. Pozemek ale Čelišovi koupili až na konci roku 1877, takže dům je nejspíš z\u{a0}roku 1878."))
+v(5mm)
+}), okraj_nahore: 0mm)
+})
+})
 
-#"Jan si vzal Marii Vlčkovou, dceru sedláka z Habrovce. Pro chalupníka to byla dobrá partie: Vlčkovi drželi celý grunt a Marie přinesla věnem krávu a sto zlatých. Svatbu měli v listopadu 1834 v kostele v Hradišti, svědky byli Mariin bratr a soused z čísla jedenáct."
+// ===== strana 105 (řádek 594) =====
+#strana(false, "105", {
+let rod = BARVY_RODU.at("rod-3")
+block(width: 100%, {
+v(2mm)
+titul(rod, "Část třetí", "Válka a\u{a0}republika", "1914 – 1945")
+v(5mm)
+titulni_mapa("/ukazka-obr/mapa-csr.svg", (fb_(rod, "Československá republika, 1920.") + " Hranice mezi rakouskou a\u{a0}uherskou polovinou říše zmizela. Brtev a\u{a0}Zdoba, vzdušnou čarou 450 kilometrů od sebe, teď ležely v\u{a0}jedné republice."))
+v(4mm)
+znaky_casti((("/ukazka-obr/znaky/stat-rakousko-uhersko-maly-1915.png", "Rakousko-Uhersko, společný znak z\u{a0}roku 1915"), ("/ukazka-obr/znaky/stat-csr-1920-maly.png", "Československá republika, malý znak z\u{a0}roku 1920"), ("/ukazka-obr/znaky/stat-protektorat-maly.png", "Protektorát Čechy a\u{a0}Morava, 1939–1945"), ("/ukazka-obr/znaky/stat-uhersko-maly-1915.png", "Maďarské království, Zdoba k\u{a0}němu patřila 1938–1945"),))
+v(4mm)
+fakta(rod, (("Stát", "Od 28.\u{a0}října 1918 Československá republika. Roku 1938 přišla o\u{a0}pohraničí, v\u{a0}březnu 1939 zanikla."), ("Hlava státu", "Tomáš Garrigue Masaryk, prezident 1918–1935, po něm Edvard Beneš."), ("Peníze", "Koruna československá, zavedená roku 1919."),))
+v(6.0mm)
+iniciala(rod, "V", (kap_(rod, "álka"), kap_(rod, "vzala"), "rodině", "z\u{a0}Brtve", "oba", "bratry", "Hátlovy.", "András", "Tóth", "ze", "slovenské", "větve", "se", "dostal", "až", "do", "zajateckého", "tábora", "v\u{a0}Tomsku", "na", ("Sibiři." + sup_(rod, "a")), "Kdo", "se", "z\u{a0}války", "vrátil,", "přišel", "domů", "do", "jiného", "státu.", "Při", "sčítání", "roku", "1921", "už", "František", "Lelek", "ze", "Šárovcovy", "Lhoty", "pracoval", "u\u{a0}československých", "státních", "drah.",), odsad: false)
+v(4mm)
+pata(rod, (("a", "Zajatec András Tóth ze seznamu ztrát je pravděpodobně náš příbuzný: shoduje se jméno, ročník i\u{a0}obec."),))
+})
+})
 
-#rodinny_list([#"Jan Kořínek"#linebreak()#"* 3. 5. 1809 Hradiště pod Hůrkou č. 12, chalupník"], [#"Marie Vlčková"#linebreak()#"* 11. 2. 1812 Habrovec č. 4, dcera sedláka"], snatek: [#"24. 11. 1834 Hradiště pod Hůrkou"], dum: [#"Hradiště pod Hůrkou č. 12"], deti: ([#"Anna"#", "#"* 1836"], [#"Josef"#", "#"* 1840"], [#"Václav"#", "#"* 1843, † 1843"],))
+// ===== strana 112 (řádek 614) =====
+#strana(true, "112", {
+let rod = BARVY_RODU.at("rod-5")
+block(width: 100%, {
+zahlavi(rod, ikona("/ukazka-obr/ikony/mec.svg", rod, height: 4.2mm), "Vojáci v\u{a0}rodině", "Velká válka 1914–1918")
+v(6mm)
+sloupce(block(width: 100%, {
+nadpis_kapitoly(rod, "C. a\u{a0}k. pěší pluk č.\u{a0}74")
+v(1mm)
+podtitul("k. u. k. Infanterieregiment „Freiherr von Schönaich“ Nr. 74, doplňovací okres Jičín")
+v(4.5mm)
+iniciala(rod, "Z", (kap_(rod, "\u{a0}domu"), kap_(rod, "č.\u{a0}37"), kap_(rod, "v\u{a0}Brtvi"), "narukovali", "za", "války", "dva", "bratři", "Hátlové,", "oba", "k\u{a0}jičínskému", "pluku", "74.", "Domů", "se", "nevrátil", "ani", ("jeden." + sup_(rod, "a")), "V\u{a0}srpnu", "1914", "odešel", "pluk", "na", "srbskou", "frontu.", "Mladší", "Josef", "u\u{a0}něj", "sloužil", "jako", "náhradní", "záložník", "2.", "setniny.", "Ráno", "6.\u{a0}září", "stál", "pluk", "u\u{a0}vsi", "Šašinci", "na", "polní", "mši,", "když", "srbská", "divize", "překročila", "Sávu.", "Pluk", "ji", "v\u{a0}kukuřičných", "polích", "odrazil.", "Boj", "stál", "29.", "divizi,", "ke", "které", "pluk", "patřil,", "146", "mrtvých", "a\u{a0}933", "raněných.",), odsad: false)
+v(4.5mm)
+citat(rod, "„Schußwunde am Unterkiefer“", (kurziva_(rod, "Střelné zranění dolní čelisti.") + " Kde a\u{a0}kdy ji Josef utržil, hlášení neuvádí. Léčil se v\u{a0}záložní nemocnici v\u{a0}aradské dívčí škole, potom ve Vinze."), "Hlášení o\u{a0}raněných, říjen 1914, německy")
+v(4.5mm)
+figura(mapa("/ukazka-obr/mapa-pluk74.svg", rod, ((vpravo: 3mm, nahore: 3mm, co: align(center, obr("/ukazka-obr/znaky/mesto-jicin.png", height: 12mm) + v(0.7mm) + tb(6.6pt, 1.2, "znak Jičína", fill: POPIS, zarovnani: center))),)), (fb_(rod, "Kudy vedla válka bratří Hátlových.") + " Plná čára: cesta pluku na srbskou frontu. Čárkovaně: Josefova cesta mezi lazarety. Hranice jsou zjednodušené."))
+v(0.5mm)
+odstavec("Starší Jan byl zedník. V\u{a0}létě 1915 ho matrika pluku vede u\u{a0}náhradní setniny a\u{a0}21.\u{a0}července zemřel v\u{a0}záložní nemocnici v\u{a0}Chomutově na otok plic. Mladší Josef padl 1.\u{a0}září na Monte dei sei Busi u\u{a0}Doberda. Osmdesát dní po Janově smrti se narodila Janova dcera Marie. V\u{a0}rejstříku narozených má její otec před jménem křížek.", odsad: false)
+}), block(width: 100%, {
+ramecek(rod, "Služební list Jana Hátla", {
+ramecek_tabulka(rod, 2, ("narozen", "27. 12. 1873 Brtev č.\u{a0}37", "útvar", "pěší pluk 74, 2. náhradní setnina", "hodnost", "pěšák („Inft.“), domobranec", "smrt", "21. 7. 1915 Chomutov, otok plic", "hrob", "Chomutov, 23. 7. 1915; dnes neevidován", "památka", "pomník v\u{a0}Brtvi", "nevíme", "kdy byl odveden a\u{a0}zda byl na frontě",))
+}, na_okraji: true)
+v(5mm)
+glosa(rod, (gb_(rod, "Náhradní záložník.") + " " + kurziva_(rod, "Německy Ersatzreservist.") + " Takový muž byl u\u{a0}odvodu uznán schopným, v\u{a0}míru ale prošel jen osmitýdenním výcvikem. Za války nastupoval na místa padlých a\u{a0}raněných."))
+v(5mm)
+glosa(rod, (gb_(rod, "Náhradní setnina.") + " " + kurziva_(rod, "Německy Ersatzkompanie.") + " Zůstávala doma v\u{a0}týlu, cvičila nováčky a\u{a0}uzdravené vojáky a\u{a0}posílala je na frontu."))
+v(5mm)
+glosa(rod, (gb_(rod, "Matrika pluku") + " " + "vede padlého Josefa jako ženatého políra u\u{a0}9. setniny."))
+v(5mm)
+}), okraj_nahore: 0mm)
+v(2.5mm)
+figura(vyrez("/ukazka-obr/hatl1915.jpg", 23mm, 0.5, 0.0), (fb_(rod, "Matrika zemřelých pěšího pluku 74, 1915.") + " Řádek Jana Hátla: ročník 1873, zemřel 21.\u{a0}července 1915 v\u{a0}Chomutově."))
+v(4mm)
+pata(rod, (("a", "Janovu smrt dokládá úmrtní zápis. Hlášení o\u{a0}raněných i\u{a0}matrika pluku vedou Josefa Hátleho z\u{a0}Brtve, ročník 1891. Je to pravděpodobně Janův bratr: obě jména nese pomník padlých v\u{a0}Brtvi. Rodiče matrika neuvádí a\u{a0}seznam ztrát u\u{a0}něj udává ročník 1881."),))
+})
+})
 
-#obrazek("/zastupny-obrazek.png", 170.0mm)[#"Zástupný obrázek široký 170 mm: v knize tu stojí strana knihy oddaných z roku 1834 se zápisem sňatku Jana Kořínka a Marie Vlčkové. Popisek říká, kde na straně zápis je a co znamenají zkratky ve sloupcích."]
-
-#"Z dětí se dospělosti dožili Anna a Josef. Nejmladší Václav zemřel týden po narození, jak bylo tehdy častější než dnes: z dětí narozených v Hradišti ve čtyřicátých letech se prvních narozenin nedožilo zhruba každé čtvrté."#footnote[#"Odhad ze sčítání křtů a pohřbů dětí do jednoho roku v knihách farnosti za léta 1840–1849 (smyšlený pramen); jde o jednu farnost a deset let."]#" Když roku 1848 skončila robota, bylo Josefovi osm let. Byl prvním Kořínkem, který na panství robotovat nemusel."
-
-== #"Chalupa na mapě"
-
-#obrazek("/ukazka-obr/mapa-panstvi.svg", 170.0mm, plovouci: false)[#"Panství Hůrka kolem roku 1800, schéma; všechna místa jsou smyšlená. Plná kolečka jsou místa rodu: Hradiště pod Hůrkou, kde stála chalupa č. 12, a Habrovec, odkud si Jan Kořínek vzal Marii Vlčkovou."]
-
-#"Jak chalupa č. 12 vypadala, ukazuje mapa stabilního katastru, kterou zeměměřiči v Hradišti kreslili na počátku čtyřicátých let."#footnote[#"Indikační skica stabilního katastru pro katastrální obec Hradiště pod Hůrkou (smyšlený pramen). Rok mapování uvádí skica; kdo kreslil a kdy přesně, neuvádí."]#" Dům stál štítem k cestě, za ním byl dvorek s chlévem a stodolou a za stodolou zahrada. Pole Kořínků nebyla v jednom kuse: dva dlouhé úzké pásy ležely nad městysem pod lesem, třetí u cesty do Habrovce a louka dole u řeky. Takové rozdělení bylo běžné; každý hospodář měl kus dobré i kus horší půdy."
-
-#"Do písemného operátu katastru zapsali úředníci u každé parcely jméno držitele, druh pozemku a výměru v jitrech a čtverečních sázích. U chalupy č. 12 je jako držitel zapsán Jan Kořínek a u dvou parcel poznámka, že jsou v nájmu od obce. Odtud víme, že louku u řeky Kořínkové nevlastnili, jen ji měli najatou. V knize by tu stál výřez skici s vyznačenými pásy polí a vedle něj krátký seznam sousedů podle čísel domů."
-
-#"Chalupa zůstala v rodině i po roce 1848. To, co se v ní dělo potom, patří do další části knihy, kdy už Kořínkové nebyli poddaní, ale svobodní držitelé své půdy."
-
-#vineta(znak: "/ukazka-obr/list-habru.svg")
-
-#kapitola([#"Co ta doba změnila"], podtitul: [#"Robota, matriky, katastr a cholera v letech 1780–1848"])
-
-#glosa(heslo: [#"Robota"])[#"byla neplacená práce poddaného pro vrchnost, pěšky nebo s potahem. Kolik dní, záviselo na velikosti usedlosti."]#iniciala("Od zrušení nevolnictví", [#" "#"do konce roboty uběhlo šedesát sedm let. Za tu dobu se poddaný z Hradiště proměnil z člověka, kterému vrchnost mohla zakázat sňatek, v hospodáře, kterého stát měřil, zapisoval a zdanil; robotu po něm ale dál chtěla vrchnost. Patent o zrušení nevolnictví z 1. listopadu 1781 dovolil poddaným ženit se, stěhovat se a dávat děti na řemeslo nebo na studia bez souhlasu vrchnosti."#footnote[#"Dobový kontext; v knize by ho dokládala karta doby o poddanství s pramenem (patent z 1. 11. 1781, zákon ze 7. 9. 1848)."]#" Robotu a dávky ale nezrušil; ty skončily až zákonem ze 7. září 1848."])
-
-#"Stát zároveň chtěl o poddaných vědět víc. Od roku 1784 vedli faráři matriky podle státního předpisu do předepsaných sloupců, takže zápisy z té doby mají všude stejné kolonky. Patent o stabilním katastru z roku 1817 nařídil změřit všechnu půdu kvůli dani; v Čechách se mapovalo ve dvacátých až čtyřicátých letech a z té doby pocházejí podrobné mapy, na kterých jsou pole jednotlivých chalup."
-
-== #"Osa doby"
-
-#osa(((rok: "1781", text: [#"Patent o zrušení nevolnictví: poddaný se smí ženit, stěhovat a dát děti na řemeslo bez souhlasu vrchnosti; robota zůstává."], rodina: false), (rok: "1782", text: [#"V Hradišti se narodil Václav Kořínek, syn podruha."], rodina: true), (rok: "1784", text: [#"Matriky se vedou podle státního předpisu do předepsaných sloupců."], rodina: false), (rok: "1804", text: [#"Vzniká Rakouské císařství."], rodina: false), (rok: "1806", text: [#"Václav Kořínek kupuje chalupu č. 12."], rodina: true), (rok: "1811", text: [#"Státní bankrot: papírové peníze klesly na pětinu hodnoty."], rodina: false), (rok: "1817", text: [#"Patent o stabilním katastru: všechna půda se měří a zapisuje kvůli dani."], rodina: false), (rok: "1831", text: [#"Do Čech přichází cholera, nejhůř v letech 1831–1832."], rodina: false), (rok: "1832", text: [#"Václav Kořínek umírá na choleru."], rodina: true), (rok: "1834", text: [#"Jan Kořínek se žení s Marií Vlčkovou z Habrovce."], rodina: true), (rok: "1848", text: [#"Zrušeno poddanství a robota (zákon ze 7. září 1848)."], rodina: false),))
-
-== #"Míry a peníze"
-
-#"Zápisy a smlouvy z té doby počítají pole v korcích a jitrech, délku v sázích a loktech a peníze ve zlatých a krejcarech. Pro čtení knihy stačí několik převodů; přesné hodnoty se v různých zemích monarchie lišily, tady jsou ty, které platily v Čechách."
-
-#ramecek([#"Míry a peníze, které v knize potkáte"])[#ramecek_tabulka((([#"sáh"], [#"vídeňský sáh, 1,9 metru"],), ([#"čtvereční sáh"], [#"3,6 m²"],), ([#"korec"], [#"jako míra pole 800 čtverečních sáhů, tedy 0,29 hektaru; jako míra obilí asi 93 litrů"],), ([#"jitro"], [#"1 600 čtverečních sáhů, tedy 0,58 hektaru"],), ([#"zlatý"], [#"60 krejcarů (konvenční měna)"],), ([#"zlatý vídeňské měny (1811–1858)"], [#"2,5 za 1 zlatý konvenční"],), ))]
-
-#"Chalupa č. 12 s necelými dvanácti korci polí měla asi tři a půl hektaru."
-
-#"Peníze z doby před rokem 1848 se na dnešní ceny přepočítat nedají. Srovnává se raději s cenami tehdejšími: kráva, kterou Marie Vlčková přinesla věnem, měla cenu několika měsíců mzdy podruha."#footnote[#"Srovnání je ilustrační; v knize by ho dokládala karta doby o měnách a cenách s pramenem."]
-
-#vineta()
+// ===== strana 121 (řádek 664) =====
+#strana(false, "121", {
+let rod = BARVY_RODU.at("rod-2")
+block(width: 100%, {
+zahlavi(rod, ikona("/ukazka-obr/ikony/lipa.svg", rod, height: 3.6mm), "Lelkovi", "Část III, 1900–1918")
+v(6mm)
+sloupce(block(width: 100%, {
+nadpis_kapitoly(rod, "Josefa a\u{a0}František Lelkovi")
+v(1mm)
+podtitul("Dvě fotografie, které rodina schovávala přes sto let, a\u{a0}doklad na rubu")
+v(4.5mm)
+grid(columns: (1fr, 1fr), column-gutter: 6mm, align: top, figura(align(center, obr("/ukazka-obr/josefa35.jpg", height: 60mm)), (fb_(rod, "Josefa Lelková,") + " rozená Čelišová. Ateliér Jaroslava Mrázka v\u{a0}Hořicích. Dole přes šaty je vytlačená suchá pečeť dráhy.")) + v(3mm), figura(align(center, obr("/ukazka-obr/vojak43.jpg", height: 60mm)), (fb_(rod, "František Lelek,") + " Josefin muž, jako voják jízdy se šavlí." + sup_(rod, "b") + " Ateliér Josefa Lukeše ve Vysokém Mýtě.")) + v(3mm))
+iniciala(rod, "N", (kap_(rod, "a"), kap_(rod, "rubu"), kap_(rod, "fotografie"), "Josefy", "Lelkové", "je", "nalepený", "průkaz", "c.\u{a0}k.", "státních", "drah.", "Vydali", "ho", "ve", "Vídni", "1.\u{a0}března", "1913", "pro", "paní", "Josefu", "a\u{a0}jmenuje", "i\u{a0}jejího", "muže", "Františka", "Lelka,", "dělníka", "na", "železničním", ("svršku." + sup_(rod, "a")), "Dole", "se", "podepsala", "česky,", "„Josefa", "Lelková“,", "i\u{a0}když", "formulář", "je", "německý", "a\u{a0}maďarský.",), odsad: false)
+v(4.5mm)
+citat(rod, "„zum Nachweise der Identität bei Fahrten auf Eisenbahnen und Schiffen“", (kurziva_(rod, "K\u{a0}prokázání totožnosti při jízdách po železnici a\u{a0}lodí.") + " Pečeť dráhy přes fotografii a\u{a0}přes průkaz spojovala podobu se jménem."), "Průkaz totožnosti státních drah, 1913, německy")
+v(4.5mm)
+figura(align(center, obr("/ukazka-obr/prukaz1913-retus.jpg", height: 42mm)), (fb_(rod, "Rub fotografie.") + " Fialové razítko „WIEN 1. III. 1913“ stojí uprostřed, podpis majitelky dole. Originál je křížem přeškrtnutý fialovou tužkou, nejspíš když průkaz přestal platit. Pro knihu jsme škrty vyretušovali."))
+v(2.0mm)
+odstavec("Průkaz je nejstarší doklad, že František pracoval u\u{a0}dráhy už před válkou. Fotografie je zároveň nejstarší Josefina podoba, kterou umíme datovat.", odsad: false)
+}), block(width: 100%, {
+glosa(rod, (gb_(rod, "Dělník na svršku.") + " " + kurziva_(rod, "Německy Oberbauarbeiter.") + " Svršek jsou koleje, pražce a\u{a0}štěrk pod nimi. Dělníci je kladli, podbíjeli a\u{a0}opravovali."))
+v(5mm)
+glosa(rod, (gb_(rod, "Kabinetní fotografie") + " " + "je snímek nalepený na tuhém kartonu se jménem ateliéru. Od sedmdesátých let 19. století do první světové války to byl běžný formát portrétů."))
+v(5mm)
+glosa(rod, (gb_(rod, "Jízda ve Vysokém Mýtě.") + " " + "Fotografie vznikla ve Vysokém Mýtě. František Lelek byl později veden jako vojín v\u{a0}záloze tamního jezdeckého pluku."))
+v(5mm)
+glosa(rod, (gb_(rod, "Čísla na rubech.") + " " + "Rodinné fotografie jsme při skenování očíslovali tužkou. Tyhle dvě mají čísla 35 a\u{a0}43."))
+v(5mm)
+}), okraj_nahore: 0mm)
+v(4mm)
+pata(rod, (("a", "Slovo „Oberbauarbeiter“ a\u{a0}německý tvar jména Josefine čteme na průkazu nejistě; psací písmo je přes ně přeškrtnuté."), ("b", "Jméno na fotografii ani na rubu není. Táž fotografie visí v\u{a0}domě č.\u{a0}47 ve vyřezávaném rámu vedle fotografie ženy, ve které rodina poznala Josefu. Pro Františka mluví i\u{a0}ateliér ve Vysokém Mýtě."),))
+})
+})

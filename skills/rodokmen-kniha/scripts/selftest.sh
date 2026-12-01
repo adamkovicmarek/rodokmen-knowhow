@@ -60,8 +60,12 @@ ok "kontrola znaků ukázky: $(tail -n 1 "$TMP/vystup")"
 if command -v "$TYPST" > /dev/null 2>&1; then
   spust "typst fonts" "$TYPST" fonts
   grep -q "Libertinus Serif" "$TMP/vystup" \
-    || fail "Typst nevidí písmo Libertinus Serif – Typst 0.15+ ho má vestavěné (nespouštějte ho s --ignore-embedded-fonts); jinak ho stáhněte z https://github.com/alerque/libertinus a nainstalujte do systému"
-  ok "typst fonts: Libertinus Serif je k dispozici"
+    || fail "Typst nevidí náhradní písmo Libertinus Serif – Typst 0.15+ ho má vestavěné (nespouštějte ho s --ignore-embedded-fonts); jinak ho stáhněte z https://github.com/alerque/libertinus a nainstalujte do systému"
+  if grep -qx "Iowan Old Style" "$TMP/vystup" && grep -qx "Hoefler Text" "$TMP/vystup" && grep -qx "Apple Symbols" "$TMP/vystup"; then
+    ok "typst fonts: písma ukázky podoby (Iowan Old Style, Hoefler Text, Apple Symbols) i náhradní Libertinus Serif jsou k dispozici"
+  else
+    ok "typst fonts: Mac písma chybí, sazba poběží náhradním Libertinus Serif (k dispozici)"
+  fi
 fi
 
 # --- 5. hlavička SKILL.md a relativní odkazy v SKILL.md a README.md

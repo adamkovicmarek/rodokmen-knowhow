@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
-"""Zkontroluje znaky států, měst, obcí a útvarů v rukopisu knihy (značky `::: znak soubor | popisek`) proti evidenci znaků.
+"""Zkontroluje znaky států, měst, obcí a útvarů v rukopisu knihy proti evidenci znaků: značky `::: znak soubor | popisek`
+(znak u nadpisu) a řádky `znak: soubor | popisek` v blocích `::: cast` (znaky na straně části), `::: mapa` (znak v rohu mapy)
+a `::: glosa` (znaky na okraji). Přehledovou galerii všech znaků (`::: galerie`) kontrola nečte – nemá období.
 
 Evidence je JSON: pole položek s klíči `soubor` (jméno souboru znaku; porovnává se bez přípony, takže PNG v knize najde
 SVG v evidenci), `platnost_od`, `platnost_do` (roky; chybějící mez = neomezeno), `uzemi`, `puvod`, `licence`
 a nepovinně `nepouzivat_proto` (proč znak na stránku nepatří, např. stát, pod kterým rodina nežila). Vzor: znaky-vzor.json.
 
 Jednotkou kontroly je kapitola (`# Název`) nebo začátek části (`::: cast Název 1848–1914`). Období kapitoly je v její
-hlavičce řádkem `obdobi: 1848–1914` pod názvem; kapitola bez něj přebírá období části, ve které stojí. Období části jsou
-roky v jejím názvu.
+hlavičce řádkem `obdobi: 1848–1914` pod názvem; kapitola bez něj přebírá období části, ve které stojí. Období části je
+řádek `leta: 1848 – 1914` v bloku části (nebo roky v jejím názvu).
 
 Chyby (rc 1):
   1. znak není v evidenci (neznáme jeho platnost ani původ);
@@ -35,6 +37,10 @@ RE_OBDOBI = re.compile(r"^obdobi:\s*(\d{4})\s*[–-]\s*(\d{4})\s*$")
 RE_LETA = re.compile(r"(?<!\d)(\d{4})\s*[–-]\s*(\d{4})(?!\d)")
 RE_ROK = re.compile(r"(?<!\d)(1[0-9]{3}|20[0-9]{2})(?!\d)")
 RE_KOMENTAR = re.compile(r"<!--.*?-->", re.DOTALL)
+RE_ZNAK_RADEK = re.compile(r"^znak:\s*([^|]+?)\s*\|\s*(.+?)\s*$")
+RE_LETA_RADEK = re.compile(r"^(?:leta|obdobi):\s*(\d{4})\s*[–-]\s*(\d{4})\s*$")
+RE_ATRIBUTY = re.compile(r"\s*\{[^{}]*\}\s*$")
+BLOKY_SE_ZNAKEM = {"cast", "mapa", "glosa"}
 
 
 class ChybaEvidence(ValueError):
@@ -70,29 +76,45 @@ def jednotky(md: str) -> list:
     radky = RE_KOMENTAR.sub(lambda m: "\n" * m.group(0).count("\n"), md).splitlines()
     vysledek = [["začátek rukopisu", None, []]]
     obdobi_casti = None
-    hlavicka = False   # jsme hned pod názvem kapitoly (podtitul, rod:, obdobi:)
+    hlavicka = False   # jsme hned pod názvem kapitoly (podtitul, rod:, obdobi: …)
+    blok = None        # druh otevřeného bloku „::: druh“ … „:::“
     for cislo, radek in enumerate(radky, 1):
         s = radek.strip()
+        if blok:
+            if s == ":::":
+                blok = None
+            elif blok == "cast" and RE_LETA_RADEK.match(s):
+                m = RE_LETA_RADEK.match(s)
+                obdobi_casti = vysledek[-1][1] = (int(m.group(1)), int(m.group(2)))
+            elif blok in BLOKY_SE_ZNAKEM and RE_ZNAK_RADEK.match(s):
+                soubor, popisek = RE_ZNAK_RADEK.match(s).groups()
+                vysledek[-1][2].append((cislo, soubor, popisek))
+            continue
         if RE_KAPITOLA.match(s):
             vysledek.append([f"kapitola „{RE_KAPITOLA.match(s).group(1)}“", obdobi_casti, []])
             hlavicka = True
             continue
         if RE_CAST.match(s):
-            nazev = RE_CAST.match(s).group(1)
+            nazev = RE_ATRIBUTY.sub("", RE_CAST.match(s).group(1))
             leta = RE_LETA.search(nazev)
             obdobi_casti = (int(leta.group(1)), int(leta.group(2))) if leta else None
             vysledek.append([f"část „{nazev}“", obdobi_casti, []])
             hlavicka = False
+            blok = "cast"
             continue
         if hlavicka and RE_OBDOBI.match(s):
             m = RE_OBDOBI.match(s)
             vysledek[-1][1] = (int(m.group(1)), int(m.group(2)))
             continue
-        if s and not s.startswith("rod:") and not re.fullmatch(r"\*[^*].*\*", s):
+        if s and not re.match(r"^[a-z-]+:", s) and not re.fullmatch(r"\*[^*].*\*", s):
             hlavicka = False
         if RE_ZNAK.match(s):
             soubor, popisek = RE_ZNAK.match(s).groups()
-            vysledek[-1][2].append((cislo, soubor, popisek))
+            vysledek[-1][2].append((cislo, soubor, RE_ATRIBUTY.sub("", popisek)))
+            continue
+        m = re.match(r"^:::\s*([a-z-]+)", s)
+        if m and m.group(1) not in ("vineta", "znak"):
+            blok = m.group(1)
     return [tuple(j) for j in vysledek]
 
 
