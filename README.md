@@ -2,6 +2,8 @@
 
 ![Otevřená kniha rodu: vlevo úvod části „Z poddaných občané, 1848–1914“ s mapou Rakouska-Uherska a znaky, vpravo strana Josefy a Františka Lelkových se dvěma kabinetními fotografiemi a průkazem státních drah z roku 1913](docs/kniha-dvoustrana.jpg)
 
+*Ilustrační ukázka: dvě strany z knihy rodu, kterou takhle skládáme.*
+
 Zkušenosti z měsíce intenzivní stavby rodokmenu z matrik s Claude Code a tři skilly, které doplňují veřejný plugin
 [rodokmen od J. Šaršona](https://github.com/sarsonj/rodokmen-skill). Plugin vás provede od rodinných vzpomínek přes matriky
 k rodinnému webu. Tady je to, co jsme k němu dopsali a co jsme se při práci naučili. Většina platí pro každý rodokmen z matrik:
@@ -20,14 +22,32 @@ fungují i samostatně.
 > Většina toho, co tu najdete, proto řeší kontrolu: čemu ve stromu věřit a jak poznat, že se čtení spletlo.
 > Genealoga to nenahrazuje a za správnost rodokmenu ručíte vy.
 
+## Začínáte od nuly?
+
+Nepotřebujete znát celý rod. Stačí jeden předek, u kterého víte tři věci: jméno, přibližné datum jedné události
+(narození, svatba nebo úmrtí) a obec, kde se stala. Od něj se dá jít zápis po zápisu dál do minulosti.
+
+1. **Sepište, co ví rodina.** Rodné, oddací a úmrtní listy, parte, staré fotky s popisky a vyprávění nejstarších příbuzných.
+2. **V každé větvi najděte prvního předka, který je už v matrikách na webu.** Větev je každý z vašich prarodičů.
+   Archivy zveřejňují zhruba narození starší 100 let, svatby starší 75 let a úmrtí starší 30 let. Mladší zápisy vydává
+   matriční úřad jen blízkým příbuzným.
+3. **Podle obce najděte farnost a archiv.** Knihy narozených, oddaných a zemřelých vedla farnost, pod kterou obec patřila.
+   Dnes je má oblastní archiv a většinou jsou na webu. Plugin rodokmen pozná, který archiv to je a kde knihy hledat.
+4. **Čtěte od nejmladší události.** Úmrtí uvádí věk, svatba rodiče obou snoubenců, křest rodiče, často i prarodiče a číslo domu.
+   Každý zápis tak dá jména a obec pro další generaci.
+5. **Opakujte to pro každou větev zvlášť.** Každá vede do jiné obce, často do jiného archivu a někdy do jiné země.
+
+V Claude Code na začátek stačí napsat třeba:
+
+> Chci začít rodokmen. Vím, že pradědeček Josef Novák se narodil kolem roku 1895 v Lomnici nad Popelkou.
+
 ## Jak to do sebe zapadá
 
 Plugin rodokmen je základ: vede projekt od rodinných vzpomínek přes matriky k rodinnému webu a nese seznam archivů a pořadí
 kroků, když matriky nestačí. Naše tři skilly jsou vrstva nad ním – `rodokmen-jistota` na jistotu údajů a kontrolu čtení,
 `rodokmen-kniha` na knihu rodu a `rodokmen-rozhovory` na přepis rozhovorů s rodinou. Každý skill má ve své složce `znalosti/`
 i texty našich zkušeností a Claude je má otevřít, když na danou situaci dojde – třeba když matriky skončí nebo když příbuzný odjel
-do Ameriky (ve zkoušce je u všech čtyř takových situací otevřel model Opus nad současnými popisy, každou zprávu jednou; Sonnet je otevřel
-nad popisy před poslední úpravou). Skilly se spouštějí podle toho, co napíšete (oddíl „Jak se skilly pouštějí“ níž).
+do Ameriky. Skilly se spouštějí podle toho, co napíšete (oddíl „Jak se skilly pouštějí“ níž).
 
 ## Tři skilly
 
@@ -132,14 +152,15 @@ Skill se spustí sám, když zpráva odpovídá situaci, na kterou je napsaný. 
 | „Mám zvukový záznam z návštěvy u dědy, hovoří tam čtyři lidi přes sebe. Jde z toho dostat text, kde bude u každé věty, kdo ji řekl?“ | `rodokmen-rozhovory` |
 | „Mám pět souborů m4a, jak se strýcem probíráme příbuzné. Jak je převést na text, aniž bych je posílal někam na internet?“ | `rodokmen-rozhovory` |
 
-V jedné zkoušce 1. 12. 2026 (čistá relace bez osobních skillů, s několika pluginy z prostředí zkoušejícího, každá zpráva jednou, zpráva, která nevyšla,
-ještě dvakrát; plugin načtený přímo ze složky, instalaci z katalogu ani kopii složky zkouška neměřila) spustil model Sonnet nad současnými popisy skillů správný skill u 17 z 18 zpráv a u žádné z 6 zpráv o něčem jiném.
-Nevyšla otázka, jestli údaj z nahraného hovoru platí jako ověřený: spustila `rodokmen-jistota` místo `rodokmen-rozhovory`;
-postup zápisu faktů z nahrávek nese `rodokmen-jistota`, takže spuštění jistoty je obhajitelné.
-Model Opus spustil nad současnými popisy správný skill u 18 z 18 zpráv a u žádné z 6 zpráv o něčem jiném (stejná zkouška,
-každá zpráva vyšla napoprvé). Zkouška neměří, jak se skilly chovají vedle desítek jiných skillů ve vašem Claude Code.
-Zprávy psal tentýž model, který psal popisy, a popisy jsme ve dvou kolech ladili na této sadě; na jiných formulacích může být
-výsledek horší.
+**Jak spolehlivě se spouštějí.** Vyzkoušeli jsme to 1. 12. 2026 na 18 zprávách o rodokmenu a na 6 zprávách o něčem jiném:
+
+| Model | Spustil správný skill | Spustil skill, kde neměl |
+|---|---|---|
+| Opus | u 18 z 18 zpráv | u žádné ze 6 |
+| Sonnet | u 17 z 18 zpráv | u žádné ze 6 |
+
+Berte to jako orientační výsledek. Byla to jedna zkouška, zprávy jsme psali sami a popisy skillů jsme na nich ladili.
+U vás, s jinou formulací a vedle desítek dalších skillů, může vyjít hůř.
 
 Když se skill nespustí, jmenujte ho: u pluginu `/rodokmen-knowhow:rodokmen-jistota`, u kopie složky `/rodokmen-jistota`
 (u ostatních skillů jejich název).
@@ -155,6 +176,9 @@ Když se skill nespustí, jmenujte ho: u pluginu `/rodokmen-knowhow:rodokmen-jis
 <img src="docs/kniha-3d-svatba.jpg" width="32%" alt="Strana o svatbě v červenci 1792: výřez zápisu z knihy oddaných, výklad sloupců zápisu a výřez vojenské mapy vsi">
 <img src="docs/kniha-3d-pozar.jpg" width="32%" alt="Strana o požáru v červnu 1888: výřez obecní kroniky, tabulka shořelých stavení a výřez indikační skici z roku 1841">
 <img src="docs/kniha-3d-ves.jpg" width="32%" alt="Strana vsi Zdoba u Košic: vojenská mapa, domy rodiny podle sčítání a přehled států, ke kterým ves patřila">
+</p>
+
+*Obrázky jsou ilustrační: strany z knihy rodu autora, zveřejněné s jeho souhlasem.*
 </p>
 
 Patnáct stran ukázky je ve složce [`ukazka-podoby`](<znalosti/genealogie/rodokmen/kniha-sazba/ukazka-podoby/>)
@@ -186,7 +210,7 @@ mapa a znaky států s roky platnosti), jsou v [psaní knihy](<znalosti/genealog
 | [`skills/`](skills/) | tři skilly pro Claude Code: `rodokmen-jistota`, `rodokmen-kniha`, `rodokmen-rozhovory`; každý s README, postupem, skripty a kontrolou `scripts/selftest.sh` |
 | [`znalosti/genealogie/rodokmen/`](znalosti/genealogie/rodokmen/) | texty: postup, chyby a poučení, jistota a kontrola, archivy, čtení a OCR, uherské matriky, shody na MyHeritage, rozhovory s rodinou, data a web, kniha rodu, karty doby (obce, povolání, vojenské útvary) |
 | [`znalosti/genealogie/rodokmen/kniha-sazba/ukazka-podoby/`](znalosti/genealogie/rodokmen/kniha-sazba/ukazka-podoby/) | ukázka podoby knihy: patnáct stran v HTML a PDF a původ obrázků |
-| [`docs/`](docs/) | obrázky úvodní stránky: čtyři strany ukázky podoby knihy vykreslené z jejího PDF |
+| [`docs/`](docs/) | ilustrační obrázky úvodní stránky: dvoustrana a šest stran knihy rodu autora |
 | [`.claude-plugin/`](.claude-plugin/) | soubory pluginu pro instalaci příkazem `/plugin` |
 
 Kde začít: [`znalosti/genealogie/rodokmen/README.md`](znalosti/genealogie/rodokmen/README.md) (shrnutí a verdikt),
@@ -218,6 +242,7 @@ osoby a události ze zápisů starších 100 let, ostatní příklady jsou vymy�
 knihy nese patnáct stran tak, jak je kniha má: mapy s místy, kde rodina žila, znaky, výřezy z pramenů, jednu stranu s fotografiemi
 z doby kolem roku 1913 a stranu o domě, který je v rodině od roku 1877. Jména žijících lidí ani jejich údaje nenese; řádek
 „cesta k autorovi“ je šablona bez jmen.
+Ilustrační obrázky na této stránce jsou strany z knihy rodu autora a nesou údaje jeho rodiny; zveřejnil je sám.
 
 ## Licence
 
