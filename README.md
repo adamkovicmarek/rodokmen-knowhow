@@ -1,6 +1,6 @@
-# Rodokmen s Claude Code – know-how a tři skilly k pluginu rodokmen
+# Rodokmen s Claude Code: od matrik ke knize rodu
 
-![Strana knihy rodu „Požár v červnu 1888“: výřez obecní kroniky se zápisem o požáru, tabulka shořelých stavení, výklad kronikáře s citací a výřez indikační skici sousední vsi z roku 1841 s číslovanými poli](docs/kniha-strana-pozaru.jpg)
+![Otevřená kniha rodu: vlevo úvod části „Z poddaných občané, 1848–1914“ s mapou Rakouska-Uherska a znaky, vpravo strana Josefy a Františka Lelkových se dvěma kabinetními fotografiemi a průkazem státních drah z roku 1913](docs/kniha-dvoustrana.jpg)
 
 Zkušenosti z měsíce intenzivní stavby rodokmenu z matrik s Claude Code a tři skilly, které doplňují veřejný plugin
 [rodokmen od J. Šaršona](https://github.com/sarsonj/rodokmen-skill). Plugin vás provede od rodinných vzpomínek přes matriky
@@ -147,9 +147,14 @@ Když se skill nespustí, jmenujte ho: u pluginu `/rodokmen-knowhow:rodokmen-jis
 ## Jak může vypadat kniha rodu
 
 <p>
-<img src="docs/kniha-strana-rodu.jpg" width="32%" alt="Strana rodu Lelků z Vřesníku: chalupa č. 26, stromek rodu od roku 1768, citace ze zápisu sňatku z roku 1792 a rodinný list">
-<img src="docs/kniha-strana-pluku.jpg" width="32%" alt="Strana pěšího pluku 74: služební list vojáka, mapa cesty pluku na srbskou frontu a výřez matriky zemřelých pluku z roku 1915">
-<img src="docs/kniha-strana-svatby.jpg" width="32%" alt="Strana o svatbě v červenci 1792: výřez zápisu z knihy oddaných, výklad skupin sloupců zápisu, citace podpisu kněze a výřez vojenské mapy vsi z let 1842–1852">
+<img src="docs/kniha-3d-rod.jpg" width="32%" alt="Strana rodu Lelků z Vřesníku: chalupa č. 26, stromek rodu od roku 1768, citace ze zápisu sňatku z roku 1792 a rodinný list">
+<img src="docs/kniha-3d-pluk.jpg" width="32%" alt="Strana pěšího pluku 74: služební list vojáka, mapa cesty pluku na srbskou frontu a výřez matriky zemřelých pluku z roku 1915">
+<img src="docs/kniha-3d-dum.jpg" width="32%" alt="Strana domku u potoka Javorky: dobová kresba domu, citace z kupní smlouvy a osa domu v čase">
+</p>
+<p>
+<img src="docs/kniha-3d-svatba.jpg" width="32%" alt="Strana o svatbě v červenci 1792: výřez zápisu z knihy oddaných, výklad sloupců zápisu a výřez vojenské mapy vsi">
+<img src="docs/kniha-3d-pozar.jpg" width="32%" alt="Strana o požáru v červnu 1888: výřez obecní kroniky, tabulka shořelých stavení a výřez indikační skici z roku 1841">
+<img src="docs/kniha-3d-ves.jpg" width="32%" alt="Strana vsi Zdoba u Košic: vojenská mapa, domy rodiny podle sčítání a přehled států, ke kterým ves patřila">
 </p>
 
 Patnáct stran ukázky je ve složce [`ukazka-podoby`](<znalosti/genealogie/rodokmen/kniha-sazba/ukazka-podoby/>)
