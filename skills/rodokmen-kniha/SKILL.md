@@ -1,6 +1,6 @@
 ---
 name: rodokmen-kniha
-description: Use when se z rodokmenu píše, kontroluje nebo sází tištěná kniha rodu – třídění zajímavostí, psaní kapitoly, kapitola o vojácích, povolání s výkladem, zadání pro pisatele a kritika, sazba v Typstu podle přiložené šablony a měření hotového PDF. Pracuje nad daty projektu založeného pluginem rodokmen (sarsonj/rodokmen-skill), ale pravidla psaní a šablona fungují i samostatně. NEPOUŽÍVEJ na hledání v matrikách a zápis nálezů (plugin rodokmen, skill rodokmen-jistota) ani na přepis rozhovorů (rodokmen-rozhovory).
+description: Use when se z rodokmenu plánuje, píše, kontroluje nebo sází tištěná kniha rodu – plán a rozsah knihy, psaní kapitoly nebo příběhu předka, kapitola o vojácích, třídění zajímavostí, povolání s výkladem, staré fotky a doklady v knize, mapy obcí a území rodů, znaky a fakta doby, typografie (pomlčky, mezery, zalomení, sirotci), zadání pro pisatele a kritika, sazba v Typstu podle přiložené šablony a měření hotového PDF před tiskem. Pracuje nad daty projektu založeného pluginem rodokmen (sarsonj/rodokmen-skill), ale pravidla psaní a šablona fungují i samostatně. NEPOUŽÍVEJ na hledání v matrikách a zápis nálezů (plugin rodokmen, skill rodokmen-jistota) ani na přepis rozhovorů (rodokmen-rozhovory).
 ---
 
 # Kniha rodu – psaní, kontrola a sazba

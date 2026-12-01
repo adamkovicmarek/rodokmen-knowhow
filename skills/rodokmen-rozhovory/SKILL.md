@@ -1,6 +1,6 @@
 ---
 name: rodokmen-rozhovory
-description: Use when má vzniknout přepis rozhovoru s rodinou se jmény mluvčích – nahrávka z telefonu, diktafonu nebo z Plaudu: lokální přepis Whisperem, rozpoznání mluvčích podle otisku hlasu, kontrola ukázek na stránce v prohlížeči, oprava jmen osob a obcí, banka hlasů pro další nahrávky a pravidla, jak z přepisu brát fakta do rodokmenu. Všechno běží v počítači uživatele. NEPOUŽÍVEJ na čtení matrik (plugin rodokmen, skill rodokmen-jistota) ani na psaní knihy (rodokmen-kniha).
+description: Use when má vzniknout přepis rozhovoru s rodinou se jmény mluvčích – nahrané povídání s babičkou, vyprávění pamětníků o předcích, nahrávka z telefonu, diktafonu nebo z Plaudu, i když je mluvčích víc. Umí lokální přepis Whisperem bez odesílání nahrávky ven, rozpoznání mluvčích podle otisku hlasu, kontrolu ukázek na stránce v prohlížeči, opravu osob a obcí, které přepis spletl, banku hlasů pro další nahrávky a pravidla, co z vyprávění smí do rodokmenu a s jakým stavem. Všechno běží v počítači uživatele. NEPOUŽÍVEJ na čtení matrik (plugin rodokmen, skill rodokmen-jistota) ani na psaní knihy (rodokmen-kniha).
 ---
 
 # Rozhovory s rodinou: přepis s mluvčími a fakta do stromu
