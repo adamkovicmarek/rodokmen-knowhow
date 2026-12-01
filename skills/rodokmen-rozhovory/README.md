@@ -136,7 +136,7 @@ Jiný tvar nástroj odmítne s hláškou, která řekne, co čeká.
 | `requirements-*.txt` | knihovny dvou prostředí a testů |
 
 Zkušenosti, čísla a pasti:
-[znalosti/genealogie/rodokmen/rozhovory-s-rodinou-nahravky.md](https://github.com/adamkovicmarek/rodokmen-knowhow/blob/main/znalosti/genealogie/rodokmen/rozhovory-s-rodinou-nahravky.md).
+[znalosti/rozhovory-s-rodinou-nahravky.md](znalosti/rozhovory-s-rodinou-nahravky.md).
 
 ## Licence
 

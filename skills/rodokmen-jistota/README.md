@@ -44,7 +44,7 @@ a jmen jsou historické (zápisy starší 100 let) nebo vymyšlené.
   napsali autorovi pluginu 24.–28. 11. 2026 a která vydaná verze 0.11.1 nenese (ztotožnění, rejstříky, sčítání v ARON,
   FamilySearch, noční smyčka po kolech, podmínky SOA Třeboň, chyby nástrojů). Jsou to cizí tipy, sami jsme je neověřili.
 - **MyHeritage:** návrhy z cizích stromů do fronty k ověření v matrikách, ne jako hypotézy u osoby – postup a změřený výtěžek ve
-  znalostech `znalosti/genealogie/rodokmen/myheritage-shody.md`.
+  znalostech `znalosti/myheritage-shody.md`.
 
 ## Co je nového 24.–25. 11. 2026
 
@@ -73,13 +73,13 @@ a jmen jsou historické (zápisy starší 100 let) nebo vymyšlené.
 - **Skript:** `kontrola_stromu.py` už nebere „† po 1850“ jako rok úmrtí (dávalo falešné „rodič zemřel před narozením dítěte“);
   selftest má o kontrolu víc.
 - U nás se data od 7. 11. 2026 vedou jako wiki (soubor na osobu, obec, dům, pramen). Skill a skripty dál pracují s formátem pluginu
-  (`osoby.py`), protože s ním začíná každý; popis wiki je ve znalostech `znalosti/genealogie/rodokmen/data-a-web.md`.
+  (`osoby.py`), protože s ním začíná každý; popis wiki je ve znalostech `znalosti/data-a-web.md`.
 
 ## Podmínky archivů a služeb – rozhodnutí je na vás
 
 Skill a znalosti popisují i postupy, které některé archivy a služby ve svých podmínkách omezují nebo zakazují: automatizované
 prohlížení badatelen, čtení stránek v přihlášeném prohlížeči agentem a u MyHeritage skripty a nástroje s umělou inteligencí
-vůbec (doslovné znění: `znalosti/genealogie/rodokmen/myheritage-shody.md`). Píšeme je jako zkušenost – co jsme zkusili, jak to
+vůbec (doslovné znění: `znalosti/myheritage-shody.md`). Píšeme je jako zkušenost – co jsme zkusili, jak to
 proběhlo a na co jsme narazili. Není to svolení provozovatele, právní výklad ani doporučení. Jestli takovou cestu použijete,
 rozhodujete vy a nesete riziko (blokace adresy, zrušení placeného účtu, u MyHeritage podle podmínek i právní kroky); agent má
 podle skillu před prvním použitím říct znění podmínek a nabídnout cestu, při které na web nepřistupuje: čtete sami a jemu
@@ -124,7 +124,7 @@ Kopií jedné složky:
 2. Zkopíruj (nebo symlinkni) složku `skills/rodokmen-jistota/` z tohoto repa do složky skillů Claude Code – osobní
    (`~/.claude/skills/rodokmen-jistota/`) nebo projektové (`.claude/skills/rodokmen-jistota/` v projektu rodokmenu).
    Do 30. 11. 2026 se skill jmenoval `rodokmen-sk`; kdo má starou kopii, smaže složku `rodokmen-sk` a zkopíruje `rodokmen-jistota`.
-3. Ověř, že skripty běží: `bash <složka skillu>/scripts/selftest.sh` → poslední řádek `SELFTEST PROŠEL (14 kontrol)`.
+3. Ověř, že skripty běží: `bash <složka skillu>/scripts/selftest.sh` → poslední řádek `SELFTEST PROŠEL (15 kontrol)`.
 4. Volitelně: Codex CLI přihlášený předplatným ChatGPT (pro `cti-vyrez-gpt.sh`), ImageMagick (pro `schranka_png.sh`).
 
 Požadavky: Python 3.9+ (jen standardní knihovna), bash; `schranka_png.sh` jen macOS + zsh + ImageMagick; `pdfimages`

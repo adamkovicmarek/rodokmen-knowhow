@@ -8,7 +8,7 @@ description: Use when má vzniknout přepis rozhovoru s rodinou se jmény mluvč
 Z nahrávky rozhovoru vznikne přepis, u kterého jde dohledat, kdo co řekl. Mluvčí určuje otisk hlasu (pyannote), uživatel
 kontroluje na **jedné stránce** v prohlížeči jen to, co kód sám nerozhodne, a potvrzené hlasy se ukládají do banky hlasů,
 aby se příště poznaly samy. Text se po dokončení nikdy nepřepisuje celý – opravují se jen jednotlivá jména.
-Zkušenosti a čísla: [rozhovory-s-rodinou-nahravky.md](https://github.com/adamkovicmarek/rodokmen-knowhow/blob/main/znalosti/genealogie/rodokmen/rozhovory-s-rodinou-nahravky.md).
+Zkušenosti a čísla: [znalosti/rozhovory-s-rodinou-nahravky.md](znalosti/rozhovory-s-rodinou-nahravky.md).
 
 `<SKILL_DIR>` níže = složka, ze které je tento skill načtený. Zkratky v příkazech: `PY` = Python prostředí přepisu,
 `PYH` = Python prostředí hlasů (oddíl Co potřebuješ), `D` = složka jedné nahrávky, `B` = složka banky hlasů,
@@ -136,8 +136,8 @@ z Plaudu tedy nahradí i stažený zvuk z Plaudu (nástroj nepozná, kdo soubor 
    levá strana běžné slovo nebo skutečné jméno, pod něj. Slovník zkontroluj:
    `<PY> <SKILL_DIR>/scripts/oprava_jmen.py kontrola <S>/zkomoleniny.md <plaud-transaction.json všech nahrávek> --jmena <S>/slovnik-jmen.md`.
 10. **Fakta do stromu** (datum, místo, kdo kde pracoval a bydlel) z přepisu nikdy přímo: nejdřív poslech výřezu zvuku
-    uživatelem a porovnání s doklady. Podrobný postup je ve skillu `rodokmen-jistota`, soubor `reference/fakta-z-nahravek.md`.
-    Bez něj platí jádro:
+    uživatelem a porovnání s doklady. Jádro je níž; zkušenosti jsou ve `znalosti/rozhovory-s-rodinou-nahravky.md`, podrobný
+    postup zápisu do stromu nese skill `rodokmen-jistota`:
     - kandidát na fakt nese nahrávku, čísla replik, mluvčího a druh zdroje (čteno z papíru, vyprávění, z doslechu, dohad, tazatel);
     - citovaná replika nese celé tvrzení a patří skutečnému mluvčímu – otázka tazatele s přitakáním není výpověď;
     - poslech potvrzuje, že věta zazněla, ne vývod z ní; vývod a dohad se zapisují odděleně od řečeného;

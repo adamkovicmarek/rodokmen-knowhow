@@ -85,8 +85,8 @@ U ostatních skillů napište místo `rodokmen-jistota` jejich název; `rodokmen
 | `rodokmen-rozhovory` | `SELFTEST PROŠEL (<N> testů)`, kde `<N>` je počet testů skillu |
 
 Pak Claude Code restartujte. Při opakované instalaci starou složku skillu v `~/.claude/skills/` nejdřív smažte: `cp -R` přepíše
-jen soubory, které nová verze má, a soubory, které z ní zmizely, nechá ležet. Do 30. 11. 2026 se skill jmenoval `rodokmen-sk`;
-kdo má z první verze složku `rodokmen-sk`, smaže ji a zkopíruje `rodokmen-jistota`.
+jen soubory, které nová verze má, a soubory, které z ní zmizely, nechá ležet.
+Do 30. 11. 2026 se skill jmenoval `rodokmen-sk`; kdo má z první verze složku `rodokmen-sk`, smaže ji a zkopíruje `rodokmen-jistota`.
 
 **Pak otevřete Claude Code ve složce svého rodokmenu** a napište třeba:
 

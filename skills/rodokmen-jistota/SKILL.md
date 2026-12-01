@@ -51,7 +51,7 @@ domu. Číslo domu je kotva identity (pozor na přečíslování). Nic se nedom�
   zapisují pole `ged`/`uid` přímo do `osoby.py` – nejdřív je doplň do svého zdroje osob a generátoru. Rozdílové sloučení se stromem
   na MyHeritage (`ged_export.py --rozdil`) jsme nezkoušeli.
 - **U nás se data od 7. 11. 2026 vedou jako wiki (soubor Markdown na osobu, obec, dům, pramen) a `osoby.py` se z nich generuje** –
-  popis ve znalostech `znalosti/genealogie/rodokmen/data-a-web.md`. Tenhle skill dál popisuje formát pluginu (`osoby.py` s polem `x`),
+  popis ve znalostech `znalosti/data-a-web.md`. Tenhle skill dál popisuje formát pluginu (`osoby.py` s polem `x`),
   protože s ním začíná každý; pravidla (stavy, jistota, ověření čtení) platí v obou formátech stejně.
 
 ## Když zdroj odmítá skript → prohlížeč
@@ -78,7 +78,7 @@ hromadné stahování (u FamilySearch podle dokumentace pluginu hrozí blokace p
 po měsíci běhů, `reference/zdroje-a-archivy.md`), bez rozhodnutí uživatele se placené služby neprocházejí – čtení shod na MyHeritage
 pomocníkem v prohlížeči je automatizovaný přístup, který podmínky služby zakazují; agent ho použije jen tehdy, když se pro to
 uživatel po přečtení podmínek sám rozhodne, a jen ke čtení
-(`znalosti/genealogie/rodokmen/myheritage-shody.md`).
+(`znalosti/myheritage-shody.md`).
 **Podmínky archivů a služeb: popisujeme, co jsme zkusili; rozhoduje uživatel.** Některé archivy a služby automatizované čtení
 omezují nebo zakazují (úvodní stránka badatelny, robots.txt, podmínky užití; u MyHeritage výslovný zákaz skriptů a nástrojů
 s umělou inteligencí). Postupy v tomto skillu a ve znalostech jsou naše zkušenost – že to technicky jde, jak dlouho to trvalo
@@ -96,6 +96,7 @@ uživatele, ne se skripty a dávkami; čtení shod na MyHeritage skriptem v kart
    **Nedotažené výsledky pomocníků:** projdi výsledky pomocníků od začátku minulého běhu (ne podle posledního řádku deníku – do deníku
    se během běhu dál píše) a porovnej je podle snímku nebo ark s deníkem a `zaznamy.json`. Co chybí: zápis = šest kroků zápisu,
    kandidát = jen řádek deníku (9. 11. 2026 jsme tak našli 22 přečtených a nezaložených zápisů, 17. 11. 11 kandidátů jen v pracovních složkách).
+   **Zkušenosti:** co a kdy číst ve `znalosti/` ukazuje oddíl „Zkušenosti a know-how – čti, až je potřebuješ“ (za Rychlým přehledem).
 2. **Zdroje a registrace.** Pro novou obec nebo zemi: `reference/zdroje-a-archivy.md` → katalog farnosti (FamilySearch Catalog
    podle obce), tabulka filmů a kde v nich začínají roky (zapsat do fronty). Chybí-li registrace, napsat uživateli přesně kam
    a proč – nepřeskakovat na jiný zdroj mlčky. **Před hledáním v nové obci** zjisti řetězec obec → fara (s roky, farnost se měnila)
@@ -265,7 +266,7 @@ u nás kritik 8. 11. 2026 chytil tři úniky (adresář z roku 1929, odkazy mezi
 | „není online / v prameni není“: stupně ověření 0–3, druhá cesta jiným postupem, seznam nenalezeného, skrytý negativ „jediný“, rejstřík není kniha | `reference/negativ-a-opakovani.md` |
 | sporná místa: oddělit spory rozhodnutelné z dat, názory čtenářů, síla doporučení, stránka pro uživatele, co se bez něj nedělá (přejmenování, sloučení při ztrátě předků) | `reference/sporna-mista.md` |
 | žádosti a e-maily matrikám, archivům a obcím: úřad podle místa události a vyhlášky 207/2001 Sb., jeden e-mail na adresáta, kontrola duplicit | `reference/zadosti-uradum.md` |
-| návrhy z cizích stromů na MyHeritage: fronta k ověření, čtení shod v prohlížeči, výtěžek | `znalosti/genealogie/rodokmen/myheritage-shody.md` |
+| návrhy z cizích stromů na MyHeritage: fronta k ověření, čtení shod v prohlížeči, výtěžek | `znalosti/myheritage-shody.md` |
 | fakta z nahrávek rozhovorů s rodinou do stromu (kandidáti, poslech, úrovně 5 × 6, kontrola úplnosti, kritik) | `reference/fakta-z-nahravek.md` |
 | čísla domů → katastr a vojenská mapování | `reference/cisla-domu-a-mapy.md` |
 | zkušenosti jiných uživatelů pluginu z hlášení 24.–28. 11. 2026 (cizí, námi neověřené: ztotožnění, rejstříky, sčítání v ARON, FamilySearch, noční smyčka, podmínky archivů, chyby nástrojů 0.11.1) | `reference/zkusenosti-jinych-uzivatelu.md` |
@@ -275,6 +276,22 @@ u nás kritik 8. 11. 2026 chytil tři úniky (adresář z roku 1929, odkazy mezi
 | návaznost stromu (Kekulého čísla, roky rodičů a dětí, úmrtí před narozením, odkazy `r` ↔ zápisy) | `scripts/kontrola_stromu.py --data data` |
 | osoby.py obsahuje jen data, žádné číslo dvakrát | `scripts/over_osoby.py --data data` |
 | obrázek FamilySearch ze schránky (macOS) | `scripts/schranka_png.sh` |
+
+## Zkušenosti a know-how – čti, až je potřebuješ
+Obecný seznam archivů a pořadí kroků u mrtvého bodu nese plugin rodokmen (`reference/portaly.md`, `reference/metodika.md`); texty
+ve `znalosti/` jsou zkušenost nad ním.
+
+| Situace | Soubor | Kdy |
+|---|---|---|
+| první čtení zápisu v projektu nebo první dávka pomocníků | `znalosti/chyby-a-pouceni.md` (oddíly 1 a 2) | povinně, jednou na začátku práce |
+| matriky končí, osoba v nich není, mrtvý bod | `znalosti/postup.md`, `znalosti/archivy-cesko-slovensko.md` | povinně před větou „dál to nejde“; nejdřív pořadí kroků z `reference/metodika.md` pluginu rodokmen |
+| příbuzný odjel do Ameriky | `znalosti/usa-vystehovalci-a-lode.md` | povinně před prvním hledáním v amerických pramenech |
+| latinský, maďarský nebo řeckokatolický zápis | `znalosti/cteni-uherskych-matrik.md` | povinně před prvním takovým čtením; krátký tahák je `reference/cteni-zapisu.md` |
+| návrhy z cizích stromů | `znalosti/myheritage-shody.md` | povinně a s varováním o podmínkách služby |
+| volba čtenáře, druhé čtení, OCR | `znalosti/cteni-a-ocr.md` | před rozhodnutím, kdo čte |
+| otázka „jak jisté to je“, spor o úroveň | `znalosti/jistota-a-kontrola.md` | podle potřeby |
+| formát dat, wiki osob, web | `znalosti/data-a-web.md` | podle potřeby |
+| fakta z rozhovorů | `znalosti/rozhovory-s-rodinou-nahravky.md`, `reference/fakta-z-nahravek.md` | před zápisem údaje z vyprávění |
 
 ## Časté chyby (doložené 28. 10. – 29. 11. 2026)
 | Chyba | Jak se jí vyhnout |
@@ -318,7 +335,7 @@ zatím neprocházíme – otevřít znovu, povede-li tam některá větev), lok�
 náhled webu, sazba a katalog, kandidáti zapsaní do dat (u nás jen deník), pomocníci a kritik na levnějším modelu (u nás kontrola nikdy
 slabší model než autor) a „shoda tří cizích stromů je silná stopa“ (u nás cizí strom nikdy opora). **Převzato 27. 11. 2026:** výtěžek
 MyHeritage mimo osoby – návrhy z cizích stromů jdou do fronty k ověření v matrikách, ne jako hypotézy úrovně 6 k osobě; do dat až
-přečtený zápis (`znalosti/genealogie/rodokmen/myheritage-shody.md`). Montáž výřezů do jednoho obrázku: jen nástrojem pluginu `mapa_knihy.py --vedle` a jen na hledání
+přečtený zápis (`znalosti/myheritage-shody.md`). Montáž výřezů do jednoho obrázku: jen nástrojem pluginu `mapa_knihy.py --vedle` a jen na hledání
 (`matriky.md` pluginu, oddíl Montáž sloupců). Převzali jsme: řetězec obec–fara–panství před hledáním, záměnu sloupců jako typickou
 chybu, negativ jen s datem uvnitř prošlého úseku, diakritiku dotazu oběma směry, toleranci věku, tři písařské pasti s čísly, kontrolu
 místa na disku před nočním během, dávku výřezů asi 20, kontrolu nezávislosti dokladů (výpis z matriky, kruh).

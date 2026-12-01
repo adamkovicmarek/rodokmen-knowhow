@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72mm" height="8mm" viewBox="0 0 72 8">
+  <!-- Koncová viněta kapitoly: dvě zúžené linky (nejsilnější místo 0,2 mm při šířce 72 mm), uprostřed místo pro znak rodu.
+       Vlastní kresba pro šablonu sablona.typ; barvu currentColor nahradí šablona barvou rodu. -->
+  <polygon points="2,4 27,3.9 27,4.1" fill="currentColor"/>
+  <polygon points="70,4 45,3.9 45,4.1" fill="currentColor"/>
+</svg>

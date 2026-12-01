@@ -220,7 +220,7 @@ Chromu kvůli jedné tabulce širší než strana tiše zmenšil celý dokument 
 | Okraje | vnitřní 20 mm, vnější 70 mm (s postranním sloupcem), horní 24 mm, dolní 26 mm |
 | Široké obrázky a mapy | 170 mm (sloupec + mezera + postranní sloupec) nebo celá strana; vysoký obrázek s popiskem nejvýš 205 mm |
 | Poznámky pod čarou | písmeny a, b, c… od začátku v každé kapitole, za z pokračuje aa, ab; 8,5 b. |
-| Záhlaví a čísla stran | lichá strana název kapitoly verzálkami s prostrkáním, sudá název knihy, 8,5 b. šedě; číslo strany na vnější straně |
+| Záhlaví a čísla stran | lichá strana název kapitoly verzálkami s prostrkáním v barvě rodu, sudá název knihy šedě, 8,5 b., pod nimi linka 0,25 mm přes 170 mm; číslo strany na vnější straně |
 | Začátek kapitoly | nová strana, drobné „KAPITOLA“ s prostrkáním, název 26 b., podtitul kurzívou 12,5 b. |
 
 ### Písmo a česká typografie
@@ -254,7 +254,8 @@ a rámečky „use sparingly“ (šetrně) a nejdřív zkusit víc místa, žád
 4. **Rámeček je jeden druh:** jedna tenká linka 0,25 mm v barvě rodu, bez výplně, nadpis uvnitř vlevo kapitálkami s vlasovou linkou.
    Na straně nejvýš jeden; **rodinný list** (karta manželů s daty, domem a sňatkem) se počítá jako rámeček. Do rámečku patří
    tabulka nebo přehled („Míry a peníze“, „Dům v čase“, „Služba a práce“), ne běžný text.
-5. **Linky jedné síly** (0,25 mm) v záhlaví, u poznámek na okraji a v patě.
+5. **Linky jedné síly** (0,25 mm) v záhlaví, u poznámek na okraji a v obrysu rámečku; oddělovač poznámek pod čarou a linka
+   pod nadpisem rámečku jsou vlasové (0,15–0,2 mm), jak je sází šablona Typstu.
 6. **Poznámka na okraji:** tenká linka nahoře, heslo kapitálkami, 1–3 věty. Poznámek smí být na straně víc – uživateli nevadily,
    vadily ozdoby. **Značka „Vypráví rodina“** na okraji odlišuje vzpomínky z nahrávek od dokladů.
 7. **Předěl uvnitř kapitoly je prázdný řádek.** Jediná ozdoba knihy je **koncová viněta** na konci kapitoly (dvě zúžené linky
@@ -292,7 +293,10 @@ a podle větve („slovenská větev, tedy slovenský znak“). Chybu našel už
 
 Jak ukázku kontrolovat: každé kolo pod novým názvem souboru (uživatel srovnává verze vedle sebe), PDF tisknout z prohlížeče bez
 záhlaví a zápatí a přečíst po stranách – co přeteče přes výšku strany, se v HTML tiše ořízne. Šablona pro Typst ve skillu
-`rodokmen-kniha` (složka `sazba/`) tento řád zatím nenese (rámeček, citaci ani vinětu nemá); je to rozvržení třetí zkušební sazby.
+`rodokmen-kniha` (složka `sazba/`) tento řád nese od 1. 12. 2026: kapitola s iniciálou, citace, rámeček a rodinný list, glosy
+s heslem a „Vypráví rodina“, koncová viněta, začátek části s mapou a třemi údaji, cesta k autorovi, osa doby, znak u nadpisu
+a barva podle rodu; měřicí skript na hotovém PDF hlídá jeden rámeček na straně, žádné podbarvení, sílu linek a paletu barev.
+Ručně se zatím sází stromek větve, řada znaků států a přehledová strana znaků a strana „Jak knihu číst“.
 
 ### Mapy
 

@@ -171,4 +171,36 @@ else
   echo "PŘESKOČENO schranka_png.sh – zsh není nainstalovaný (skript je jen pro macOS)"
 fi
 
+# --- 9. cesty ve zpětných uvozovkách v .md skillu vedou na soubory ve složce skillu (kromě kopií ve znalosti/)
+cat > "$TMP/cesty.py" <<'EOF'
+import re
+import sys
+from pathlib import Path
+
+skill = Path(sys.argv[1])
+PREDPONY = ("reference/", "scripts/", "sazba/", "priklad/", "tests/", "znalosti/")
+# návody pluginu rodokmen (sarsonj) a citace cizího skillu – ve složce tohoto skillu nejsou
+PLUGIN = {f"reference/{n}.md" for n in ("metodika", "portaly", "matriky", "data", "web", "instalace", "pribehy", "soukromi")}
+VYJIMKY = {("reference/doplnkove-kolo.md", "reference/prameny.md"), ("reference/doplnkove-kolo.md", "reference/podminky.md")}
+chybi = []
+for soubor in sorted(skill.rglob("*.md")):
+    rel = soubor.relative_to(skill)
+    if rel.parts[0] == "znalosti":
+        continue
+    for cislo, radek in enumerate(soubor.read_text(encoding="utf-8").splitlines(), 1):
+        for obsah in re.findall(r"`([^`]+)`", radek):
+            cesta = obsah.split()[0].split("#", 1)[0].rstrip(".,;:)") if obsah.split() else ""
+            if not cesta.startswith(PREDPONY) or any(z in cesta for z in "*<>"):
+                continue
+            if cesta in PLUGIN or (rel.as_posix(), cesta) in VYJIMKY:
+                continue
+            if not (skill / cesta).exists():
+                chybi.append(f"{rel}:{cislo}: {cesta} – ve složce skillu není")
+for radek in chybi:
+    print(radek)
+sys.exit(1 if chybi else 0)
+EOF
+spust 0 "cesty v .md skillu" "$PY" -I "$TMP/cesty.py" "$TADY/.."
+ok "cesty reference/, scripts/, znalosti/ … v .md skillu vedou na soubory ve složce skillu"
+
 echo "SELFTEST PROŠEL ($PROSLO kontrol)"

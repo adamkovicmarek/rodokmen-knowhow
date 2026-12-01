@@ -35,3 +35,26 @@ def test_zadny_soubor_neoslovuje_autora_ani_praci():
             if VZOR.search(radek):
                 nalezy.append(f"{soubor.relative_to(SKILL)}:{cislo}: {radek.strip()}")
     assert nalezy == []
+
+
+PREDPONY = ("reference/", "scripts/", "sazba/", "priklad/", "tests/", "znalosti/")
+# návody pluginu rodokmen (sarsonj) – ve složce tohoto skillu nejsou
+PLUGIN = {f"reference/{n}.md" for n in ("metodika", "portaly", "matriky", "data", "web", "instalace", "pribehy", "soukromi")}
+
+
+def test_cesty_v_md_vedou_na_soubory_skillu():
+    """Cesta ve zpětných uvozovkách (`scripts/…`, `znalosti/…` …) v .md skillu existuje ve složce skillu; kopie ve
+    `znalosti/` mají vlastní kontrolu shody se zdrojem."""
+    chybi = []
+    for soubor in sorted(SKILL.rglob("*.md")):
+        rel = soubor.relative_to(SKILL)
+        if rel.parts[0] == "znalosti":
+            continue
+        for cislo, radek in enumerate(soubor.read_text(encoding="utf-8").splitlines(), start=1):
+            for obsah in re.findall(r"`([^`]+)`", radek):
+                cesta = obsah.split()[0].split("#", 1)[0].rstrip(".,;:)") if obsah.split() else ""
+                if not cesta.startswith(PREDPONY) or any(z in cesta for z in "*<>") or cesta in PLUGIN:
+                    continue
+                if not (SKILL / cesta).exists():
+                    chybi.append(f"{rel}:{cislo}: {cesta}")
+    assert chybi == []

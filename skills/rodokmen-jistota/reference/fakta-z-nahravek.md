@@ -2,7 +2,7 @@
 
 Vzniklo z první ostré dávky: sedm nahrávek rozhovoru s rodiči autora, 66 kandidátů na fakt, všech 66 uživatel potvrdil poslechem,
 a kritik přesto našel 5 vážných výhrad (žádnou zásadní). Jak vzniká přepis s mluvčími (Plaud, otisk hlasu, kontrola na stránce),
-popisuje `znalosti/genealogie/rodokmen/rozhovory-s-rodinou-nahravky.md`; tenhle návod začíná hotovým přepisem.
+popisuje `znalosti/rozhovory-s-rodinou-nahravky.md` ve složce skillu; tenhle návod začíná hotovým přepisem.
 Příklady jmen níž jsou vymyšlené.
 
 ## 1. Kandidáti jen z doslovného přepisu

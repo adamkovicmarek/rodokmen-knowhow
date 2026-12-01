@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120" width="100" height="120">
+  <!-- Smyšlený znak smyšleného městyse pro ukázku šablony: v zeleném štítě stříbrná hradba s branou a list habru. Vlastní kresba. -->
+  <path d="M6 6 H94 V62 C94 92 72 108 50 116 C28 108 6 92 6 62 Z" fill="#3d6b4f" stroke="#26221c" stroke-width="2"/>
+  <path d="M18 60 V44 H25 V50 H32 V44 H39 V50 H46 V44 H54 V50 H61 V44 H68 V50 H75 V44 H82 V60 Z" fill="#eeeae0" stroke="#26221c" stroke-width="1.2"/>
+  <rect x="18" y="60" width="64" height="24" fill="#eeeae0" stroke="#26221c" stroke-width="1.2"/>
+  <path d="M42 84 V72 C42 66 58 66 58 72 V84 Z" fill="#26221c"/>
+  <path d="M50 14 C62 20 64 32 50 40 C36 32 38 20 50 14 Z" fill="#d9b44a" stroke="#26221c" stroke-width="1"/>
+  <path d="M50 16 V40 M50 22 L57 19 M50 22 L43 19 M50 28 L58 25 M50 28 L42 25 M50 34 L56 32 M50 34 L44 32" stroke="#26221c" stroke-width="0.8" fill="none"/>
+</svg>

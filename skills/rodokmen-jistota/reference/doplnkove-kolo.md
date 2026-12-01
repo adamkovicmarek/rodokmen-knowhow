@@ -60,7 +60,7 @@ Další kroky a ceny: `zdroje-a-archivy.md`, oddíl USA.
 ## Rodina jako pramen
 - Rozhovor s příbuzným nahrát a pracovat jen z **doslovného přepisu s mluvčími**; shrnutí si domýšlí. Plný přepis uložit do projektu,
   údaje do `data/udaje_od_rodiny.md` a do osob se stavem `fam`, dokud je nepotvrdí pramen. Jak přepis s mluvčími děláme (Plaud
-  × lokální Whisper, otisk hlasu, kontrola na stránce v prohlížeči), popisuje `znalosti/genealogie/rodokmen/rozhovory-s-rodinou-nahravky.md`;
+  × lokální Whisper, otisk hlasu, kontrola na stránce v prohlížeči), popisuje `znalosti/rozhovory-s-rodinou-nahravky.md` ve složce skillu;
   jak z přepisu dostat fakta do stromu, `fakta-z-nahravek.md`.
 - Rodinné rodokmeny, šanony a listiny číst celé, v plném rozlišení, včetně okrajů a rubu.
 - Jedna vzpomínka („děda byl učitel a legionář“) stačí jako klíč k doplňkovému kolu (legie, ročenky, tisk).

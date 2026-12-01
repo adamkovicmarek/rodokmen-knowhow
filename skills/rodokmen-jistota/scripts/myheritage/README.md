@@ -1,13 +1,13 @@
 # Čtení stránek shod MyHeritage v prohlížeči
 
 **Podmínky MyHeritage skripty i přístup nástrojů s umělou inteligencí k účtu zakazují** (doslovné znění a mez naší kontroly:
-`znalosti/genealogie/rodokmen/myheritage-shody.md`, oddíl Čtení shod). Skripty tu jsou jako doklad cesty, kterou jsme zkusili;
+`znalosti/myheritage-shody.md` ve složce skillu, oddíl Čtení shod). Skripty tu jsou jako doklad cesty, kterou jsme zkusili;
 jestli je použít, rozhoduje uživatel po přečtení podmínek a na vlastní riziko (zrušení účtu, podle podmínek i právní kroky). Agent je nespouští bez jeho
 výslovného souhlasu v té konverzaci.
 
 Dva skripty pro pomocníka, který čte stránky „Prohlédnout shodu“ (match-compare) na MyHeritage v **přihlášeném prohlížeči
 uživatele** přes Claude in Chrome (nástroj `javascript_tool`). Postup, pravidla a výtěžek popisuje
-`znalosti/genealogie/rodokmen/myheritage-shody.md`; tady jen k čemu jsou soubory.
+`znalosti/myheritage-shody.md` ve složce skillu; tady jen k čemu jsou soubory.
 
 - `cti_shodu.js` – přečte otevřenou stránku shody a vrátí jeden řádek JSON: naše osoba a roky, název cizího stromu a jeho správce,
   fakta (pole, náš údaj, cizí údaj, štítek „Nové info“ / „Obohacené info“) a příbuzné. Nic nekliká, jen čte text stránky.

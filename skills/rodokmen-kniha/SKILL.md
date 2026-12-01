@@ -8,7 +8,7 @@ description: Use when se z rodokmenu píše, kontroluje nebo sází tištěná k
 Kniha se skládá z dat rodokmenu, nikdy naopak: jména, data, čísla osob a jistoty se berou z dat projektu, kapitola si nic
 nedomýšlí. Pravidla vznikla z korektury tří zkušebních sazeb (poslední 33 stran A4 se dvěma kapitolami) a z ukázky podoby
 knihy; celá kniha podle nich zatím vytištěná není. Zkušenosti, čísla a srovnání cest sazby:
-[kniha-rodu.md](https://github.com/adamkovicmarek/rodokmen-knowhow/blob/main/znalosti/genealogie/rodokmen/kniha-rodu.md).
+[znalosti/kniha-rodu.md](znalosti/kniha-rodu.md).
 
 `<SKILL_DIR>` níže = složka, ze které je tento skill načtený. Pravidla češtiny pro každý text knihy:
 [reference/cestina-vypraveni.md](reference/cestina-vypraveni.md) – přečti je před psaním i před kontrolou. Zadání pro pomocníka,
@@ -26,8 +26,8 @@ který píše jednu kapitolu, a kontrolní seznam kritika: [reference/zadani-pis
 - **Sazba:** Typst 0.15 nebo novější (příkazová řádka), Python 3.9+, `pdftotext` (balík poppler) a písmo Libertinus Serif
   (Typst ho má vestavěné). Doporučený cizí skill pro jazyk Typstu:
   [lucifer1004/claude-skill-typst](https://github.com/lucifer1004/claude-skill-typst) – jen odkaz, s tímto skillem ho nepřibalujeme.
-- Kontrola, že sazba na tvém stroji běží: `bash <SKILL_DIR>/scripts/selftest.sh` (poslední řádek `SELFTEST PROŠEL (5 kontrol)`;
-  bez Typstu nebo `pdftotext` sazbu přeskočí a vypíše méně kontrol).
+- Kontrola, že sazba na tvém stroji běží: `bash <SKILL_DIR>/scripts/selftest.sh` (poslední řádek `SELFTEST PROŠEL (8 kontrol)`;
+  bez Typstu, `pdftotext` nebo `pdftocairo` sazbu přeskočí a vypíše méně kontrol – bez Typstu 6).
 
 ## 🔒 Vyhrazené informace — povinný krok
 Kniha rodu obvykle nese žijící osoby, příčiny smrti a další citlivé údaje. Před psaním se zeptej uživatele, co z toho do knihy
@@ -35,6 +35,13 @@ smí (žijící osoby a jejich údaje, příčiny smrti, nemanželský původ, �
 žijících osob a citlivých údajů v knize před tiskem. Kapitolu se žijícími osobami neposílej do cizí služby (jiný model, překladač,
 online kontrola pravopisu) bez jeho souhlasu. Nic z knihy – kapitola, PDF, ukázka strany – neodchází ven bez otázky; o tom,
 komu kniha půjde, rozhoduje uživatel.
+
+## Zkušenosti a know-how – čti, až je potřebuješ
+| Situace | Soubor | Kdy |
+|---|---|---|
+| psaní kapitoly a sazba: pravidla stylu, zkušební sazby, cesty sazby, tisk | `znalosti/kniha-rodu.md` | povinně před psaním první kapitoly a před sazbou |
+| kapitola o vojácích, výklad povolání | `znalosti/kontext-doby-a-vojaci.md` | před kapitolou o vojácích a výkladem povolání |
+| vzor karty doby, povolání a útvaru | `znalosti/karty-doby/README.md` | před psaním první karty; karty obcí jsou příklad z jedné rodiny, ne data uživatele |
 
 ## Postup v sedmi krocích
 1. **Dohoda s uživatelem:** rozsah (jedna kniha pro všechny čtenáře, nebo víc), řazení (po epochách, uvnitř po místech; čistě
@@ -96,7 +103,7 @@ příbuzného bez slova „voják“. Ke každému vojákovi kapitola dodá vše
    vojáka nebo útvaru – přes 170 mm nebo celou stranu.
 
 **Co z osnovy nemáme, text řekne jednou větou** („setninu seznam ztrát neuvádí“) a otázka jde do přílohy Co hledáme. Vzor
-v ukázkovém rukopisu `sazba/ukazka.md`: o vojákovi z roku 1817 věta „Pluk, hodnost, délku služby, co jeho útvar dělal, zranění,
+v dřívějším ukázkovém rukopisu `sazba/test_data/ukazka-1-12-2026.md`: o vojákovi z roku 1817 věta „Pluk, hodnost, délku služby, co jeho útvar dělal, zranění,
 nemocnici ani propuštění zápis neuvádí.“ Sousedé u téhož pluku jsou dobový kontext („muži ze vsi u téhož pluku…“), nikdy rodina.
 
 ## Povolání a stavy
@@ -153,23 +160,52 @@ k přepsání pro další vydání. Data pro jedno vydání zmraz (značka verze
   písmeny od začátku v každé kapitole; kapitola začíná na nové straně.
 - **`md_na_typst.py`** převede rukopis na Typst. Značky: `# Název` kapitola, `## Oddíl`, řádek `*…*` pod názvem = podtitul,
   `[^a]` a `[^a]: text` poznámka, `::: glosa` … `:::` glosa k předchozímu odstavci, `![popisek](cesta){sirka=170mm}` obrázek
-  (cesta od složky sazby), `<!-- … -->` kotva, oddíl `## Pro řídící session` a vše za ním se nesází. Text vkládá jako řetězce,
+  (cesta od složky sazby; plovoucí, s `{sirka=170mm plovouci=ne}` ukotvený na místě, např. pod nadpisem oddílu; jiný atribut zastaví převod s číslem řádku), `<!-- … -->` kotva, oddíl `## Pro řídící session` a vše za ním se nesází. Text vkládá jako řetězce,
   za jednopísmenné předložky dává nezlomitelnou mezeru; chyba rukopisu (poznámka bez definice, neuzavřená glosa) převod zastaví.
 - **`mereni.py`** změří hotové PDF přes `pdftotext -bbox`: velikost písma hlavního textu, nic mimo sazební obrazec, glosy a obrázky
   na místě. Velikost a šířku tvrď jen z hotového PDF, ne ze zdrojového souboru. U Libertinus Serif je výška slova 1,14 × velikost
-  písma; pro jiné písmo poměr změř znovu a přepiš `POMER_VYSKA`.
-- **`sestav.sh`** udělá vše jedním příkazem: převod, překlad PDF, polohy glos a obrázků, měření. Typst mimo `PATH`:
-  `TYPST=/cesta/k/typst bash sestav.sh`.
-- **Šablona je starší než ukázka podoby knihy.** Nese rozvržení třetí zkušební sazby, ne celý řád prvků (jeden druh rámečku, jedna
-  podoba citace, koncová viněta, barva podle rodu), který jsme vyladili na patnáctistránkové ukázce:
-  [ukazka-podoby](https://github.com/adamkovicmarek/rodokmen-knowhow/tree/main/znalosti/genealogie/rodokmen/kniha-sazba/ukazka-podoby).
-  Převod toho řádu do Typstu je další krok; co v řádu není (podbarvené rámečky, stíny, ozdobné citace), do knihy nepřidávej.
+  písma; pro jiné písmo poměr změř znovu a přepiš `POMER_VYSKA`. Řád prvků měří na druhé sazbě bez obrázků (`--input bez-obrazku=1`,
+  čte ji `pdftocairo -svg`): nejvýš jeden rámeček na straně, žádná výplň, linky 0,25 mm (záhlaví, glosa, obrys rámečku) a vlasové
+  0,15–0,2 mm, barvy jen z palety šablony.
+- **`sestav.sh`** udělá vše jedním příkazem: převod, obě sazby PDF, polohy glos a obrázků, měření. Typst mimo `PATH`:
+  `TYPST=/cesta/k/typst bash sestav.sh`. Testy značek a měření: `python3 sazba/test_sazba.py`.
+- **Prvky řádu podoby knihy** (znalosti `kniha-rodu.md`, oddíl „Podoba strany – jeden řád prvků“; šablona je nese od 1. 12. 2026):
+
+  | Značka v rukopisu | Prvek (funkce šablony) | Kdy použít |
+  |---|---|---|
+  | `# Název`, pod ním `*podtitul*`, `rod: rod-2` a `obdobi: 1848–1914` | `kapitola` + `iniciala` u prvního odstavce | každá kapitola; barva rodu z `BARVY_RODU`, bez `rod:` barva knihy; `obdobi:` se nesází, čte ho kontrola znaků |
+  | `::: cast Název 1848–1914` (`mapa:`, `fakt: Heslo \| text` nejvýš 3×) | `cast` | začátek části knihy: mapa tehdejšího státu a tři údaje o době; roky v názvu čte kontrola znaků |
+  | `::: cesta` (jméno na řádek, `⚭ Jméno`) | `cesta` | pod nadpisem kapitoly rodu, od předka k autorovi |
+  | `::: znak soubor \| popisek s roky` | `znak` (na okraji) | u nadpisu obce nebo útvaru; jen znak z evidence, popisek s roky platnosti |
+  | `::: glosa Heslo` … `:::` | `glosa` | poznámka na okraji k předchozímu odstavci (heslo kapitálkami) |
+  | `::: vypravi` … `:::` | `vypravi` | vzpomínka z nahrávky, odlišená od dokladů |
+  | `::: citat` (`orig:`, `cs:`, `pramen:`) | `citat` | jediná podoba citace z listiny |
+  | `::: ramecek Nadpis` (`a \| b` = řádek tabulky) | `ramecek` | tabulka nebo přehled (míry, dům v čase), ne běžný text |
+  | `::: rodinny-list` (`muz:`, `zena:`, `snatek:`, `dum:`, `dite:`) | `rodinny_list` | karta manželů; počítá se jako rámeček |
+  | `::: osa` (`1848 \| text`, `rodina 1850 \| text`) | `osa` | prostý seznam let; události rodiny kurzívou |
+  | `::: vineta` nebo `::: vineta soubor-znaku` | `vineta` | jednou na konci kapitoly |
+
+  Neznámá značka nebo rod mimo `BARVY_RODU` převod zastaví s číslem řádku. Jména rodů (`rod-1` … `rod-8`, `neutral`) a jejich
+  barvy uživatel přepíše na jednom místě, ve slovníku `BARVY_RODU` v `sablona.typ`.
+- **`kontrola_znaku.py`** (`python3 sazba/kontrola_znaku.py <evidence.json> <rukopis.md>`, rc 1 = chyba) projde značky
+  `::: znak` proti evidenci znaků (vzor `sazba/znaky-vzor.json`: soubor, platnost od–do, území, původ, licence,
+  `nepouzivat_proto`): znak mimo evidenci, zakázaný znak, rok v popisku mimo platnost, znak mimo období kapitoly nebo části,
+  znak platný jen část období bez let v popisku, dva znaky téhož místa. Období bere z řádku `obdobi:` kapitoly, jinak z roků
+  v názvu části; **u kapitoly bez období a mimo část neproběhnou pravidla o období (znak mimo období, znak platný jen část období bez let)** – proto každé kapitole se znakem `obdobi:` dej.
+- **Zákazy řádu:** nový druh prvku jen pro nový druh obsahu (druhá podoba citace nebo rámečku čte čtenář jako jiný význam);
+  žádný podbarvený rámeček se silnější linkou zleva, žádné podbarvení, stíny ani zaoblené rohy; rámeček jen jeden druh a na straně
+  nejvýš jeden (rodinný list se počítá); předěl uvnitř kapitoly je prázdný řádek, jediná ozdoba je koncová viněta.
+- **V šabloně zatím není, sází se ručně:** stromek větve (bod 10 řádu), řada znaků států na začátku části a přehledová strana
+  znaků (bod 14), strana „Jak knihu číst“ (bod 9), iniciála zapuštěná do dvou řádků (bod 8; šablona sází zvýšenou iniciálu
+  na prvním řádku). Proti ukázce podoby dále chybí: nápis „Část druhá“ a roky na vlastním řádku nad mapou části, popisek pod
+  mapou části, větší jména manželů v rodinném listu, jméno rodu v záhlaví každé strany (šablona ho má jen na liché straně,
+  na sudé „Kniha rodu“) a heslo kapitálkami na začátku popisku obrázku.
 
 ## Hotovo je, když
 Každé tvrzení kapitoly je buď v datech, nebo v kartě doby, nebo v poznámce jako otázka; všechny zajímavosti kapitoly jsou
 vpravené nebo vypsané jako vynechané s důvodem; každý voják má vyplněnou devítibodovou osnovu nebo u chybějících bodů větu
 a otázku do přílohy; každé povolání má původní tvar, překlad a výklad z karty; vztahy a jména prošly kontrolou proti číslům osob;
-sazba skončila řádkem „Nic nepřetéká“; znaky, mapy a fakta doby na stranách prošly věcnou kontrolou; uživatel před tiskem odpověděl
+sazba skončila řádkem „Nic nepřetéká“; `sazba/kontrola_znaku.py` nad rukopisem skončila rc 0; znaky, mapy a fakta doby na stranách prošly věcnou kontrolou; uživatel před tiskem odpověděl
 na otázku o soukromí.
 
 ## Časté chyby

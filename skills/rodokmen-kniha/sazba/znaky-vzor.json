@@ -1,0 +1,32 @@
+[
+  {
+    "soubor": "mesto-hradiste-pod-hurkou-1806.svg",
+    "nazev": "Znak městyse Hradiště pod Hůrkou (smyšlený)",
+    "platnost_od": 1806,
+    "platnost_do": null,
+    "uzemi": "smyšlený městys Hradiště pod Hůrkou v Čechách",
+    "puvod": "vlastní kresba pro ukázku šablony (ukazka-obr/), licence jako šablona sazby; městys i udělení znaku roku 1806 jsou smyšlené",
+    "licence": "MIT",
+    "nepouzivat_proto": null
+  },
+  {
+    "soubor": "stat-csr-1920-stredni.png",
+    "nazev": "Střední státní znak Československé republiky (zákon č. 252/1920 Sb.)",
+    "platnost_od": 1920,
+    "platnost_do": 1960,
+    "uzemi": "Československo; v letech 1939–1945 neplatil (Protektorát Čechy a Morava, Slovenský stát, území připojená k Německu a Maďarsku)",
+    "puvod": "Wikimedia Commons, autor Shazz, https://upload.wikimedia.org/wikipedia/commons/2/29/Medium_coat_of_arms_of_Czechoslovakia_%281918-1938_and_1945-1961%29.svg",
+    "licence": "Public domain",
+    "nepouzivat_proto": null
+  },
+  {
+    "soubor": "stat-uhersko-maly-1896.png",
+    "nazev": "Malý znak Uherského království s korunou (podoba 1896–1915)",
+    "platnost_od": 1896,
+    "platnost_do": 1915,
+    "uzemi": "Uherské království",
+    "puvod": "Wikimedia Commons, autor Thommy, https://upload.wikimedia.org/wikipedia/commons/1/14/Coat_of_arms_of_Hungary_%281896-1915%29.svg",
+    "licence": "Public domain",
+    "nepouzivat_proto": "rod v ukázce žil v Čechách, ne v Uhrách – znak Uherského království na jeho strany nepatří"
+  }
+]

@@ -13,7 +13,7 @@ tagy: [genealogie, kniha, cestina, styl, psani]
 Pravidla vznikla 29. 11. 2026 z připomínky uživatele k ukázce knihy („divná čeština, divná konstrukce vět … kostrbaté“) nad větou
 „Starší Jan se nevrátil jistě, mladší Josef nejspíš také ne.“ Jazykový model píše věcně správně, ale často úředně a s větou
 postavenou obráceně; tahle pravidla mu dáváme do zadání, když píše hlavní text knihy, hesla na okraji, popisky obrázků, karty
-doby a krátké věty o osobě na rodinný web. Doplňují pravidla stylu v souboru [`kniha-rodu.md`](https://github.com/adamkovicmarek/rodokmen-knowhow/blob/main/znalosti/genealogie/rodokmen/kniha-rodu.md); kde se liší,
+doby a krátké věty o osobě na rodinný web. Doplňují pravidla stylu v souboru [`znalosti/kniha-rodu.md`](../znalosti/kniha-rodu.md) ve složce skillu; kde se liší,
 platí pravidla stylu.
 
 **Odkud pravidla jsou:** z běžné české skladby a stylistiky (aktuální členění věty, postavení příklonek, slovesný styl), z rozboru

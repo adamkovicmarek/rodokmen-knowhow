@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40">
+  <!-- Znak smyšleného rodu pro koncovou vinětu: list habru. Vlastní kresba. Barvu (currentColor) dává šablona podle rodu. -->
+  <path d="M20 3 C32 10 34 24 20 35 C6 24 8 10 20 3 Z" fill="currentColor"/>
+  <path d="M20 6 V38 M20 12 L27 9 M20 12 L13 9 M20 19 L29 15 M20 19 L11 15 M20 26 L27 23 M20 26 L13 23" stroke="#ffffff" stroke-width="1.2" fill="none"/>
+</svg>
