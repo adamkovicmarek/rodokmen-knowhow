@@ -11,7 +11,7 @@ vyprávění rodiny a jak z toho vysázet knihu. Jednou z částí jsou i Sloven
 **Bez pluginu rodokmen skill `rodokmen-jistota` nedává smysl. Začněte jím.** Skilly `rodokmen-kniha` a `rodokmen-rozhovory`
 fungují i samostatně.
 
-**Autor:** Marek Adamkovič · **Stav:** verze 1.0.0, 1. 12. 2026 · vyzkoušeno s pluginem rodokmen 0.7.0–0.10.2
+**Autor:** Marek Adamkovič · **Stav:** verze 1.1.0, 1. 12. 2026 · návody ověřené s pluginem rodokmen 0.7.0–0.10.2, běžíme na 0.11.1
 
 > **Než začnete**
 >
@@ -19,6 +19,14 @@ fungují i samostatně.
 > správně 94 % a další dva 72 % a 58 % ([měření](<znalosti/genealogie/rodokmen/cteni-a-ocr.md>)). Tři čtení téhož výřezu se navíc umějí splést stejně.
 > Většina toho, co tu najdete, proto řeší kontrolu: čemu ve stromu věřit a jak poznat, že se čtení spletlo.
 > Genealoga to nenahrazuje a za správnost rodokmenu ručíte vy.
+
+## Jak to do sebe zapadá
+
+Plugin rodokmen je základ: vede projekt od rodinných vzpomínek přes matriky k rodinnému webu a nese seznam archivů a pořadí
+kroků, když matriky nestačí. Naše tři skilly jsou vrstva nad ním – `rodokmen-jistota` na jistotu údajů a kontrolu čtení,
+`rodokmen-kniha` na knihu rodu a `rodokmen-rozhovory` na přepis rozhovorů s rodinou. Každý skill má ve své složce `znalosti/`
+i texty našich zkušeností a Claude je otevře, když na danou situaci dojde – třeba když matriky skončí nebo když příbuzný odjel
+do Ameriky. Skilly se spouštějí podle toho, co napíšete (oddíl „Jak se skilly pouštějí“ níž).
 
 ## Tři skilly
 
@@ -39,7 +47,7 @@ rozhoduje uživatel na vlastní riziko ([`scripts/myheritage/README.md`](<skills
 |---|---|
 | otázku, čemu ve stromu věřit | [jistota a kontrola](<znalosti/genealogie/rodokmen/jistota-a-kontrola.md>): sedm úrovní jistoty, čtení naslepo, kritik; skill [`rodokmen-jistota`](<skills/rodokmen-jistota/SKILL.md>) |
 | staré písmo, které modely čtou s chybami | [čtení a OCR](<znalosti/genealogie/rodokmen/cteni-a-ocr.md>): co který model umí a kde se plete; [čtení zápisu](<skills/rodokmen-jistota/reference/cteni-zapisu.md>) |
-| kde hledat dál, když matriky nestačí | [postup](<znalosti/genealogie/rodokmen/postup.md>), [archivy v Česku a na Slovensku](<znalosti/genealogie/rodokmen/archivy-cesko-slovensko.md>), [doplňkové kolo](<skills/rodokmen-jistota/reference/doplnkove-kolo.md>): sčítání, mapy, kroniky, tisk, legie |
+| kde hledat dál, když matriky nestačí | seznam archivů a pořadí kroků: plugin [rodokmen](https://github.com/sarsonj/rodokmen-skill); naše zkušenosti: [postup](<znalosti/genealogie/rodokmen/postup.md>), [archivy v Česku a na Slovensku](<znalosti/genealogie/rodokmen/archivy-cesko-slovensko.md>); po každé dávce: [doplňkové kolo](<skills/rodokmen-jistota/reference/doplnkove-kolo.md>) (sčítání, mapy, kroniky, tisk, legie) |
 | agenta, který pracuje přes noc bez vás | [kontrolní seznam nočního běhu](<skills/rodokmen-jistota/reference/nocni-beh.md>) |
 | tvrzení „v archivu to není“ | [negativ platí až po druhé cestě](<skills/rodokmen-jistota/reference/negativ-a-opakovani.md>) |
 | vyprávění babičky nahrané na telefon nebo diktafon | skill [`rodokmen-rozhovory`](<skills/rodokmen-rozhovory/README.md>) na přepis se jmény mluvčích, [rozhovory s rodinou a nahrávky](<znalosti/genealogie/rodokmen/rozhovory-s-rodinou-nahravky.md>), [fakta z nahrávek do stromu](<skills/rodokmen-jistota/reference/fakta-z-nahravek.md>) |
@@ -53,20 +61,25 @@ rozhoduje uživatel na vlastní riziko ([`scripts/myheritage/README.md`](<skills
 
 ## Instalace
 
-**Pluginem.** V Claude Code napište:
+**1. Nejdřív plugin rodokmen – jako plugin.** V Claude Code napište:
 
 ```
 /plugin marketplace add sarsonj/rodokmen-skill
 /plugin install rodokmen@rodokmen-skill
+```
+
+**2. Pak naše skilly – pluginem, nebo kopií složky.**
+
+Pluginem, v Claude Code:
+
+```
 /plugin marketplace add adamkovicmarek/rodokmen-knowhow
 /plugin install rodokmen-knowhow@rodokmen-knowhow
 ```
 
-První dva řádky přidají plugin rodokmen, další dva tyto tři skilly. Skilly se pak jmenují `rodokmen-knowhow:rodokmen-jistota`,
-`rodokmen-knowhow:rodokmen-kniha` a `rodokmen-knowhow:rodokmen-rozhovory`. Aktualizace: `/plugin marketplace update rodokmen-knowhow`
-a znovu instalace nebo aktualizace pluginu v nabídce `/plugin`.
+Skilly se pak jmenují `rodokmen-knowhow:rodokmen-jistota`, `rodokmen-knowhow:rodokmen-kniha` a `rodokmen-knowhow:rodokmen-rozhovory`.
 
-**Kopií jedné složky.** V terminálu, třeba pro `rodokmen-jistota`:
+Kopií jedné složky, v terminálu, třeba pro `rodokmen-jistota`:
 
 ```
 git clone https://github.com/adamkovicmarek/rodokmen-knowhow.git
@@ -75,26 +88,57 @@ cp -R rodokmen-knowhow/skills/rodokmen-jistota ~/.claude/skills/
 bash ~/.claude/skills/rodokmen-jistota/scripts/selftest.sh
 ```
 
-U ostatních skillů napište místo `rodokmen-jistota` jejich název; `rodokmen-rozhovory` potřebuje před kontrolou proměnnou
-`PYTHON` s Pythonem svého prostředí přepisu (postup v [jeho README](<skills/rodokmen-rozhovory/README.md>)). Poslední řádek kontroly:
+Složka skillu je úplná včetně znalostí: texty zkušeností, které skill potřebuje, nese ve své podsložce `znalosti/`, takže
+z repozitáře nic dalšího kopírovat nemusíte. U ostatních skillů napište místo `rodokmen-jistota` jejich název;
+`rodokmen-rozhovory` potřebuje před kontrolou proměnnou `PYTHON` s Pythonem svého prostředí přepisu (postup
+v [jeho README](<skills/rodokmen-rozhovory/README.md>)). Poslední řádek kontroly:
 
 | Skill | Poslední řádek kontroly |
 |---|---|
-| `rodokmen-jistota` | `SELFTEST PROŠEL (14 kontrol)` |
-| `rodokmen-kniha` | `SELFTEST PROŠEL (5 kontrol)`; bez Typstu nebo `pdftotext` kontrola sazbu přeskočí a počet je nižší (bez Typstu 3) |
-| `rodokmen-rozhovory` | `SELFTEST PROŠEL (<N> testů)`, kde `<N>` je počet testů skillu |
+| `rodokmen-jistota` | `SELFTEST PROŠEL (15 kontrol)` |
+| `rodokmen-kniha` | `SELFTEST PROŠEL (8 kontrol)`; bez Typstu, `pdftotext` nebo `pdftocairo` kontrola sazbu přeskočí a počet je nižší (bez Typstu 6) |
+| `rodokmen-rozhovory` | `SELFTEST PROŠEL (262 testů)` |
 
 Pak Claude Code restartujte. Při opakované instalaci starou složku skillu v `~/.claude/skills/` nejdřív smažte: `cp -R` přepíše
 jen soubory, které nová verze má, a soubory, které z ní zmizely, nechá ležet.
 Do 30. 11. 2026 se skill jmenoval `rodokmen-sk`; kdo má z první verze složku `rodokmen-sk`, smaže ji a zkopíruje `rodokmen-jistota`.
 
+**Aktualizace.** Katalogy pluginů třetích stran se samy neaktualizují. V `/plugin` → Marketplaces zapněte automatickou
+aktualizaci u `rodokmen-skill` i `rodokmen-knowhow`, nebo aktualizujte ručně: v Claude Code `/plugin marketplace update rodokmen-skill`
+a `/plugin marketplace update rodokmen-knowhow`, pak v terminálu `claude plugin update rodokmen@rodokmen-skill`
+a `claude plugin update rodokmen-knowhow@rodokmen-knowhow` a Claude Code restartujte. U kopie složky smažte starou složku skillu
+v `~/.claude/skills/` a zkopírujte novou (příkazy výš).
+
 **Pak otevřete Claude Code ve složce svého rodokmenu** a napište třeba:
 
 > Pokračuj v rodokmenu a použij i skill rodokmen-jistota. U každého nového údaje chci vidět, jak je jistý.
 
-Další věty, na které skill slyší: „ověř čtení zápisu“, „zkontroluj strom“, „jak jisté jsou údaje u pradědy“, „připrav noční běh“.
-
 Nechcete nic instalovat? Texty ve složce [`znalosti`](<znalosti/genealogie/rodokmen/README.md>) se dají číst samostatně, jako návod.
+
+## Jak se skilly pouštějí
+
+Skill se spustí sám, když zpráva odpovídá situaci, na kterou je napsaný. Zprávy z naší zkoušky, u kterých se spustil:
+
+| Napíšete | Spustí se |
+|---|---|
+| „U prapradědy mám datum narození, které jsem kdysi opsal od vzdáleného příbuzného. Jak poznám, nakolik se na to dá spolehnout?“ | `rodokmen-jistota` |
+| „Farnost má záznamy jen od roku 1720 a tam jsme došli. Dá se jít ještě dál do minulosti?“ | `rodokmen-jistota` |
+| „Jdu spát a ráno do práce. Pátrej po pradědových rodičích dál sám, odpovídat nebudu.“ | `rodokmen-jistota` |
+| „Chci k Vánocům dát rodičům svázaný výtisk o historii naší rodiny. Jak to celé připravit?“ | `rodokmen-kniha` |
+| „Mám krabici starých snímků z alba po babičce a chci k nim popisky do toho svazku o naší rodině, co chystáme do tisku.“ | `rodokmen-kniha` |
+| „Strany našeho rodinného sborníku vypadají amatérsky – špatné uvozovky, rozsypané odstavce, osamocené řádky. Jak to vyladit, než to dám vytisknout?“ | `rodokmen-kniha` |
+| „Teta mi u kávy dvě hodiny líčila, jak žila prababička, mám to v mobilu jako zvukový soubor. Potřebuju to mít napsané slovo od slova.“ | `rodokmen-rozhovory` |
+| „Mám zvukový záznam z návštěvy u dědy, hovoří tam čtyři lidi přes sebe. Jde z toho dostat text, kde bude u každé věty, kdo ji řekl?“ | `rodokmen-rozhovory` |
+| „Mám pět souborů m4a, jak se strýcem probíráme příbuzné. Jak je převést na text, aniž bych je posílal někam na internet?“ | `rodokmen-rozhovory` |
+
+V jedné zkoušce 1. 12. 2026 (čistá relace jen s pluginem rodokmen a těmito skilly, každá zpráva jednou, zpráva, která nevyšla,
+ještě dvakrát) spustil model Sonnet nad současnými popisy skillů správný skill u 17 z 18 zpráv a u žádné z 6 zpráv o něčem jiném.
+Nevyšla otázka, jestli údaj z nahraného hovoru platí jako ověřený: spustila `rodokmen-jistota` místo `rodokmen-rozhovory`.
+Model Opus jsme nad současnými popisy neměřili; nad předchozí verzí popisů spustil správný skill u 18 z 18 zpráv a u žádné
+z 6 zpráv o něčem jiném. Zkouška neměří, jak se skilly chovají vedle desítek jiných skillů ve vašem Claude Code.
+
+Když se skill nespustí, jmenujte ho: u pluginu `/rodokmen-knowhow:rodokmen-jistota`, u kopie složky `/rodokmen-jistota`
+(u ostatních skillů jejich název).
 
 ## Jak může vypadat kniha rodu
 

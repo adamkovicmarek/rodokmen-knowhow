@@ -1,5 +1,25 @@
 # Změny
 
+## 1.1.0 – 1. 12. 2026
+
+- **Zkušenosti uvnitř skillů.** Každý skill nese ve své podsložce `znalosti/` kopie textů zkušeností, které potřebuje
+  (`rodokmen-jistota` jedenáct textů od postupu a archivů po vystěhovalce do USA, `rodokmen-kniha` psaní knihy, dobu a vojáky
+  a vzory karet doby, `rodokmen-rozhovory` text o rozhovorech s rodinou). Složka skillu je tak úplná i po kopii samotné;
+  zdrojem textů zůstává `znalosti/genealogie/rodokmen/`.
+- **Tabulka „kdy co číst“.** `SKILL.md` skillů `rodokmen-jistota` a `rodokmen-kniha` má tabulku situace → soubor → kdy; u některých
+  situací Claude text otevře povinně před první odpovědí (matriky končí, příbuzný odjel do Ameriky, latinský nebo maďarský zápis,
+  otázka, jak knihu udělat). Cesty v tabulce jsou relativní ke složce skillu.
+- **Popisy skillů** jmenují situace a věty uživatele, podle kterých se skill spouští. Výsledek zkoušky spouštění a její meze
+  jsou na úvodní stránce, oddíl „Jak se skilly pouštějí“.
+- **Šablona sazby knihy** nese řád prvků z ukázky podoby (rámeček, citace, glosy s heslem, viněta, barva podle rodu), měření PDF
+  měří i linky, výplně a barvy a přibyla kontrola znaků proti evidenci (`sazba/kontrola_znaku.py`); co šablona ještě nemá,
+  říká [README skillu](skills/rodokmen-kniha/README.md), oddíl Co neumí. Kontrola skillu: `SELFTEST PROŠEL (8 kontrol)`
+  (bez Typstu 6); u `rodokmen-jistota` `SELFTEST PROŠEL (15 kontrol)`.
+- **Aktualizace z 1.0.0.** Pluginem: v Claude Code `/plugin marketplace update rodokmen-knowhow`, v terminálu
+  `claude plugin update rodokmen-knowhow@rodokmen-knowhow` a restart Claude Code; automatickou aktualizaci zapnete v `/plugin`
+  → Marketplaces. Kopií složky: starou složku skillu v `~/.claude/skills/` smažte, zkopírujte novou a pusťte její
+  `scripts/selftest.sh`.
+
 ## 1.0.0 – 1. 12. 2026
 
 - **Tři skilly a plugin.** Repozitář nese tři skilly – `rodokmen-jistota`, `rodokmen-kniha` a `rodokmen-rozhovory` – a dá se
