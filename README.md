@@ -99,7 +99,7 @@ Nechcete nic instalovat? Texty ve složce [`znalosti`](<znalosti/genealogie/rodo
 <p>
 <img src="docs/kniha-strana-rodu.jpg" width="32%" alt="Strana rodu Lelků z Vřesníku: chalupa č. 26, stromek rodu od roku 1768, citace ze zápisu sňatku z roku 1792 a rodinný list">
 <img src="docs/kniha-strana-pluku.jpg" width="32%" alt="Strana pěšího pluku 74: služební list vojáka, mapa cesty pluku na srbskou frontu a výřez matriky zemřelých pluku z roku 1915">
-<img src="docs/kniha-strana-domu.jpg" width="32%" alt="Strana domu č. 47 v Šárovcově Lhotě: perokresba domu, osa jeho dějin a citace z kupní a trhové smlouvy">
+<img src="docs/kniha-strana-pozaru.jpg" width="32%" alt="Strana o požáru vsi v červnu 1888: výřez obecní kroniky se zápisem o požáru, tabulka shořelých stavení a výřez indikační skici sousední vsi z roku 1841">
 </p>
 
 Patnáct stran ukázky je ve složce [`ukazka-podoby`](<znalosti/genealogie/rodokmen/kniha-sazba/ukazka-podoby/>)

@@ -106,6 +106,20 @@ z dat s polem `x` a bez něj má být shodný). Na webu se tedy **neukážou** �
 
 ## Instalace
 
+Pluginem (skill se pak jmenuje `rodokmen-knowhow:rodokmen-jistota`):
+
+```
+/plugin marketplace add sarsonj/rodokmen-skill
+/plugin install rodokmen@rodokmen-skill
+/plugin marketplace add adamkovicmarek/rodokmen-knowhow
+/plugin install rodokmen-knowhow@rodokmen-knowhow
+```
+
+První dva řádky přidají plugin rodokmen, bez kterého skill nedává smysl. Aktualizace: `/plugin marketplace update rodokmen-knowhow`
+a znovu instalace nebo aktualizace pluginu v nabídce `/plugin`. Projekt založ a skripty ověř podle bodů 1 a 3 níže.
+
+Kopií jedné složky:
+
 1. Nainstaluj plugin rodokmen podle jeho README a založ si projekt (`novy_projekt.py`).
 2. Zkopíruj (nebo symlinkni) složku `skills/rodokmen-jistota/` z tohoto repa do složky skillů Claude Code – osobní
    (`~/.claude/skills/rodokmen-jistota/`) nebo projektové (`.claude/skills/rodokmen-jistota/` v projektu rodokmenu).

@@ -80,8 +80,8 @@ pro knihu o rodu.
 ## Jak začít
 
 1. Nainstaluj skill [sarsonj/rodokmen-skill](https://github.com/sarsonj/rodokmen-skill) podle jeho README a nech ho založit projekt.
-2. Máš-li předky na Slovensku, v Uhrách nebo v USA, přidej doplněk [`skills/rodokmen-jistota`](../../../skills/rodokmen-jistota/)
-   (návod v jeho README). Pro čistě české předky stačí původní skill.
+2. Přidej skill [`skills/rodokmen-jistota`](../../../skills/rodokmen-jistota/) (návod v jeho README) – stavy a jistota údajů,
+   čtení naslepo, kontrola stromu; navíc pokrývá Slovensko, Uhry a USA.
 3. **První den** (tohle jsme udělali pozdě a stálo nás to nejvíc):
    - posbírej rodinné listiny (rodné, oddací, úmrtní listy, parte) a zažádej na matričních úřadech o **doslovné výpisy**
      zápisů nejmladších generací;
