@@ -1,6 +1,6 @@
 # Rodokmen s Claude Code – know-how a tři skilly k pluginu rodokmen
 
-![Strana knihy rodu „Z poddaných občané 1848–1914“: mapa Rakouska-Uherska kolem roku 1914 s místy, kde rodina žila, čtyři znaky (Království české, císařský orel, Uherské království, Abovsko-turňanská župa) a krátce o státu, panovníkovi, penězích a řeči](docs/kniha-strana-doby.jpg)
+![Strana knihy rodu „Požár v červnu 1888“: výřez obecní kroniky se zápisem o požáru, tabulka shořelých stavení, výklad kronikáře s citací a výřez indikační skici sousední vsi z roku 1841 s číslovanými poli](docs/kniha-strana-pozaru.jpg)
 
 Zkušenosti z měsíce intenzivní stavby rodokmenu z matrik s Claude Code a tři skilly, které doplňují veřejný plugin
 [rodokmen od J. Šaršona](https://github.com/sarsonj/rodokmen-skill). Plugin vás provede od rodinných vzpomínek přes matriky
@@ -28,8 +28,10 @@ fungují i samostatně.
 | `rodokmen-kniha` | pravidla psaní knihy rodu (zajímavosti, vojáci, povolání, vztahy, kotvy), zadání pro pisatele kapitoly a kontrolní seznam kritika, sazba A4 v Typstu s měřením PDF | na sazbu Typst 0.15+, Python 3.9+ a `pdftotext`; plugin rodokmen není nutný | [`skills/rodokmen-kniha/README.md`](<skills/rodokmen-kniha/README.md>) |
 | `rodokmen-rozhovory` | přepis nahrávky rozhovoru s rodinou se jmény mluvčích podle otisku hlasu, banka hlasů, opravy jmen, jedna stránka ke kontrole | Mac s Apple Silicon na lokální přepis, `ffmpeg`, Python 3.10+ ve dvou prostředích, účet na Hugging Face pro model rozdělení mluvčích | [`skills/rodokmen-rozhovory/README.md`](<skills/rodokmen-rozhovory/README.md>) |
 
-Shody s cizími stromy na MyHeritage vlastní skill nemají; postup je tu jen jako text s varováním o podmínkách služby:
-[`myheritage-shody.md`](<znalosti/genealogie/rodokmen/myheritage-shody.md>).
+Shody s cizími stromy na MyHeritage vlastní skill nemají. Postup je popsaný v textu s varováním o podmínkách služby
+([`myheritage-shody.md`](<znalosti/genealogie/rodokmen/myheritage-shody.md>)); skill `rodokmen-jistota` k němu nese dva skripty
+pro čtení stránek shod v prohlížeči jako doklad cesty, kterou jsme zkusili. Podmínky MyHeritage skripty zakazují; použít je
+rozhoduje uživatel na vlastní riziko ([`scripts/myheritage/README.md`](<skills/rodokmen-jistota/scripts/myheritage/README.md>)).
 
 ## Co tu najdete podle toho, co řešíte
 
@@ -99,7 +101,7 @@ Nechcete nic instalovat? Texty ve složce [`znalosti`](<znalosti/genealogie/rodo
 <p>
 <img src="docs/kniha-strana-rodu.jpg" width="32%" alt="Strana rodu Lelků z Vřesníku: chalupa č. 26, stromek rodu od roku 1768, citace ze zápisu sňatku z roku 1792 a rodinný list">
 <img src="docs/kniha-strana-pluku.jpg" width="32%" alt="Strana pěšího pluku 74: služební list vojáka, mapa cesty pluku na srbskou frontu a výřez matriky zemřelých pluku z roku 1915">
-<img src="docs/kniha-strana-pozaru.jpg" width="32%" alt="Strana o požáru vsi v červnu 1888: výřez obecní kroniky se zápisem o požáru, tabulka shořelých stavení a výřez indikační skici sousední vsi z roku 1841">
+<img src="docs/kniha-strana-svatby.jpg" width="32%" alt="Strana o svatbě v červenci 1792: výřez zápisu z knihy oddaných, výklad skupin sloupců zápisu, citace podpisu kněze a výřez vojenské mapy vsi z let 1842–1852">
 </p>
 
 Patnáct stran ukázky je ve složce [`ukazka-podoby`](<znalosti/genealogie/rodokmen/kniha-sazba/ukazka-podoby/>)
@@ -157,8 +159,9 @@ počítá jen se čtením jednotlivých snímků tempem uživatele, ne se skript
 
 Soubory s daty našeho stromu, snímky matrik ani přepisy rozhovorů tu nejsou. Karty doby jmenují jen
 osoby a události ze zápisů starších 100 let, ostatní příklady jsou vymyšlené; o žijících lidech tu nejsou jména ani údaje. Ukázka podoby
-knihy nese patnáct stran tak, jak je kniha má, včetně map, znaků, výřezů z pramenů a jedné strany s fotografiemi z doby kolem roku 1913;
-z mladší doby v ní jsou jen jména zemřelých předků u dějin domu a obce a řádek „cesta k autorovi“ je šablona bez jmen.
+knihy nese patnáct stran tak, jak je kniha má: mapy s místy, kde rodina žila, znaky, výřezy z pramenů, jednu stranu s fotografiemi
+z doby kolem roku 1913 a stranu o domě, který je v rodině od roku 1877. Jména žijících lidí ani jejich údaje nenese; řádek
+„cesta k autorovi“ je šablona bez jmen.
 
 ## Licence
 
@@ -170,7 +173,7 @@ pod licencí tohoto repozitáře nejsou; jejich původ je v souboru `PUVOD-OBRAZ
 Obrázky ve složce `docs/` jsou strany vykreslené z PDF ukázky podoby knihy a platí pro ně totéž: mapy na nich vznikly z dat
 pod GPL-3.0 ([text licence](<znalosti/genealogie/rodokmen/kniha-sazba/ukazka-podoby/obr/COPYING>)), ostatní obrázky mají
 původ a licenci podle [`PUVOD-OBRAZKU.md`](<znalosti/genealogie/rodokmen/kniha-sazba/ukazka-podoby/PUVOD-OBRAZKU.md>)
-(například císařský orel na straně doby: autor Sodacan, CC BY-SA 3.0). Pod licencí tohoto repozitáře nejsou.
+(například znak Jičína na straně pluku: public domain). Pod licencí tohoto repozitáře nejsou.
 
 ## Zpětná vazba
 

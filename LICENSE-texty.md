@@ -13,5 +13,5 @@ Skripty a šablona sazby mají licenci MIT (soubor `LICENSE`). Tři mapy v ukáz
 Obrázky ve složce `docs/` jsou strany vykreslené z PDF ukázky podoby knihy a pod licencí tohoto repozitáře nejsou. Platí pro ně
 totéž co pro obrázky ukázky: mapy na nich vznikly z dat pod GPL-3.0
 ([`obr/COPYING`](znalosti/genealogie/rodokmen/kniha-sazba/ukazka-podoby/obr/COPYING)), ostatní obrázky mají původ a licenci
-podle [`PUVOD-OBRAZKU.md`](znalosti/genealogie/rodokmen/kniha-sazba/ukazka-podoby/PUVOD-OBRAZKU.md) (například císařský orel
-na straně doby: autor Sodacan, CC BY-SA 3.0).
+podle [`PUVOD-OBRAZKU.md`](znalosti/genealogie/rodokmen/kniha-sazba/ukazka-podoby/PUVOD-OBRAZKU.md) (například znak Jičína
+na straně pluku: public domain).

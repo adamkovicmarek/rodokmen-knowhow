@@ -3,7 +3,8 @@
 Claude Code skill na **přepis rozhovorů s rodinou se jmény mluvčích**: nahrávka z telefonu, diktafonu nebo z Plaudu → přepis
 s časy → mluvčí podle otisku hlasu → kontrola na jedné stránce v prohlížeči → oprava jmen osob a obcí → přepis, ze kterého
 jde dohledat, kdo co řekl. Potvrzené hlasy se ukládají do banky, aby se v dalších nahrávkách poznaly samy. Všechno běží
-v počítači uživatele; zvuk, otisky hlasu ani přepisy nikam neodcházejí. Příklady jmen v návodu a testech jsou vymyšlené.
+v počítači uživatele; zvuk, otisky hlasu ani přepisy nikam neodcházejí. Telemetrii knihovny pyannote (název pipeline, délka
+nahrávky a počet mluvčích na server autorů) skripty před jejím načtením vypínají, takže ven nejde ani zvuk, ani text. Příklady jmen v návodu a testech jsou vymyšlené.
 
 ## Co umí
 

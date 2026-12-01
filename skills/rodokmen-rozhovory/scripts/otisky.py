@@ -6,6 +6,7 @@ importují až v `main()`, aby šel modul testovat bez nich.
 """
 from __future__ import annotations
 
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -14,6 +15,10 @@ from typing import Callable
 import numpy as np
 
 from plaud_mcp import Replika, nacti_repliky
+
+# pyannote.audio 4.x jinak posílá na otel.pyannote.ai název pipeline, délku nahrávky a počet mluvčích;
+# proměnnou čte při každém měření (telemetry/metrics.py, is_metrics_enabled), proto se nastavuje před importem.
+os.environ["PYANNOTE_METRICS_ENABLED"] = "false"
 
 SR = 16000
 MIN_DELKA_OTISKU = 0.8

@@ -4,7 +4,7 @@ autor: Marek
 vytvoreno: 2026-11-29
 aktualizovano: 2026-12-01
 platnost_do: 2027-11
-jistota: vyzkouseno         # pravidla prošla jednou ukázkou knihy (17 stran), oponenturou kritika a posudkem druhého modelu; celá kniha jimi psaná ještě není
+jistota: vyzkouseno         # pravidla prošla jednou ukázkou knihy (17 stran; sdílená ukázka podoby knihy má 15), oponenturou kritika a posudkem druhého modelu; celá kniha jimi psaná ještě není
 tagy: [genealogie, kniha, cestina, styl, psani]
 ---
 

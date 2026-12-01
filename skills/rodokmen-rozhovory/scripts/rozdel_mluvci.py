@@ -16,10 +16,15 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import json
+import os
 import sys
 from pathlib import Path
 
 from telefon import over_slozku, sloz_repliky, zapis_slozku
+
+# pyannote.audio 4.x jinak posílá na otel.pyannote.ai název pipeline, délku nahrávky a počet mluvčích;
+# proměnnou čte při každém měření (telemetry/metrics.py, is_metrics_enabled), proto se nastavuje před importem.
+os.environ["PYANNOTE_METRICS_ENABLED"] = "false"
 
 MODEL = "pyannote/speaker-diarization-community-1"
 SR = 16000

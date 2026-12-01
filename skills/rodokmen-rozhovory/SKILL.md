@@ -17,7 +17,9 @@ oprav, spusť znovu; u `vynech`, `jmena-trideni` a `dokonci` se při kódu 1 nic
 
 ## 🔒 Vyhrazené informace — povinný krok
 - **Hlas je biometrický údaj.** Zvuk, otisky hlasu (`otisky.npz`), banka hlasů, přepisy a slovníky jmen rodiny zůstávají
-  v počítači uživatele: nenahrávej je do cizích služeb (online přepis, jiný model, sdílený disk) a necommituj je. Leží-li
+  v počítači uživatele: nenahrávej je do cizích služeb (online přepis, jiný model, sdílený disk) a necommituj je. Telemetrii
+  knihovny pyannote (název pipeline, délka nahrávky, počet mluvčích) vypínají `otisky.py` i `rozdel_mluvci.py` před jejím
+  načtením (`PYANNOTE_METRICS_ENABLED=false`), takže zvuk ani text neodchází. Leží-li
   složka nahrávek v repozitáři, nejdřív do jeho `.gitignore` přidej například:
   ```
   nahravky/
