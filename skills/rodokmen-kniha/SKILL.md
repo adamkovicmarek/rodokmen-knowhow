@@ -37,6 +37,9 @@ online kontrola pravopisu) bez jeho souhlasu. Nic z knihy – kapitola, PDF, uk�
 komu kniha půjde, rozhoduje uživatel.
 
 ## Zkušenosti a know-how – čti, až je potřebuješ
+Cesty v tabulce jsou relativní ke složce tohoto skillu (`<SKILL_DIR>`), ne ke kořeni pluginu ani projektu:
+`<SKILL_DIR>/znalosti/kniha-rodu.md`.
+
 | Situace | Soubor | Kdy |
 |---|---|---|
 | psaní kapitoly a sazba: pravidla stylu, zkušební sazby, cesty sazby, tisk | `znalosti/kniha-rodu.md` | povinně před první odpovědí na otázku, jak knihu udělat (plán, rozsah, termín, tisk), před psaním první kapitoly a před sazbou |

@@ -279,7 +279,8 @@ u nás kritik 8. 11. 2026 chytil tři úniky (adresář z roku 1929, odkazy mezi
 
 ## Zkušenosti a know-how – čti, až je potřebuješ
 Obecný seznam archivů a pořadí kroků u mrtvého bodu nese plugin rodokmen (`reference/portaly.md`, `reference/metodika.md`); texty
-ve `znalosti/` jsou zkušenost nad ním.
+ve `znalosti/` jsou zkušenost nad ním. Cesty v tabulce jsou relativní ke složce tohoto skillu
+(ze které je načtený tento `SKILL.md`), ne ke kořeni pluginu ani projektu: `<složka skillu>/znalosti/postup.md`.
 
 | Situace | Soubor | Kdy |
 |---|---|---|

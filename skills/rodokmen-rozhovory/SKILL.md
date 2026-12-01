@@ -8,7 +8,7 @@ description: Use when má vzniknout přepis rozhovoru s rodinou se jmény mluvč
 Z nahrávky rozhovoru vznikne přepis, u kterého jde dohledat, kdo co řekl. Mluvčí určuje otisk hlasu (pyannote), uživatel
 kontroluje na **jedné stránce** v prohlížeči jen to, co kód sám nerozhodne, a potvrzené hlasy se ukládají do banky hlasů,
 aby se příště poznaly samy. Text se po dokončení nikdy nepřepisuje celý – opravují se jen jednotlivá jména.
-Zkušenosti a čísla: [znalosti/rozhovory-s-rodinou-nahravky.md](znalosti/rozhovory-s-rodinou-nahravky.md).
+Zkušenosti a čísla: [znalosti/rozhovory-s-rodinou-nahravky.md](znalosti/rozhovory-s-rodinou-nahravky.md) (ve složce tohoto skillu, ne v kořeni pluginu).
 
 `<SKILL_DIR>` níže = složka, ze které je tento skill načtený. Zkratky v příkazech: `PY` = Python prostředí přepisu,
 `PYH` = Python prostředí hlasů (oddíl Co potřebuješ), `D` = složka jedné nahrávky, `B` = složka banky hlasů,
