@@ -1,4 +1,4 @@
-# rodokmen-sk
+# rodokmen-jistota
 
 Claude Code skill, který **doplňuje veřejný plugin [rodokmen](https://github.com/sarsonj/rodokmen-skill) od J. Šaršona**
 (vyzkoušeno na verzích 0.7.0–0.10.2; 0.11.1 převzata 25. 11. 2026, její nové nástroje zatím nevyzkoušeny) o to, co jsme se naučili za necelých pět týdnů stavby rodokmenu z matrik (stav 29. 11. 2026):
@@ -107,8 +107,9 @@ z dat s polem `x` a bez něj má být shodný). Na webu se tedy **neukážou** �
 ## Instalace
 
 1. Nainstaluj plugin rodokmen podle jeho README a založ si projekt (`novy_projekt.py`).
-2. Zkopíruj (nebo symlinkni) složku `skills/rodokmen-sk/` z tohoto repa do složky skillů Claude Code – osobní
-   (`~/.claude/skills/rodokmen-sk/`) nebo projektové (`.claude/skills/rodokmen-sk/` v projektu rodokmenu).
+2. Zkopíruj (nebo symlinkni) složku `skills/rodokmen-jistota/` z tohoto repa do složky skillů Claude Code – osobní
+   (`~/.claude/skills/rodokmen-jistota/`) nebo projektové (`.claude/skills/rodokmen-jistota/` v projektu rodokmenu).
+   Do 30. 11. 2026 se skill jmenoval `rodokmen-sk`; kdo má starou kopii, smaže složku `rodokmen-sk` a zkopíruje `rodokmen-jistota`.
 3. Ověř, že skripty běží: `bash <složka skillu>/scripts/selftest.sh` → poslední řádek `SELFTEST PROŠEL (14 kontrol)`.
 4. Volitelně: Codex CLI přihlášený předplatným ChatGPT (pro `cti-vyrez-gpt.sh`), ImageMagick (pro `schranka_png.sh`).
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Selftest skriptů skillu rodokmen-sk na smyšlených datech (osoby Novákovi z Holic jsou vymyšlené).
+# Selftest skriptů skillu rodokmen-jistota na smyšlených datech (osoby Novákovi z Holic jsou vymyšlené).
 # Nic mimo dočasnou složku nemění, síť ani Codex nevolá (místo codex podstrčí atrapu).
 # Použití: bash <SKILL_DIR>/scripts/selftest.sh       rc 0 = vše prošlo
 set -u

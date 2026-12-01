@@ -2,7 +2,7 @@
 tema: "Lázně Bělohrad a Brtev – farní a panské centrum Hátlů a Lelků, Brtev jako jeho ves"
 autor: Marek
 vytvoreno: 2026-11-08
-aktualizovano: 2026-11-29
+aktualizovano: 2026-12-01
 platnost_do: 2028-11
 jistota: precteno
 tagy: [genealogie, kontext-doby, obec, podkrkonosi, jicinsko]
@@ -34,7 +34,7 @@ Založeno: 8. 11. 2026 · Prameny prošly kontrolou: oponentura kritikem 8. 11. 
 9. Pražský denník 17. 6. 1885: „K stížnosti hospodářského ředitelství v Bělehradu zrušen byl rozkaz okresní školní rady jičínské, kterýmž ukládalo se onomu ředitelství vedení nákladu na stavbu školy v Brtvi.“ [doloženo – čteno na obrázku strany 20. 11. 2026, P5]. Škola v Brtvi se 1885 stavěla nebo se o ni jednalo [pravděpodobné]; otevření [nevíme].
 10. Brtev při sčítání 2011: 82 domů a 140 obvykle bydlících obyvatel [doloženo, P10 s. 360]; „asi 95 stálých obyvatel“ uvádí Wikipedie bez roku [z druhé ruky, P6]. Název od brtníků (včelařů v lese) [dobový kontext – jen Wikipedia, P6]. V tabulce P3 samostatně není (je v součtu Bělohradu) [doloženo, P3].
 11. Do Vřesníku č. 5 se přivdala Anna Štefanová, dcera Antonína, s manželem Josefem Vaisem z Brtve – žili tam do 1872 [dobový kontext – z druhé ruky, sborník Vřesník 1985 s. 3, P7].
-12. Muži z Brtve sloužili v 1. světové válce u pěšího pluku 74 (Rudolf Lánský, Břetislav Čech) – sousedé, ne rodina [doloženo – v projektu, skill `kniha-rodu`].
+12. Muži z Brtve sloužili v 1. světové válce u pěšího pluku 74 (Rudolf Lánský, Břetislav Čech) – sousedé, ne rodina [doloženo – karta [`utvar-pesi-pluk-74.md`](utvar-pesi-pluk-74.md), T30].
 
 ## Pro knihu
 

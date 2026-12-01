@@ -1,0 +1,9 @@
+{
+  "name": "rodokmen-knowhow",
+  "description": "Skilly pro stavbu rodokmenu s Claude Code: jistota a kontrola čtení matrik, kniha rodu, přepis rozhovorů s rodinou.",
+  "owner": {"name": "Marek Adamkovič"},
+  "plugins": [
+    {"name": "rodokmen-knowhow", "source": "./",
+     "description": "Tři skilly k pluginu rodokmen: rodokmen-jistota, rodokmen-kniha, rodokmen-rozhovory."}
+  ]
+}

@@ -55,7 +55,7 @@ sourozenci stejného jména (starší dítě zpravidla zemřelo) a různé tvary
 
 - kontrola běží nad **hotovým souborem**, ne nad daty, a hlídá totéž co služba: dítě po smrti rodiče, rodič mladší 13 let,
   matka starší 50 a otec starší 75 let, událost před narozením, sourozenci blíž než devět měsíců, sňatek před 15. rokem, úmrtí
-  před narozením, osoba jako dítě ve dvou rodinách (skript [`kontrola_gedcom.py`](../../../skills/rodokmen-sk/scripts/kontrola_gedcom.py),
+  před narozením, osoba jako dítě ve dvou rodinách (skript [`kontrola_gedcom.py`](../../../skills/rodokmen-jistota/scripts/kontrola_gedcom.py),
   návratový kód 1 = nenahrávat);
 - export ji pouští sám a při nálezu soubor vůbec nezapíše – vadný soubor tak nemá jak odejít;
 - výjimka je jen jmenovitá a s důvodem (u nás dvě, obě skutečné rozpory zápisů); výjimka, která už nic nekryje, je chyba;
@@ -129,7 +129,7 @@ obce, ne podle dnešního seznamu obcí.
   Extrahovat, zprávy správcům, nákupy. CAPTCHA, „neobvyklá aktivita“, výzva k přihlášení nebo 403/429 → okamžitě konec a hlášení.
 - Stránku čte krátký skript v kartě (vrátí jeden řádek JSON: naše osoba, cizí strom, fakta se štítkem „Nové info“ / „Obohacené
   info“, příbuzní). Výstup nástroje se u dlouhé shody ořezává, proto druhý skript vloží na stránku tlačítko, které JSON zkopíruje
-  do schránky – nic se neopisuje ručně. Skripty jsou ve složce `skills/rodokmen-sk/scripts/myheritage/`; platí pro ně totéž – použití rozhoduje uživatel.
+  do schránky – nic se neopisuje ručně. Skripty jsou ve složce `skills/rodokmen-jistota/scripts/myheritage/`; platí pro ně totéž – použití rozhoduje uživatel.
 - **Rozsah**, který jsme zvolili: přímí předci a vedlejší osoby do 4. generace; sourozenci, manželé a děti od 5. generace jsou
   mimo rozsah (hledat sourozence v 18. století jen proto, že je cizí strom nabízí, se nevyplácí).
 - **Délka:** 28. 11. 2026 jsme přečetli 851 z 851 shod u 133 osob za 5 hodin 40 minut (0:40–6:21), bez CAPTCHA. Mechanické čtení

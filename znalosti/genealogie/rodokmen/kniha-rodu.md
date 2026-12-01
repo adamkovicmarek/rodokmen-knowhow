@@ -2,7 +2,7 @@
 tema: Rodokmen s Claude Code – kniha rodu (styl psaní, zajímavosti, vojáci, povolání, sazba)
 autor: Marek
 vytvoreno: 2026-11-08
-aktualizovano: 2026-11-30
+aktualizovano: 2026-12-01
 platnost_do: 2027-11
 jistota: vyzkouseno         # pravidla vznikla z korektury tří zkušebních sazeb (poslední 33 stran A4); celá kniha ještě vytištěná není
 tagy: [genealogie, kniha, typst, sazba, styl, vojaci, povolani]
@@ -19,7 +19,7 @@ výřezy) jsou hotová, kniha potřebuje navíc kontext doby, vyprávění rodin
 model napsat tutéž látku ve třech stylech a vybrat, a pak každou korekturu proměnit v pravidlo, které hlídá skript nebo kritik.
 Celá kniha zatím napsaná ani vytištěná není – co platí pro tisk, je odhad, ne zkušenost. Do 26. 11. 2026 přibyly třetí zkušební
 sazba (33 stran A4 se dvěma kapitolami, převod rukopisu a kontrola PDF skriptem), ukázka podoby knihy na 15 stranách a průzkum
-cen tisku; šablonu a skripty sdílíme ve složce [`kniha-sazba/`](kniha-sazba/). Od 19. 11. psaní a sazba stojí, dokud nejsou hotové podklady.
+cen tisku; šablonu a skripty sdílíme ve skillu [`rodokmen-kniha`](../../../skills/rodokmen-kniha/), složka `sazba/`. Od 19. 11. psaní a sazba stojí, dokud nejsou hotové podklady.
 
 ## K čemu je
 
@@ -193,7 +193,8 @@ ve druhé zkoušce nechal půl strany prázdnou; v Typstu `figure` s `placement:
 
 ### Jak sazba běží (třetí zkouška, 33 stran A4 se dvěma kapitolami)
 
-Šablona, oba skripty a ukázková kapitola jsou ve složce [`kniha-sazba/`](kniha-sazba/) – pustí se jedním příkazem `bash sestav.sh`.
+Šablona, oba skripty a ukázková kapitola jsou ve skillu `rodokmen-kniha`, složka [`sazba/`](../../../skills/rodokmen-kniha/sazba/) –
+pustí se jedním příkazem `bash sestav.sh` v kopii té složky v projektu knihy (návod v [README skillu](../../../skills/rodokmen-kniha/README.md)).
 
 1. **Rukopis kapitoly je Markdown se značkami**, které píše agent kronikář: `[^a]` poznámka pod čarou, `::: glosa … :::` text do
    postranního sloupce k předchozímu odstavci, `![popisek](cesta){sirka=170mm}` obrázek, `<!-- osoby: …; zapisy: … -->` neviditelná
@@ -209,7 +210,7 @@ ve druhé zkoušce nechal půl strany prázdnou; v Typstu `figure` s `placement:
 **Proč měřit hotové PDF:** velikost písma a šířku tvrdit jen z výstupu, ne ze zdrojového souboru. V jiném projektu tiskový export
 Chromu kvůli jedné tabulce širší než strana tiše zmenšil celý dokument na 66 % a třikrát za sebou zaznělo „písmo zvětšeno“, které čtenář neviděl.
 
-### Rozvržení strany (šablona `kniha-sazba/sablona.typ`)
+### Rozvržení strany (šablona `sazba/sablona.typ` ve skillu `rodokmen-kniha`)
 
 | Co | Hodnota |
 |---|---|
@@ -290,8 +291,8 @@ a podle větve („slovenská větev, tedy slovenský znak“). Chybu našel už
    a u každého znaku, mapy, hranice, měny, panovníka, názvu státu a letopočtu odpoví, zda to v té době pro tu obec platilo.
 
 Jak ukázku kontrolovat: každé kolo pod novým názvem souboru (uživatel srovnává verze vedle sebe), PDF tisknout z prohlížeče bez
-záhlaví a zápatí a přečíst po stranách – co přeteče přes výšku strany, se v HTML tiše ořízne. Šablona pro Typst ve složce
-`kniha-sazba/` tento řád zatím nenese (rámeček, citaci ani vinětu nemá); je to rozvržení třetí zkušební sazby.
+záhlaví a zápatí a přečíst po stranách – co přeteče přes výšku strany, se v HTML tiše ořízne. Šablona pro Typst ve skillu
+`rodokmen-kniha` (složka `sazba/`) tento řád zatím nenese (rámeček, citaci ani vinětu nemá); je to rozvržení třetí zkušební sazby.
 
 ### Mapy
 

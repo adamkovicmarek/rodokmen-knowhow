@@ -1,4 +1,4 @@
-"""Společné pomocné funkce skriptů skillu rodokmen-sk: kde leží data projektu a bezpečné načtení `osoby.py`.
+"""Společné pomocné funkce skriptů skillu rodokmen-jistota: kde leží data projektu a bezpečné načtení `osoby.py`.
 
 Složka dat = složka `data/` projektu podle pluginu rodokmen (sarsonj/rodokmen-skill), ve které leží `osoby.py`
 a `zaznamy.json`. Skripty ji berou z argumentu `--data <složka>`, jinak z proměnné prostředí `RODOKMEN_DATA`.

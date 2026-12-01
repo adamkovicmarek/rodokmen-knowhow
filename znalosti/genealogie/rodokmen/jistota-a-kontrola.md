@@ -43,7 +43,7 @@ každý s úrovní a seznamem zápisů, o které se opírá:
 | 6 | hypotéza (smí jmenovat kandidáta i s datem a domem) |
 | 7 | zápisy si odporují (např. dům 13 ve dvou zápisech, dům 14 ve třech) |
 
-Co hlídá stroj (skript `jistota_udaju.py` ve skillu [`rodokmen-sk`](../../../skills/rodokmen-sk/), porušení zastaví export webu):
+Co hlídá stroj (skript `jistota_udaju.py` ve skillu [`rodokmen-jistota`](../../../skills/rodokmen-jistota/), porušení zastaví export webu):
 - jednička cituje dva zápisy z **různých svazků nebo s odstupem aspoň 5 let**,
 - dvojka cituje aspoň jeden zápis, sedmička aspoň dva,
 - text s „(?)" má nejvýš trojku,
@@ -91,7 +91,7 @@ Zkušenosti ze zkoušky na první větvi (8 osob, 76 údajů: 18 potvrzených dr
   **Od 29. 11. 2026 dostává k místům i názory dalších čtenářů s doporučením:** nejdřív se oddělí spory, které rozhodne jiný doklad
   (7 z 61), zbytek nese sílu doporučení silné / slabé / žádné (8 / 31 / 15 z 54) a větu, co se v datech změní. Doporučení je rada;
   přejmenování osoby a sloučení při ztrátě předků (stejný pár ve dvou větvích stromu) jen po verdiktu člověka. Postup:
-  [`skills/rodokmen-sk/reference/sporna-mista.md`](../../../skills/rodokmen-sk/reference/sporna-mista.md).
+  [`skills/rodokmen-jistota/reference/sporna-mista.md`](../../../skills/rodokmen-jistota/reference/sporna-mista.md).
 
 ### Cizí stromy (MyHeritage): od 27. 11. 2026 fronta k ověření, ne hypotézy u osoby
 
@@ -163,7 +163,7 @@ Definici agenta-kritika jsme neměnili (slouží i jiným projektům); váhu dok
 
 Řídící session do deníku vedle počtu nálezů píše i „zvýšeno N“ – když je to dlouhodobě nula, zadání je zase jednostranné. Spor o váhu
 opory, kterou zná jen rodina (kdo co schovává, kdo komu říkal strýc), je otázka pro člověka, ne pro kritika.
-Celé zadání: [`skills/rodokmen-sk/reference/zadani-oponenta.md`](../../../skills/rodokmen-sk/reference/zadani-oponenta.md).
+Celé zadání: [`skills/rodokmen-jistota/reference/zadani-oponenta.md`](../../../skills/rodokmen-jistota/reference/zadani-oponenta.md).
 
 ## 4. Výklad doby se štítky jistoty
 

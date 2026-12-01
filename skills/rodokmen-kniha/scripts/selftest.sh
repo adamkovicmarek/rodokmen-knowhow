@@ -1,0 +1,94 @@
+#!/usr/bin/env bash
+# Selftest skillu rodokmen-kniha: skripty sazby, převod ukázkového rukopisu, sazba ukázky s měřením PDF, písmo
+# a odkazy v SKILL.md a README.md. Do složky skillu nic nezapisuje – sazba běží v kopii v dočasné složce.
+# Použití: bash <SKILL_DIR>/scripts/selftest.sh       rc 0 = vše prošlo
+set -euo pipefail
+SKILL="$(cd "$(dirname "$0")/.." && pwd)"
+SAZBA="$SKILL/sazba"
+TMP="$(mktemp -d)"
+trap 'rm -rf "$TMP"' EXIT
+PY="${PYTHON:-python3}"
+TYPST="${TYPST:-typst}"
+export PYTHONPYCACHEPREFIX="$TMP/pycache"
+export PYTHONDONTWRITEBYTECODE=1
+PROSLO=0
+
+ok()   { PROSLO=$((PROSLO + 1)); echo "OK   $1"; }
+fail() { echo "CHYBA $1" >&2; if [ -s "$TMP/vystup" ]; then echo "--- výstup:" >&2; cat "$TMP/vystup" >&2; fi; exit 1; }
+# spust <popis> <příkaz…> – výstup (stdout i stderr) jde do $TMP/vystup, nenulový kód = chyba
+spust() {
+  local popis="$1"; shift
+  local rc=0
+  "$@" > "$TMP/vystup" 2>&1 || rc=$?
+  [ "$rc" -eq 0 ] || fail "$popis: návratový kód $rc"
+}
+
+command -v "$PY" > /dev/null 2>&1 || fail "chybí $PY – potřeba Python 3.9+"
+"$PY" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 9) else 1)' || fail "potřeba Python 3.9+"
+[ -d "$SAZBA" ] || fail "chybí složka sazba/ ve skillu ($SAZBA)"
+[ -f "$SKILL/SKILL.md" ] || fail "chybí SKILL.md ve skillu ($SKILL)"
+
+# --- 1. skripty sazby jdou přeložit (bajtkód jde do dočasné složky, ne do skillu)
+spust "py_compile skriptů sazby" "$PY" -m py_compile "$SAZBA/md_na_typst.py" "$SAZBA/mereni.py"
+ok "md_na_typst.py a mereni.py: syntaxe v pořádku"
+
+# --- 2. převod ukázkového rukopisu do dočasné složky
+spust "převod ukazka.md" "$PY" "$SAZBA/md_na_typst.py" "$SAZBA/ukazka.md" "$TMP/kapitola.typ"
+[ -s "$TMP/kapitola.typ" ] || fail "převod ukazka.md: výstup chybí nebo je prázdný"
+ok "md_na_typst.py: ukázkový rukopis převeden na Typst"
+
+# --- 3. sazba ukázky a měření hotového PDF v kopii složky sazba/
+if command -v "$TYPST" > /dev/null 2>&1 && command -v pdftotext > /dev/null 2>&1; then
+  cp -R "$SAZBA" "$TMP/sazba"
+  spust "sazba ukázky (sestav.sh v kopii)" env TYPST="$TYPST" bash "$TMP/sazba/sestav.sh"
+  grep -q "Nic nepřetéká" "$TMP/vystup" || fail "sazba ukázky: ve výstupu měření chybí „Nic nepřetéká“"
+  ok "sazba ukázky: $(grep "Nic nepřetéká" "$TMP/vystup" | tail -n 1)"
+else
+  echo "PŘESKOČENO sazba – chybí typst nebo pdftotext (návod: README, oddíl Požadavky)"
+fi
+
+# --- 4. písmo hlavního textu
+if command -v "$TYPST" > /dev/null 2>&1; then
+  spust "typst fonts" "$TYPST" fonts
+  grep -q "Libertinus Serif" "$TMP/vystup" \
+    || fail "Typst nevidí písmo Libertinus Serif – Typst 0.15+ ho má vestavěné (nespouštějte ho s --ignore-embedded-fonts); jinak ho stáhněte z https://github.com/alerque/libertinus a nainstalujte do systému"
+  ok "typst fonts: Libertinus Serif je k dispozici"
+fi
+
+# --- 5. hlavička SKILL.md a relativní odkazy v SKILL.md a README.md
+: > "$TMP/vystup"
+grep -q "^name: rodokmen-kniha$" "$SKILL/SKILL.md" || fail "SKILL.md: v hlavičce chybí řádek „name: rodokmen-kniha“"
+cat > "$TMP/odkazy.py" <<'EOF'
+import re
+import sys
+from pathlib import Path
+
+skill = Path(sys.argv[1])
+chybi = []
+for nazev in ("SKILL.md", "README.md"):
+    soubor = skill / nazev
+    if not soubor.is_file():
+        chybi.append(f"{nazev}: soubor chybí")
+        continue
+    v_kodu = False
+    for cislo, radek in enumerate(soubor.read_text(encoding="utf-8").splitlines(), 1):
+        if radek.lstrip().startswith("```"):
+            v_kodu = not v_kodu
+            continue
+        if v_kodu:
+            continue
+        radek = re.sub(r"`[^`]*`", "", radek)
+        for cil in re.findall(r"\]\(([^)\s]+)\)", radek):
+            if re.match(r"^[a-z][a-z0-9+.-]*:", cil) or cil.startswith("#"):
+                continue
+            cesta = cil.split("#", 1)[0]
+            if not (soubor.parent / cesta).exists():
+                chybi.append(f"{nazev}:{cislo}: odkaz na {cil} – soubor ve skillu není")
+for radek in chybi:
+    print(radek)
+sys.exit(1 if chybi else 0)
+EOF
+spust "relativní odkazy v SKILL.md a README.md" "$PY" -I "$TMP/odkazy.py" "$SKILL"
+ok "SKILL.md: name: rodokmen-kniha; relativní odkazy v SKILL.md a README.md vedou na soubory ve skillu"
+
+echo "SELFTEST PROŠEL ($PROSLO kontrol)"

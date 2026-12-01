@@ -102,7 +102,7 @@ matrik archivu jsme do té doby nepoužili ani jednou. Čísla sečetl skript po
   úseku a měsíce jsou přečtené, ne odhadnuté.
 - Zadání pomocníka: „Když pramen nenajdeš, napiš přesně, jakými dotazy a cestami jsi hledal, a navrhni dvě další cesty. Nepiš, že
   pramen není.“ Kritik bere stupeň 0 nebo 1 vydaný za „není“ jako zásadní nález.
-- Návod se seznamem cest podle archivu: [`skills/rodokmen-sk/reference/negativ-a-opakovani.md`](../../../skills/rodokmen-sk/reference/negativ-a-opakovani.md).
+- Návod se seznamem cest podle archivu: [`skills/rodokmen-jistota/reference/negativ-a-opakovani.md`](../../../skills/rodokmen-jistota/reference/negativ-a-opakovani.md).
 
 ### Co vždy uložit k nálezu
 
@@ -186,7 +186,7 @@ pět zbytečných kol).
   a vždy před koncem běhu.
 - **Pomocník spory nerozhoduje.** Věta „spor rozhodnut“ nebo „rozhoduji pro…“ ve výsledku pomocníka se nepřebírá; přejmenování osoby
   a sloučení stejného páru ve dvou větvích (ztráta předků) až po verdiktu uživatele
-  ([`skills/rodokmen-sk/reference/sporna-mista.md`](../../../skills/rodokmen-sk/reference/sporna-mista.md)).
+  ([`skills/rodokmen-jistota/reference/sporna-mista.md`](../../../skills/rodokmen-jistota/reference/sporna-mista.md)).
 - **Na noční dávku druhého modelu a strojového čtení nespoléhat:** 29. 11. 2026 GPT přes Codex vyčerpal limit předplatného ChatGPT
   ve 3:16 (13 z 51 výřezů) a úloha PERO čekala ve frontě služby do konce běhu; čtení naslepo samostatným procesem doběhlo 51 z 51.
 - **Časy a data z příkazu `date`.** Milníky psané z hlavy se rozešly se skutečností o desítky minut.
@@ -275,7 +275,7 @@ třídění, lint, web oddělený od šablony. Odrážky níž jsou historie do 
 - **Žádosti a e-maily úřadům** (od 26. 11. 2026): matriční úřad podle místa události a přílohy vyhlášky 207/2001 Sb., ne podle
   bydliště (zásadní nález kritika nad našimi koncepty); adresa ověřená na webu adresáta; jeden e-mail na adresáta se vším a před
   konceptem hledání domény adresáta v odeslané i přijaté poště; forma podle toho, co uživatel skutečně odeslal. Agent píše jen
-  koncepty, odesílá uživatel. Postup: [`skills/rodokmen-sk/reference/zadosti-uradum.md`](../../../skills/rodokmen-sk/reference/zadosti-uradum.md).
+  koncepty, odesílá uživatel. Postup: [`skills/rodokmen-jistota/reference/zadosti-uradum.md`](../../../skills/rodokmen-jistota/reference/zadosti-uradum.md).
 
 ## 6. Soukromí
 

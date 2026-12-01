@@ -1,6 +1,6 @@
 # Zadání kritika (oponenta) v rodokmenu – jak vážit doklady (od 23. 11. 2026)
 
-Proč: revize 23. 11. 2026 ukázala, že kritik („skeptik“) dostával zadání jen jedním směrem – hledat, co je přehnané. Ze 154 zadání
+Proč: revize 23. 11. 2026 ukázala, že kritik dostával zadání jen jedním směrem – hledat, co je přehnané. Ze 154 zadání
 nad daty se jediné ptalo, zda něco není podhodnocené; opora „listina je uložená v rodině“ nestála v žádném zadání ani pravidle
 a 23. 11. ji kritik u dvou parte vyřadil z výčtu. Uživatel: „Parte nemáme v rodině jen tak, jsou to nějakým způsobem přímí či nepřímí
 příbuzní. Bral bych informace na parte s velkou vahou.“ Ze zhruba 790 nálezů kritika nad daty jsme zamítli 19 (10 z nich v jediném

@@ -2,7 +2,7 @@
 tema: Rodokmen s Claude Code – čeština vyprávění (pravidla pro text knihy rodu, hesla a karty doby)
 autor: Marek
 vytvoreno: 2026-11-29
-aktualizovano: 2026-11-29
+aktualizovano: 2026-12-01
 platnost_do: 2027-11
 jistota: vyzkouseno         # pravidla prošla jednou ukázkou knihy (17 stran), oponenturou kritika a posudkem druhého modelu; celá kniha jimi psaná ještě není
 tagy: [genealogie, kniha, cestina, styl, psani]
@@ -13,7 +13,7 @@ tagy: [genealogie, kniha, cestina, styl, psani]
 Pravidla vznikla 29. 11. 2026 z připomínky uživatele k ukázce knihy („divná čeština, divná konstrukce vět … kostrbaté“) nad větou
 „Starší Jan se nevrátil jistě, mladší Josef nejspíš také ne.“ Jazykový model píše věcně správně, ale často úředně a s větou
 postavenou obráceně; tahle pravidla mu dáváme do zadání, když píše hlavní text knihy, hesla na okraji, popisky obrázků, karty
-doby a krátké věty o osobě na rodinný web. Doplňují pravidla stylu v souboru [`kniha-rodu.md`](kniha-rodu.md); kde se liší,
+doby a krátké věty o osobě na rodinný web. Doplňují pravidla stylu v souboru [`kniha-rodu.md`](https://github.com/adamkovicmarek/rodokmen-knowhow/blob/main/znalosti/genealogie/rodokmen/kniha-rodu.md); kde se liší,
 platí pravidla stylu.
 
 **Odkud pravidla jsou:** z běžné české skladby a stylistiky (aktuální členění věty, postavení příklonek, slovesný styl), z rozboru
@@ -129,7 +129,7 @@ jako druhé čtení: našel jiné chyby než kritik téhož modelu, který text 
 
 ## E. Sazba, která dělá text čitelným
 25. **Jednopísmenné předložky a spojky (k, s, v, z, o, u, a, i) nezůstávají na konci řádku;** za nimi je pevná mezera. V HTML
-    ukázce ji doplňuje skript při stavbě, v Typstu šablona ([`kniha-sazba/`](kniha-sazba/)). Dělení slov je zapnuté jen v hlavním textu a nesmí dělit jména.
+    ukázce ji doplňuje skript při stavbě, v Typstu šablona ([`sazba/`](../sazba/)). Dělení slov je zapnuté jen v hlavním textu a nesmí dělit jména.
 
 ## Kontrola hotového textu (autor i kritik)
 - U každé věty: kdo je podmět – jaké je sloveso – co stojí na konci. Když na konci stojí kulisa, přestav větu.

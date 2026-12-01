@@ -1,0 +1,7 @@
+{
+  "name": "rodokmen-knowhow",
+  "version": "1.0.0",
+  "description": "Tři skilly k pluginu rodokmen (sarsonj): jistota údajů a kontrola čtení matrik včetně Slovenska, Uher a USA; psaní a sazba knihy rodu; přepis rozhovorů s rodinou se jmény mluvčích.",
+  "author": {"name": "Marek Adamkovič"},
+  "license": "MIT"
+}

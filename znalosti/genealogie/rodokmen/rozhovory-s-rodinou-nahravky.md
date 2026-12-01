@@ -2,7 +2,7 @@
 tema: Rodokmen s Claude Code – rozhovory s rodinou, přepis s mluvčími a fakta do stromu
 autor: Marek
 vytvoreno: 2026-11-23
-aktualizovano: 2026-11-25
+aktualizovano: 2026-12-01
 platnost_do: 2027-05        # Plaud, modely Whisper a pyannote se rychle mění; postup kontroly a pasti vydrží déle
 jistota: vyzkouseno         # sedm nahrávek jedné návštěvy, jeden zlatý vzorek; čísla jsou z toho, ne obecná
 tagy: [genealogie, rodokmen, nahravky, prepis, plaud, whisper, pyannote, mluvci, otisk-hlasu, oponentura]
@@ -149,8 +149,8 @@ jméno nebo tvar, který by šel do přepisu).
 
 ## 6. Z přepisu fakta do stromu
 
-Podrobný postup je ve skillu [`rodokmen-sk`](../../../skills/rodokmen-sk/), návod
-[`reference/fakta-z-nahravek.md`](../../../skills/rodokmen-sk/reference/fakta-z-nahravek.md). Jádro:
+Podrobný postup je ve skillu [`rodokmen-jistota`](../../../skills/rodokmen-jistota/), návod
+[`reference/fakta-z-nahravek.md`](../../../skills/rodokmen-jistota/reference/fakta-z-nahravek.md). Jádro:
 
 1. **Seznam všech nahrávek a zdroj přepisu u každé** – jedna nahrávka nám v prvním sběru chyběla celá a nesla hlavní nový příběh.
 2. **Kandidát na fakt** nese nahrávku, čísla replik, mluvčího a **druh zdroje:** čteno (mluvčí předčítá papír), vyprávění, z doslechu,
@@ -182,11 +182,11 @@ nositele téhož jména. Výsledek se stupněm: řečeno v nahrávce / odvozeno 
 
 ## Co neumí / na co pozor
 
-- **Jedna návštěva, jeden zlatý vzorek.** Přenos hlasu mezi dny, místnostmi a mikrofony jsme zatím neměřili; přenos na porady (jiné
-  hlasy, víc lidí) taky ne – tam zůstáváme u ručního postupu, dokud tři nahrávky nebudou změřené.
+- **Jedna návštěva, jeden zlatý vzorek.** Přenos hlasu mezi dny, místnostmi a mikrofony jsme zatím neměřili.
 - **Plaud „lepší“ znamená lepší smysl věty podle jednoho hodnotitele bez poslechu**, ne věrnější zvuk.
 - **Slovníček opravuje jména, ne obsah.** Údaj, který jde z přepisu do stromu, se vždy ověří poslechem výřezu.
-- Kód máme v soukromém repu (hlasy a jména rodiny do sdíleného repa nepatří); tady je postup a čísla.
+- Kód je ve skillu [`rodokmen-rozhovory`](../../../skills/rodokmen-rozhovory/) (návod v jeho README, včetně cesty z telefonu
+  bez Plaudu); hlasy a jména rodiny ve sdíleném repozitáři nejsou. Tady jsou zkušenosti a čísla.
 
 ## Otevřené otázky
 

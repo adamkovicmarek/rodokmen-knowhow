@@ -1,0 +1,8 @@
+# Jména, která se nikdy neopravují automaticky (vzor, vymyšlená rodina).
+# Jedno jméno na řádek; prázdné řádky a řádky začínající # se přeskočí. Hlídá se i začátek jména (prvních 5 písmen: Hruška = Hruškovi, Hruškové).
+# Patří sem příjmení a obce, která jsou zároveň běžná slova: oprava „sova“ → „Sova“ může být chyba.
+# Předává se příkazu: plaud_mluvci.py jmena-trideni … --nikdy-automaticky <tento soubor>
+Sova
+Hruška
+Kovář
+Vrabec

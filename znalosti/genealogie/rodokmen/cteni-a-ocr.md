@@ -78,7 +78,7 @@ v témže projektu měl v kontextu poslední zprávy, seznam souborů, pokyny pr
 jsme neměřili.
 
 Jak to děláme teď:
-1. Skript `slepa_davka.py` (ve skillu [`rodokmen-sk`](../../../skills/rodokmen-sk/)) zkopíruje výřezy jako `z_01.jpg`, `z_02.jpg`…
+1. Skript `slepa_davka.py` (ve skillu [`rodokmen-jistota`](../../../skills/rodokmen-jistota/)) zkopíruje výřezy jako `z_01.jpg`, `z_02.jpg`…
    do složky **mimo repozitář**; klíč (který výřez je čí) zůstane mimo dávku.
 2. Čtenář běží jako **samostatný proces** v té složce: `claude -p "<zadání>" --model opus --allowedTools "Read"`.
    Žádný pomocník spuštěný z hlavní konverzace.

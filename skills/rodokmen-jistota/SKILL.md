@@ -1,5 +1,5 @@
 ---
-name: rodokmen-sk
+name: rodokmen-jistota
 description: Doplněk k pluginu rodokmen (sarsonj/rodokmen-skill) – vždy ve dvojici, nejdřív obecný skill `rodokmen:rodokmen`, pak tento. Přidává čtení uherských a slovenských matrik (latina, maďarština, cyrilice), zdroje pro Slovensko, Uhry, USA a FamilySearch, důkazní stavy údajů (pole `x` v osoby.py, stav „doloženo listinou“), úrovně jistoty 1–7 u každého údaje, čtení naslepo druhým čtenářem, doplňkové kolo pramenů mimo matriky a kontrolu návaznosti stromu. Použij, když uživatel staví nebo rozvíjí rodokmen v projektu pluginu rodokmen – „pokračuj v rodokmenu", „najdi předky", „přečti matriku", „ověř zápis / čtení", „kde bydleli", „americká větev", „plán hledání", „zkontroluj strom", „jak jisté to je" – nebo když se má číst snímek matriky, zapsat nález do data/ (osoby.py, zaznamy.json) nebo pustit autonomní běh nad rodokmenem. NEPOUŽÍVEJ na psaní knihy nebo příběhu rodu jako textu ani mimo rodokmen.
 ---
 

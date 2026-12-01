@@ -2,7 +2,7 @@
 tema: Rodokmen s Claude Code (Česko, Slovensko a Uhry, USA)
 autor: Marek
 vytvoreno: 2026-11-05
-aktualizovano: 2026-11-29
+aktualizovano: 2026-12-01
 platnost_do: 2027-05        # portály, ceny a modely se mění; postup a pasti čtení vydrží déle
 jistota: vyzkouseno
 tagy: [genealogie, rodokmen, matriky, familysearch, aron, ocr, claude-code, kniha, typst, wiki, astro, nahravky, plaud, oponentura]
@@ -15,7 +15,9 @@ tagy: [genealogie, rodokmen, matriky, familysearch, aron, ocr, claude-code, knih
 Za devět dní (28. 10. – 5. 11. 2026) jsme s Claude Code postavili rodokmen o 100 osobách přímé linie a 136 zápisech
 z matrik, každý s výřezem snímku, přepisem a odkazem na pramen. Základem je veřejný skill
 [sarsonj/rodokmen-skill](https://github.com/sarsonj/rodokmen-skill) (začínali jsme na verzi 0.7.0, dnes 0.11.1), ke kterému jsme dopsali doplněk
-pro Slovensko, bývalé Uhry, USA a FamilySearch ([`skills/rodokmen-sk`](../../../skills/rodokmen-sk/)).
+pro Slovensko, bývalé Uhry, USA a FamilySearch ([`skills/rodokmen-jistota`](../../../skills/rodokmen-jistota/)), skill na psaní
+a sazbu knihy rodu ([`skills/rodokmen-kniha`](../../../skills/rodokmen-kniha/)) a skill na přepis rozhovorů s rodinou se jmény
+mluvčích ([`skills/rodokmen-rozhovory`](../../../skills/rodokmen-rozhovory/)).
 **Verdikt: stojí to za to**, pokud rodokmen vedeš jako důkazní řetěz. Model najde zápis rychleji než člověk,
 ale samotné čtení rukopisu není spolehlivé bez druhého čtení naslepo a bez kontroly druhým zápisem jinou rukou.
 Nejvíc času nám ušetřily snímky matrik na FamilySearch a portál ARON s nástroji skillu. Nejvíc ho stály chyby čtení,
@@ -78,7 +80,7 @@ pro knihu o rodu.
 ## Jak začít
 
 1. Nainstaluj skill [sarsonj/rodokmen-skill](https://github.com/sarsonj/rodokmen-skill) podle jeho README a nech ho založit projekt.
-2. Máš-li předky na Slovensku, v Uhrách nebo v USA, přidej doplněk [`skills/rodokmen-sk`](../../../skills/rodokmen-sk/)
+2. Máš-li předky na Slovensku, v Uhrách nebo v USA, přidej doplněk [`skills/rodokmen-jistota`](../../../skills/rodokmen-jistota/)
    (návod v jeho README). Pro čistě české předky stačí původní skill.
 3. **První den** (tohle jsme udělali pozdě a stálo nás to nejvíc):
    - posbírej rodinné listiny (rodné, oddací, úmrtní listy, parte) a zažádej na matričních úřadech o **doslovné výpisy**
@@ -91,7 +93,8 @@ pro knihu o rodu.
    (zadání oběma směry – [`jistota-a-kontrola.md`](jistota-a-kontrola.md)) a doplňkové kolo (sčítání, mapy, kniha obce, tisk,
    legie, hřbitov, vystěhovalci).
 6. Chystáš-li knihu pro rodinu, začni rozhovory s rodinou a sběrem fotek hned – archiv 20. století nedá a tiskárna
-   potřebuje hotové PDF týdny předem ([`kniha-rodu.md`](kniha-rodu.md)).
+   potřebuje hotové PDF týdny předem ([`kniha-rodu.md`](kniha-rodu.md)). Psaní a sazbu vede skill
+   [`skills/rodokmen-kniha`](../../../skills/rodokmen-kniha/) (návod v jeho README).
 
 ## Srovnání s alternativami
 
@@ -141,7 +144,7 @@ slovenská o generaci výš (rodiče předků narozených 1837–1838); dva nov�
 |---|---|
 | [`data-a-web.md`](data-a-web.md) | **jak máme postavená data a web (14. 11., doplněno 23. 11.)**: wiki soubor na věc, ukázka souboru osoby, třídění (stav, jistota 1–7, štítky, citace), co sbíráme a odkud, lint, kontrola dat ve větách, výpis dopadu změny, kolize klíče, web, poučení z kontroly |
 | [`postup.md`](postup.md) | jak pracujeme: zásady, procházení knih, „není“ až po druhé cestě, rejstříky po sloupcích, skeny od rodiny, co uložit k nálezu, pomocníci a dlouhé běhy, šetrnost k serverům archivů |
-| [`rozhovory-s-rodinou-nahravky.md`](rozhovory-s-rodinou-nahravky.md) | **nové 23. 11.**: nahrávání rozhovorů s rodinou, Plaud × lokální Whisper (měřeno), mluvčí podle otisku hlasu, kontrola na stránce v prohlížeči, slovníček zkomolenin, pasti, fakta do stromu |
+| [`rozhovory-s-rodinou-nahravky.md`](rozhovory-s-rodinou-nahravky.md) | **nové 23. 11.**: nahrávání rozhovorů s rodinou, Plaud × lokální Whisper (měřeno), mluvčí podle otisku hlasu, kontrola na stránce v prohlížeči, slovníček zkomolenin, pasti, fakta do stromu; postup a kód jako skill [`rodokmen-rozhovory`](../../../skills/rodokmen-rozhovory/) (i pro nahrávku z telefonu) |
 | [`archivy-cesko-slovensko.md`](archivy-cesko-slovensko.md) | zdroje pro Česko, Slovensko a Uhry: co dávají, co stojí, co nefunguje; mapy, pohlednice, erby |
 | [`usa-vystehovalci-a-lode.md`](usa-vystehovalci-a-lode.md) | jak jsme našli vystěhovalce, lodní seznamy, Brémy a Ellis Island, americké prameny |
 | [`cteni-a-ocr.md`](cteni-a-ocr.md) | čtení rukopisu modely: co jsme změřili, čtení naslepo, třetí čtení, písařské pasti, strojové čtení (PERO) |
@@ -149,9 +152,9 @@ slovenská o generaci výš (rodiče předků narozených 1837–1838); dva nov�
 | [`jistota-a-kontrola.md`](jistota-a-kontrola.md) | stavy údajů, stupnice jistoty 1–7, kandidát mimo data, kontrola stromu, kritik a jeho zadání oběma směry (parte v rodině, nezávislost dokladů, kdo rozhoduje spory čtení), výklad doby se štítky |
 | [`chyby-a-pouceni.md`](chyby-a-pouceni.md) | tabulka chyb, které se nám staly, s obranou; co bychom příště udělali jinak |
 | [`cteni-uherskych-matrik.md`](cteni-uherskych-matrik.md) | příručka ke čtení latinských a maďarských matrik z okolí Košic 1770–1910 (sloupce, stavy, příčiny úmrtí, měsíce, řeckokatolický kalendář) |
-| [`kniha-rodu.md`](kniha-rodu.md) | kniha rodu: struktura, styl psaní a jeho pravidla, zajímavosti, vojáci, povolání, karty doby, rozhovor s rodinou; sazba v Typstu (jak běží, rozvržení strany, písmo, okrasné prvky, mapy, fotky, kontrola PDF), ceny tisku, zásobník střípků |
-| [`kniha-sazba/`](kniha-sazba/) | šablona sazby knihy v Typstu, převod rukopisu z Markdownu, měření hotového PDF a ukázková kapitola (poddaní a vojáci před rokem 1850) – `bash sestav.sh` |
+| [`kniha-rodu.md`](kniha-rodu.md) | kniha rodu: struktura, styl psaní a jeho pravidla, zajímavosti, vojáci, povolání, karty doby, rozhovor s rodinou; sazba v Typstu (jak běží, rozvržení strany, písmo, okrasné prvky, mapy, fotky, kontrola PDF), ceny tisku, zásobník střípků; postup psaní a sazby jako skill [`rodokmen-kniha`](../../../skills/rodokmen-kniha/) |
+| [`kniha-sazba/`](kniha-sazba/) | ukázka podoby knihy na patnácti stranách (HTML a PDF); šablona sazby v Typstu, převod rukopisu, měření PDF a ukázková kapitola jsou od 1. 12. 2026 ve skillu [`rodokmen-kniha`](../../../skills/rodokmen-kniha/), složka `sazba/` |
 | [`kontext-doby-a-vojaci.md`](kontext-doby-a-vojaci.md) | noviny, mapy a skici katastru, dějiny domů, kde nás weby zastavily a jak dál přes prohlížeč, vojáci (seznamy ztrát, VÚA, legionáři) |
 | [`karty-doby/`](karty-doby/) | 56 karet doby s prameny a štítky jistoty a slovníček 63 hesel: dějiny a časová osa států, poddanství, míry a váhy, měny a ceny, nemoci a příčiny smrti, epidemie, vystěhovalectví, zajetí, železničáři, vojenské útvary, povolání, obce |
-| [`kniha-cestina-vypraveni.md`](kniha-cestina-vypraveni.md) | pravidla češtiny pro text knihy, hesla a karty doby: stavba věty, návaznost, slova, krátké texty, kontrola hotového textu a vzor před úpravou a po ní |
+| [`cestina-vypraveni.md`](../../../skills/rodokmen-kniha/reference/cestina-vypraveni.md) (ve skillu `rodokmen-kniha`) | pravidla češtiny pro text knihy, hesla a karty doby: stavba věty, návaznost, slova, krátké texty, kontrola hotového textu a vzor před úpravou a po ní |
 | [`zdroje.md`](zdroje.md) | odkazy s datem čtení |

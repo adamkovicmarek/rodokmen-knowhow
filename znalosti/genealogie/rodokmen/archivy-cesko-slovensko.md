@@ -114,7 +114,7 @@ Pasti:
 - **Rejstřík může nést chybné datum:** v rejstříku křest k 14. lednu 1789, v sedmi oddílech knihy k tomu dni zápis není; křest
   téhož jména byl 17. června jiným rodičům. Nález i negativ z rejstříku se potvrzuje v knize.
 - **Matriční úřad pro žádost** se určuje podle místa události (příloha vyhlášky 207/2001 Sb.), ne podle bydliště rodiny; soupis
-  knih na webu státního archivu říká, co už archiv převzal ([`skills/rodokmen-sk/reference/zadosti-uradum.md`](../../../skills/rodokmen-sk/reference/zadosti-uradum.md)).
+  knih na webu státního archivu říká, co už archiv převzal ([`skills/rodokmen-jistota/reference/zadosti-uradum.md`](../../../skills/rodokmen-jistota/reference/zadosti-uradum.md)).
 
 - **Rodokmeny Online** (beta.rodokmeny-online.cz, český komunitní portál ve zkušebním provozu; čteno 29. 11. 2026). Badatelé tam
   nahrávají stromy jako GEDCOM (portál uváděl 1 920 uživatelů, 1 013 rodokmenů a 924 705 osob) a nad nimi běží shody mezi badateli
