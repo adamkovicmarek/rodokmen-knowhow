@@ -154,8 +154,8 @@ Když se skill nespustí, jmenujte ho: u pluginu `/rodokmen-knowhow:rodokmen-jis
 
 Patnáct stran ukázky je ve složce [`ukazka-podoby`](<znalosti/genealogie/rodokmen/kniha-sazba/ukazka-podoby/>)
 ([PDF](<znalosti/genealogie/rodokmen/kniha-sazba/ukazka-podoby/ukazka-podoby.pdf>)). Šablona sazby pro Typst se skripty je ve skillu
-[`rodokmen-kniha`](<skills/rodokmen-kniha/sazba/>) a týchž 15 stran vysází v podobě ukázky (rozdíly jen v zalomení řádků;
-na Macu písmy ukázky, jinde volně šiřitelnou náhradou); pravidla, podle kterých se strany skládají (výřez pramene, citace, rámeček,
+[`rodokmen-kniha`](<skills/rodokmen-kniha/sazba/>) a týchž 15 stran vysází v podobě ukázky (rozdíly v zalomení řádků a z nich svislé posuny obsahu o několik milimetrů; popisek jednoho znaku má navíc
+rok platnosti; na Macu písmy ukázky, jinde volně šiřitelnou náhradou); pravidla, podle kterých se strany skládají (výřez pramene, citace, rámeček,
 mapa a znaky států s roky platnosti), jsou v [psaní knihy](<znalosti/genealogie/rodokmen/kniha-rodu.md>).
 
 ## Co umí a co ne
@@ -165,8 +165,8 @@ mapa a znaky států s roky platnosti), jsou v [psaní knihy](<znalosti/genealog
   (`rodokmen-jistota`); napsat a vysázet kapitolu knihy rodu a změřit hotové PDF (`rodokmen-kniha`); přepsat rozhovor s rodinou
   se jmény mluvčích v počítači uživatele, bez odesílání zvuku (`rodokmen-rozhovory`).
 - **Neumí:** `rodokmen-jistota` nic bez pluginu rodokmen. Nenahradí genealoga. Nepřečte knihy, které archiv nemá online.
-- **Kniha:** šablona Typst sází podobu ukázky podoby – 15 stran jsme srovnali strana po straně a rozdíly jsou jen v zalomení
-  řádků. Na Macu sází písmy ukázky, jinde volně šiřitelnou náhradou. Strany se rozvrhují v rukopisu, automatický tok přes
+- **Kniha:** šablona Typst sází podobu ukázky podoby – 15 stran jsme srovnali strana po straně; rozdíly jsou v zalomení
+  řádků a z nich svislé posuny obsahu o několik milimetrů, popisek jednoho znaku má navíc rok platnosti. Na Macu sází písmy ukázky, jinde volně šiřitelnou náhradou. Strany se rozvrhují v rukopisu, automatický tok přes
   strany a rejstřík šablona nemá ([README skillu](<skills/rodokmen-kniha/README.md>), oddíl Co neumí). Tisk jsme jen zkoumali, export pro
   tiskárnu jsme nezkoušeli a celá kniha podle těchto pravidel zatím napsaná ani vytištěná není.
 - **Rozhovory:** lokální přepis běží jen na počítači Apple Silicon (jinde jde dodat soubor slov z jiného přepisovače). Cesta

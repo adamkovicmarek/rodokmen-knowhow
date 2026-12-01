@@ -12,7 +12,8 @@
 - **Popisy skillů** jmenují situace a věty uživatele, podle kterých se skill spouští. Výsledek zkoušky spouštění a její meze
   jsou na úvodní stránce, oddíl „Jak se skilly pouštějí“.
 - **Šablona sazby knihy:** šablona Typst sází podobu ukázky podoby – všech 15 stran ukázky je vysázených šablonou
-  a srovnaných se vzorem strana po straně, rozdíly jsou jen v zalomení řádků. Na Macu sází písmy ukázky (Iowan Old Style,
+  a srovnaných se vzorem strana po straně, rozdíly jsou v zalomení řádků a z nich svislé posuny obsahu o několik milimetrů; popisek jednoho znaku má
+  navíc rok platnosti. Na Macu sází písmy ukázky (Iowan Old Style,
   Hoefler Text, Apple Symbols), jinde volně šiřitelným Libertinus Serif. Strany se rozvrhují v rukopisu
   ([README skillu](skills/rodokmen-kniha/README.md), oddíl Co neumí). Měření PDF měří i linky, výplně a barvy a přibyla kontrola
   znaků proti evidenci (`sazba/kontrola_znaku.py`). Na straně 121 ukázky je průkaz z roku 1913 po retuši škrtů (originál

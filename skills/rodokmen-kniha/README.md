@@ -19,7 +19,8 @@ i bez něj, pokud máš osoby, zápisy s přepisem a karty doby v jiné podobě.
 - **sazba v Typstu** – šablona A4 (hlavní sloupec 120 mm, postranní 42 mm na glosy, obrázky přes 170 mm), která sází podobu
   [ukázky podoby](https://github.com/adamkovicmarek/rodokmen-knowhow/tree/main/znalosti/genealogie/rodokmen/kniha-sazba/ukazka-podoby):
   všech 15 stran ukázky je vysázených šablonou (`sazba/ukazka.md` → `sazba/ukazka.pdf`) a srovnaných se vzorem strana po
-  straně, rozdíly jsou jen v zalomení řádků. Převod rukopisu z Markdownu stranu po straně, měření hotového PDF (písmo,
+  straně; rozdíly jsou v zalomení řádků a z nich svislé posuny obsahu o několik milimetrů, popisek jednoho znaku má navíc
+  rok platnosti. Převod rukopisu z Markdownu stranu po straně, měření hotového PDF (písmo,
   přetékání, linky, výplně, barvy). Na Macu sází písmy ukázky (Iowan Old Style, Hoefler Text, Apple Symbols), jinde volně
   šiřitelným Libertinus Serif (`sazba/`);
 - **kontrola znaků** – skript projde znaky v rukopisu proti evidenci (platnost od–do, území, původ, „nepoužívat, protože“)

@@ -19,7 +19,7 @@ archivu nebo portálu, ze kterého snímek má. Podmínky archivů a portálů p
 | `ukazka-obr/zdoba-mapa.jpg` | výřez vojenské mapy z let 1920–1934 | snímek pořídil provozovatel mapového portálu |
 | `ukazka-obr/pozar1907.jpg` | výstřižek z deníku Wiener Zeitung, 1. října 1907 | předloha z roku 1907; snímek z digitální knihovny |
 | `ukazka-obr/josefa35.jpg`, `ukazka-obr/vojak43.jpg` | dvě kabinetní fotografie z rodinné krabice, ateliéry v Hořicích a ve Vysokém Mýtě, před rokem 1920 | vlastní skeny rodinných fotografií |
-| `ukazka-obr/prukaz1913-retus.jpg` | průkaz totožnosti c. k. státních drah z roku 1913 na rubu fotografie, po retuši: ze skenu (ve znalostech `ukazka-podoby/obr/prukaz1913.jpg`, beze změny) odstraněny dvě šikmé škrtací čáry fialovou tužkou, razítko, podpis a tisk zůstaly; písmo pod škrty je dopočítané pro vzhled | vlastní sken, vlastní retuš |
+| `ukazka-obr/prukaz1913-retus.jpg` | průkaz totožnosti c. k. státních drah z roku 1913 na rubu fotografie, po retuši: ze skenu (ve znalostech `ukazka-podoby/obr/prukaz1913.jpg`, beze změny) odstraněny šikmé škrtací čáry fialovou tužkou. Kde škrty křížily fialové razítko a podpis stejné barvy, retuš je poškodila: razítko „WIEN“ je v levé části vybledlé, úřední podpis za letopočtem má přerušené tahy, slepá pečeť vlevo je slabší a několik tištěných písmen a úseky rámečku pod škrty jsou neúplné. Čte se vždy z originálu | vlastní sken, vlastní retuš |
 | `ukazka-obr/kresba47.jpg` | perokresba domu z knihy obce o domech, zveřejněné obcí na internetu; autor a rok kresby neznámé | práva ke kresbě neověřena |
 
 ## Ikony a viněta

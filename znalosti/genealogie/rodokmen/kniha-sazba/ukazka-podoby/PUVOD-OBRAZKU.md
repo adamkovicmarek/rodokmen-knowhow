@@ -17,7 +17,7 @@ Obrázky v této složce **nejsou** pod licencí textů ani skriptů repozitář
 | `pozar1907.jpg` | výstřižek z deníku Wiener Zeitung, 1. října 1907 | předloha z roku 1907; snímek z digitální knihovny |
 | `josefa35.jpg, vojak43.jpg` | dvě kabinetní fotografie z rodinné krabice, ateliéry v Hořicích a ve Vysokém Mýtě, před rokem 1920 | vlastní skeny rodinných fotografií |
 | `prukaz1913.jpg` | průkaz totožnosti c. k. státních drah z roku 1913 na rubu fotografie | vlastní sken |
-| `prukaz1913-retus.jpg` | týž průkaz po retuši: z `prukaz1913.jpg` odstraněny dvě šikmé škrtací čáry fialovou tužkou, razítko, podpis a tisk zůstaly; písmo pod škrty je dopočítané pro vzhled, čte se z originálu; originál beze změny | vlastní sken, vlastní retuš |
+| `prukaz1913-retus.jpg` | týž průkaz po retuši: z `prukaz1913.jpg` odstraněny šikmé škrtací čáry fialovou tužkou. Kde škrty křížily fialové razítko a podpis stejné barvy, retuš je poškodila: razítko „WIEN“ je v levé části vybledlé, úřední podpis za letopočtem má přerušené tahy, slepá pečeť vlevo je slabší a několik tištěných písmen a úseky rámečku pod škrty jsou neúplné. Čte se vždy z originálu, který zůstal beze změny | vlastní sken, vlastní retuš |
 | `kresba47.jpg` | perokresba domu z knihy obce o domech, zveřejněné obcí na internetu; autor a rok kresby neznámé | práva ke kresbě neověřena |
 
 ## Znaky států, zemí, měst a útvarů
