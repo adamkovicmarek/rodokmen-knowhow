@@ -1,4 +1,4 @@
-> Kopie textu ze znalostí repozitáře rodokmen-knowhow; upravuje se zdroj, kopie se generuje.
+> Kopie textu ze `znalosti/genealogie/rodokmen/`; upravuje se zdroj, kopie generuje skript.
 
 # Legionář – dobrovolník československých legií 1914–1920
 Klíč hesla: `legionar` (souvisí karta útvaru [utvar-pesi-pluk-74.md](utvar-pesi-pluk-74.md), karty doby [doba-zajeti-rusko-1914-1920.md](doba-zajeti-rusko-1914-1920.md) a [doba-zeleznicari.md](doba-zeleznicari.md)) · Osoba: František Vaňura (* 8. 8. 1884 Brtev, bydliště Lázně Bělohrad; legionář podle databáze VÚA; ztotožnění s Františkem * 8. 8. 1884 Brtev č. 61, synem Antonína a Anny, pravděpodobné; otce Antonína * 1854, bratra předkyně Antonie Vaňurové, určujeme jen podle domu č. 61 – i to pravděpodobné)

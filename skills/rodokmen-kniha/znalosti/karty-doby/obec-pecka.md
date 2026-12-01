@@ -1,4 +1,4 @@
-> Kopie textu ze znalostí repozitáře rodokmen-knowhow; upravuje se zdroj, kopie se generuje.
+> Kopie textu ze `znalosti/genealogie/rodokmen/`; upravuje se zdroj, kopie generuje skript.
 
 # Pecka (okres Jičín) – hradní městečko, kartouza Valdice a fara pro Kal
 Klíč: `pecka` · Rody / osoby: Jan Hlavatý z Vřesníku × Marie Nosková z Kalu (sňatek 25. 7. 1792 v knize oddaných farnosti Pecka, oddíl Kal) · Související: [obec-kal.md](obec-kal.md), [obec-vresnik.md](obec-vresnik.md)

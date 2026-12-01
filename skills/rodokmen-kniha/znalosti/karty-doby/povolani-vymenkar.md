@@ -1,4 +1,4 @@
-> Kopie textu ze znalostí repozitáře rodokmen-knowhow; upravuje se zdroj, kopie se generuje.
+> Kopie textu ze `znalosti/genealogie/rodokmen/`; upravuje se zdroj, kopie generuje skript.
 
 # Výměnkář – výměnek – co si hospodář vymínil, když předal dům nebo statek
 Klíč hesla: `vymenkar` · Osoby: Jan Hátle (* kolem 1781; výměnkář v Dobši č. 20 od 1845, pravděpodobně až do smrti 1861); Josef Hátl a Antonie Vaňurová (výměnkář a výměnkářka v Brtvi č. 37, 1921); další osoby s heslem výměnkář v rodinných zápisech (Jiří Kareš, Jan Heligr, Jan Špaňhel, Josef Janečka (?), Josef Sehnal, Josef Vaňura, Karel Nejedlý, Jan Nálevka (?))

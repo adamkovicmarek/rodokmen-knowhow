@@ -1,4 +1,4 @@
-> Kopie textu ze znalostí repozitáře rodokmen-knowhow; upravuje se zdroj, kopie se generuje.
+> Kopie textu ze `znalosti/genealogie/rodokmen/`; upravuje se zdroj, kopie generuje skript.
 
 # Domkář (baráčník) – vlastník domku bez polí
 Klíč hesla: `domkar` · Osoby s heslem domkář v datech: Jiří Špůr (Vidoň č. 13, 1791 „häusler“), Václav Slavík (Arnoštov č. 4, 1826 „Häusler“; 1797 ještě podruh „Inwohner“), Václav Kareš (1884 „domkař“), Josef Hátl (Dobeš č. 20, 1872), Jan Sehnal (Prostřední Nová Ves č. 26; „domkář“ jen v zápisech vnučky 1901 a 1921, sám 1869 a 1878 „baráčník“), Václav Slavík mladší (Brtev č. 32, oddací zápisy dcery 1901 a 1921; sčítání 1921: samostatný rolník), Marie Čelišová, rozená Karešová († 1922; narozena 1857 nebo 1858 – zápisy si odporují; „domkařka“ 1922), Václav Kišňák (?) (Arnoštov č. 4, 1797 „Häusler“) · Kapitoly: I–III Podkrkonoší

@@ -1,4 +1,4 @@
-> Kopie textu ze znalostí repozitáře rodokmen-knowhow; upravuje se zdroj, kopie se generuje.
+> Kopie textu ze `znalosti/genealogie/rodokmen/`; upravuje se zdroj, kopie generuje skript.
 
 # Železničáři – lidé u dráhy v Čechách 1870–1945: stupně, služba u trati, plat, byt, jistota místa a penze
 Klíč: `zeleznicari` · Výklad slova „zřízenec“ nese karta [povolani-zeleznicni-zrizenec.md](povolani-zeleznicni-zrizenec.md)

@@ -1,4 +1,4 @@
-> Kopie textu ze znalostí repozitáře rodokmen-knowhow; upravuje se zdroj, kopie se generuje.
+> Kopie textu ze `znalosti/genealogie/rodokmen/`; upravuje se zdroj, kopie generuje skript.
 
 # Služka, děvečka, čeledín – čeleď u sedláka a v domácnosti
 Klíč hesla: `sluzka` · Osoby s heslem služka v datech: Marie Nejedlá (* 1860; sčítání 1921 jako Marie „Lelková“, ztotožnění odvozené) · Další výskyty slova: kandidátka bez ztotožnění Elisabetha Adamkovics (* 1879; Freeland 1899) · Kapitoly: podle osob

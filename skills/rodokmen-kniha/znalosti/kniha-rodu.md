@@ -1,4 +1,4 @@
-> Kopie textu ze znalostí repozitáře rodokmen-knowhow; upravuje se zdroj, kopie se generuje.
+> Kopie textu ze `znalosti/genealogie/rodokmen/`; upravuje se zdroj, kopie generuje skript.
 
 # Kniha rodu z rodokmenu
 
@@ -212,7 +212,7 @@ Chromu kvůli jedné tabulce širší než strana tiše zmenšil celý dokument 
 | Okraje | vnitřní 20 mm, vnější 70 mm (s postranním sloupcem), horní 24 mm, dolní 26 mm |
 | Široké obrázky a mapy | 170 mm (sloupec + mezera + postranní sloupec) nebo celá strana; vysoký obrázek s popiskem nejvýš 205 mm |
 | Poznámky pod čarou | písmeny a, b, c… od začátku v každé kapitole, za z pokračuje aa, ab; 8,5 b. |
-| Záhlaví a čísla stran | lichá strana název kapitoly verzálkami s prostrkáním v barvě rodu, sudá název knihy šedě, 8,5 b., pod nimi linka 0,25 mm přes 170 mm; číslo strany na vnější straně |
+| Záhlaví a čísla stran | lichá strana název kapitoly verzálkami s prostrkáním v barvě rodu, sudá „Kniha rodu“ šedě (ukázka podoby má jméno rodu v záhlaví každé strany), 8,5 b., pod nimi linka 0,25 mm přes 170 mm; číslo strany na vnější straně |
 | Začátek kapitoly | nová strana, drobné „KAPITOLA“ s prostrkáním, název 26 b., podtitul kurzívou 12,5 b. |
 
 ### Písmo a česká typografie
@@ -285,10 +285,9 @@ a podle větve („slovenská větev, tedy slovenský znak“). Chybu našel už
 
 Jak ukázku kontrolovat: každé kolo pod novým názvem souboru (uživatel srovnává verze vedle sebe), PDF tisknout z prohlížeče bez
 záhlaví a zápatí a přečíst po stranách – co přeteče přes výšku strany, se v HTML tiše ořízne. Šablona pro Typst ve skillu
-`rodokmen-kniha` (složka `sazba/`) tento řád nese od 1. 12. 2026: kapitola s iniciálou, citace, rámeček a rodinný list, glosy
-s heslem a „Vypráví rodina“, koncová viněta, začátek části s mapou a třemi údaji, cesta k autorovi, osa doby, znak u nadpisu
-a barva podle rodu; měřicí skript na hotovém PDF hlídá jeden rámeček na straně, žádné podbarvení, sílu linek a paletu barev.
-Ručně se zatím sází stromek větve, řada znaků států a přehledová strana znaků a strana „Jak knihu číst“.
+`rodokmen-kniha` (složka `sazba/`) nese od 1. 12. 2026 hlavní prvky tohoto řádu, ne všechny; měřicí skript na hotovém PDF hlídá
+jeden rámeček na straně, žádné podbarvení, sílu linek a paletu barev. Co v šabloně chybí a sází se ručně, vypočítává `SKILL.md`
+skillu `rodokmen-kniha`, oddíl Sazba, odrážka „V šabloně zatím není“.
 
 ### Mapy
 

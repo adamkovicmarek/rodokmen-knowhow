@@ -1,4 +1,4 @@
-> Kopie textu ze znalostí repozitáře rodokmen-knowhow; upravuje se zdroj, kopie se generuje.
+> Kopie textu ze `znalosti/genealogie/rodokmen/`; upravuje se zdroj, kopie generuje skript.
 
 # Rohoznice (okres Jičín) – ves s panským dvorem na Miletínsku
 Klíč: `rohoznice` · Rody / osoby: zdrojová karta obce rodinu jmenovitě neuvádí; Rohoznice se objevuje v rodinných zápisech 19. století (výměnkář 1827 a 1845 – viz [povolani-vymenkar.md](povolani-vymenkar.md)) · Související: [obec-tetin.md](obec-tetin.md), [obec-miletin.md](obec-miletin.md)

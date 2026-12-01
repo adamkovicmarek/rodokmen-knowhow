@@ -1,4 +1,4 @@
-> Kopie textu ze znalostí repozitáře rodokmen-knowhow; upravuje se zdroj, kopie se generuje.
+> Kopie textu ze `znalosti/genealogie/rodokmen/`; upravuje se zdroj, kopie generuje skript.
 
 # Dělostřelec, kanonýr – vojín u dělostřelectva
 Klíč hesla: `delostrelec` · Osoby a kapitoly: Michaël (Mihály) Vaszily, „vysloužilý dělostřelec“ († 4. 12. 1848 Nižná Myšľa, 19 let služby), otec jedné ze dvou kandidátek na předkyni Marii Vaszily (nerozhodnuto); pravděpodobně náš Karel Lelek * 1891 – seznam ztrát č. 519 z 1. 2. 1917 vede „Lelek Karl, Kan., FKR. Nr. 10, Batt. 4“ (kanonýr polního kanónového pluku 10, 4. baterie) jako raněného · Kapitoly: I Zdoba, III Vojáci

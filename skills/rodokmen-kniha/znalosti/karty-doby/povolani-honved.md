@@ -1,4 +1,4 @@
-> Kopie textu ze znalostí repozitáře rodokmen-knowhow; upravuje se zdroj, kopie se generuje.
+> Kopie textu ze `znalosti/genealogie/rodokmen/`; upravuje se zdroj, kopie generuje skript.
 
 # Honvéd – voják uherské zeměbrany od 1868, v letech 1848–49 voják uherské revoluční armády
 Klíč hesla: `honved` (souvisí heslo zemská obrana ve [slovnicek-pojmu.md](slovnicek-pojmu.md) – rakouská zeměbrana 1808–1852; karty útvarů [utvar-osmy-pluk-bacso.md](utvar-osmy-pluk-bacso.md), [utvar-pesi-pluk-34.md](utvar-pesi-pluk-34.md), [utvar-delostrelectvo-uhry-1848.md](utvar-delostrelectvo-uhry-1848.md)) · Osoby: honvédská služba u nikoho nedoložena; András Bacsó (pěší pluk u sňatku 1879, číslo čteno nejistě 5, var. 8; honvéd jen jeden z kandidátů); pro srovnání András Tóth (* 1877, ztotožnění pravděpodobné) a Michael Vaszily (* 1857), oba u pěšího pluku 34 společné armády

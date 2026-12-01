@@ -1,4 +1,4 @@
-> Kopie textu ze znalostí repozitáře rodokmen-knowhow; upravuje se zdroj, kopie se generuje.
+> Kopie textu ze `znalosti/genealogie/rodokmen/`; upravuje se zdroj, kopie generuje skript.
 
 # Lázně Bělohrad a Brtev – farní a panské centrum Hátlů a Lelků, Brtev jako jeho ves
 Klíč: `lazne_belohrad_brtev` · Rody / osoby: Hátlové v Brtvi (Jan Hátl 1873–1915, Brtev č. 37; Josef Hátle * 1891), Lelkové (Vřesník, farnost Bělohrad) · Kapitoly knihy: kapitola Hátlů (Brtev), kapitola Lelků

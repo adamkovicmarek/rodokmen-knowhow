@@ -1,4 +1,4 @@
-> Kopie textu ze znalostí repozitáře rodokmen-knowhow; upravuje se zdroj, kopie se generuje.
+> Kopie textu ze `znalosti/genealogie/rodokmen/`; upravuje se zdroj, kopie generuje skript.
 
 # Košická Polianka (Lengyelfalva) – malá zemědělská ves sousedící se Zdobou
 Klíč: `kosicka_polianka` · Rody / osoby: matriky Polianky (Vaszilyové a sňatky 1843–54 k dohledání) · Kapitoly knihy: kapitola Adamkovičů a Vaszilyů (okraj)

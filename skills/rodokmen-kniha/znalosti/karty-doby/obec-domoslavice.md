@@ -1,4 +1,4 @@
-> Kopie textu ze znalostí repozitáře rodokmen-knowhow; upravuje se zdroj, kopie se generuje.
+> Kopie textu ze `znalosti/genealogie/rodokmen/`; upravuje se zdroj, kopie generuje skript.
 
 # Domoslavice (část obce Ostroměř, okres Jičín) – ves Kateřiny Chundelové v lokálii Lískovice
 Klíč: `domoslavice` · Rody / osoby: Kateřina, dcera baráčníka Josefa z Domoslavic (příjmení čteno nejistě), manželka Jana Chundely (sňatek 1815) · Související: [obec-holovousy.md](obec-holovousy.md)

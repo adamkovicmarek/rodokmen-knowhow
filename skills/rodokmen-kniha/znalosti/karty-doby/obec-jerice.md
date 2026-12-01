@@ -1,4 +1,4 @@
-> Kopie textu ze znalostí repozitáře rodokmen-knowhow; upravuje se zdroj, kopie se generuje.
+> Kopie textu ze `znalosti/genealogie/rodokmen/`; upravuje se zdroj, kopie generuje skript.
 
 # Jeřice (okres Jičín) – farní ves a statek pro Votuz a Chloumek
 Klíč: `jerice` · Rody / osoby: Heligrovi z Votuze a Čiháčkovi z Chloumku (sňatek Jan Heligr × Anna Čiháčková 16. 9. 1817 v Jeřicích) · Související: [obec-votuz.md](obec-votuz.md), [obec-chloumek.md](obec-chloumek.md)

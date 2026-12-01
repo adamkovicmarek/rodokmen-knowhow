@@ -1,4 +1,4 @@
-> Kopie textu ze znalostí repozitáře rodokmen-knowhow; upravuje se zdroj, kopie se generuje.
+> Kopie textu ze `znalosti/genealogie/rodokmen/`; upravuje se zdroj, kopie generuje skript.
 
 # C. a k. pěší pluk č. 34 „Kaiser Wilhelm“ (Košice) – košický pluk, do kterého šli muži z Abova; u něj sloužil András Tóth, zajatý v Tomsku
 Klíč: `pesi_pluk_34` (souvisí heslo `pochodova_setnina` – András Tóth u 4. pochodové setniny) · Osoby: András Tóth (* 25. 8. 1877 Alsó-Hutka č. 9, boční – bratr předka Erzsébet Tóth) · pro srovnání u Andráse Bacsó 1879 (pluk Abova; číslo 34 čtením vyloučeno, karta útvaru `osmy_pluk_bacso`) a pro Joannes Adamkovics 1865 (karta [doba-vojenske-snatky-a-matriky.md](doba-vojenske-snatky-a-matriky.md)) · Kapitoly: Vojáci (oddíl Zajetí a Rusko); Zdoba a okolí

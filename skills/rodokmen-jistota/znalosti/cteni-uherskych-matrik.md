@@ -1,4 +1,4 @@
-> Kopie textu ze znalostí repozitáře rodokmen-knowhow; upravuje se zdroj, kopie se generuje.
+> Kopie textu ze `znalosti/genealogie/rodokmen/`; upravuje se zdroj, kopie generuje skript.
 
 > **Poznámka ke sdílené kopii (5. 11. 2026):** příručka vznikla v našem projektu pro farnosti Krásna nad Hornádom a Zdoba.
 > Odkazy na soubory `nalezy-matriky.md`, `CLAUDE.md` a `playbook.md` vedou do našeho projektu nebo do skillu

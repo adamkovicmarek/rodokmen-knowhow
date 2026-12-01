@@ -1,4 +1,4 @@
-> Kopie textu ze znalostí repozitáře rodokmen-knowhow; upravuje se zdroj, kopie se generuje.
+> Kopie textu ze `znalosti/genealogie/rodokmen/`; upravuje se zdroj, kopie generuje skript.
 
 # Tkadlec – domácká výroba plátna a bavlněných tkanin v Podkrkonoší
 Klíč hesla: `tkadlec` · Osoby s heslem tkadlec v datech: Jakub Hlavatý (Rohoznice, 1754 „casarius textor“), Václav Slavík starší (Bělá, 1793 „Weber“, ztotožnění pravděpodobné), jeho vnuk Václav Slavík (Prostřední Nová Ves č. 26, 1869 „nájemník a tkadlec“) · Kapitoly: I–II Podkrkonoší

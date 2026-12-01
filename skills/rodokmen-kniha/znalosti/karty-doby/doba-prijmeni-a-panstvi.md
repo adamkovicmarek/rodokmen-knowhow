@@ -1,4 +1,4 @@
-> Kopie textu ze znalostí repozitáře rodokmen-knowhow; upravuje se zdroj, kopie se generuje.
+> Kopie textu ze `znalosti/genealogie/rodokmen/`; upravuje se zdroj, kopie generuje skript.
 
 # Příjmení a panství – kdo nesl naše příjmení v soupisu 1651 a Berní rule 1654, co jména znamenají a kde žijí dnes
 Klíč: `prijmeni_a_panstvi` · Rody: Špůr, Hátle/Hátl, Cerman, Lelek, Čihák, Sehnal, Nálevka, Bartoníček, Vaňura, Lasík, Janeček, Čeliš (Čechy); Adamkovič, Bacsó/Bačo, Rosztás, Tóth, Vaszily, Keresztúri (Zdoba a Abovsko) · Kapitoly: úvod knihy „Odkud jsou naše jména“, úvody kapitol rodů

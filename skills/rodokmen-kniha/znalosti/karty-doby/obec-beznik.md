@@ -1,4 +1,4 @@
-> Kopie textu ze znalostí repozitáře rodokmen-knowhow; upravuje se zdroj, kopie se generuje.
+> Kopie textu ze `znalosti/genealogie/rodokmen/`; upravuje se zdroj, kopie generuje skript.
 
 # Bezník (část obce Borek, okres Jičín) – ves Krupků na Miletínsku
 Klíč: `beznik` · Rody / osoby: Krupkovi (Josef Krupka (?), krejčí v Bezníku č. 13, † 1785; dcera Marie * 1768, nevěsta Karla Nejedlého z Vlkanova 1791) · Související: [obec-vlkanov.md](obec-vlkanov.md), [obec-miletin.md](obec-miletin.md)

@@ -1,4 +1,4 @@
-> Kopie textu ze znalostí repozitáře rodokmen-knowhow; upravuje se zdroj, kopie se generuje.
+> Kopie textu ze `znalosti/genealogie/rodokmen/`; upravuje se zdroj, kopie generuje skript.
 
 # Slovníček pojmů z matrik, sčítání a listin – stavy, povolání, církevní a vojenské zkratky (Čechy a Uhry)
 Krátká hesla z interního slovníčku rodinného výzkumu, ke kterým nevznikla samostatná karta. Pojmy s plnou kartou (domkář, krejčí, tkadlec, zedník, železniční zřízenec, dragoun, honvéd, legionář, výměnkář a další) jsou v souborech `povolani-*.md` této složky.

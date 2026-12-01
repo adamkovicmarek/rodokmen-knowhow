@@ -1,4 +1,4 @@
-> Kopie textu ze znalostí repozitáře rodokmen-knowhow; upravuje se zdroj, kopie se generuje.
+> Kopie textu ze `znalosti/genealogie/rodokmen/`; upravuje se zdroj, kopie generuje skript.
 
 # „5. (?) pěší pluk“ u Andráse Bacsó (sňatek 1879) – číslo čteno nejistě (5, varianta 8 nebo 3); který útvar to byl, nerozhodnuto
 Klíč: `osmy_pluk_bacso` (název souboru z doby, kdy se číslice četla jako 8; id se nemění) · Osoby: András Bacsó (* 1851/52 – křest 17. 9. 1852 Olšovany/Ösva pravděpodobně jeho; † 25. 9. 1893 Ösva č. 18) · Kapitoly: Vojáci; Olšovany a Zdoba (Bacsóovi)

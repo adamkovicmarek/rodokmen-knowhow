@@ -1,4 +1,4 @@
-> Kopie textu ze znalostí repozitáře rodokmen-knowhow; upravuje se zdroj, kopie se generuje.
+> Kopie textu ze `znalosti/genealogie/rodokmen/`; upravuje se zdroj, kopie generuje skript.
 
 # Obuvník, švec – časté řemeslo, i na venkově
 Klíč hesla: `obuvnik` · Osoby s heslem obuvník v datech: Josef Čeliš starší (zápisy 1844–1884) a jeho syn Josef Čeliš (1884) · Další výskyty slova: Antonín Čeliš (* 1852, sňatek 1873, ztotožnění pravděpodobné), Michael (Mihal) Adamkovics (* 1875, „švec“ v lodním seznamu 1900, pravděpodobně on) · Kapitoly: III, Amerika

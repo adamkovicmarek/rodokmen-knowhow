@@ -1,4 +1,4 @@
-> Kopie textu ze znalostí repozitáře rodokmen-knowhow; upravuje se zdroj, kopie se generuje.
+> Kopie textu ze `znalosti/genealogie/rodokmen/`; upravuje se zdroj, kopie generuje skript.
 
 # Zemská obrana (Landwehr) v Čechách kolem roku 1845 – záloha linijních pluků, ke které patřil Jan Hátle z Dobše, „sprostý muž při zemské obraně, 2hém Bataillonu“
 Klíč: `zemska_obrana_1845` · Osoby: Jan Hátle (* 5. 6. 1807 Dobeš č. 18, chalupník a baráčník v Dobši č. 20) · Kapitoly: Vojáci; Dobeš a Vidoň (Hátlovi a Špůrovi)

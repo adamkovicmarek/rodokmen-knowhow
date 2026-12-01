@@ -1,4 +1,4 @@
-> Kopie textu ze znalostí repozitáře rodokmen-knowhow; upravuje se zdroj, kopie se generuje.
+> Kopie textu ze `znalosti/genealogie/rodokmen/`; upravuje se zdroj, kopie generuje skript.
 
 # Zedník – stavební řemeslník se sezónní prací
 Klíč hesla: `zednik` · Osoby a kapitoly: Jan Hátl (1873–1915; „zedník“ 1901 a 1921), Josef Urban („chalup. zednjka“ 1805, „zednjka“ 1815) · Kapitoly: II–III Podkrkonoší

@@ -1,4 +1,4 @@
-> Kopie textu ze znalostí repozitáře rodokmen-knowhow; upravuje se zdroj, kopie se generuje.
+> Kopie textu ze `znalosti/genealogie/rodokmen/`; upravuje se zdroj, kopie generuje skript.
 
 # Zajetí v Rusku 1914–1920 – rakousko-uherští zajatci na Sibiři (tábor Tomsk) a jejich návraty; András Tóth a otázka Karla Lelka
 Klíč: `zajeti_rusko_1914_1920` · Osoby: András Tóth (* 25. 8. 1877 Alsó-Hutka, boční příbuzný z rodu Tóth; pěší pluk 34, zajat, Tomsk 1915 – ztotožnění pravděpodobné); Karel Lelek (* 1891 Vřesník, pravděpodobný bratr Františka Lelka; polní kanónový pluk 10, raněn 1917 – ztotožnění se seznamem ztrát pravděpodobné, zajetí nedoloženo) · Související karta: [povolani-vyslouzily-vojak.md](povolani-vyslouzily-vojak.md) (András Tóth jako boční voják) · Kapitoly: Vojáci (oddíl o zajetí)

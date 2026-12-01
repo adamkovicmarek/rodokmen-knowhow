@@ -63,7 +63,9 @@ Pluginem (skill se pak jmenuje `rodokmen-knowhow:rodokmen-rozhovory`):
 /plugin install rodokmen-knowhow@rodokmen-knowhow
 ```
 
-Aktualizace: `/plugin marketplace update rodokmen-knowhow` a znovu instalace nebo aktualizace pluginu v nabídce `/plugin`.
+Aktualizace: v Claude Code `/plugin marketplace update rodokmen-knowhow`, pak v terminálu
+`claude plugin update rodokmen-knowhow@rodokmen-knowhow` a restart Claude Code; automatickou aktualizaci zapneš v `/plugin`
+v seznamu katalogů (marketplaces). Podrobně úvodní README repozitáře, odstavec Aktualizace.
 
 Kopií jedné složky:
 

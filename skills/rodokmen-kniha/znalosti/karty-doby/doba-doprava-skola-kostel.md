@@ -1,4 +1,4 @@
-> Kopie textu ze znalostí repozitáře rodokmen-knowhow; upravuje se zdroj, kopie se generuje.
+> Kopie textu ze `znalosti/genealogie/rodokmen/`; upravuje se zdroj, kopie generuje skript.
 
 # Železnice, škola, kostel a hospoda v dosahu předků – co měli naši lidé „za humny“ (1660–1946)
 Klíč: `doprava_skola_kostel` · Rody / obce: Lelkové (Vřesník), Hátlové (Brtev, Dobeš), Špůrové (Vidoň), Cermanovi (Velká Jesenice), Adamkovičové a Vaszilyové (Zdoba) · Kapitoly knihy: kapitoly rodů podle obcí; karta povolání [povolani-zeleznicni-zrizenec.md](povolani-zeleznicni-zrizenec.md) (Lelek)

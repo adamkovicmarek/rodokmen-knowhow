@@ -1,4 +1,4 @@
-> Kopie textu ze znalostí repozitáře rodokmen-knowhow; upravuje se zdroj, kopie se generuje.
+> Kopie textu ze `znalosti/genealogie/rodokmen/`; upravuje se zdroj, kopie generuje skript.
 
 # Holovousy (okres Jičín) – statek a ves Chundelů ve farnosti Chodovice
 Klíč: `holovousy` · Rody / osoby: Chundelovi (Jan Chundela, podruh, později baráčník; dcera Františka Chundelová * 2. 11. 1818 Holovousy č. 16, nevěsta 1834) · Související: [obec-domoslavice.md](obec-domoslavice.md), [obec-vlkanov.md](obec-vlkanov.md)

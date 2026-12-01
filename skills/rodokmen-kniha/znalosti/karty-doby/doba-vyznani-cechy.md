@@ -1,4 +1,4 @@
-> Kopie textu ze znalostí repozitáře rodokmen-knowhow; upravuje se zdroj, kopie se generuje.
+> Kopie textu ze `znalosti/genealogie/rodokmen/`; upravuje se zdroj, kopie generuje skript.
 
 # Vyznání v Podkrkonoší – toleranční patent, vznik Českobratrské církve evangelické 1918 a přestupy po roce 1920
 Klíč: `vyznani_cechy` · Region: Hořicko a Novopacko

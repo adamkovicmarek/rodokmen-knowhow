@@ -25,8 +25,8 @@ fungují i samostatně.
 Plugin rodokmen je základ: vede projekt od rodinných vzpomínek přes matriky k rodinnému webu a nese seznam archivů a pořadí
 kroků, když matriky nestačí. Naše tři skilly jsou vrstva nad ním – `rodokmen-jistota` na jistotu údajů a kontrolu čtení,
 `rodokmen-kniha` na knihu rodu a `rodokmen-rozhovory` na přepis rozhovorů s rodinou. Každý skill má ve své složce `znalosti/`
-i texty našich zkušeností a Claude je otevře, když na danou situaci dojde – třeba když matriky skončí nebo když příbuzný odjel
-do Ameriky. Skilly se spouštějí podle toho, co napíšete (oddíl „Jak se skilly pouštějí“ níž).
+i texty našich zkušeností a Claude je má otevřít, když na danou situaci dojde – třeba když matriky skončí nebo když příbuzný odjel
+do Ameriky (ve zkoušce je u čtyř situací otevřely oba modely, každý jednou). Skilly se spouštějí podle toho, co napíšete (oddíl „Jak se skilly pouštějí“ níž).
 
 ## Tři skilly
 
@@ -95,7 +95,7 @@ v [jeho README](<skills/rodokmen-rozhovory/README.md>)). Poslední řádek kontr
 
 | Skill | Poslední řádek kontroly |
 |---|---|
-| `rodokmen-jistota` | `SELFTEST PROŠEL (15 kontrol)` |
+| `rodokmen-jistota` | `SELFTEST PROŠEL (15 kontrol)`; bez `zsh` kontrola přeskočí syntaxi skriptu pro schránku macOS a počet je 14 |
 | `rodokmen-kniha` | `SELFTEST PROŠEL (8 kontrol)`; bez Typstu, `pdftotext` nebo `pdftocairo` kontrola sazbu přeskočí a počet je nižší (bez Typstu 6) |
 | `rodokmen-rozhovory` | `SELFTEST PROŠEL (262 testů)` (v této verzi) |
 
@@ -132,10 +132,13 @@ Skill se spustí sám, když zpráva odpovídá situaci, na kterou je napsaný. 
 | „Mám pět souborů m4a, jak se strýcem probíráme příbuzné. Jak je převést na text, aniž bych je posílal někam na internet?“ | `rodokmen-rozhovory` |
 
 V jedné zkoušce 1. 12. 2026 (čistá relace bez osobních skillů, s několika pluginy z prostředí zkoušejícího, každá zpráva jednou, zpráva, která nevyšla,
-ještě dvakrát) spustil model Sonnet nad současnými popisy skillů správný skill u 17 z 18 zpráv a u žádné z 6 zpráv o něčem jiném.
-Nevyšla otázka, jestli údaj z nahraného hovoru platí jako ověřený: spustila `rodokmen-jistota` místo `rodokmen-rozhovory`.
+ještě dvakrát; plugin načtený přímo ze složky, instalaci z katalogu ani kopii složky zkouška neměřila) spustil model Sonnet nad současnými popisy skillů správný skill u 17 z 18 zpráv a u žádné z 6 zpráv o něčem jiném.
+Nevyšla otázka, jestli údaj z nahraného hovoru platí jako ověřený: spustila `rodokmen-jistota` místo `rodokmen-rozhovory`;
+postup zápisu faktů z nahrávek nese `rodokmen-jistota`, takže spuštění jistoty je obhajitelné.
 Model Opus jsme nad současnými popisy neměřili; nad předchozí verzí popisů spustil správný skill u 18 z 18 zpráv a u žádné
 z 6 zpráv o něčem jiném. Zkouška neměří, jak se skilly chovají vedle desítek jiných skillů ve vašem Claude Code.
+Zprávy psal tentýž model, který psal popisy, a popisy jsme ve dvou kolech ladili na této sadě; na jiných formulacích může být
+výsledek horší.
 
 Když se skill nespustí, jmenujte ho: u pluginu `/rodokmen-knowhow:rodokmen-jistota`, u kopie složky `/rodokmen-jistota`
 (u ostatních skillů jejich název).
@@ -161,7 +164,8 @@ mapa a znaky států s roky platnosti), jsou v [psaní knihy](<znalosti/genealog
   se jmény mluvčích v počítači uživatele, bez odesílání zvuku (`rodokmen-rozhovory`).
 - **Neumí:** `rodokmen-jistota` nic bez pluginu rodokmen. Nenahradí genealoga. Nepřečte knihy, které archiv nemá online.
 - **Kniha:** šablona Typst nese hlavní prvky ukázky podoby, ne všechny – co chybí, říká
-  [README skillu](<skills/rodokmen-kniha/README.md>), oddíl Co neumí. Tisk jsme jen zkoumali, export pro
+  [README skillu](<skills/rodokmen-kniha/README.md>), oddíl Co neumí. Šablona se předělává, aby co nejvěrněji odpovídala
+  ukázce podoby; dnešní podoba je přechodná. Tisk jsme jen zkoumali, export pro
   tiskárnu jsme nezkoušeli a celá kniha podle těchto pravidel zatím napsaná ani vytištěná není.
 - **Rozhovory:** lokální přepis běží jen na počítači Apple Silicon (jinde jde dodat soubor slov z jiného přepisovače). Cesta
   z telefonu je vyzkoušená na pětiminutovém výřezu jedné nahrávky, ne změřená; přesnost textu ani mluvčích jsme na ní neměřili.

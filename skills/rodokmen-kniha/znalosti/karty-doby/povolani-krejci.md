@@ -1,4 +1,4 @@
-> Kopie textu ze znalostí repozitáře rodokmen-knowhow; upravuje se zdroj, kopie se generuje.
+> Kopie textu ze `znalosti/genealogie/rodokmen/`; upravuje se zdroj, kopie generuje skript.
 
 # Krejčí – řemeslník šijící oděv
 Klíč hesla: `krejci` · Osoby: Josef Krupka (?), v křtech vnuků 1800 a 1801 zemřelý „Krejčí“ z Bezníku č. 13 · Souvisí: kmotři a svědci – krejčí z Miletína, Rohoznice, Lukavce, Hořejšího dílu a Hořic (1784–1904) · Kapitoly: podle osob (Lelkovi, Nejedlí)

@@ -1,4 +1,4 @@
-> Kopie textu ze znalostí repozitáře rodokmen-knowhow; upravuje se zdroj, kopie se generuje.
+> Kopie textu ze `znalosti/genealogie/rodokmen/`; upravuje se zdroj, kopie generuje skript.
 
 # Vlkanov (sídelní jednotka obce Tetín, okres Jičín) – ves založená 1767
 Klíč: `vlkanov` · Rody / osoby: Nejedlí (Vlkanov č. 1, sňatek 1791; Jan Nejedlý × Marie, vdova po Rachotovi, 1818), Rachotové (Václav Rachota, Vlkanov č. 9, ženich 1811) · Související: [obec-tetin.md](obec-tetin.md), [obec-holovousy.md](obec-holovousy.md), [obec-miletin.md](obec-miletin.md)

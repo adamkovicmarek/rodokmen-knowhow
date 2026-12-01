@@ -1,4 +1,4 @@
-> Kopie textu ze znalostí repozitáře rodokmen-knowhow; upravuje se zdroj, kopie se generuje.
+> Kopie textu ze `znalosti/genealogie/rodokmen/`; upravuje se zdroj, kopie generuje skript.
 
 # Votuz (část obce Boháňka, okres Jičín) – ves Heligrů u statku Jeřice
 Klíč: `votuz` · Rody / osoby: Heligrovi (Mikuláš Heligr (?), baráčník na Votuzi č. 10; syn Jan Heligr, ženich 1817; Anna Heligrová * 21. 11. 1829 Votuz č. 10) · Související: [obec-jerice.md](obec-jerice.md), [obec-chloumek.md](obec-chloumek.md)

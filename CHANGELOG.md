@@ -12,7 +12,8 @@
 - **Popisy skillů** jmenují situace a věty uživatele, podle kterých se skill spouští. Výsledek zkoušky spouštění a její meze
   jsou na úvodní stránce, oddíl „Jak se skilly pouštějí“.
 - **Šablona sazby knihy:** šablona Typst nese hlavní prvky ukázky podoby, ne všechny – co chybí, říká
-  [README skillu](skills/rodokmen-kniha/README.md), oddíl Co neumí. Měření PDF měří i linky, výplně a barvy a přibyla kontrola
+  [README skillu](skills/rodokmen-kniha/README.md), oddíl Co neumí. Šablona se předělává, aby co nejvěrněji odpovídala
+  ukázce podoby; dnešní podoba je přechodná. Měření PDF měří i linky, výplně a barvy a přibyla kontrola
   znaků proti evidenci (`sazba/kontrola_znaku.py`). Kontrola skillu: `SELFTEST PROŠEL (8 kontrol)`
   (bez Typstu 6); u `rodokmen-jistota` `SELFTEST PROŠEL (15 kontrol)`.
 - **Aktualizace z 1.0.0.** Pluginem: v Claude Code `/plugin marketplace update rodokmen-knowhow`, v terminálu

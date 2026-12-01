@@ -1,4 +1,4 @@
-> Kopie textu ze znalostí repozitáře rodokmen-knowhow; upravuje se zdroj, kopie se generuje.
+> Kopie textu ze `znalosti/genealogie/rodokmen/`; upravuje se zdroj, kopie generuje skript.
 
 # Vojenské sňatky a vojenské matriky – proč voják potřeboval povolení k sňatku a kde jsou matriky, které vedla armáda
 Klíč: `vojenske_snatky_a_matriky` (souvisí heslo `vyslouzily_vojak`, karta [povolani-vyslouzily-vojak.md](povolani-vyslouzily-vojak.md)) · Osoby: Joannes Adamkovics (křest 17. 8. 1836 Krásna, rodiče ze Zdoby; boční – bratr předka Andrease; sňatek 6. 2. 1865 „voják s povolením k sňatku“); souvisí Andreas Adamkovics (sňatek 1860 s povolením c. k. místodržitelství v Budíně (?) – civilní úřad, voják to není), Michaël Vaszily (otec jedné ze dvou kandidátek na předkyni; sňatek 1838 „s vojenským povolením“), Michael Vaszily * 1857 (boční; že je ženichem Mihályem 1880, je ztotožnění [pravděpodobné]; při sňatku 1880 vojenský pas pluku 34 z roku 1879), Jan Hátl († 1915, vojenská úmrtní matrika), András Bacsó (1879) · Kapitoly: Vojáci; Zdoba (Adamkovičové)

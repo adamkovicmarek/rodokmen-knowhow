@@ -1,4 +1,4 @@
-> Kopie textu ze znalostí repozitáře rodokmen-knowhow; upravuje se zdroj, kopie se generuje.
+> Kopie textu ze `znalosti/genealogie/rodokmen/`; upravuje se zdroj, kopie generuje skript.
 
 # C. a k. pěší pluk č. 74 (Jičín) – pluk, u kterého sloužili bratři Hátlové z Brtve č. 37 za první světové války
 Klíč: `pesi_pluk_74` · Osoby: Jan Hátl (* 27. 12. 1873 Brtev č. 37, zedník; † 21. 7. 1915 Chomutov), Josef Hátle (* 6. 10. 1891 Brtev, boční – nejspíš bratr přímého předka, ztotožnění s raněným 1914 pravděpodobné; Arad a Vinga; † 1. 9. 1915 Monte dei sei Busi, ztotožnění pravděpodobné) · Kapitoly: Vojáci; Brtev (Hátlovi)

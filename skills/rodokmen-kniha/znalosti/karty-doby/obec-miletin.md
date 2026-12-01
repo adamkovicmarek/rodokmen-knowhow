@@ -1,4 +1,4 @@
-> Kopie textu ze znalostí repozitáře rodokmen-knowhow; upravuje se zdroj, kopie se generuje.
+> Kopie textu ze `znalosti/genealogie/rodokmen/`; upravuje se zdroj, kopie generuje skript.
 
 # Miletín – městečko a farnost nad Vidoní a Dobší, centrum panství
 Klíč: `miletin` · Rody / osoby: Hátlové a Špůrové (farnost Miletín: Jan Hátle * 1781, Jan Hátle * 1807, Josef Hátl * 1850 – Dobeš, Vidoň) · Kapitoly knihy: kapitola Hátlů a Špůrů

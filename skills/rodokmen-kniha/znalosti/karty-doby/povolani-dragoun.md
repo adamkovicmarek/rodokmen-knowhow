@@ -1,4 +1,4 @@
-> Kopie textu ze znalostí repozitáře rodokmen-knowhow; upravuje se zdroj, kopie se generuje.
+> Kopie textu ze `znalosti/genealogie/rodokmen/`; upravuje se zdroj, kopie generuje skript.
 
 # Dragoun – jezdec c. k. a c. a k. armády
 Klíč hesla: `dragoun` (souvisí karta [povolani-vyslouzily-vojak.md](povolani-vyslouzily-vojak.md)) · Osoba: Antonín Vaňura * 1854, „reservník 1. pluku dragounů“ (sňatek 18. 11. 1879, Brtev)

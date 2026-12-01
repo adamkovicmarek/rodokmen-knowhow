@@ -1,4 +1,4 @@
-> Kopie textu ze znalostí repozitáře rodokmen-knowhow; upravuje se zdroj, kopie se generuje.
+> Kopie textu ze `znalosti/genealogie/rodokmen/`; upravuje se zdroj, kopie generuje skript.
 
 # Tetín (okres Jičín) – ves z rozprodaného dvora na Miletínsku
 Klíč: `tetin` · Rody / osoby: Špůrové (Anna Špůrová * 24. 2. 1832 Tetín č. 14, dcera familianta Josefa Špůra; vdávala se 29. 1. 1850 za Václava Nejedlého z Vlkanova) · Související: [obec-vidon.md](obec-vidon.md), [obec-vlkanov.md](obec-vlkanov.md), [obec-miletin.md](obec-miletin.md), [obec-vresnik.md](obec-vresnik.md)

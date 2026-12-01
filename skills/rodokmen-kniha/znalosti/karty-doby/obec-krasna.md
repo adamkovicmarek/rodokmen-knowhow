@@ -1,4 +1,4 @@
-> Kopie textu ze znalostí repozitáře rodokmen-knowhow; upravuje se zdroj, kopie se generuje.
+> Kopie textu ze `znalosti/genealogie/rodokmen/`; upravuje se zdroj, kopie generuje skript.
 
 # Krásna nad Hornádom (Abaszéplak) – sídlo benediktinského opátství a římskokatolické fary Zdoby, dnes část Košic
 Klíč: `krasna` · Rody / osoby: Adamkovičové (křty v římskokatolické faře 1884; Andreas má v datech Krásnou) · Kapitoly knihy: kapitola Adamkovičů (okraj)

@@ -1,4 +1,4 @@
-> Kopie textu ze znalostí repozitáře rodokmen-knowhow; upravuje se zdroj, kopie se generuje.
+> Kopie textu ze `znalosti/genealogie/rodokmen/`; upravuje se zdroj, kopie generuje skript.
 
 # Poddanství v Čechách 1740–1848 – panství Miletín a Bělohrad, robota, patenty a konec poddanství
 Klíč: `poddanstvi_cechy` (souvisí hesla `domkar`, `baracnik`) · Obce a rody: Vřesník (Lelkové, Nálevkové), Brtev (Vaňurové), Dobeš a Vidoň (Hátlové, Špůrové), Horní a Dolní Nová Ves (Sehnalové, Bartoníčkové, Lasíkové) · Kapitoly: I–III Podkrkonoší (rámeček „Doba“ k 18. a první půli 19. století)

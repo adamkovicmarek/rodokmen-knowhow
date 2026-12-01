@@ -1,4 +1,4 @@
-> Kopie textu ze znalostí repozitáře rodokmen-knowhow; upravuje se zdroj, kopie se generuje.
+> Kopie textu ze `znalosti/genealogie/rodokmen/`; upravuje se zdroj, kopie generuje skript.
 
 # Časová osa 1740–1993 – panovníci, stát a co to znamenalo pro vesnici v Čechách (Č) a na východním Slovensku (SK)
 Klíč: `casova_osa` · Obce: Vřesník, Brtev, Dobeš, Vidoň (Č); Zdoba (SK) · Kapitoly: všechny – rámečky „Doba“ a úvod epoch

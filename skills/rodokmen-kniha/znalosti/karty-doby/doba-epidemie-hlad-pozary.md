@@ -1,4 +1,4 @@
-> Kopie textu ze znalostí repozitáře rodokmen-knowhow; upravuje se zdroj, kopie se generuje.
+> Kopie textu ze `znalosti/genealogie/rodokmen/`; upravuje se zdroj, kopie generuje skript.
 
 # Epidemie, hlad a požáry – mor, hladová léta, cholera a oheň v obcích předků (1758–1918)
 Klíč: `epidemie_hlad_pozary` · Rody / obce: Lelkové a Hátlové (Vřesník, Brtev, Bělohradsko), Hátlové a Špůrové (Dobeš, Vidoň), Adamkovičové a Vaszilyové (Zdoba) · Kapitoly knihy: kapitoly rodů podle obcí (rámeček „Doba“), úvod české větve (1771–72), úvod zdobské větve (1831)

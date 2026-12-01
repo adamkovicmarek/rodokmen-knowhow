@@ -1,4 +1,4 @@
-> Kopie textu ze znalostí repozitáře rodokmen-knowhow; upravuje se zdroj, kopie se generuje.
+> Kopie textu ze `znalosti/genealogie/rodokmen/`; upravuje se zdroj, kopie generuje skript.
 
 # Vystěhovalectví do USA – odchody z Abova (Zdoba) do pensylvánských dolů a papíren New Yorku, 1880–1914
 Klíč: `vystehovalectvi_usa` · Osoby: Erzsi Adamkovics, pravděpodobně Elisabetha * 1879 (loď Weimar 17. 1. 1899 do Jedda k bratrovi Andrásovi – kdo z bratrů to byl, Andreas * 1869, nebo Joannes * 1873, je v datech nerozhodnuto; 16. 3. 1899 jela do Jedda ještě Erzebet Adamkovic, 19, ze Zdoby – táž nebo jiná, nerozhodnuto), Mihal Adamkovics, 25 let, švec (loď Barbarossa 5. 7. 1900 do Jedda k bratrovi; pravděpodobně pozdější Michael J. Adams, 1910 Wilna/Deferiet). **Spíš jmenovec, ne náš předek:** András Vaszily, 26 let, ženatý, ze Zdoby (Kaiser Wilhelm der Grosse 23. 7. 1912 do Deferietu k bratrovi Mikeovi) – s naším Ondrejem Vasiľem * 1885 ho projekt nespojuje, vede ho jako „spíš jinou osobu“ (Ondrej měl 1917 syna ve Zdobě) · Kapitoly knihy: kapitola Adamkovičů a Vaszilyů (Amerika – hlavní text)

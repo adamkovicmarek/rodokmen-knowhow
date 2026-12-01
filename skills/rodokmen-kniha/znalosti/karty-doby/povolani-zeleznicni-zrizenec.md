@@ -1,4 +1,4 @@
-> Kopie textu ze znalostí repozitáře rodokmen-knowhow; upravuje se zdroj, kopie se generuje.
+> Kopie textu ze `znalosti/genealogie/rodokmen/`; upravuje se zdroj, kopie generuje skript.
 
 # Železniční zřízenec – zaměstnanec dráhy, slovo s obecným i úředním významem
 Klíč hesla: `zeleznicni_zrizenec` (souvisí heslo strážník při dráze ve [slovníčku](slovnicek-pojmu.md) a karta [doba-zeleznicari.md](doba-zeleznicari.md)) · Osoby: František Lelek (1914 zemědělský dělník, 1921 „železniční služba“ u státních drah, 1922 „železniční zřízenec“), Josefa Lelková („železničním zřízencem s chotí“, 1922); Václav Lelek * 1879 jen stopa · Kapitoly: rodina Lelků

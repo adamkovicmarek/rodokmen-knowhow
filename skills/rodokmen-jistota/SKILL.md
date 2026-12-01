@@ -278,14 +278,15 @@ u nás kritik 8. 11. 2026 chytil tři úniky (adresář z roku 1929, odkazy mezi
 | obrázek FamilySearch ze schránky (macOS) | `scripts/schranka_png.sh` |
 
 ## Zkušenosti a know-how – čti, až je potřebuješ
-Obecný seznam archivů a pořadí kroků u mrtvého bodu nese plugin rodokmen (`reference/portaly.md`, `reference/metodika.md`); texty
-ve `znalosti/` jsou zkušenost nad ním. Cesty v tabulce jsou relativní ke složce tohoto skillu
-(ze které je načtený tento `SKILL.md`), ne ke kořeni pluginu ani projektu: `<složka skillu>/znalosti/postup.md`.
+Obecný seznam archivů a pořadí kroků u mrtvého bodu nese plugin rodokmen v souborech `reference/portaly.md`
+a `reference/metodika.md` (plugin rodokmen); texty ve `znalosti/` jsou zkušenost nad ním. Cesty v tabulce jsou relativní ke složce tohoto skillu
+(ze které je načtený tento `SKILL.md`), ne ke kořeni pluginu ani projektu: `<složka skillu>/znalosti/postup.md`; výjimkou
+jsou cesty označené „(plugin rodokmen)“, ty leží ve složce skillu pluginu rodokmen.
 
 | Situace | Soubor | Kdy |
 |---|---|---|
 | první čtení zápisu v projektu nebo první dávka pomocníků | `znalosti/chyby-a-pouceni.md` (oddíly 1 a 2) | povinně, jednou na začátku práce |
-| matriky končí, osoba v nich není, mrtvý bod | `znalosti/postup.md`, `znalosti/archivy-cesko-slovensko.md` | povinně před první radou, kde hledat dál, a před větou „dál to nejde“; nejdřív pořadí kroků z `reference/metodika.md` pluginu rodokmen |
+| matriky končí, osoba v nich není, mrtvý bod | `znalosti/postup.md`, `znalosti/archivy-cesko-slovensko.md` | povinně před první radou, kde hledat dál, a před větou „dál to nejde“; nejdřív pořadí kroků z `reference/metodika.md` (plugin rodokmen) |
 | příbuzný odjel do Ameriky | `znalosti/usa-vystehovalci-a-lode.md` | povinně před prvním hledáním v amerických pramenech |
 | latinský, maďarský nebo řeckokatolický zápis | `znalosti/cteni-uherskych-matrik.md` | povinně, jakmile uživatel takový zápis zmíní, i dřív, než pošle snímek; krátký tahák `reference/cteni-zapisu.md` ho nenahrazuje |
 | návrhy z cizích stromů | `znalosti/myheritage-shody.md` | povinně a s varováním o podmínkách služby |

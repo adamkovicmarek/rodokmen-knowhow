@@ -1,4 +1,4 @@
-> Kopie textu ze znalostí repozitáře rodokmen-knowhow; upravuje se zdroj, kopie se generuje.
+> Kopie textu ze `znalosti/genealogie/rodokmen/`; upravuje se zdroj, kopie generuje skript.
 
 # Horník – v antracitových dolech Pensylvánie (Jeddo)
 Klíč hesla: `hornik` · Souvisí: vystěhovalci ze Zdoby s cílem Jeddo (Pensylvánie) 1899–1900 – žádný z nich není v datech doložen jako horník; kandidát „Andrew Adams“, horník ve Freelandu, je slabý · Kapitoly: Amerika

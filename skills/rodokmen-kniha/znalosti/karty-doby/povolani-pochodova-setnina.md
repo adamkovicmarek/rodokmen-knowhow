@@ -1,4 +1,4 @@
-> Kopie textu ze znalostí repozitáře rodokmen-knowhow; upravuje se zdroj, kopie se generuje.
+> Kopie textu ze `znalosti/genealogie/rodokmen/`; upravuje se zdroj, kopie generuje skript.
 
 # Pochodová setnina – doplněk posílaný z domova k pluku v poli, k tomu náhradní setnina a náhradní prapor
 Klíč hesla: `pochodova_setnina` (souvisí hesla náhradní setnina, náhradní záložník a Fahrsoldat ve [slovnicek-pojmu.md](slovnicek-pojmu.md); karty útvarů [utvar-pesi-pluk-34.md](utvar-pesi-pluk-34.md), [utvar-pesi-pluk-74.md](utvar-pesi-pluk-74.md)) · Osoby: András Tóth * 1877, „IR. Nr. 34, 4. MarschKomp.“, zajat (seznam ztrát 27. 4. 1915); Jan Hátl, „IR. Nr. 74, 2. ErsKomp.“, † 21. 7. 1915 Chomutov

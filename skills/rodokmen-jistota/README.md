@@ -115,8 +115,10 @@ Pluginem (skill se pak jmenuje `rodokmen-knowhow:rodokmen-jistota`):
 /plugin install rodokmen-knowhow@rodokmen-knowhow
 ```
 
-První dva řádky přidají plugin rodokmen, bez kterého skill nedává smysl. Aktualizace: `/plugin marketplace update rodokmen-knowhow`
-a znovu instalace nebo aktualizace pluginu v nabídce `/plugin`. Projekt založ a skripty ověř podle bodů 1 a 3 níže.
+První dva řádky přidají plugin rodokmen, bez kterého skill nedává smysl. Aktualizace: v Claude Code
+`/plugin marketplace update rodokmen-knowhow`, pak v terminálu `claude plugin update rodokmen-knowhow@rodokmen-knowhow`
+a restart Claude Code (plugin rodokmen stejně s `rodokmen-skill` a `rodokmen@rodokmen-skill`); automatickou aktualizaci
+zapneš v `/plugin` → Marketplaces. Podrobně úvodní README repozitáře, odstavec Aktualizace. Projekt založ a skripty ověř podle bodů 1 a 3 níže.
 
 Kopií jedné složky:
 

@@ -1,4 +1,4 @@
-> Kopie textu ze znalostí repozitáře rodokmen-knowhow; upravuje se zdroj, kopie se generuje.
+> Kopie textu ze `znalosti/genealogie/rodokmen/`; upravuje se zdroj, kopie generuje skript.
 
 # Lukaveček (zaniklá část obce, dnes v obci Borek, okres Jičín) – vesnička panství Miletín
 Klíč: `lukavecek` · Rody / osoby: Anna Štefanová (křest 8. 4. 1788, Lukaveček č. 3; ztotožnění pravděpodobné) · Související: [obec-beznik.md](obec-beznik.md), [obec-miletin.md](obec-miletin.md)

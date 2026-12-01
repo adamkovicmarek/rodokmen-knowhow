@@ -1,4 +1,4 @@
-> Kopie textu ze znalostí repozitáře rodokmen-knowhow; upravuje se zdroj, kopie se generuje.
+> Kopie textu ze `znalosti/genealogie/rodokmen/`; upravuje se zdroj, kopie generuje skript.
 
 # Vidoň (osada obce Tetín, okres Jičín) – ves Špůrů na Miletínsku
 Klíč: `vidon` · Rody / osoby: Špůrové (Jiří – Vidoň č. 13/14; Kateřina Špůrová * 1817, Jan Špůr * 1818 – Vidoň č. 15, 1809–1872), Hátlové (Jan Hátle × Kateřina Špůrová, Vidoň u Miletína) · Kapitoly knihy: kapitola Hátlů a Špůrů

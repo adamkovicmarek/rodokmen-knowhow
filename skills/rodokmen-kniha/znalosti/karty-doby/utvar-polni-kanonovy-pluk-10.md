@@ -1,4 +1,4 @@
-> Kopie textu ze znalostí repozitáře rodokmen-knowhow; upravuje se zdroj, kopie se generuje.
+> Kopie textu ze `znalosti/genealogie/rodokmen/`; upravuje se zdroj, kopie generuje skript.
 
 # C. a k. polní kanónový pluk č. 10 (Budapešť) – dělostřelecký pluk, u něhož seznam ztrát 1917 vede raněného kanonýra Karla Lelka z Vřesníku (ztotožnění pravděpodobné)
 Klíč: `polni_kanonovy_pluk_10` (souvisí heslo `delostrelec`, karta [povolani-delostrelec.md](povolani-delostrelec.md)) · Osoby: Karel Lelek (* 23. 8. 1891 Vřesník č. 5, boční – pravděpodobný bratr předka Františka Lelka) · Kapitoly: Vojáci; Vřesník (Lelkovi)

@@ -1,4 +1,4 @@
-> Kopie textu ze znalostí repozitáře rodokmen-knowhow; upravuje se zdroj, kopie se generuje.
+> Kopie textu ze `znalosti/genealogie/rodokmen/`; upravuje se zdroj, kopie generuje skript.
 
 # Chloumek (část obce Boháňka, okres Jičín) – ves Čiháčků u statku Jeřice
 Klíč: `chloumek` · Rody / osoby: Čiháčkovi (Anna Čiháčková z Chloumku č. 17, dcera zemřelého baráčníka Václava Čiháčka (?), nevěsta 1817), Heligrovi (děti Jana Heligra a Anny Čiháčkové 1818–1822, Chloumek č. 16) · Související: [obec-jerice.md](obec-jerice.md), [obec-votuz.md](obec-votuz.md)

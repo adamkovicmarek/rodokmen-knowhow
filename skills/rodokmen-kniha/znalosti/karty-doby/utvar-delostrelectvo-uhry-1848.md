@@ -1,4 +1,4 @@
-> Kopie textu ze znalostí repozitáře rodokmen-knowhow; upravuje se zdroj, kopie se generuje.
+> Kopie textu ze `znalosti/genealogie/rodokmen/`; upravuje se zdroj, kopie generuje skript.
 
 # Dělostřelectvo v Uhrách do roku 1848 – služba, ze které se vrátil „vysloužilý dělostřelec“ Mihály (Michaël) Vaszily z Nižné Myšle, otec kandidátky na Marii Vaszily
 Klíč: `delostrelectvo_uhry_1848` (souvisí hesla `delostrelec`, `vyslouzily_vojak`; karty pojmů `delostrelec`, `vyslouzily_vojak`) · Osoby: Mihály (Michaël) Vaszily († 4. 12. 1848 Nižná Myšľa), otec slabší kandidátky (b) na předka Marii Vaszily – **jen kandidát, nerozhodnuto** · Kapitoly: Vojáci; Zdoba a Nižná Myšľa (Vaszilyovi)

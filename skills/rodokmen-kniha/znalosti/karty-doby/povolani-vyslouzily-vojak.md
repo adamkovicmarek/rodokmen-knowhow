@@ -1,4 +1,4 @@
-> Kopie textu ze znalostí repozitáře rodokmen-knowhow; upravuje se zdroj, kopie se generuje.
+> Kopie textu ze `znalosti/genealogie/rodokmen/`; upravuje se zdroj, kopie generuje skript.
 
 # Vysloužilý voják, vojín v záloze, voják s povolením k sňatku
 Klíč hesla: `vyslouzily_vojak` · Osoby a kapitoly: Michaël Vaszily, otec jedné ze dvou kandidátek na předkyni Marii Vaszily (nerozhodnuto), 1838 „Invalidus miles“, † 1848 „vysloužilý dělostřelec“, 19 let služby (ženich 1838 a zemřelý 1848 jsou nejspíš týž muž – pravděpodobné); Joannes Adamkovics 1865 „voják s povolením k sňatku“; Antonín Vaňura * 1854 „reservník 1. pluku dragounů“ 1879 · Kapitoly: I–III, Vojáci

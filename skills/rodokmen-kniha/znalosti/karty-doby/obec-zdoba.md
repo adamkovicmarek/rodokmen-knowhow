@@ -1,4 +1,4 @@
-> Kopie textu ze znalostí repozitáře rodokmen-knowhow; upravuje se zdroj, kopie se generuje.
+> Kopie textu ze `znalosti/genealogie/rodokmen/`; upravuje se zdroj, kopie generuje skript.
 
 # Zdoba (Izdoba, dnes Sady nad Torysou) – řeckokatolická ves u Košic, domov Adamkovičů a Vaszilyů
 Klíč: `zdoba` · Rody / osoby: Adamkovičové (Joannes, Andreas, Štefan), Vaszilyové (Maria, Mihály), vystěhovalci do USA · Kapitoly knihy: kapitola Adamkovičů a Vaszilyů

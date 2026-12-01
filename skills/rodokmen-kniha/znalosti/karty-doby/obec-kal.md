@@ -1,4 +1,4 @@
-> Kopie textu ze znalostí repozitáře rodokmen-knowhow; upravuje se zdroj, kopie se generuje.
+> Kopie textu ze `znalosti/genealogie/rodokmen/`; upravuje se zdroj, kopie generuje skript.
 
 # Kal (osada obce Pecka, okres Jičín) – ves Nosků ve farnosti Pecka
 Klíč: `kal` · Rody / osoby: Noskové (Josef Nosek × Marie; dcery Anna * 1764 a Marie * 1767, pravděpodobně pozdější manželka Jana Hlavatého z Vřesníku) · Související: [obec-pecka.md](obec-pecka.md), [obec-vresnik.md](obec-vresnik.md)

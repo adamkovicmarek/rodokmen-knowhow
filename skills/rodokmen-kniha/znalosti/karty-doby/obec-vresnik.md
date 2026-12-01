@@ -1,4 +1,4 @@
-> Kopie textu ze znalostí repozitáře rodokmen-knowhow; upravuje se zdroj, kopie se generuje.
+> Kopie textu ze `znalosti/genealogie/rodokmen/`; upravuje se zdroj, kopie generuje skript.
 
 # Vřesník (okres Jičín) – malá ves farnosti Bělohrad, kde Lelkové drželi chalupu č. 26
 Klíč: `vresnik` · Rody / osoby: Lelkové (Jiří, Josef * asi 1769 (křest 24. 9. 1768 pravděpodobně jeho) × Alžběta Nálevková, Josef * 1806 × Anna Heligrová, Josef * 1854, František * 1882, Karel * 1891), Nálevkové (Jan), stopa Hátle a Špůr · Kapitoly knihy: kapitola Lelků

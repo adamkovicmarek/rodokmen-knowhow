@@ -1,4 +1,4 @@
-> Kopie textu ze znalostí repozitáře rodokmen-knowhow; upravuje se zdroj, kopie se generuje.
+> Kopie textu ze `znalosti/genealogie/rodokmen/`; upravuje se zdroj, kopie generuje skript.
 
 # Kantor (ludimagister, cantor) – vesnický učitel v Uhrách před 1868
 Klíč hesla: `kantor` · Osoby: Michael Adamkovits († 1833 ve věku 84 let), při pohřbu 1833 „ex-Cantor“ (bývalý kantor); kde kantorem byl, nevíme · Souvisí: kmotr Joannes Zamek / Zemek (?), „Cantor (?)“, při křtu Anny Janečkové 1787 v Rohoznici (Čechy) · Kapitoly: I Zdoba

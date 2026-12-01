@@ -1,4 +1,4 @@
-> Kopie textu ze znalostí repozitáře rodokmen-knowhow; upravuje se zdroj, kopie se generuje.
+> Kopie textu ze `znalosti/genealogie/rodokmen/`; upravuje se zdroj, kopie generuje skript.
 
 # Poddaní v Uhrách a Zdoba 1715–1907 – církevní zemský pán, urbář, zrušení poddanství, škola a jazyk
 Klíč: `poddani_uhry_zdoba` (souvisí hesla `inquilinus`, `subinquilinus`, `colonus`, `plebejus` ve slovníčku, oddíl `stavy`) · Rody: Adamkovičové (Adamkovics), Rosztásové, Vaszilyové, Keresztúriové, Bacsó, Tóth (Zdoba, Abovsko) · Kapitoly: slovenská část knihy (Zdoba)

@@ -33,7 +33,7 @@ i bez něj, pokud máš osoby, zápisy s přepisem a karty doby v jiné podobě.
   „Jak knihu číst“ zatím nemá – ty se sázejí ručně. Iniciála je zvýšená (stojí na prvním řádku), ne zapuštěná do dvou řádků
   jako v HTML ukázce. Chybí také nápis „Část druhá“ s roky nad mapou části, popisek pod mapou části, větší jména manželů
   v rodinném listu, jméno rodu v záhlaví každé strany (šablona ho má jen na liché) a heslo na začátku popisku obrázku.
-  Podoba šablony zatím nebyla porovnána s ukázkou podoby člověkem.
+  Šablona se předělává, aby co nejvěrněji odpovídala ukázce podoby; dnešní podoba je přechodná.
 - **Tisk jsme jen zkoumali, nic neobjednali.** Export pro tiskárnu (PDF/X, CMYK, spadávka, hřbet obálky) jsme nezkoušeli;
   ceny a lhůty z průzkumu jsou ve znalostech
   ([znalosti/kniha-rodu.md](znalosti/kniha-rodu.md), oddíl Tisk).
@@ -65,8 +65,10 @@ Pluginem (skill se pak jmenuje `rodokmen-knowhow:rodokmen-kniha`):
 /plugin install rodokmen-knowhow@rodokmen-knowhow
 ```
 
-První dva řádky přidají plugin rodokmen; pro samotnou knihu nejsou nutné. Aktualizace: `/plugin marketplace update rodokmen-knowhow`
-a znovu instalace nebo aktualizace pluginu v nabídce `/plugin`.
+První dva řádky přidají plugin rodokmen; pro samotnou knihu nejsou nutné. Aktualizace: v Claude Code
+`/plugin marketplace update rodokmen-knowhow`, pak v terminálu `claude plugin update rodokmen-knowhow@rodokmen-knowhow`
+a restart Claude Code; automatickou aktualizaci zapneš v `/plugin` → Marketplaces. Podrobně úvodní README repozitáře,
+odstavec Aktualizace.
 
 Kopií jedné složky:
 
