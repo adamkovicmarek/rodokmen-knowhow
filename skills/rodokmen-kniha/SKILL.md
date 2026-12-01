@@ -39,7 +39,7 @@ komu kniha půjde, rozhoduje uživatel.
 ## Zkušenosti a know-how – čti, až je potřebuješ
 | Situace | Soubor | Kdy |
 |---|---|---|
-| psaní kapitoly a sazba: pravidla stylu, zkušební sazby, cesty sazby, tisk | `znalosti/kniha-rodu.md` | povinně před psaním první kapitoly a před sazbou |
+| psaní kapitoly a sazba: pravidla stylu, zkušební sazby, cesty sazby, tisk | `znalosti/kniha-rodu.md` | povinně před první odpovědí na otázku, jak knihu udělat (plán, rozsah, termín, tisk), před psaním první kapitoly a před sazbou |
 | kapitola o vojácích, výklad povolání | `znalosti/kontext-doby-a-vojaci.md` | před kapitolou o vojácích a výkladem povolání |
 | vzor karty doby, povolání a útvaru | `znalosti/karty-doby/README.md` | před psaním první karty; karty obcí jsou příklad z jedné rodiny, ne data uživatele |
 

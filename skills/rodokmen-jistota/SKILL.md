@@ -284,9 +284,9 @@ ve `znalosti/` jsou zkušenost nad ním.
 | Situace | Soubor | Kdy |
 |---|---|---|
 | první čtení zápisu v projektu nebo první dávka pomocníků | `znalosti/chyby-a-pouceni.md` (oddíly 1 a 2) | povinně, jednou na začátku práce |
-| matriky končí, osoba v nich není, mrtvý bod | `znalosti/postup.md`, `znalosti/archivy-cesko-slovensko.md` | povinně před větou „dál to nejde“; nejdřív pořadí kroků z `reference/metodika.md` pluginu rodokmen |
+| matriky končí, osoba v nich není, mrtvý bod | `znalosti/postup.md`, `znalosti/archivy-cesko-slovensko.md` | povinně před první radou, kde hledat dál, a před větou „dál to nejde“; nejdřív pořadí kroků z `reference/metodika.md` pluginu rodokmen |
 | příbuzný odjel do Ameriky | `znalosti/usa-vystehovalci-a-lode.md` | povinně před prvním hledáním v amerických pramenech |
-| latinský, maďarský nebo řeckokatolický zápis | `znalosti/cteni-uherskych-matrik.md` | povinně před prvním takovým čtením; krátký tahák je `reference/cteni-zapisu.md` |
+| latinský, maďarský nebo řeckokatolický zápis | `znalosti/cteni-uherskych-matrik.md` | povinně, jakmile uživatel takový zápis zmíní, i dřív, než pošle snímek; krátký tahák `reference/cteni-zapisu.md` ho nenahrazuje |
 | návrhy z cizích stromů | `znalosti/myheritage-shody.md` | povinně a s varováním o podmínkách služby |
 | volba čtenáře, druhé čtení, OCR | `znalosti/cteni-a-ocr.md` | před rozhodnutím, kdo čte |
 | otázka „jak jisté to je“, spor o úroveň | `znalosti/jistota-a-kontrola.md` | podle potřeby |
