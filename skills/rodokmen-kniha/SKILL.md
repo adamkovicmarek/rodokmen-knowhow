@@ -171,7 +171,9 @@ k přepsání pro další vydání. Data pro jedno vydání zmraz (značka verze
 ## Sazba
 Šablona a skripty jsou ve složce [sazba/](sazba/); spouští se jen v kopii (krok 6). Sází se **Typstem**, ne tiskem HTML
 z prohlížeče: Chrome při toku přes strany neumí poznámky pod čarou ani živé záhlaví a text, který se do strany pevné výšky
-nevejde, tiše ořízne. Závazný vzor podoby je ukázka podoby knihy (znalosti `kniha-sazba/ukazka-podoby/`, 15 stran); ukázková
+nevejde, tiše ořízne. Závazný vzor podoby je ukázka podoby knihy (15 stran, `ukazka-podoby.pdf` a `index.html`): není ve složce skillu, při instalaci
+pluginem leží v kořeni pluginu mezi znalostmi o rodokmenu (složka `kniha-sazba/ukazka-podoby/`), jinak
+[na GitHubu](https://github.com/adamkovicmarek/rodokmen-knowhow/tree/main/znalosti/genealogie/rodokmen/kniha-sazba/ukazka-podoby). Ukázková
 sazba šablony (`sazba/ukazka.md` → `ukazka.pdf`) sází tytéž strany. Sedm zjištění z převodu HTML do Typstu (⚭ z Apple Symbols,
 výška řádku jako v prohlížeči, odsazení mezerou, výřez otočené fotky, tabulka s posledním sloupcem `auto`, poznámky pod textem
 strany, strana jako blok pevné výšky) a výklad: `znalosti/kniha-rodu.md`, oddíl „Sazba podle ukázky podoby“.
@@ -198,8 +200,13 @@ strany, strana jako blok pevné výšky) a výklad: `znalosti/kniha-rodu.md`, od
   zná z převedeného rukopisu (`--kapitola`, `sestav.sh` ho předá).
 - **`sestav.sh`** udělá vše jedním příkazem (volba písma, převod, obě sazby, měření). Typst mimo `PATH`: `TYPST=/cesta/k/typst bash sestav.sh`.
   Testy: `python3 sazba/test_sazba.py`.
+- **Bílý papír a tisk:** šablona sází na bílou i na obrazovce, mapa státu nemá podklad ani rámeček. Tónovaná čára nejméně
+  0,5 b., písmo v mapě a popiscích nejméně 6 b. a tmavé, kontrast měřený číslem proti bílé; před objednávkou tisku zkušební
+  výtisk několika stran doma ve skutečné velikosti. Meze, naše hodnoty a zdroje: `znalosti/kniha-rodu.md`, oddíly Mapy a Tisk.
 - **Přejímka strana po straně:** po změně šablony vykresli ukázku i PDF ukázky podoby (`pdftoppm -r 80`) a porovnej je vedle sebe;
-  rozdíl smí být nejvýš zalomení řádku nebo šířka sloupce, jiný rozdíl vypiš jménem.
+  rozdíl smí být nejvýš zalomení řádku nebo šířka sloupce, jiný rozdíl vypiš jménem. Známé rozdíly textu: vzor jmenuje autora
+  a vztah předků k němu, ukázka šablony má na těch místech obecné tvary (strany 58, 61, 88, 112 a 121: věty o vztahu, řádek cesty,
+  záhlaví rodinného listu, zvýraznění ve stromku), a na straně 74 má popisek znaku župy navíc rok.
 - **Prvky řádu podoby knihy** (znalosti `kniha-rodu.md`, oddíl „Podoba strany – jeden řád prvků“):
 
   | Značka v rukopisu | Prvek (funkce šablony) | Kdy použít |
@@ -247,6 +254,7 @@ na otázku o soukromí.
 | Model „líčí“ | „ať už k tomu vedla láska“, „s těžkým srdcem“ | pravidlo bez citů, které doklad nenese; kritik je škrtá |
 | Inventář vynechá vojáka | dva muži chyběli: neznámé slovo „kanonýr“, zajetí bez slova „voják“ | inventář znovu před každým psaním, výraz rozšiřovat |
 | Znak nebo mapa podle větve, ne podle území | u vsi, která v letech 1938–1945 patřila Maďarsku, stál znak Slovenského státu; znak župy vzniklé 1882 bez roku na straně o letech 1848–1914 | dvě otázky: kdy platil a kde (karta obce); popisek s roky; věcná kontrola každé strany |
+| Náhled laděný na tónovaném pozadí | na nažloutlé straně vypadaly mapy s krémovým podkladem a světle šedé hranice dobře, na bílé jako nalepený obdélník s čarami o kontrastu 2,2 : 1 | náhled jen na bílém; mapa bez podkladu a rámečku; čáry a drobné písmo podle mezí pro tisk (`znalosti/kniha-rodu.md`, oddíl Tisk) |
 | Obrázek nečitelný v tisku | z 267 obrázků 91 pod 2 000 px pro šířku 170 mm | kontrola rozlišení před sazbou; fotka dokladu mobilem se skenuje znovu |
 | Velikost písma tvrzená ze zdroje | tiskový export prohlížeče zmenšil celý dokument na 66 % a „písmo zvětšeno“ zaznělo třikrát | měřit hotové PDF (`mereni.py`) |
 | Jazyková úprava změní fakt | z „rejstříku narozených“ se stal „křestní zápis“, z nájmu v cizím domě „u sedláka“ | po úpravě porovnat verze po větách a každé změněné jméno, číslo a pramen ověřit ve zdroji |

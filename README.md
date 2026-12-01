@@ -13,7 +13,7 @@ vyprávění rodiny a jak z toho vysázet knihu. Jednou z částí jsou i Sloven
 **Bez pluginu rodokmen skill `rodokmen-jistota` nedává smysl. Začněte jím.** Skilly `rodokmen-kniha` a `rodokmen-rozhovory`
 fungují i samostatně.
 
-**Autor:** Marek Adamkovič · **Stav:** verze 1.1.0, 1. 12. 2026 · návody ověřené s pluginem rodokmen 0.7.0–0.10.2, běžíme na 0.11.1
+**Autor:** Marek Adamkovič · **Stav:** verze 1.2.0, 1. 12. 2026 · návody ověřené s pluginem rodokmen 0.7.0–0.10.2, běžíme na 0.11.1
 
 > **Než začnete**
 >
@@ -240,8 +240,8 @@ počítá jen se čtením jednotlivých snímků tempem uživatele, ne se skript
 Soubory s daty našeho stromu, snímky matrik ani přepisy rozhovorů tu nejsou. Karty doby jmenují jen
 osoby a události ze zápisů starších 100 let, ostatní příklady jsou vymyšlené; o žijících lidech tu nejsou jména ani údaje. Ukázka podoby
 knihy nese patnáct stran tak, jak je kniha má: mapy s místy, kde rodina žila, znaky, výřezy z pramenů, jednu stranu s fotografiemi
-z doby kolem roku 1913 a stranu o domě, který je v rodině od roku 1877. Jména žijících lidí ani jejich údaje nenese; řádek
-„cesta k autorovi“ je šablona bez jmen.
+z doby kolem roku 1913 a stranu o domě, který je v rodině od roku 1877. Jména žijících lidí ani jejich údaje nenese, kromě jména autora; řádek
+cesty od předka k autorovi je vzor se zástupnými jmény a skutečnou linii nenese.
 Ilustrační obrázky na této stránce jsou strany z knihy rodu autora a nesou údaje jeho rodiny; zveřejnil je sám.
 
 ## Licence

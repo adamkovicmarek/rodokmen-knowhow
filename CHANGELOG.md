@@ -1,5 +1,18 @@
 # Změny
 
+## 1.2.0 – 1. 12. 2026
+
+- **Bílý papír.** Ukázka podoby knihy i šablona sazby mají bílou stranu místo nažloutlé: kniha se tiskne na bílý papír
+  a náhled má ukazovat výsledek tisku. Přepínač šablony `--input tisk=1` zanikl, bílá je vždy.
+- **Mapy států bez podkladu a rámečku.** Sousední státy i moře jsou bílé, podbarvené je jen území státu kapitoly, a mapa splývá se stranou; hranice a názvy sousedních států
+  jsou tmavší a silnější (čára 0,5 b., písmo 6,5 b. při šířce mapy 153 mm; mapa služby u pluku 0,54 b. a 6,7 b.).
+- **Pravidla pro tisk** ve znalostech skillu `rodokmen-kniha` (`znalosti/kniha-rodu.md`, oddíly Mapy a Tisk): nejmenší
+  tloušťka čáry, nejmenší písmo, kontrast měřený číslem proti bílé a zkušební výtisk doma před objednávkou. U každé meze
+  je napsáno, co říkají návody tiskáren a co je naše opatrnost; vlastní výtisk knihy zatím nemáme.
+- **Ukázka podoby:** řádek cesty od předka k autorovi je vzor se zástupnými jmény zakončený jménem autora; tabulky na straně
+  o mírách a penězích mají těsnější řádky.
+- **Aktualizace z 1.1.0** stejně jako u 1.1.0 níže. Kdo si šablonu sazby zkopíroval a volal ji s `--input tisk=1`, přepínač vynechá.
+
 ## 1.1.0 – 1. 12. 2026
 
 - **Zkušenosti uvnitř skillů.** Každý skill nese ve své podsložce `znalosti/` kopie textů zkušeností, které potřebuje

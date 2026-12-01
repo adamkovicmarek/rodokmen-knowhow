@@ -262,7 +262,7 @@ Chromu kvůli jedné tabulce širší než strana tiše zmenšil celý dokument 
 
 Před ostrou sazbou jsme podobu knihy ladili v HTML na ukázce, která narostla ze 13 na 19 stran, a každé kolo ukázali uživateli jako PDF. Patnáct z těch stran
 je ve složce [`kniha-sazba/ukazka-podoby/`](https://github.com/adamkovicmarek/rodokmen-knowhow/tree/main/znalosti/genealogie/rodokmen/kniha-sazba/ukazka-podoby/) (strany s rodinou z druhé půle 20. století nesdílíme,
-řádek „cesta k autorovi“ je šablona bez jmen; mapy, znaky a výřezy z matrik, kroniky a novin v ukázce jsou a jejich původ
+řádek cesty k autorovi je vzor se zástupnými jmény a skutečnou linii nenese; mapy, znaky a výřezy z matrik, kroniky a novin v ukázce jsou a jejich původ
 popisuje soubor `PUVOD-OBRAZKU.md` tamtéž). Řád prvků vybralo prvních sedm kol, dalších osm doplnilo strany se skeny, mapami a znaky: druhá verze byla podle uživatele „moc holá“, třetí až pátá měly ozdobné citace,
 čelní linky, kosočtverce a štít pluku a uživatel je nazval „cirkus“; šestá zavedla jeden řád prvků a sedmá v něm nahradila
 dvojlinku rámečku jednou linkou – tu uživatel vybral. Pomohla až pravidla sazby, ne další nápady: Butterick, *Practical
@@ -295,7 +295,9 @@ a rámečky „use sparingly“ (šetrně) a nejdřív zkusit víc místa, žád
 11. **Nejistý údaj se značí jen v poznámce pod čarou** (rozhodnuto 29. 11. 2026): text tvrdí prostě, nejistota a pramen jdou do poznámky.
 12. **Začátek části knihy:** mapa tehdejšího státu s tečkami míst rodiny a tři údaje o době (stát, panovník, peníze a úřední řeč);
     **cesta k autorovi** (řádek jmen od předka k autorovi knihy) pod nadpisem kapitoly rodu.
-13. Tón papíru (#fbf8f1) jen na obrazovce; v tisku dělá tón papír.
+13. **Papír je bílý i na obrazovce a v PDF** (1. 12. 2026). Kniha se tiskne na bílý papír a náhled má ukazovat výsledek tisku.
+    Do 30. 11. měla ukázka nažloutlý tón (#fbf8f1) a mapy i šedé písmo na něm vypadaly jinak než na bílé. Nažloutlé pozadí
+    patří jen do obrázků, kterými se kniha ukazuje na webu.
 14. **Znaky států, zemí a měst:** řada znaků států na začátku části knihy, znak města, panství nebo župy u nadpisu obce a útvaru
     a jedna přehledová strana všech znaků. Jedno místo má na straně jeden znak.
 
@@ -332,6 +334,14 @@ skillu `rodokmen-kniha`, oddíl Sazba, odrážka „V šabloně zatím není“.
 - **Indikační skica stabilního katastru** (kolem 1840): výřez s vyznačenými pozemky rodiny, vedle fakta o vsi. U nás ukázala na pásech
   polí jméno rodu a hned vedle pole domu, ze kterého si rod vzal nevěstu.
 - **Mapa vojenské služby:** místa odvodu, posádky, zranění, nemocnice a smrti.
+- **Vlastní mapa státu nemá podklad ani rámeček** (1. 12. 2026): sousední státy i moře jsou bílé, podbarvené je jen území
+  státu, o kterém kapitola mluví, a mapa splývá se stranou. Se světlým
+  podkladem vypadala mapa na bílé straně jako nalepený obdélník; rámeček kolem ní uživatel odmítl. Výřez staré mapy nebo
+  skici (rastr) si svůj papír nese a zůstává, jak je.
+- **Hranice a názvy sousedních států musí přežít tisk.** Po přechodu na bílý papír jsme je ztmavili a zesílili: hranice
+  z 0,35 b. světle béžové (#b9b09d, kontrast k bílé 2,2 : 1) na 0,5 b. tmavší (#7d7566, 4,6 : 1), názvy z 5,6–6,5 b. (#8b8372,
+  3,8 : 1) na jednotných 6,5 b. (#4a443b, 9,6 : 1). Míry platí pro mapu širokou 153 mm; užší mapa služby u pluku (120 mm)
+  má stejným postupem čáru 0,54 b. a písmo 6,7 b. Při jiné šířce se čára i písmo mění s ní, proto je přepočítej. Pravidla jsou v oddílu Tisk.
 
 ### Fotky a skeny
 
@@ -356,6 +366,31 @@ Zadání: A4, asi 200 stran barevně, pevná vazba, 4 kusy, Česko. Ceny s DPH z
 Fotokniha podle průzkumu nebere hotové PDF knihy: stránky se do editoru vkládají jako obrázky, u 200 stran pracně (v editoru jsme to nezkoušeli).
 Zkušenost někoho s podobnou zakázkou (150–250 stran, barevně, do 10 kusů) jsme na fórech nenašli. Neověřené zůstává: export
 pro tiskárnu (PDF/X, CMYK, spadávka 3–5 mm), výpočet hřbetu obálky a lhůty konkrétní tiskárny.
+
+### Kontrast, tenké čáry a drobné písmo v tisku (1. 12. 2026)
+
+Co vypadá na monitoru jemně, tiskárna umí ztratit: světle šedou čáru nebo drobné písmo skládá z rastru a domácí inkoustová
+tiskárna je navíc rozpije. Držíme se těchto mezí; u každé je napsáno, co říkají návody tiskáren pro přípravu podkladů
+(čteno 1. 12. 2026) a co je naše vlastní opatrnost:
+
+- **Tmavá čára nejméně 0,25 b., tónovaná (šedá, barevná) 0,5 b.** Návody: 0,25 b. pro tmavou čáru v ofsetu (Tradeprint,
+  Onlineprinters, Jukebox Print), 0,5 b. pro světlou čáru na tmavém podkladu (Onlineprinters) a pro digitální tisk (Jukebox
+  Print). Pro tónovanou čáru návody číslo nedávají, jen varují, že se rozpadne na tečky; 0,5 b. je u ní naše volba.
+- **Písmo nejméně 6 b., tónované raději 8 b. a drobný text tmavý.** Návody: text v 50–60% šedé se v malé velikosti
+  nedoporučuje (PrintIndustry.com), 6 b. uvádí Jukebox Print jako příklad nejmenšího písma. Hranice 8 b. pro tónované písmo
+  je naše volba, v návodech není.
+- **Kontrast měř číslem proti bílé**, ne od oka na monitoru (poměr jasů jako u pravidel přístupnosti webu). U nás: text
+  #26221c 15,8 : 1, popisky #3f392f a #4a443a nad 9 : 1, šedá záhlaví a čísel stran #6b6459 5,8 : 1, linky #d9cfbd 1,5 : 1.
+- **Náhled kontroluj na bílém pozadí** (pravidlo 13 řádu podoby) a ve skutečné velikosti, ne zvětšený.
+- **Před objednávkou vytiskni doma několik stran ve skutečné velikosti:** stranu s mapou státu, stranu s rodinným listem
+  a poznámkami a stranu s fotografií. Co se ztratí na domácí tiskárně, je kandidát na ztmavení nebo zesílení.
+
+Co jsme upravili a co ne: hranice a názvy států v mapách jsou ztmavené a zesílené (oddíl Mapy). **Šedé drobné písmo
+(#6b6459, 7,5–9 b.) a světlé linky šablony (#d9cfbd, 0,2–0,3 mm, tedy 0,57–0,85 b.) jsme neměnili a v tisku nezkoušeli** –
+linky jsou tloušťkou nad mezí, ale s kontrastem 1,5 : 1 jsou přesně ta světlá tónovaná čára, před kterou návody varují;
+rozhodne zkušební výtisk.
+Zdroje: Tradeprint (help.tradeprint.co.uk, heslo Hairlines), Onlineprinters (onlineprinters.ie, Line weight), Jukebox Print
+(support.jukeboxprint.com, nejmenší velikost písma), PrintIndustry.com (blog, p=10842).
 
 ### Zásobník střípků (příprava, 24. 11. 2026)
 

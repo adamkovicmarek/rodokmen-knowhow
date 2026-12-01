@@ -20,7 +20,8 @@ i bez něj, pokud máš osoby, zápisy s přepisem a karty doby v jiné podobě.
   [ukázky podoby](https://github.com/adamkovicmarek/rodokmen-knowhow/tree/main/znalosti/genealogie/rodokmen/kniha-sazba/ukazka-podoby):
   všech 15 stran ukázky je vysázených šablonou (`sazba/ukazka.md` → `sazba/ukazka.pdf`) a srovnaných se vzorem strana po
   straně; rozdíly jsou v zalomení řádků a z nich svislé posuny obsahu o několik milimetrů, popisek jednoho znaku má navíc
-  rok platnosti. Převod rukopisu z Markdownu stranu po straně, měření hotového PDF (písmo,
+  rok platnosti. Vzor navíc jmenuje autora a vztah předků k němu („Markova prababička“, řádek „Cesta k Markovi“); ukázka šablony
+  má na těch místech obecné tvary, které si přepíšete na svoje (strany 58, 61, 88, 112 a 121). Převod rukopisu z Markdownu stranu po straně, měření hotového PDF (písmo,
   přetékání, linky, výplně, barvy). Na Macu sází písmy ukázky (Iowan Old Style, Hoefler Text, Apple Symbols), jinde volně
   šiřitelným Libertinus Serif (`sazba/`);
 - **kontrola znaků** – skript projde znaky v rukopisu proti evidenci (platnost od–do, území, původ, „nepoužívat, protože“)
@@ -35,7 +36,8 @@ i bez něj, pokud máš osoby, zápisy s přepisem a karty doby v jiné podobě.
   a přetečení hlásí měření. Automatický tok textu přes strany, rejstřík a export pro tiskárnu šablona nemá. Bez písem
   z Macu se zalomení řádků od ukázky podoby mírně liší.
 - **Tisk jsme jen zkoumali, nic neobjednali.** Export pro tiskárnu (PDF/X, CMYK, spadávka, hřbet obálky) jsme nezkoušeli;
-  ceny a lhůty z průzkumu jsou ve znalostech
+  šablona sází na bílý papír a meze pro čáry, drobné písmo a kontrast máme z návodů tiskáren, ne z vlastního výtisku.
+  Ceny a lhůty z průzkumu a tyto meze jsou ve znalostech
   ([znalosti/kniha-rodu.md](znalosti/kniha-rodu.md), oddíl Tisk).
 - Celá kniha podle těchto pravidel zatím napsaná ani vytištěná není.
 - Nic necommituje, neposílá ani nepublikuje. Soukromí rodiny (žijící osoby, citlivé údaje) řeší povinný krok v `SKILL.md` – otázka

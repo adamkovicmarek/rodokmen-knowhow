@@ -6,12 +6,11 @@
 // Písmo: Iowan Old Style, iniciála Hoefler Text, značka sňatku Apple Symbols (macOS). `--input pismo=volne` (sestav.sh ho
 // předá sám, když Mac písma chybí) sází volně šiřitelným Libertinus Serif, které má Typst vestavěné.
 // `--input bez-obrazku=1` vysází totéž bez obrázků, ikon a podbarvení strany (pro měření linek, výplní a barev v mereni.py).
-// `--input tisk=1` dá bílý papír (podbarvení strany je jen pro obrazovku, tiskárna by ho tiskla).
+// Papír je bílý i na obrazovce: kniha se tiskne na bílý papír a náhled má ukazovat výsledek tisku.
 // Kapitoly (soubory .typ) generuje md_na_typst.py z rukopisu; tenhle soubor importuje hlavní soubor knihy (ukazka.typ).
 
 #let BEZ_OBRAZKU = sys.inputs.at("bez-obrazku", default: "0") == "1"
 #let VOLNE_PISMO = sys.inputs.at("pismo", default: "mac") == "volne"
-#let TISK = sys.inputs.at("tisk", default: "0") == "1"
 
 #let PISMO = if VOLNE_PISMO { ("Libertinus Serif",) } else { ("Iowan Old Style", "Apple Symbols") }
 #let PISMO_INICIALY = if VOLNE_PISMO { "Libertinus Serif" } else { "Hoefler Text" }
@@ -23,7 +22,7 @@
 #let UDAJE = rgb("#4a443a")        // údaje v rodinném listu a cesta k autorovi
 #let LINKA = rgb("#d9cfbd")        // linka pod záhlavím, pod nadpisem rámečku a v rodinném listu
 #let BILA = rgb("#ffffff")         // číslo a lem špendlíku na mapě
-#let PAPIR = if TISK { BILA } else { rgb("#fbf8f1") }
+#let PAPIR = BILA
 // Barvy rodů: jména si uživatel přepíše tady (jedno místo); rukopis je volá hlavičkou `rod: <jméno>`.
 #let BARVY_RODU = (
   "rod-1": rgb("#7a2e2e"),
