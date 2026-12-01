@@ -6,7 +6,7 @@ Zkušenosti z měsíce intenzivní stavby rodokmenu z matrik s Claude Code a tř
 [rodokmen od J. Šaršona](https://github.com/sarsonj/rodokmen-skill). Plugin vás provede od rodinných vzpomínek přes matriky
 k rodinnému webu. Tady je to, co jsme k němu dopsali a co jsme se při práci naučili. Většina platí pro každý rodokmen z matrik:
 jak poznat, čemu ve stromu věřit, jak kontrolovat čtení starého písma, jak nechat agenta pracovat přes noc, jak přepsat a vytěžit
-vyprávění rodiny a jak z toho vysázet knihu. Jedna z částí jsou i Slovensko, bývalé Uhry a vystěhovalci do USA.
+vyprávění rodiny a jak z toho vysázet knihu. Jednou z částí jsou i Slovensko, bývalé Uhry a vystěhovalci do USA.
 
 **Bez pluginu rodokmen skill `rodokmen-jistota` nedává smysl. Začněte jím.** Skilly `rodokmen-kniha` a `rodokmen-rozhovory`
 fungují i samostatně.
@@ -149,7 +149,7 @@ výslovný:
   a co hlásí jiní uživatelé pluginu: [`skills/rodokmen-jistota/README.md`](skills/rodokmen-jistota/README.md), oddíl Podmínky archivů
   a služeb, a [`zkusenosti-jinych-uzivatelu.md`](skills/rodokmen-jistota/reference/zkusenosti-jinych-uzivatelu.md).
 
-Skill je napsaný tak, že agent takový postup nenabízí jako samozřejmost: nejdřív řekne znění podmínek a riziko a nechá rozhodnout
+Skill `rodokmen-jistota` je napsaný tak, že agent takový postup nenabízí jako samozřejmost: nejdřív řekne znění podmínek a riziko a nechá rozhodnout
 vás. Stejný postup má plugin rodokmen u archivů; jeho výklad ale
 počítá jen se čtením jednotlivých snímků tempem uživatele, ne se skripty a dávkami. Podmínky se mění; verzi platnou pro sebe si přečtěte.
 
@@ -167,6 +167,10 @@ všech tří skillů. Tři mapy v ukázce podoby knihy (`ukazka-podoby/obr/mapa-
 z hranic projektu [aourednik/historical-basemaps](https://github.com/aourednik/historical-basemaps) a šíří se pod jeho licencí
 GPL-3.0 (text licence je ve složce map, soubor `COPYING`). Ostatní obrázky ukázky (znaky, výřezy map, matrik, kroniky a novin a kresba domu)
 pod licencí tohoto repozitáře nejsou; jejich původ je v souboru `PUVOD-OBRAZKU.md` ve složce ukázky.
+Obrázky ve složce `docs/` jsou strany vykreslené z PDF ukázky podoby knihy a platí pro ně totéž: mapy na nich vznikly z dat
+pod GPL-3.0 ([text licence](<znalosti/genealogie/rodokmen/kniha-sazba/ukazka-podoby/obr/COPYING>)), ostatní obrázky mají
+původ a licenci podle [`PUVOD-OBRAZKU.md`](<znalosti/genealogie/rodokmen/kniha-sazba/ukazka-podoby/PUVOD-OBRAZKU.md>)
+(například císařský orel na straně doby: autor Sodacan, CC BY-SA 3.0). Pod licencí tohoto repozitáře nejsou.
 
 ## Zpětná vazba
 
