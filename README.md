@@ -26,7 +26,7 @@ Plugin rodokmen je základ: vede projekt od rodinných vzpomínek přes matriky 
 kroků, když matriky nestačí. Naše tři skilly jsou vrstva nad ním – `rodokmen-jistota` na jistotu údajů a kontrolu čtení,
 `rodokmen-kniha` na knihu rodu a `rodokmen-rozhovory` na přepis rozhovorů s rodinou. Každý skill má ve své složce `znalosti/`
 i texty našich zkušeností a Claude je má otevřít, když na danou situaci dojde – třeba když matriky skončí nebo když příbuzný odjel
-do Ameriky (ve zkoušce je u čtyř situací otevřely oba modely, každý jednou). Skilly se spouštějí podle toho, co napíšete (oddíl „Jak se skilly pouštějí“ níž).
+do Ameriky (ve zkoušce je u čtyř situací otevřely oba modely, každý jednou, nad popisy před poslední úpravou). Skilly se spouštějí podle toho, co napíšete (oddíl „Jak se skilly pouštějí“ níž).
 
 ## Tři skilly
 
