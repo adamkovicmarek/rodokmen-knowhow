@@ -26,7 +26,8 @@ Plugin rodokmen je základ: vede projekt od rodinných vzpomínek přes matriky 
 kroků, když matriky nestačí. Naše tři skilly jsou vrstva nad ním – `rodokmen-jistota` na jistotu údajů a kontrolu čtení,
 `rodokmen-kniha` na knihu rodu a `rodokmen-rozhovory` na přepis rozhovorů s rodinou. Každý skill má ve své složce `znalosti/`
 i texty našich zkušeností a Claude je má otevřít, když na danou situaci dojde – třeba když matriky skončí nebo když příbuzný odjel
-do Ameriky (ve zkoušce je u čtyř situací otevřely oba modely, každý jednou, nad popisy před poslední úpravou). Skilly se spouštějí podle toho, co napíšete (oddíl „Jak se skilly pouštějí“ níž).
+do Ameriky (ve zkoušce je u všech čtyř takových situací otevřel model Opus nad současnými popisy, každou zprávu jednou; Sonnet je otevřel
+nad popisy před poslední úpravou). Skilly se spouštějí podle toho, co napíšete (oddíl „Jak se skilly pouštějí“ níž).
 
 ## Tři skilly
 
@@ -135,8 +136,8 @@ V jedné zkoušce 1. 12. 2026 (čistá relace bez osobních skillů, s několika
 ještě dvakrát; plugin načtený přímo ze složky, instalaci z katalogu ani kopii složky zkouška neměřila) spustil model Sonnet nad současnými popisy skillů správný skill u 17 z 18 zpráv a u žádné z 6 zpráv o něčem jiném.
 Nevyšla otázka, jestli údaj z nahraného hovoru platí jako ověřený: spustila `rodokmen-jistota` místo `rodokmen-rozhovory`;
 postup zápisu faktů z nahrávek nese `rodokmen-jistota`, takže spuštění jistoty je obhajitelné.
-Model Opus jsme nad současnými popisy neměřili; nad předchozí verzí popisů spustil správný skill u 18 z 18 zpráv a u žádné
-z 6 zpráv o něčem jiném. Zkouška neměří, jak se skilly chovají vedle desítek jiných skillů ve vašem Claude Code.
+Model Opus spustil nad současnými popisy správný skill u 18 z 18 zpráv a u žádné z 6 zpráv o něčem jiném (stejná zkouška,
+každá zpráva vyšla napoprvé). Zkouška neměří, jak se skilly chovají vedle desítek jiných skillů ve vašem Claude Code.
 Zprávy psal tentýž model, který psal popisy, a popisy jsme ve dvou kolech ladili na této sadě; na jiných formulacích může být
 výsledek horší.
 
