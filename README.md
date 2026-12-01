@@ -97,7 +97,7 @@ v [jeho README](<skills/rodokmen-rozhovory/README.md>)). Poslední řádek kontr
 |---|---|
 | `rodokmen-jistota` | `SELFTEST PROŠEL (15 kontrol)` |
 | `rodokmen-kniha` | `SELFTEST PROŠEL (8 kontrol)`; bez Typstu, `pdftotext` nebo `pdftocairo` kontrola sazbu přeskočí a počet je nižší (bez Typstu 6) |
-| `rodokmen-rozhovory` | `SELFTEST PROŠEL (262 testů)` |
+| `rodokmen-rozhovory` | `SELFTEST PROŠEL (262 testů)` (v této verzi) |
 
 Pak Claude Code restartujte. Při opakované instalaci starou složku skillu v `~/.claude/skills/` nejdřív smažte: `cp -R` přepíše
 jen soubory, které nová verze má, a soubory, které z ní zmizely, nechá ležet.
@@ -131,7 +131,7 @@ Skill se spustí sám, když zpráva odpovídá situaci, na kterou je napsaný. 
 | „Mám zvukový záznam z návštěvy u dědy, hovoří tam čtyři lidi přes sebe. Jde z toho dostat text, kde bude u každé věty, kdo ji řekl?“ | `rodokmen-rozhovory` |
 | „Mám pět souborů m4a, jak se strýcem probíráme příbuzné. Jak je převést na text, aniž bych je posílal někam na internet?“ | `rodokmen-rozhovory` |
 
-V jedné zkoušce 1. 12. 2026 (čistá relace jen s pluginem rodokmen a těmito skilly, každá zpráva jednou, zpráva, která nevyšla,
+V jedné zkoušce 1. 12. 2026 (čistá relace bez osobních skillů, s několika pluginy z prostředí zkoušejícího, každá zpráva jednou, zpráva, která nevyšla,
 ještě dvakrát) spustil model Sonnet nad současnými popisy skillů správný skill u 17 z 18 zpráv a u žádné z 6 zpráv o něčem jiném.
 Nevyšla otázka, jestli údaj z nahraného hovoru platí jako ověřený: spustila `rodokmen-jistota` místo `rodokmen-rozhovory`.
 Model Opus jsme nad současnými popisy neměřili; nad předchozí verzí popisů spustil správný skill u 18 z 18 zpráv a u žádné
@@ -160,7 +160,8 @@ mapa a znaky států s roky platnosti), jsou v [psaní knihy](<znalosti/genealog
   (`rodokmen-jistota`); napsat a vysázet kapitolu knihy rodu a změřit hotové PDF (`rodokmen-kniha`); přepsat rozhovor s rodinou
   se jmény mluvčích v počítači uživatele, bez odesílání zvuku (`rodokmen-rozhovory`).
 - **Neumí:** `rodokmen-jistota` nic bez pluginu rodokmen. Nenahradí genealoga. Nepřečte knihy, které archiv nemá online.
-- **Kniha:** šablona Typst je starší než ukázka podoby knihy a její řád prvků zatím nenese. Tisk jsme jen zkoumali, export pro
+- **Kniha:** šablona Typst nese hlavní prvky ukázky podoby, ne všechny – co chybí, říká
+  [README skillu](<skills/rodokmen-kniha/README.md>), oddíl Co neumí. Tisk jsme jen zkoumali, export pro
   tiskárnu jsme nezkoušeli a celá kniha podle těchto pravidel zatím napsaná ani vytištěná není.
 - **Rozhovory:** lokální přepis běží jen na počítači Apple Silicon (jinde jde dodat soubor slov z jiného přepisovače). Cesta
   z telefonu je vyzkoušená na pětiminutovém výřezu jedné nahrávky, ne změřená; přesnost textu ani mluvčích jsme na ní neměřili.
