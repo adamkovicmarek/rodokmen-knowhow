@@ -105,6 +105,20 @@ class PrevodZnacek(unittest.TestCase):
         with self.assertRaisesRegex(ChybaRukopisu, r"Řádek 5: v bloku „::: citat“ chybí řádek „orig:“"):
             preved(rukopis("::: citat\ncs: Poddaný.\npramen: Kniha\n:::\n"), RODY)
 
+    def test_necitelny_obrazek_nebo_poznamka_je_chyba_ne_zacykleni(self):
+        """Řádek „![…“ nebo „[^…“ mimo tvar obrázku či poznámky převod zastaví s číslem řádku (dřív smyčka bez konce)."""
+        with tempfile.TemporaryDirectory() as d:
+            for telo, hlaska in (("![Dům](/fotky/stary dum.png){sirka=170mm}\n", "Řádek 5: obrázek"),
+                                 ("![Dům](dum.png\n", "Řádek 5: obrázek"),
+                                 ("[^a] bez dvojtečky\n", "Řádek 5: poznámka")):
+                md = Path(d) / "k.md"
+                md.write_text(rukopis(telo), encoding="utf-8")
+                vysledek = subprocess.run([sys.executable, str(SAZBA / "md_na_typst.py"), str(md), str(Path(d) / "k.typ")],
+                                          capture_output=True, text=True, timeout=30,
+                                          env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"})
+                self.assertEqual(vysledek.returncode, 1, telo)
+                self.assertIn(hlaska, vysledek.stdout + vysledek.stderr)
+
     def test_ramecek_s_tabulkou_a_textem_a_na_okraji(self):
         typ = preved(rukopis("::: ramecek Míry\nsáh | 1,9 metru\nkorec | 0,29 hektaru\nChalupník měl dvacet korců.\n:::\n\n"
                              "::: ramecek-okraj Naše domy\nč. 26 | Lelkovi\n:::\n"), RODY)
