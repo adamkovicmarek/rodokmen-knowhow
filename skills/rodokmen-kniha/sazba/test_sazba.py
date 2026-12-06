@@ -394,6 +394,33 @@ class SazbaPdf(unittest.TestCase):
         self.assertIn("ploch s výplní 0", vysledek.stdout)
         self.assertEqual(vysledek.stderr, "")
 
+    def test_fotokniha_ma_spadavku_a_projde_merenim(self):
+        """format=fotokniha: strana 216 × 286 mm (ořez 210 × 280 mm + 3 mm spadávka), obrazec posunutý o spadávku."""
+        self.env["FORMAT"] = "fotokniha"
+        vysledek = self.sazej(preved(rukopis(ODSTAVEC * 3), RODY), "format=fotokniha")
+        self.assertEqual(vysledek.returncode, 0, vysledek.stdout + vysledek.stderr)
+        self.assertIn("Nic nepřetéká", vysledek.stdout)
+        info = subprocess.run(["pdfinfo", str(self.d / "kniha.pdf")], capture_output=True, text=True, check=True).stdout
+        sirka, vyska = map(float, re.search(r"Page size:\s+([\d.]+) x ([\d.]+) pts", info).groups())
+        self.assertAlmostEqual(sirka / 72 * 25.4, 216, delta=0.1)
+        self.assertAlmostEqual(vyska / 72 * 25.4, 286, delta=0.1)
+
+    def test_text_na_vysku_a4_na_fotoknize_pretece(self):
+        """Fotokniha je o 17 mm nižší než A4: slovo 255 mm pod horním okrajem obrazce se na A4 vejde, na fotoknize ne."""
+        typ = preved(rukopis(ODSTAVEC * 3), RODY).replace(PRVNI, "place(top + left, dy: 255mm)[Konec.]")
+        self.assertIn("255mm", typ)
+        self.assertEqual(self.sazej(typ).returncode, 0)
+        self.env["FORMAT"] = "fotokniha"
+        vysledek = self.sazej(typ, "format=fotokniha")
+        self.assertEqual(vysledek.returncode, 1, vysledek.stdout)
+        self.assertIn("leží mimo sazební obrazec", vysledek.stdout)
+
+    def test_neznamy_format_je_chyba(self):
+        vysledek = subprocess.run(["bash", str(self.d / "sestav.sh")], capture_output=True, text=True,
+                                  env={**self.env, "FORMAT": "a5"})
+        self.assertNotEqual(vysledek.returncode, 0)
+        self.assertIn("povolené", vysledek.stdout + vysledek.stderr)
+
     def test_bez_mac_pisem_sazi_libertinus_a_rekne_to(self):
         typst = shutil.which(TYPST)
         falesny = self.d / "typst-bez-mac-pisem"

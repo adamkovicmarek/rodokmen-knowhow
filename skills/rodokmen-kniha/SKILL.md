@@ -69,7 +69,7 @@ Cesty v tabulce jsou relativní ke složce tohoto skillu (`<SKILL_DIR>`), ne ke 
    ```
 7. **Měření hotového PDF a příprava tisku:** poslední řádek sazby „Nic nepřetéká; hlavní text 10.6 b. (…)“, jinak oprava.
    Pak věcná kontrola stran (znaky, mapy a fakta doby – oddíl Časté chyby), korektura autora a před tiskem otázka na soukromí.
-   Export pro tiskárnu (PDF/X, CMYK, spadávka, hřbet) jsme nezkoušeli.
+   Formát volí `FORMAT=a4 | fotokniha` (oddíl Sazba níž). Export PDF/X a CMYK ani hřbet obálky jsme nezkoušeli.
 
 ## Co je zajímavost
 Zajímavost je **doložený nebo pravděpodobný konkrétní údaj o jedné osobě, domě nebo události, který čtenář bez zájmu o genealogii
@@ -182,7 +182,7 @@ strany, strana jako blok pevné výšky) a výklad: `znalosti/kniha-rodu.md`, od
 v prohlížeči a nech ho vybrat); osm z nich kreslí skripty `sazba/stromky/stromek_jednoduchy.py` a `sazba/stromky/stromek_kartuse.py` jako SVG
 v milimetrech, šest je předloh od jiných modelů. Postup výběru a meze (čitelnost na 80 mm, kolik ozdoby strana unese):
 `sazba/stromky/README.md`.
-- **Rozvržení (`sablona.typ`):** A4, sazební obrazec 170 mm (vnitřní okraj 24 mm, vnější 16 mm, nahoře 17 mm, dole 16 mm);
+- **Rozvržení (`sablona.typ`):** A4 (výchozí), nebo fotokniha se spadávkou (formát níž), sazební obrazec 170 mm (vnitřní okraj 24 mm, vnější 16 mm, nahoře 17 mm, dole 16 mm);
   hlavní sloupec 120 mm, 10,6 b. s řádkem 15,9 b. (1,5), do bloku, dělení slov česky; postranní sloupec 42 mm vpravo (glosy 8,8–9,4 b., rámeček a stromek na okraji)
   nebo celá šíře; poznámky písmeny hned pod textem strany. **Strana je blok pevné výšky** – co stojí na které straně, říká rukopis
   (`---` = další strana kapitoly); nic nepřeteče na další stranu, přetečení hlásí `mereni.py`.
@@ -205,6 +205,12 @@ v milimetrech, šest je předloh od jiných modelů. Postup výběru a meze (či
   zná z převedeného rukopisu (`--kapitola`, `sestav.sh` ho předá).
 - **`sestav.sh`** udělá vše jedním příkazem (volba písma, převod, obě sazby, měření). Typst mimo `PATH`: `TYPST=/cesta/k/typst bash sestav.sh`.
   Testy: `python3 sazba/test_sazba.py`.
+- **Formát:** `FORMAT=a4` (výchozí, A4 bez spadávky) nebo `FORMAT=fotokniha` (ořez 210 × 280 mm, spadávka 3 mm na každé
+  straně, strana PDF 216 × 286 mm): `FORMAT=fotokniha bash sestav.sh`. Ručně `typst compile --input format=fotokniha …`
+  a `mereni.py` se stejnou proměnnou `FORMAT`. Okraje se měří od ořezu, spadávka se přičte; podklad strany (papír) jde
+  až do spadávky. Fotokniha je o 17 mm nižší než A4, takže strany zalomené pro A4 přetečou – rozvržení stran se dělá až pro
+  zvolený formát a měření přetečení hlásí. Rozměr ořezu a spadávky odečti v programu tiskárny; mění se v `sablona.typ`
+  (`FORMATY`) a v `mereni.py` (`FORMATY`) zároveň.
 - **Bílý papír a tisk:** šablona sází na bílou i na obrazovce, mapa státu nemá podklad ani rámeček. Tónovaná čára nejméně
   0,5 b., písmo v mapě a popiscích nejméně 6 b. a tmavé, kontrast měřený číslem proti bílé; před objednávkou tisku zkušební
   výtisk několika stran doma ve skutečné velikosti. Meze, naše hodnoty a zdroje: `znalosti/kniha-rodu.md`, oddíly Mapy a Tisk.

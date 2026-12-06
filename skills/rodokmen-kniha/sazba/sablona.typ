@@ -1,5 +1,5 @@
 // Šablona knihy rodu podle schválené ukázky podoby (znalosti kniha-sazba/ukazka-podoby, index.html a ukazka-podoby.pdf).
-// Strana A4 je blok pevné výšky: sazba strany nikdy nepřeteče na další stranu, přetečení chytí mereni.py.
+// Strana (A4, nebo fotokniha se spadávkou – viz FORMAT níž) je blok pevné výšky: sazba strany nikdy nepřeteče na další stranu, přetečení chytí mereni.py.
 // Sazební obrazec 170 mm (vnitřní okraj 24 mm, vnější 16 mm, nahoře 17 mm, dole 16 mm); v něm hlavní sloupec 120 mm
 // a postranní sloupec 42 mm vpravo (glosy, rámečky a stromek na okraji), nebo celá šíře 170 mm.
 // Míry, písma a barvy jsou opsané ze stylu ukázky; svislé mezery mezi bloky píše md_na_typst.py výslovně (jako okraje CSS).
@@ -11,6 +11,15 @@
 
 #let BEZ_OBRAZKU = sys.inputs.at("bez-obrazku", default: "0") == "1"
 #let VOLNE_PISMO = sys.inputs.at("pismo", default: "mac") == "volne"
+// Formát: `--input format=a4` (výchozí) = A4 bez spadávky; `--input format=fotokniha` = ořez 210 × 280 mm se spadávkou 3 mm
+// na každé straně (fotokniha na výšku, např. CEWE „Velká A4“). Přesný rozměr ořezu a spadávky vždy odečti v programu tiskárny;
+// mění se jen tady a v mereni.py (FORMATY). Okraje sazebního obrazce se měří od ořezu, spadávka se k nim přičte.
+#let FORMATY = (a4: (w: 210mm, h: 297mm, spadavka: 0mm), fotokniha: (w: 210mm, h: 280mm, spadavka: 3mm))
+#let FORMAT = sys.inputs.at("format", default: "a4")
+#let _F = FORMATY.at(FORMAT, default: none)
+#let _ = if _F == none { panic("Formát „" + FORMAT + "“ šablona nezná; povolené: " + FORMATY.keys().join(", ")) }
+#let OREZ = (w: _F.w, h: _F.h)
+#let SPADAVKA = _F.spadavka
 
 #let PISMO = if VOLNE_PISMO { ("Libertinus Serif",) } else { ("Iowan Old Style", "Apple Symbols") }
 #let PISMO_INICIALY = if VOLNE_PISMO { "Libertinus Serif" } else { "Hoefler Text" }
@@ -124,9 +133,10 @@
 // --- strana ------------------------------------------------------------------------------------------------
 // Blok pevné výšky; sudá strana má vnitřní okraj vpravo. Číslo strany 8 mm od spodního kraje.
 #let strana(suda, cislo, telo) = page(
-  width: 210mm, height: 297mm, fill: if BEZ_OBRAZKU { none } else { PAPIR },
-  margin: (top: 17mm, bottom: 16mm, left: if suda { 16mm } else { 24mm }, right: if suda { 24mm } else { 16mm }),
-  foreground: place(bottom + center, dy: -8mm, tx(9pt, 1.365, text(font: PISMO, fill: SEDA, cislo))),
+  width: OREZ.w + 2 * SPADAVKA, height: OREZ.h + 2 * SPADAVKA, fill: if BEZ_OBRAZKU { none } else { PAPIR },
+  margin: (top: 17mm + SPADAVKA, bottom: 16mm + SPADAVKA, left: (if suda { 16mm } else { 24mm }) + SPADAVKA,
+    right: (if suda { 24mm } else { 16mm }) + SPADAVKA),
+  foreground: place(bottom + center, dy: -8mm - SPADAVKA, tx(9pt, 1.365, text(font: PISMO, fill: SEDA, cislo))),
   {
     set text(font: PISMO, lang: "cs", fill: INKOUST, hyphenate: false)
     set par(leading: 0pt, spacing: 0pt, justify: false)
