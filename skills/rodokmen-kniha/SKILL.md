@@ -130,6 +130,9 @@ nemocnici ani propuštění zápis neuvádí.“ Sousedé u téhož pluku jsou d
   zastával on, listiny neříkají“.
 - **Výklad jen z karty doby** s pramenem a štítkem (doloženo / dobový kontext / pravděpodobné / domněnka / nevíme), nikdy z hlavy.
   Řádek karty s jediným pramenem z otevřené encyklopedie a karta bez nezávislé kontroly nejdou do knihy jako fakt.
+- **Kontext doby u každého období, i ve 20. století:** země, Evropa a svět a jak to dopadlo na lidi v obci a povolání; osa
+  ve dvou sloupcích (rodina / doba). Víc knih jedné rodiny sdílí jednu databázi karet doby (karta na téma, index, jeden
+  správce) – `znalosti/kniha-rodu.md`, oddíl Karty doby.
 - Inventář povolání z dat (kdo, jaké povolání, má heslo ve slovníčku?) vypiš dřív, než pisatel začne; chybějící hesla jdou do rešerše.
 
 ## Vztah, jména, poznámky, obrázky

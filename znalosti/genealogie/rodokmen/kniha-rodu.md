@@ -176,6 +176,24 @@ mimo jiné proto, že nástroj na čtení webu nečte PDF – hlavní session pa
 (dobová encyklopedie drah 1912, diplomová práce o sociálních dějinách drah, vládní nařízení 1927; odkazy v [`zdroje.md`](zdroje.md)).
 U zedníka, krejčího, čeledi a dělostřelce kolem 1848 zůstalo hodně „nevíme" – a karta to tak říká.
 
+**Kontext doby u každého období, i ve 20. století** (6. 12. 2026, z korektury první celé zkušební knihy). Jedna slabá časová
+osa na začátku knihy nestačila. Každá kapitola a každé období, ve kterém předkové žili, dostane kontext ve třech úrovních:
+**země** (Čechy, Uhry, republika), **Evropa** a **svět** – války, robota a její zrušení, hlad, epidemie, reformy, průmysl
+a železnice, odchody za prací, a ve 20. století obě války, okupace, odsun, 1948, kolektivizace. U každé události věta, jak
+dopadla na lidi v té obci a v tom povolání, jen z karty doby s pramenem. **Časová osa ve dvou sloupcích:** vlevo rodina
+(sňatky, narození, stěhování, koupě domu), vpravo doba (země, Evropa, svět) na stejné řádce roku, takže čtenář vidí, co
+se dělo kolem. Šablona zatím sází osu v jednom sloupci (`::: osa`, události rodiny kurzívou); dvousloupcová podoba je
+otevřená.
+
+**Jedna databáze doby pro všechny knihy jedné rodiny.** Když z jednoho výzkumu vzniká víc knih (po větvích nebo pro různé
+části rodiny), píše se kontext doby jednou, ne v každé knize znovu:
+
+- **jedna karta = jedno téma nebo událost** (zrušení roboty 1848, válka 1914–1918, odsun 1945), ne kapitola jedné knihy;
+- karta nese rok nebo rozsah, úroveň (místní / země / Evropa / svět), místa a kraje, kterých se týká, prameny s adresou
+  a doslovnou citací, štítek jistoty a **seznam knih a kapitol, které ji používají**;
+- **index karet** (jeden soubor), který čte každý pisatel dřív, než napíše novou kartu – aby téma nevzniklo dvakrát;
+- **jeden správce** databázi vede a zapisuje do ní; pisatelé kapitol z ní jen čtou a o novou kartu ho požádají.
+
 ## Rozhovor s rodinou
 
 Archiv nedá 20. století: proč se kdo odstěhoval, jak se kdo poznal, fotky, uniformy. Připravili jsme scénář po osobách
