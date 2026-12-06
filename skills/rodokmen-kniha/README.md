@@ -7,7 +7,7 @@ i bez něj, pokud máš osoby, zápisy s přepisem a karty doby v jiné podobě.
 
 ## Co umí
 
-- **zajímavosti** – definice, čtyři místa v knize (hlavní text, postranní sloupec, příloha Co hledáme, vynechat) a třídění
+- **zajímavosti** – definice, čtyři místa v knize (hlavní text, postranní sloupec, rámeček Co hledáme na místě, vynechat) a třídění
   v pěti otázkách;
 - **vojáci** – devítibodová osnova (od útvaru v celé hierarchii po doklady pro tisk) a pravidlo, že co nemáme, text řekne jednou větou;
 - **povolání a stavy** – původní tvar ze zápisu, překlad a výklad ve třech délkách, výklad doby jen z karty s pramenem;

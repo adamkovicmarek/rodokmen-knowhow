@@ -80,15 +80,23 @@ nebo změní osud rodiny (z podruha sedlákem, odchod do Ameriky). Číslo samo 
 |---|---|---|
 | `příběh` – hlavní text | osud nebo životní událost (sňatek, ovdovění, smrt a příčina, stěhování, koupě domu, sirotek), vše vojenské a válečné i u sourozenců a bočních příbuzných, dům jako kotva rodu, první doklad rodu, Amerika | jako důvod, proč odstavec vzniká, ne jako rámeček „zajímavost“; nejistota v poznámce pod čarou |
 | `okraj` – postranní sloupec | drobnost dokladu nebo zvyku: tři křížky místo podpisu, pravopis jména v čase, přízvisko, přečíslování domu, farář, který zapsal půl rodu; glosy k pojmům | 1–3 věty drobným písmem vedle odstavce, ke kterému patří; pramen v závorce |
-| `příloha` – Co hledáme | badatelská otázka bez odpovědi (dvě kandidátky křtu, neznámé úmrtí) | v textu nejvýš jedna věta („úmrtí nemáme“), otázka a stav hledání v příloze |
+| `co-hledame` – rámeček na místě | badatelská otázka bez odpovědi (dvě kandidátky křtu, neznámé úmrtí) | rámeček „Co hledáme“ u odstavce, kterého se týká; hlavní text o mezeře mlčí (oddíl níž) |
 | `vynechat` | bez výpovědi (malý rozdíl věku) nebo zakázané rozhodnutím rodiny | nepíše se |
 
 **Třídění v pěti otázkách:** (1) Má zdrojový zápis nebo listinu? Ne → do knihy nejde. (2) Je to osud, událost, dům, voják,
-Amerika? → `příběh`. (3) Je to drobnost dokladu, jazyka nebo čísla? → `okraj`. (4) Je to otázka bez odpovědi? → `příloha`.
+Amerika? → `příběh`. (3) Je to drobnost dokladu, jazyka nebo čísla? → `okraj`. (4) Je to otázka bez odpovědi? → `co-hledame`.
 (5) Nic z toho → `vynechat`. Umístění veď v jednom souboru (JSON nebo tabulka) s kapitolou a důvodem a skriptem hlídej, že žádná
 zajímavost nezůstala bez místa. Pisatel musí každou položku `příběh` vpravit do vyprávění a každou `okraj` dát jako glosu;
 kritik kontroluje seznam „zajímavost → odstavec nebo glosa“ a hlásí, co vypadlo. Zkouška definice na 51 zajímavostech dala
-30 do hlavního textu, 14 na okraj, 3 do přílohy a 4 vynechat.
+30 do hlavního textu, 14 na okraj, 3 do přílohy (dnes rámeček Co hledáme) a 4 vynechat.
+
+**Co hledáme: rámeček na místě, ne příloha na konci** (6. 12. 2026, z korektury první celé zkušební knihy). Příloha otázek
+na konci knihy čtenáře nezajímala a hlavní text kvůli ní nesl záporné věty („úmrtí nemáme“). Otevřené otázky proto stojí
+v rámečku `::: ramecek Co hledáme` přímo u odstavce nebo rodinného listu, kterého se týkají, s jedním až čtyřmi body:
+co chybí, co je potřeba ověřit, kde nemáme data, co chceme potvrdit (a kde by to mohlo být). **Hlavní text zůstává kladný:**
+říká, co víme; mezery nese jen rámeček. Na straně je nejvýš jeden rámeček a rodinný list se počítá – na straně s rodinným
+listem jde Co hledáme na sousední stranu téže kapitoly. Rámeček je pozvánka pro rodinu, ne deník hledání: žádné „zatím“, data
+hledání ani názvy pramenů, které čtenář nezná.
 
 ## Vojáci
 Každý voják v datech jde do hlavního textu, i sourozenec nebo boční příbuzný. Seznam vojáků vypiš z dat před každým psaním znovu
@@ -106,7 +114,7 @@ příbuzného bez slova „voják“. Ke každému vojákovi kapitola dodá vše
 9. **doklady a obrazy pro tisk:** řádek seznamu ztrát, propouštěcí list, úmrtní zápis nemocnice, novinový výstřižek, fotografie
    vojáka nebo útvaru – přes 170 mm nebo celou stranu.
 
-**Co z osnovy nemáme, text řekne jednou větou** („setninu seznam ztrát neuvádí“) a otázka jde do přílohy Co hledáme. Vzor
+**Co z osnovy nemáme, jde do rámečku Co hledáme** u vojákova odstavce („Setninu a délku služby hledáme v kmenovém listu“). Starší vzor
 v dřívějším ukázkovém rukopisu `sazba/test_data/ukazka-1-12-2026.md`: o vojákovi z roku 1817 věta „Pluk, hodnost, délku služby, co jeho útvar dělal, zranění,
 nemocnici ani propuštění zápis neuvádí.“ Sousedé u téhož pluku jsou dobový kontext („muži ze vsi u téhož pluku…“), nikdy rodina.
 
@@ -257,8 +265,8 @@ v milimetrech, šest je předloh od jiných modelů. Postup výběru a meze (či
 
 ## Hotovo je, když
 Každé tvrzení kapitoly je buď v datech, nebo v kartě doby, nebo v poznámce jako otázka; všechny zajímavosti kapitoly jsou
-vpravené nebo vypsané jako vynechané s důvodem; každý voják má vyplněnou devítibodovou osnovu nebo u chybějících bodů větu
-a otázku do přílohy; každé povolání má původní tvar, překlad a výklad z karty; vztahy a jména prošly kontrolou proti číslům osob;
+vpravené nebo vypsané jako vynechané s důvodem; každý voják má vyplněnou devítibodovou osnovu nebo chybějící body
+v rámečku Co hledáme; každé povolání má původní tvar, překlad a výklad z karty; vztahy a jména prošly kontrolou proti číslům osob;
 sazba skončila řádkem „Nic nepřetéká“; `sazba/kontrola_znaku.py` nad rukopisem skončila rc 0; znaky, mapy a fakta doby na stranách prošly věcnou kontrolou; uživatel před tiskem odpověděl
 na otázku o soukromí.
 

@@ -63,7 +63,8 @@ z dat webu tak, aby kniha a web říkaly totéž a aby text netvrdil nic, co dok
   Válka a republika (1914–1945) · Rozdělení a setkání (1945–1988) · Dnes. Uvnitř epochy po místech („Na Slovensku", „V Podkrkonoší").
 - Vložené kapitoly tam, kam patří časem: **Amerika** (vystěhovalci, lodě – výslovně jako stopy, ne doložené osudy), **Vojáci v rodině**.
 - Přílohy: seznam předků s jistotou údajů, prameny (archiv, kniha, snímek ke každému zápisu), slovníček povolání a pojmů, rejstřík
-  jmen a míst, obrazová příloha zápisů s přepisem, **Co hledáme dál** (pozvánka ke 2. vydání).
+  jmen a míst, obrazová příloha zápisů s přepisem. **Příloha Co hledáme se ruší** (6. 12. 2026): otevřené otázky stojí
+  v rámečku Co hledáme na místě, kterého se týkají (oddíl Zajímavosti).
 - Odhad rozsahu: 150–190 stran A4. Je to odhad z množství látky, ne měření.
 
 ## Styl psaní
@@ -79,7 +80,7 @@ Nechali jsme model napsat tentýž sňatek (1833, podruh a dcera sedláka, smí�
 
 1. **Tvrdit prostě.** Věta tvrdí; jistota a pramen jdou do poznámky pod čarou označené písmenem (a, b, c… od začátku v každé
    kapitole, 1–2 věty: pramen, jistota, nebo „dobový kontext"). V textu nikdy „pravděpodobně", „(?)", „ztotožnění stojí na…".
-2. **Co nevíme, nepíšeme** – nebo jednou větou jako otázku, když je zajímavá sama o sobě.
+2. **Co nevíme, nepíšeme** do hlavního textu; otázka jde do rámečku Co hledáme na místě, kterého se týká (oddíl Zajímavosti).
 3. **Doba do věty, ne do přednášky.** Krátké vysvětlení hned za pojmem; delší výklad do rámečku Doba nebo do glosy.
 4. **Lidé jednají** (vedl k oltáři, koupil, odešel); věk, dům a povolání jsou kostra každé životní zastávky.
 5. **Bez citů, které doklad nenese.** Smí být „podruhé ovdověla ve 28 letech", nesmí „s těžkým srdcem".
@@ -114,10 +115,12 @@ Každá zajímavost má v knize jedno ze čtyř míst (vedeme to v JSON, skript 
 |---|---|
 | hlavní text | osud, životní událost, vše vojenské, dům jako kotva rodu, Amerika – jako důvod, proč odstavec vzniká |
 | postranní sloupec | drobnost dokladu nebo zvyku: křížky místo podpisu, pravopis jména v čase, přečíslování domu, farář, který zapsal půl rodu |
-| příloha Co hledáme | otázka bez odpovědi (dvě kandidátky křtu, neznámé úmrtí) |
+| rámeček Co hledáme na místě | otázka bez odpovědi (dvě kandidátky křtu, neznámé úmrtí): co chybí, co ověřit, kde nemáme data, co chceme potvrdit |
 | vynechat | bez výpovědi, nebo zakázané rozhodnutím rodiny |
 
-Test definice na 51 zajímavostech: hlavní text 30, postranní sloupec 14, příloha 3, vynechat 4. Kritik pak kontroluje seznam
+Test definice na 51 zajímavostech: hlavní text 30, postranní sloupec 14, příloha 3, vynechat 4. Příloha Co hledáme na konci
+knihy se v první celé zkušební knize neosvědčila (6. 12. 2026): otázky čtenář nehledá vzadu a text kvůli ní nesl záporné věty.
+Proto rámeček na místě a kladný hlavní text. Kritik pak kontroluje seznam
 „zajímavost → odstavec nebo glosa" a hlásí, co vypadlo.
 
 ## Vojáci v rodině

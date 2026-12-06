@@ -6,7 +6,7 @@ rodokmenu nemění.
 
 ## Co pisatel dostane
 - **Balíček podkladů kapitoly** vypsaný z dat projektu, ne ručně vybraný: osoby kapitoly s čísly, zápisy s celým přepisem
-  (originál i překlad), zajímavosti s umístěním (`příběh`, `okraj`, `příloha`), vojáci, povolání s odkazem na kartu doby, domy,
+  (originál i překlad), zajímavosti s umístěním (`příběh`, `okraj`, `co-hledame`), vojáci, povolání s odkazem na kartu doby, domy,
   obce, obrázky s cestou a popisem, karty doby, vyprávění rodiny (s tím, kdo co řekl) a otevřené otázky.
 - **Pravidla:** `SKILL.md` tohoto skillu (zajímavosti, vojáci, povolání, vztah, jména, poznámky, obrázky, kotvy) a pravidla
   češtiny v `cestina-vypraveni.md`. Obojí je závazné; hotový text pisatel projde podle kontrolního seznamu na konci pravidel češtiny.
@@ -18,6 +18,8 @@ Rukopis kapitoly v Markdownu se značkami, které čte převod do Typstu:
 - poznámka pod čarou `[^a]` v textu a definice `[^a]: text` pod odstavcem (písmena od `a` v každé kapitole; pramen a jistota
   v 1–2 větách);
 - glosa do postranního sloupce jako blok `::: glosa` … `:::` hned za odstavcem, ke kterému patří (1–3 věty, pramen v závorce);
+- otevřené otázky jako `::: ramecek Co hledáme` u odstavce, kterého se týkají (co chybí, co ověřit, kde nemáme data, co chceme
+  potvrdit); hlavní text o mezeře mlčí;
 - obrázek `![popisek](cesta){sirka=170mm}` na vlastním řádku; popisek říká, co na obrázku je a kde na něm najít hledané jméno;
 - u každého odstavce neviditelná kotva `<!-- osoby: 12, 13; zapisy: klic_zapisu, … -->`.
 
@@ -48,7 +50,7 @@ s důvodem a soubor existuje na zadané cestě.
 Kritik dostane rukopis, balíček podkladů a karty doby a hledá chyby oběma směry: tvrzení bez opory i oporu, kterou text podcenil.
 1. **Tvrzení:** každá věta s údajem má oporu v zápisu, listině nebo kartě doby; co oporu nemá, je chyba, ne styl.
 2. **Zajímavosti:** projdi seznam zajímavosti → odstavec nebo glosa; co vypadlo, je nález. Položka `příběh` nesmí skončit jen jako glosa.
-3. **Vojáci:** každý voják kapitoly má devítibodovou osnovu; chybějící bod je řečený jednou větou a otázka jde do přílohy.
+3. **Vojáci:** každý voják kapitoly má devítibodovou osnovu; chybějící bod je v rámečku Co hledáme u vojákova odstavce.
 4. **Povolání:** při prvním výskytu tvar ze zápisu, překlad a jedna věta výkladu z karty; výklad doby není tvrzení o předkovi.
 5. **Vztahy a jména:** každé „babička“, „pradědeček“, „prapra-“ sedí s číslem osoby; cizí příjmení bez přechýlení, česká na -ová
    skloňovaná; křestní jméno v podobě prvního zápisu.
