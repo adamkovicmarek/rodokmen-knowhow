@@ -62,5 +62,32 @@ Kritik dostane rukopis, balíček podkladů a karty doby a hledá chyby oběma s
 9. **Čeština:** kontrolní seznam na konci `cestina-vypraveni.md`; po jazykové úpravě porovnat verze po větách a každé změněné
    jméno, číslo a pramen ověřit ve zdroji.
 
+10. **Výzkumný deník místo vyprávění:** spočítej v textu slova „nevíme“, „zatím“, „nenašli“, „neříkají“ a záporné věty
+    na konci odstavců. Odstavec končí pointou z dokladu, ne mezerou; otázky patří do rámečku Co hledáme.
+11. **Pracovní stopy:** názvy a cesty souborů, klíče zápisů, „pomocník přečetl“, „čteno vlastním okem“, nástroj nebo data
+    jako postava („rodokmen řadí“, „databáze uvádí“), slovo „autor“. Nic z toho do tištěného textu, popisku ani poznámky nepatří.
+
 Kritik nic nepřepisuje; vrací nálezy s místem (odstavec, věta) a s tím, co by text opravilo. Po opravě pisatelem jde kapitola
 ke kritikovi ještě jednou.
+
+## Kontrolní seznam celé knihy (hotové PDF)
+Kontrola po stranách hotového PDF, ne po rukopisu: kritik s čerstvým kontextem dostane PDF, data rodokmenu a tento seznam.
+Vznikl z revize první celé zkušební knihy (6. 12. 2026); každý bod v ní měl víc nálezů.
+1. **Poloprázdné strany:** strana, kde je víc než polovina prázdná (jeden odstavec, úzká fotka, samostatný rodinný list),
+   je nález. Řešení je spojit se sousední stranou nebo doplnit obraz, ne roztáhnout text.
+2. **Slova výzkumného deníku:** počty „nevíme“, „zatím“ a záporných vět za celou knihu a po kapitolách (`pdftotext` a hledání);
+   kapitola, která končí mezerou místo pointy, je nález.
+3. **Pracovní stopy** (bod 11 výš) v celém PDF včetně popisků, poznámek, pramenů a rejstříku.
+4. **Rozpory mezi pohledy:** tentýž údaj (narození, úmrtí, jméno manželky, otec) porovnej ve vějíři, v linii předků, na rodinném
+   listu, na časové ose a v kapitole. Kde se liší, platí doložený zápis a ostatní místa se opraví ze stejných dat skriptem.
+5. **Surová data v textu:** datum ve tvaru GEDCOM („ABT 1646“, „22 NOV 1773“, „mezi … a …“, „před …“ bez převodu), dvě podoby
+   jména oddělené svislítkem, nepřeložené stavy, nesklonění („dcera Matěj“).
+6. **Vějíř a počty:** počet osob ve vějíři a v popisku spočítej skriptem z dat a porovnej s tím, co je vytištěno.
+7. **Rejstřík:** odkazuje na čísla stran, ne na čísla kapitol nebo souborů rukopisu; obsahuje všechny osoby a místa z vějíře
+   a z mapy; iniciála nebo nadpis nic nepřekrývá.
+8. **Kostra knihy:** titulní list, obsah se stranami, strana „Jak knihu číst“ (značky, barvy, poznámky, stupně jistoty)
+   a tiráž (vydání, stav dat, soukromí, prameny). Chybí-li některá, je to nález.
+9. **Obrázky pro tisk:** rozlišení na vytištěnou šířku (300 dpi), popisek vepsaný do obrázku (nahradit čistým skenem),
+   popisek, který neříká, kde je hledané jméno.
+
+Kritik vrací nálezy jako tabulku: strana · co je špatně · návrh opravy · závažnost.

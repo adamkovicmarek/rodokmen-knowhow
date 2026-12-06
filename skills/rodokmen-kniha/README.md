@@ -14,7 +14,7 @@ i bez něj, pokud máš osoby, zápisy s přepisem a karty doby v jiné podobě.
 - **vztah, jména, poznámky a obrázky** – vztah k autorovi z čísla osoby, jména podle zápisu, nejistota do písmenné poznámky,
   obrázek čitelný nebo žádný;
 - **kotvy v rukopisu** – čísla osob a klíče zápisů u každého odstavce, aby šlo po změně dat najít odstavce k přepsání;
-- **zadání pro pisatele kapitoly a kontrolní seznam kritika** (`reference/zadani-pisatele-kapitoly.md`);
+- **zadání pro pisatele kapitoly, kontrolní seznam kritika a kontrola celé knihy** (`reference/zadani-pisatele-kapitoly.md`);
 - **pravidla češtiny vyprávění** (`reference/cestina-vypraveni.md`);
 - **sazba v Typstu** – šablona A4 (hlavní sloupec 120 mm, postranní 42 mm na glosy, obrázky přes 170 mm), která sází podobu
   [ukázky podoby](https://github.com/adamkovicmarek/rodokmen-knowhow/tree/main/znalosti/genealogie/rodokmen/kniha-sazba/ukazka-podoby):

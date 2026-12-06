@@ -72,6 +72,8 @@ Cesty v tabulce jsou relativní ke složce tohoto skillu (`<SKILL_DIR>`), ne ke 
    odvodíš od dodací lhůty tiskárny. Fotku s popiskem vepsaným do obrázku nahraď čistým skenem, popisek jde pod ni textem.
 7. **Měření hotového PDF a příprava tisku:** poslední řádek sazby „Nic nepřetéká; hlavní text 10.6 b. (…)“, jinak oprava.
    Pak věcná kontrola stran (znaky, mapy a fakta doby – oddíl Časté chyby), korektura autora a před tiskem otázka na soukromí.
+   Celou knihu projde kritik po stranách hotového PDF podle kontrolního seznamu celé knihy v
+   [reference/zadani-pisatele-kapitoly.md](reference/zadani-pisatele-kapitoly.md) (poloprázdné strany, rozpory mezi pohledy, rejstřík).
    Formát volí `FORMAT=a4 | fotokniha` (oddíl Sazba níž). Export PDF/X a CMYK ani hřbet obálky jsme nezkoušeli.
 
 ## Co je zajímavost
