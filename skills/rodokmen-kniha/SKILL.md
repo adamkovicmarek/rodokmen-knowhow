@@ -67,6 +67,9 @@ Cesty v tabulce jsou relativní ke složce tohoto skillu (`<SKILL_DIR>`), ne ke 
    cp <rukopis kapitoly>.md <projekt knihy>/sazba/ukazka.md
    bash <projekt knihy>/sazba/sestav.sh
    ```
+   **Ladění stran až po uzávěrce obsahu:** text kapitoly se píše, jakmile je výzkum větve hotový, fotky a podrobnosti se
+   přidávají průběžně a sazba se jen znovu sestaví; zalomení, sirotky a umístění fotek dolaď až po uzávěrce obsahu, kterou
+   odvodíš od dodací lhůty tiskárny. Fotku s popiskem vepsaným do obrázku nahraď čistým skenem, popisek jde pod ni textem.
 7. **Měření hotového PDF a příprava tisku:** poslední řádek sazby „Nic nepřetéká; hlavní text 10.6 b. (…)“, jinak oprava.
    Pak věcná kontrola stran (znaky, mapy a fakta doby – oddíl Časté chyby), korektura autora a před tiskem otázka na soukromí.
    Formát volí `FORMAT=a4 | fotokniha` (oddíl Sazba níž). Export PDF/X a CMYK ani hřbet obálky jsme nezkoušeli.

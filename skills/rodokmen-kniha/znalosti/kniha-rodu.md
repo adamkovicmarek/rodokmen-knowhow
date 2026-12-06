@@ -45,6 +45,10 @@ z dat webu tak, aby kniha a web říkaly totéž a aby text netvrdil nic, co dok
 3. **Karty doby** dopředu (oddíl Karty doby): levnější model sbírá, silnější syntetizuje, kritik kontroluje. Kronikář pak nehledá.
 4. **Rozhovor s rodinou a fotky** (oddíl Rozhovor) – jediné, co archiv nenahradí. Dejte si termín před začátkem sazby.
 5. Psaní po kapitolách: kronikář (Opus) → kritik → oprava → sazba (Typst) → korektura autora.
+6. **Pořadí: text, průběžně obrázky, stránky až nakonec** (6. 12. 2026). Text kapitoly se píše hned, jakmile je výzkum
+   její větve hotový. Fotky od rodiny a nové podrobnosti se přidávají průběžně – Typst sestaví PDF znovu za pár vteřin, nic
+   se nepřekresluje ručně. **Uzávěrka obsahu** se odvodí zpětně od dodací lhůty tiskárny (oddíl Tisk); teprve po ní se ladí
+   stránky (zalomení, sirotci, umístění fotek) a jde se do tisku. Ruční doladění stran před uzávěrkou rozbije každá nová fotka.
 
 ## Struktura knihy (náš návrh)
 
@@ -386,6 +390,8 @@ skillu `rodokmen-kniha`, oddíl Sazba, odrážka „V šabloně zatím není“.
 ### Fotky a skeny
 
 - **Na šířku 170 mm je potřeba aspoň 2 000 px** (300 dpi); u nás to hlídá skript projektu při každé obnově dat (ve sdílené složce není).
+- **Fotka s popiskem vepsaným do obrázku není pro tisk** (6. 12. 2026). Od rodiny si vyžádej čistý sken bez popisku a ve vyšším
+  rozlišení; popisek jde jako text pod fotku, kde ho jde opravit a kde má písmo knihy.
 - Fotka dokladu mobilem se před tiskem skenuje znovu; kvalitnější sken nahrazuje starší fotku. Originály skenů (TIFF) ukládáme a čísla
   skenů zachováváme – autor na ně odkazuje v nahrávkách rozhovorů.
 - **Popisek říká, co na obrázku je a kde na něm najít hledané jméno** („zápis je třetí na levé straně dole, ve sloupci ženicha…“).
