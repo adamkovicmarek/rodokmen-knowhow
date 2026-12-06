@@ -397,6 +397,27 @@ Fotokniha podle průzkumu nebere hotové PDF knihy: stránky se do editoru vklá
 Zkušenost někoho s podobnou zakázkou (150–250 stran, barevně, do 10 kusů) jsme na fórech nenašli. Neověřené zůstává: export
 pro tiskárnu (PDF/X, CMYK, spadávka 3–5 mm), výpočet hřbetu obálky a lhůty konkrétní tiskárny.
 
+### Tisk: hotové PDF, nebo fotokniha po stranách (průzkum 6. 12. 2026)
+
+Z webů tiskáren a fotoslužeb, čteno 6. 12. 2026; nic z toho jsme zatím nevytiskli.
+
+- **Česká CEWE hotové PDF nebere.** Služba „PDF to Book“ běží jen u zahraničních CEWE (Maďarsko, Velká Británie); česká
+  adresa té služby vrací chybu 404 a stránky fotoknih o PDF nic nepíšou. Kniha jde do českého programu CEWE fotosvět jen
+  **po stranách jako obrázky**: každá strana PDF jako obrázek 300 dpi (např. `pdftoppm -r 300 -png kniha.pdf strana`)
+  vložený přes celou stranu i se spadávkou. Text se tím stane obrázkem; ostrost ověř na zkušební straně.
+- **Formát:** CEWE „Velká A4“ je přibližně 21 × 28 cm, ne A4 – sazba se přepne (`FORMAT=fotokniha`, ořez 210 × 280 mm,
+  spadávka 3 mm) a strany se zalomí znovu. Přesný rozměr v milimetrech na webu není; odečti ho v programu po založení knihy.
+- **Počet stran:** nejméně 26, přidává se po 4 stranách. První strana leží vpravo, poslední vlevo, dvojstrany mezi tím jako
+  v knize – sudá strana sazby je levá. Krátkou knihu doplň stranami (poznámky, prázdný list), ne roztažením textu.
+- **Obálka** se dělá přímo v editoru (fotka a název); hřbet podle počtu stran dopočítá program sám.
+- **Návody k PDF službě** (britský a maďarský) chtějí spadávku 3 mm, obálku s přesahem 10 mm, sRGB a 300–360 dpi; hodí se
+  jako vodítko i pro cestu přes obrázky.
+- **Copy centra s pevnými deskami** berou hotové PDF A4, ale požadavky na data většinou nezveřejní. Bezpečné PDF pro ně:
+  přesně A4 bez spadávky a bez ořezových značek, fotky, mapy a barevné plochy nejméně 10 mm od kraje (tisknou na list A4
+  bez ořezu), obrázky 300 dpi ve výsledné velikosti, sRGB, sudý počet stran (u tiskárny knih s šitou vazbou dělitelný 4).
+  Nátisk nenabízejí; kvalitu ukáže jen zkušební kus.
+- **Tiskárny knih** (šitá vazba V8, PUR) mají lhůty v týdnech, ne dnech – na termín (Vánoce, výročí) počítej s nimi včas.
+
 ### Kontrast, tenké čáry a drobné písmo v tisku (1. 12. 2026)
 
 Co vypadá na monitoru jemně, tiskárna umí ztratit: světle šedou čáru nebo drobné písmo skládá z rastru a domácí inkoustová
