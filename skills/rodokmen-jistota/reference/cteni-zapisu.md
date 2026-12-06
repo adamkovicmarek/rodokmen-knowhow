@@ -71,7 +71,54 @@ nečitelné „[…]", příjmení psát tak, jak je napsané (Adamkovits/Adamko
    kdežto „Xbris“ je prosinec – rozhodne pořadí sousedních zápisů, výklad napiš; číslo zápisu stojící u data se plete se dnem
    („13. 3. Junii“ – 13 je pořadí zápisu); jméno rozdělené zlomem řádku dočti na dalším řádku, ale dvě sousední jména neslévej.
 
+## Tabulkové doklady – mapa sloupců před čtením (5. 12. 2026)
+Sčítací arch, tabulková matrika, rejstřík, soupis: **před prvním čteným údajem sestav ze záhlaví mapu sloupců** (číslo sloupce, přepis
+záhlaví, význam) a ulož ji k zápisu. Každý přečtený údaj zapisuj s číslem sloupce a řádku. Pak **kontrola logiky archu**: datum
+narození proti věku nebo roku, „od kdy bydlí v obci“ není dřív než narození (u dětí bývá shodné nebo opsané), sloupce rodiny pod
+sebou mají stejný tvar. Sousední sloupce s podobným údajem (narození × od kdy bydlí, rok × věk) se pletou nejčastěji – čtenáři
+naslepo i uživateli dej výřez jen čteného sloupce s viditelným záhlavím, nebo celý řádek s barevným rámečkem a popiskem sloupce
+(`sporna-mista.md`, bod 5). Sloupec dat narození bývá psaný svisle – přiblížený výřez otoč o 90°.
+Doklad: u sčítacího archu z roku 1921 se den a měsíc ze sloupce „od kdy bydlí v obci“ dvakrát po sobě (26. 11. a 4. 12. 2026)
+směšoval se sloupcem data narození, i v tom, co se připsalo uživateli jako jeho čtení.
+
 ## Ověření identity osoby (4 kroky)
 1. Shoda jména a doby (věk v zápisu bývá zaokrouhlený: u dětí ±2 roky, u starých lidí ±5 let a víc – starým věk spíš přibývá;
    `matriky.md` a `metodika.md` pluginu) · 2. shoda rodičů / manžela · 3. shoda místa a čísla domu · 4. žádná druhá osoba téhož jména v obci
 ve stejné době (prověřit!). Bez kroku 4 je ztotožnění nejvýš „pravděpodobné".
+
+**Stejnojmenný sourozenec (doplnění kroku 4; 3. 12. 2026 po oponentuře kritikem).** Před zápisem křtu předka projdi rejstřík
+narozených farnosti (po sloupcích) nebo křty týchž rodičů od jejich sňatku do 25 let po něm a rozsah zapiš. Bez průchodu piš
+„stejnojmenní sourozenci nehledáni“ a dej položku do fronty. Najde-li se sourozenec – starší i mladší, i nevlastní – se jménem,
+pod kterým předek vystupuje v pozdějších zápisech (Josef Václav vedený jako Josef se počítá jako Josef), a nemá-li zapsané úmrtí
+před sňatkem předka, dokládají dům, rodiče a kmotři jen příslušnost k rodině, ne který z nich je předek. Zápis křtu pak dostane
+stav nejvýš „pravděpodobné“, údaje narození a křtu úroveň nejlépe 4 a poznámka jmenuje oba křty („jeden ze dvou křtů“). Strop
+odpadá, když předka rozliší: (a) datum narození na den v jeho oddacím nebo úmrtním zápisu, i v rejstříku; (b) věk v oddacím
+zápisu, který sedí na jeden křest do 2 let a od druhého se liší o víc než 4 roky (u úmrtního věku nad 60 let do 5 a o víc
+než 10); (c) úmrtí druhého sourozence – zápis, nebo poznámka či křížek u jeho křtu; (d) druhý sourozenec doložený jako jiná
+dospělá osoba (vlastní sňatek, úmrtí s jiným manželem); (e) u nevlastních jméno matky v zápisu předka. „Úmrtí sourozence
+nenalezeno“ je negativ se stupněm a rozsahem (`negativ-a-opakovani.md`) a nic nerozlišuje. Sourozenec se shodou jen v druhém
+jménu (Anna × Alžběta Anna): vyjmenovat mezi kandidáty a napsat, proč nesedí, bez stropu. Platí pro nové zápisy a pro každou
+dvojici, kterou nahlásí kontrola stromu; plošně zpětně ne. Prahy 2/4 a 5/10 let a okno 25 let jsou návrh kritika z tolerancí
+věku výš, na datech neměřené. Doklad: předek vedený jako Josef * 1818 – ten zemřel týž rok, předek je bratr téhož jména * 1820;
+tři další dvojice rozlišil rejstřík oddaných z roku 1877 podle (a) a (b).
+
+## Zmínka osoby v zápisu potomka – žil, bydlel, nebo jen zmíněn (4.–5. 12. 2026)
+Rodič snoubence, děd křtěnce nebo otec zemřelého dítěte bývá v zápisu jmenován s povoláním a číslem domu. Co z toho plyne:
+1. **Obsah zápisu se nesnižuje.** Co zápis o osobě výslovně říká (povolání, stav, „familiant v č. 61“, „výměnkář z č. 66“), je
+   přečtený údaj s úrovní podle zápisu. Pravidla níž se týkají jen časového tvrzení „v roce zápisu žil / bydlel v domě“ a „od roku X“.
+2. **Zmínka sama nedokládá, že osoba v roce zápisu žila ani bydlela** (písaři opisují starší údaje; dům bývá posledním bydlištěm).
+   V datech: bydliště bez roku, úroveň 4 odvozené, nebo zmínka úrovně 6 – nikdy rozmezí bydlení s rokem zápisu, jinak osobu
+   výpis obyvatel obce v tom roce ukáže jako žijící. Má-li zůstat na ose domu, veď ji jako „zmíněn v zápisu roku X“, ne „bydlel“.
+3. **Kalibrace písaře:** když písař téhož zápisu (nebo prokazatelně téže knihy a téhož oddávajícího) u jiné osoby **ve stejné roli**
+   píše „†“, „zemřelý“, „po +“, je osoba bez označení doložena jako živá v roce zápisu (úroveň podle zápisu) a bydliště v uvedeném
+   domě je odvozené (úroveň 4). Kalibraci zapiš: zápis, role, kdo je v něm označen jako zemřelý. Jiná role (otec svědka × otec
+   ženicha, praděd × děd) nekalibruje; v zápisu bez osoby se známým úmrtím piš „kalibrovat nejde“, ne „písař zemřelé neoznačuje“.
+4. **Výjimky:** osoba, které by bylo přes 90 let, bez jiného dokladu = jen zmínka; zápis, který blok údajů opisuje ze staršího,
+   se nekalibruje – opsání dokládá údaj, o kterém jiný doklad ukazuje, že v době zápisu už neplatil (stěhování, změna stavu);
+   samotná shoda bydliště a povolání opsání nedokládá (rodiny sedí v jednom domě po generace); rodič jmenovaný při úmrtí malého
+   dítěte = zmínka; manžel při úmrtí manželky („manželka“, ne „vdova“) = doklad, že žil.
+5. **Údaj „žil“ a „bydlel“ veď odděleně** (různé úrovně) a propiš do všech míst, kde se objevuje: domy, karty obcí, věty o osobě, manželé.
+Doklady: sňatek 1845 se „zemřelou manželkou“ u jednoho rodiče (kalibrace: druhý rodič bez označení žil), sňatek 1838 se třemi
+„po +“, křest vnuka 1914 opisující blok ze sňatku 1904, zmínka z roku 1921 u muže, kterému by bylo 105 let. Pravidlo jsme napsali
+nejdřív bez výjimek a shodili tím dva přečtené údaje na hypotézu – pravidlo pro budoucí zápisy formuluj s podmínkou, kdy neplatí,
+a ověř ho na datech dřív, než ho dostane zapisovatel.

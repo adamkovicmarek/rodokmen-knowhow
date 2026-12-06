@@ -353,6 +353,28 @@ skillu `rodokmen-kniha`, oddíl Sazba, odrážka „V šabloně zatím není“.
 - Ke každému zápisu z matriky ukládáme vedle výřezu i celou stranu knihy s původem (archiv, signatura, snímek, odkaz) – do knihy jde
   strana s vyznačeným zápisem, nebo výřez.
 
+### Místní dějiny, obrazy doby a mosty v čase (2.–6. 12. 2026)
+
+- **Místní události patří do knihy vedle velkých dějin.** Co se stalo ve vsi předků (průjezd panovníka, vojsko v kraji, hlad,
+  epidemie s počtem mrtvých, požár), říká o jejich životě víc než obecná věta o době. Karta obce nese tabulku místních událostí
+  (rok · druh · doslovná citace pramene · štítek jistoty) a řádek „hledáno“, kde se nenašlo nic; 3. 12. 2026 jsme tak prošli 30 obcí.
+- **Věta o rodině u místní události stojí jen na datech:** kdo v obci v tom roce podle zápisů bydlel a kdo patřil do farnosti.
+  „Zažili“ bez zápisu se nepíše; „nikdo z předků podle dat“ znamená, že se o rodině u události nepíše nic. Kritik kapitoly
+  kontroluje, že každý řádek tabulky obce je v textu, nebo vynechán s důvodem, a že štítek jistoty nebyl zesílen.
+- **Žádné obrázky vyrobené umělou inteligencí, které by předstíraly rodinu nebo její dům.** Jak dům a předci vypadali, nevíme.
+  Dobu a obec ukazují jen skutečné dobové obrazy – pohlednice, kresby, plány, portréty panovníků – a každý nese v popisku rok,
+  původ a **platnost** (kdy a kde to, co ukazuje, platilo: kostel před přestavbou, mapa před založením pevnosti). V nočním běhu
+  5.–6. 12. 2026 jich přibylo 71.
+- **Mosty v čase:** u předka lze zmínit, co se týž rok dělo na místě, kam rodina přišla až o generace později – jen když data
+  dokládají obojí a čtenáři to dává smysl.
+- **Kontext doby smí knihu rozšířit** („rodokmen a zároveň dějepis“): panovník, doprava před železnicí a po ní, plat povolání
+  a co znamenal. Karty povolání stavíme na Slovníku spisovného jazyka českého a Ottově slovníku naučném (28 karet), karty vojenských útvarů na
+  schematismech z let 1897, 1907 a 1914; 308 tvrzení převzatých z druhé ruky jsme prošli a označili doloženo / opraveno / jen sekundární.
+- **Vztah k autorovi u prvního představení předka v kapitole** („prapraděd autora“); čtenáři z rodiny si vztah k sobě odvodí.
+- **Stromek příbuzenství:** podobu jsme vybírali ve třech kolech obrázků; čtrnáct podob na vymyšlené rodině je ve skillu
+  `rodokmen-kniha` (`sazba/stromky/`), osm z nich kreslí přiložené skripty. Kartuši čekáme jen na slavnostních stranách, ne
+  u každého příběhu – v sazbě ani v tisku zatím nevyzkoušeno.
+
 ### Tisk (průzkum 19. 11. 2026, nic neobjednáno)
 
 Zadání: A4, asi 200 stran barevně, pevná vazba, 4 kusy, Česko. Ceny s DPH z webů firem:

@@ -1,5 +1,23 @@
 # Změny
 
+## 1.3.0 – 6. 12. 2026
+
+- **Galerie stromků příbuzenství** ve skillu `rodokmen-kniha` (`sazba/stromky/`): čtrnáct podob malého rodového stromku na
+  vymyšlené rodině – od jmen na lince po barokní kartuši s mušlí. Osm podob kreslí přiložené skripty jako SVG v milimetrech
+  (`stromek_jednoduchy.py`, `stromek_kartuse.py`; kreslí jeden tvar rodiny, úpravu pro jiný popisuje README složky), šest je
+  předloh vzhledu od jiných modelů. Podoby jsme vybírali na obrazovce; v sazbě ani v tisku zatím vyzkoušené nejsou.
+- **Čtení zápisů** (`rodokmen-jistota`, `reference/cteni-zapisu.md`): tabulkové doklady – mapa sloupců ze záhlaví před čtením;
+  stejnojmenný sourozenec – průchod křtů týchž rodičů, strop jistoty a doklady, které předka rozliší; zmínka osoby v zápisu
+  potomka – kdy dokládá, že žila a kde bydlela.
+- **Sporná místa** (`reference/sporna-mista.md`): jiný doklad smí spor rozhodnout za tří podmínek, jinak je jen oporou;
+  u tabulkových dokladů záhlaví s čísly sloupců a barevné rámečky; čtení uživatele se cituje jen ze souboru jeho odpovědí.
+- **Znalosti:** kontrola souboru stromu podle chyb, které hlásí web porovnávající stromy (popis; skript ve skillu je dál verze
+  z 29. 11. 2026 bez těchto kontrol); hroby a přepsané záznamy jako evidence; místní dějiny obcí, obrazy doby s rokem, původem
+  a platností a mosty v čase v knize rodu; tři provozní poučení (test kopírující celý projekt, hledání v gitu přes skeny,
+  vzorová rodina s daty odvozenými od skutečných).
+- **Rozhovory:** dva řádky častých chyb (banka hlasů bez měření, nedoložené slovo v nápovědě přepisovače).
+- **Aktualizace z 1.2.0** stejně jako u 1.1.0 níže; nic se nepřejmenovalo ani neodebralo.
+
 ## 1.2.0 – 1. 12. 2026
 
 - **Bílý papír.** Ukázka podoby knihy i šablona sazby mají bílou stranu místo nažloutlé: kniha se tiskne na bílý papír

@@ -126,6 +126,7 @@ formátu a soukromí.“ Na sazbu hotové kapitoly: „Vysázej kapitolu `kapito
 | [`sazba/PUVOD-OBRAZKU.md`](sazba/PUVOD-OBRAZKU.md) | původ a licence obrázků ukázky |
 | [`sazba/zastupny-obrazek.png`](sazba/zastupny-obrazek.png) | šedý obdélník místo skenu matriky |
 | `sazba/ukazka-kapitola.typ` | generovaný převodem, needitovat |
+| [`sazba/stromky/`](sazba/stromky/README.md) | galerie čtrnácti podob stromku příbuzenství na vymyšlené rodině (`galerie.html`), skripty, které osm z nich kreslí jako SVG, a šest předloh od jiných modelů |
 | [`scripts/selftest.sh`](scripts/selftest.sh) | kontrola skillu |
 
 Zkušenosti, čísla a srovnání cest sazby:
@@ -134,7 +135,8 @@ Zkušenosti, čísla a srovnání cest sazby:
 ## Licence
 
 Texty (`SKILL.md`, `README.md`, `reference/`, ukázkový rukopis) CC BY 4.0; skripty a šablona sazby (`scripts/`, `sazba/*.py`,
-`sazba/*.sh`, `sazba/*.typ`, `sazba/vineta.svg`, `sazba/zastupny-obrazek.png`) MIT. Obrázky v `sazba/ukazka-obr/` pod licencí
+`sazba/*.sh`, `sazba/*.typ`, `sazba/vineta.svg`, `sazba/zastupny-obrazek.png`, `sazba/stromky/*.py`) MIT; galerie stromků
+(`sazba/stromky/galerie.html`, `README.md` a předlohy v `sazba/stromky/predlohy/`, které na naše zadání nakreslily modely) CC BY 4.0. Obrázky v `sazba/ukazka-obr/` pod licencí
 repozitáře nejsou – původ a podmínky každého jsou v [`sazba/PUVOD-OBRAZKU.md`](sazba/PUVOD-OBRAZKU.md).
 
 Garant: @adamkovicmarek.

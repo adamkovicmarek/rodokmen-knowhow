@@ -218,3 +218,5 @@ téže nahrávky smí až po třech nahrávkách, kde banka nevyjde hůř (sloup
 | číslovat repliky podle `prepis.md` od 1 | index z `prepis.json` / `plaud-transaction.json` od 0 |
 | zapsat do banky odhad stroje | do banky jen repliky potvrzené uživatelem (dělá `dokonci`) |
 | `rozdel_mluvci.py --prepsat` nad složkou z Plaudu | přepíše i stažený zvuk; pro nahrávku z telefonu vždy nová složka |
+| stavět banku hlasů bez měření | napřed změřit přesnost na nahrávce, která v bance není (banka se postaví bez ní a zkusí ji poznat) – prohozená jména dvou mluvčích se poznají jen tak |
+| do nápovědy přepisovacího modelu (`initial_prompt`, `hotwords`) dát slovo z vlastní ukázky | jen jména doložená z podkladů k té nahrávce; nedoložené slovo model do přepisu vnutí (23. 11. 2026 povolání, které v nahrávce nezaznělo) |

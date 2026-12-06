@@ -45,6 +45,7 @@ Cesty v tabulce jsou relativní ke složce tohoto skillu (`<SKILL_DIR>`), ne ke 
 | psaní kapitoly a sazba: pravidla stylu, zkušební sazby, cesty sazby, tisk | `znalosti/kniha-rodu.md` | povinně před první odpovědí na otázku, jak knihu udělat (plán, rozsah, termín, tisk), před psaním první kapitoly a před sazbou |
 | kapitola o vojácích, výklad povolání | `znalosti/kontext-doby-a-vojaci.md` | před kapitolou o vojácích a výkladem povolání |
 | vzor karty doby, povolání a útvaru | `znalosti/karty-doby/README.md` | před psaním první karty; karty obcí jsou příklad z jedné rodiny, ne data uživatele |
+| podoba stromku příbuzenství (jména na lince, rámeček, okrasná kartuše) | `sazba/stromky/README.md` | než navrhneš nebo změníš podobu stromku v knize, a když uživatel chce ozdobnější rodový stromek nebo kartuši |
 
 ## Postup v sedmi krocích
 1. **Dohoda s uživatelem:** rozsah (jedna kniha pro všechny čtenáře, nebo víc), řazení (po epochách, uvnitř po místech; čistě
@@ -177,6 +178,10 @@ pluginem leží v kořeni pluginu mezi znalostmi o rodokmenu (složka `kniha-saz
 sazba šablony (`sazba/ukazka.md` → `ukazka.pdf`) sází tytéž strany. Sedm zjištění z převodu HTML do Typstu (⚭ z Apple Symbols,
 výška řádku jako v prohlížeči, odsazení mezerou, výřez otočené fotky, tabulka s posledním sloupcem `auto`, poznámky pod textem
 strany, strana jako blok pevné výšky) a výklad: `znalosti/kniha-rodu.md`, oddíl „Sazba podle ukázky podoby“.
+**Podoba stromku příbuzenství:** čtrnáct podob na vymyšlené rodině je v galerii `sazba/stromky/galerie.html` (otevři ji uživateli
+v prohlížeči a nech ho vybrat); osm z nich kreslí skripty `sazba/stromky/stromek_jednoduchy.py` a `sazba/stromky/stromek_kartuse.py` jako SVG
+v milimetrech, šest je předloh od jiných modelů. Postup výběru a meze (čitelnost na 80 mm, kolik ozdoby strana unese):
+`sazba/stromky/README.md`.
 - **Rozvržení (`sablona.typ`):** A4, sazební obrazec 170 mm (vnitřní okraj 24 mm, vnější 16 mm, nahoře 17 mm, dole 16 mm);
   hlavní sloupec 120 mm, 10,6 b. s řádkem 15,9 b. (1,5), do bloku, dělení slov česky; postranní sloupec 42 mm vpravo (glosy 8,8–9,4 b., rámeček a stromek na okraji)
   nebo celá šíře; poznámky písmeny hned pod textem strany. **Strana je blok pevné výšky** – co stojí na které straně, říká rukopis

@@ -1,7 +1,7 @@
 # rodokmen-jistota
 
 Claude Code skill, který **doplňuje veřejný plugin [rodokmen](https://github.com/sarsonj/rodokmen-skill) od J. Šaršona**
-(vyzkoušeno na verzích 0.7.0–0.10.2; 0.11.1 převzata 25. 11. 2026, její nové nástroje zatím nevyzkoušeny) o to, co jsme se naučili za necelých pět týdnů stavby rodokmenu z matrik (stav 29. 11. 2026):
+(vyzkoušeno na verzích 0.7.0–0.10.2; 0.11.1 převzata 25. 11. 2026 a 0.12.1 převzata 3. 12. 2026, jejich nové nástroje zatím nevyzkoušeny) o to, co jsme se naučili za necelých pět týdnů stavby rodokmenu z matrik (stav 29. 11. 2026):
 
 - **čtení uherských a slovenských matrik** – latinské, maďarské a řeckokatolické (cyrilice) formuláře, měsíce typu 7bris,
   stavy colonus/zsellér, pasti rejstříků FamilySearch;
@@ -23,6 +23,24 @@ Claude Code skill, který **doplňuje veřejný plugin [rodokmen](https://github
 
 Ke každému pravidlu je datum a doklad, proč vzniklo. Vznikl v jednom rodinném projektu (česká a slovenská větev); příklady obcí
 a jmen jsou historické (zápisy starší 100 let) nebo vymyšlené.
+
+## Co je nového 1.–6. 12. 2026
+
+- **Čtení zápisů (`reference/cteni-zapisu.md`):** tabulkové doklady – mapa sloupců ze záhlaví před prvním čteným údajem
+  a kontrola logiky archu (u sčítání 1921 se dvakrát zaměnil sloupec „od kdy bydlí“ za datum narození); stejnojmenný sourozenec –
+  průchod křtů týchž rodičů, strop jistoty a pět dokladů, které předka rozliší; zmínka osoby v zápisu potomka – kdy dokládá,
+  že žila a kde bydlela (kalibrace písaře, výjimky).
+- **Sporná místa (`reference/sporna-mista.md`):** jiný doklad smí spor rozhodnout za tří podmínek (jiná událost, jasné čtení,
+  ztotožnění na domu, rodičích nebo manželovi), jinak je jen oporou; u tabulkových dokladů záhlaví s čísly sloupců a barevné
+  rámečky na stránce pro uživatele; čtení uživatele se cituje jen ze souboru jeho odpovědí.
+- **Kontrola souboru stromu:** co jsme do kontroly exportu přidali podle chyb, které hlásí web porovnávající stromy (jméno
+  v poli místa a pohlaví proti příjmení soubor nepustí; sňatek před 18. rokem a stejnojmenní sourozenci jsou upozornění) –
+  popis v `znalosti/jistota-a-kontrola.md`; skript ve skillu je zatím verze z 29. 11. 2026 bez těchto kontrol.
+- **Hroby a přepsané záznamy:** náhrobek je evidence; k osobě jen při shodě celého data narození nebo ve společném hrobě s doloženými
+  příbuznými – `znalosti/myheritage-shody.md`.
+- **Provoz:** test kopírující celý projekt (79 GB za jeden běh), hledání v gitu přes skeny, „vymyšlená“ vzorová rodina s daty odvozenými
+  od skutečných – `znalosti/chyby-a-pouceni.md`, oddíl 3.
+- **Plugin 0.12.1** převzat 3. 12. 2026 (export a kontrola souboru GEDCOM); v práci zatím nevyzkoušeno.
 
 ## Co je nového 26.–29. 11. 2026
 

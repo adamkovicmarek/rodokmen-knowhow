@@ -98,6 +98,9 @@ v [`rozhovory-s-rodinou-nahravky.md`](rozhovory-s-rodinou-nahravky.md), oddíl P
 | Celá sada testů souběžně se zapisovatelem | 19 neúspěšných testů, protože zapisovatel zrovna měnil data a sestavoval web (25. 11. 2026) | po dávce cílené kontroly, celá sada (u nás 17–20 minut) mezi dávkami a před koncem běhu |
 | Noční plán stál na druhém modelu | GPT přes Codex vyčerpal ve 3:16 limit předplatného (13 z 51 výřezů), úloha PERO čekala ve frontě služby do konce běhu (29. 11. 2026) | na noční dávku GPT a PERO nespoléhat; u každého čtenáře psát, kolik výřezů skutečně četl |
 | Starý katalog archivu končí | katalog pražského archivu oznámil ukončení k 30. 11. 2026; nástroje na něm postavené od 1. 12. 2026 nefungují a zbývá pomalejší cesta prohlížečem | při každé aktualizaci skillu sarsonj přečíst změny návodů k archivům a rozdělanou práci v končícím katalogu dodělat včas |
+| Test, který kopíruje celý projekt | jeden běh sady testů zapsal 79 GB (3,6 GB na test) a disk počítače došel uprostřed nočního běhu (5. 12. 2026) | test, který potřebuje kopii projektu, bere klon jedné vzorové kopie za běh, uklízí hned po sobě a má strop velikosti |
+| Hledání v gitu přes skeny | `git grep` se vzorem přes repozitář se skeny vyčerpalo paměť počítače a systém ukončil 509 procesů (macOS, 5. 12. 2026) | hledat jen v textových souborech (`git grep -I`) |
+| „Vymyšlená“ rodina se skutečnými daty | vzorová rodina pro obrázkový i jazykový model mimo počítač měla jiná jména, ale data narození a úmrtí odvozená od skutečných příbuzných (5. 12. 2026); přišlo se na to až při kontrole před sdílením | vzor pro model mimo počítač vymyslet celý, i data; před sdílením porovnat každé datum vzoru – den, měsíc i rok zvlášť – s daty v projektu |
 
 ## 4. Co bychom příště udělali jinak
 

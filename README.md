@@ -13,7 +13,7 @@ vyprávění rodiny a jak z toho vysázet knihu. Jednou z částí jsou i Sloven
 **Bez pluginu rodokmen skill `rodokmen-jistota` nedává smysl. Začněte jím.** Skilly `rodokmen-kniha` a `rodokmen-rozhovory`
 fungují i samostatně.
 
-**Autor:** Marek Adamkovič · **Stav:** verze 1.2.0, 1. 12. 2026 · návody ověřené s pluginem rodokmen 0.7.0–0.10.2, běžíme na 0.11.1
+**Autor:** Marek Adamkovič · **Stav:** verze 1.3.0, 6. 12. 2026 · návody ověřené s pluginem rodokmen 0.7.0–0.10.2, běžíme na 0.12.1
 
 > **Než začnete**
 >
@@ -187,6 +187,14 @@ Patnáct stran ukázky je ve složce [`ukazka-podoby`](<znalosti/genealogie/rodo
 rok platnosti; na Macu písmy ukázky, jinde volně šiřitelnou náhradou); pravidla, podle kterých se strany skládají (výřez pramene, citace, rámeček,
 mapa a znaky států s roky platnosti), jsou v [psaní knihy](<znalosti/genealogie/rodokmen/kniha-rodu.md>).
 
+**Stromek příbuzenství** má vlastní galerii: čtrnáct podob na vymyšlené rodině, od jmen na lince po barokní kartuši s mušlí –
+[`skills/rodokmen-kniha/sazba/stromky/`](<skills/rodokmen-kniha/sazba/stromky/README.md>). Osm podob kreslí přiložené skripty,
+šest je předloh od jiných modelů; v tisku zatím nevyzkoušeno.
+
+<p>
+<img src="docs/stromek-kartuse.jpg" width="70%" alt="Stromek tří generací vymyšlené rodiny Novákových: jména v barokních kartuších s mušlí, manželé spojeni dvěma kroužky, osoba strany se silnějším obrysem, nejistá osoba s přerušovaným">
+</p>
+
 ## Co umí a co ne
 
 - **Umí:** vést u každého údaje stav a úroveň jistoty, pustit druhé čtení naslepo, zadat kritika, hlídat návaznost
@@ -210,7 +218,7 @@ mapa a znaky států s roky platnosti), jsou v [psaní knihy](<znalosti/genealog
 | [`skills/`](skills/) | tři skilly pro Claude Code: `rodokmen-jistota`, `rodokmen-kniha`, `rodokmen-rozhovory`; každý s README, postupem, skripty a kontrolou `scripts/selftest.sh` |
 | [`znalosti/genealogie/rodokmen/`](znalosti/genealogie/rodokmen/) | texty: postup, chyby a poučení, jistota a kontrola, archivy, čtení a OCR, uherské matriky, shody na MyHeritage, rozhovory s rodinou, data a web, kniha rodu, karty doby (obce, povolání, vojenské útvary) |
 | [`znalosti/genealogie/rodokmen/kniha-sazba/ukazka-podoby/`](znalosti/genealogie/rodokmen/kniha-sazba/ukazka-podoby/) | ukázka podoby knihy: patnáct stran v HTML a PDF a původ obrázků |
-| [`docs/`](docs/) | ilustrační obrázky úvodní stránky: dvoustrana a šest stran knihy rodu autora |
+| [`docs/`](docs/) | ilustrační obrázky úvodní stránky: dvoustrana a šest stran knihy rodu autora, stromek příbuzenství s vymyšlenou rodinou |
 | [`.claude-plugin/`](.claude-plugin/) | soubory pluginu pro instalaci příkazem `/plugin` |
 
 Kde začít: [`znalosti/genealogie/rodokmen/README.md`](znalosti/genealogie/rodokmen/README.md) (shrnutí a verdikt),

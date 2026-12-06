@@ -2,7 +2,7 @@
 tema: Rodokmen s Claude Code – shody s cizími stromy na MyHeritage jako fronta k ověření v matrikách
 autor: Marek
 vytvoreno: 2026-11-29
-aktualizovano: 2026-11-30
+aktualizovano: 2026-12-06
 platnost_do: 2027-05        # stránky MyHeritage a jejich podmínky se mění; pravidlo „návrh není doklad“ vydrží
 jistota: vyzkouseno         # jedno čtení všech shod (28. 11. 2026) a ověřování v matrikách 28.–29. 11. 2026
 tagy: [genealogie, rodokmen, myheritage, cizi-stromy, smart-matches, fronta, overeni, claude-code]
@@ -184,6 +184,19 @@ MyHeritage nabízí i index slovenských matrik. 28. 11. 2026, když FamilySearc
 jen převzatý index FamilySearch bez snímků – ověření v matrice jím nenahradíš. Dřív nám výzkum osoby na MyHeritage našel klíčový
 křest dřív než FamilySearch; jak je to u jiných farností, nevíme.
 
+## Hroby a přepsané záznamy (první běh 4. 12. 2026)
+
+Weby s fotkami hrobů a přepsanými nápisy (u nás jeden hřbitov, 137 přepsaných záznamů) a indexy matrik bez snímku matriky jsou
+stejný druh pramene jako cizí strom: přepis dělal dobrovolník, ne matrikář.
+- **Náhrobek je evidence, ne matrika.** Zapisuje se jako zápis hrobu se stavem „z evidence“. Přepis hrobu a index matriky
+  jdou k osobě jako hypotéza (úroveň 6) a do fronty k ověření jen tam, kde matrika k osobě online není; kde je, čte se matrika.
+- **K osobě ve stromu se hrob připojí jen při shodě celého data narození** (den, měsíc, rok), **nebo když leží ve
+  společném hrobě s doloženými příbuznými.** Jméno a rok nestačí: u jednoho náhrobku se jménem a rokem úmrtí jsme našli ve
+  sčítání druhého muže téhož jména v téže vsi – hrob zůstal nepřipojený, dokud další pramen neřekne, který z nich to je.
+- **Kámen proti našemu údaji:** když náhrobek říká jiné datum než zápis v datech, nic se nepřepisuje – rozpor se zapíše jako
+  nejistota (úroveň 7) a rozhodne matrika.
+- Cizí stromy u hrobů a záznamů jdou jen do fronty, stejně jako shody stromů výš.
+
 ## Časté chyby
 
 | Chyba | Jak se jí vyhnout |
@@ -193,3 +206,4 @@ křest dřív než FamilySearch; jak je to u jiných farností, nevíme.
 | čtení shod bez pokynu uživatele nebo mimo jeho rozsah; klik na „Potvrdit“ či „Uložit do rodokmenu“ | jen čtení, rozsah z pokynu |
 | index matrik MyHeritage brán jako náhrada snímků | ověřit v matrice |
 | starý strom smazaný před objevením shod u nového | mazat až po shodách, po záloze fotek a přeřazení DNA |
+| náhrobek připojený k osobě podle jména a roku | jen shoda celého data narození nebo společný hrob s doloženými příbuznými; jinak fronta |

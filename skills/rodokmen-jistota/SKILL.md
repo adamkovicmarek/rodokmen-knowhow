@@ -39,6 +39,7 @@ domu. Číslo domu je kotva identity (pozor na přečíslování). Nic se nedom�
 - **Plugin 0.10.x (stav 23. 11. 2026):** přibyl návod `reference/metodika.md` (spojování záznamů, ztotožnění,
   typické chyby) a nástroj `tools/mapa_knihy.py … --sloupce` na čtení rejstříku po svislých pruzích. Obojí tenhle skill používá
   v krocích 3 a 4 postupu; `zapis.py` od 0.10.x tiše nepřepíše položku se ztrátou pole, ale se `--sloucit` nevaruje vůbec (oddíl Zápis nálezu).
+- **Plugin 0.12.1** převzat 3. 12. 2026 (podle přehledu změn pluginu: export a kontrola souboru GEDCOM; v práci jsme nové nástroje zatím nevyzkoušeli).
 - **Plugin 0.11.x (poslední verze 0.11.1 převzata 25. 11. 2026; nástroje níž jsme zatím v práci nevyzkoušeli, popis je z přehledu změn a kódu pluginu) – co přebíráme:** `tools/folio.py` (ze 2–3 známých dvojic snímek=folio
   dopočítá snímek hledaného folia nebo strany, `--pagina`; místo listování naslepo, když rejstřík nebo jiný zápis uvádí folio),
   `mista.py pridej "Název" --souradnice <šířka>,<délka>` pro osadu, kterou OpenStreetMap nenajde, pojistku `vyrez.py` (odmítne
