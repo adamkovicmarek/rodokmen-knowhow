@@ -105,6 +105,20 @@ class PrevodZnacek(unittest.TestCase):
         with self.assertRaisesRegex(ChybaRukopisu, r"Řádek 5: v bloku „::: citat“ chybí řádek „orig:“"):
             preved(rukopis("::: citat\ncs: Poddaný.\npramen: Kniha\n:::\n"), RODY)
 
+    def test_necitelny_obrazek_nebo_poznamka_je_chyba_ne_zacykleni(self):
+        """Řádek „![…“ nebo „[^…“ mimo tvar obrázku či poznámky převod zastaví s číslem řádku (dřív smyčka bez konce)."""
+        with tempfile.TemporaryDirectory() as d:
+            for telo, hlaska in (("![Dům](/fotky/stary dum.png){sirka=170mm}\n", "Řádek 5: obrázek"),
+                                 ("![Dům](dum.png\n", "Řádek 5: obrázek"),
+                                 ("[^a] bez dvojtečky\n", "Řádek 5: poznámka")):
+                md = Path(d) / "k.md"
+                md.write_text(rukopis(telo), encoding="utf-8")
+                vysledek = subprocess.run([sys.executable, str(SAZBA / "md_na_typst.py"), str(md), str(Path(d) / "k.typ")],
+                                          capture_output=True, text=True, timeout=30,
+                                          env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"})
+                self.assertEqual(vysledek.returncode, 1, telo)
+                self.assertIn(hlaska, vysledek.stdout + vysledek.stderr)
+
     def test_ramecek_s_tabulkou_a_textem_a_na_okraji(self):
         typ = preved(rukopis("::: ramecek Míry\nsáh | 1,9 metru\nkorec | 0,29 hektaru\nChalupník měl dvacet korců.\n:::\n\n"
                              "::: ramecek-okraj Naše domy\nč. 26 | Lelkovi\n:::\n"), RODY)
@@ -394,6 +408,33 @@ class SazbaPdf(unittest.TestCase):
         self.assertIn("ploch s výplní 0", vysledek.stdout)
         self.assertEqual(vysledek.stderr, "")
 
+    def test_fotokniha_ma_spadavku_a_projde_merenim(self):
+        """format=fotokniha: strana 216 × 286 mm (ořez 210 × 280 mm + 3 mm spadávka), obrazec posunutý o spadávku."""
+        self.env["FORMAT"] = "fotokniha"
+        vysledek = self.sazej(preved(rukopis(ODSTAVEC * 3), RODY), "format=fotokniha")
+        self.assertEqual(vysledek.returncode, 0, vysledek.stdout + vysledek.stderr)
+        self.assertIn("Nic nepřetéká", vysledek.stdout)
+        info = subprocess.run(["pdfinfo", str(self.d / "kniha.pdf")], capture_output=True, text=True, check=True).stdout
+        sirka, vyska = map(float, re.search(r"Page size:\s+([\d.]+) x ([\d.]+) pts", info).groups())
+        self.assertAlmostEqual(sirka / 72 * 25.4, 216, delta=0.1)
+        self.assertAlmostEqual(vyska / 72 * 25.4, 286, delta=0.1)
+
+    def test_text_na_vysku_a4_na_fotoknize_pretece(self):
+        """Fotokniha je o 17 mm nižší než A4: slovo 255 mm pod horním okrajem obrazce se na A4 vejde, na fotoknize ne."""
+        typ = preved(rukopis(ODSTAVEC * 3), RODY).replace(PRVNI, "place(top + left, dy: 255mm)[Konec.]")
+        self.assertIn("255mm", typ)
+        self.assertEqual(self.sazej(typ).returncode, 0)
+        self.env["FORMAT"] = "fotokniha"
+        vysledek = self.sazej(typ, "format=fotokniha")
+        self.assertEqual(vysledek.returncode, 1, vysledek.stdout)
+        self.assertIn("leží mimo sazební obrazec", vysledek.stdout)
+
+    def test_neznamy_format_je_chyba(self):
+        vysledek = subprocess.run(["bash", str(self.d / "sestav.sh")], capture_output=True, text=True,
+                                  env={**self.env, "FORMAT": "a5"})
+        self.assertNotEqual(vysledek.returncode, 0)
+        self.assertIn("povolené", vysledek.stdout + vysledek.stderr)
+
     def test_bez_mac_pisem_sazi_libertinus_a_rekne_to(self):
         typst = shutil.which(TYPST)
         falesny = self.d / "typst-bez-mac-pisem"
@@ -410,6 +451,15 @@ class SazbaPdf(unittest.TestCase):
         vysledek = self.sazej(preved(rukopis(ODSTAVEC * 40), RODY))
         self.assertEqual(vysledek.returncode, 1, vysledek.stdout)
         self.assertIn("leží mimo sazební obrazec", vysledek.stdout)
+
+    def test_vypravi_ma_jedny_uvozovky(self):
+        """Citát ve vzpomínce rodiny má jednu dvojici uvozovek „…“, ne zdvojené „„…““."""
+        vysledek = self.sazej(preved(rukopis(ODSTAVEC + "\n\n::: vypravi\nTo bylo za války.\nkdo: vnučka, 1990\n:::\n"), RODY))
+        self.assertEqual(vysledek.returncode, 0, vysledek.stdout + vysledek.stderr)
+        text = subprocess.run(["pdftotext", str(self.d / "kniha.pdf"), "-"], capture_output=True, text=True, check=True).stdout
+        self.assertIn("„To bylo za války.“", text)
+        self.assertNotIn("„„", text)
+        self.assertNotIn("““", text)
 
     def test_dva_ramecky_na_jedne_strane_neprojdou(self):
         vysledek = self.sazej(preved(rukopis("::: ramecek První\na | b\n:::\n\nKrátký text.\n\n::: ramecek Druhý\nc | d\n:::\n"), RODY))

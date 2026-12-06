@@ -7,14 +7,14 @@ i bez něj, pokud máš osoby, zápisy s přepisem a karty doby v jiné podobě.
 
 ## Co umí
 
-- **zajímavosti** – definice, čtyři místa v knize (hlavní text, postranní sloupec, příloha Co hledáme, vynechat) a třídění
+- **zajímavosti** – definice, čtyři místa v knize (hlavní text, postranní sloupec, rámeček Co hledáme na místě, vynechat) a třídění
   v pěti otázkách;
 - **vojáci** – devítibodová osnova (od útvaru v celé hierarchii po doklady pro tisk) a pravidlo, že co nemáme, text řekne jednou větou;
 - **povolání a stavy** – původní tvar ze zápisu, překlad a výklad ve třech délkách, výklad doby jen z karty s pramenem;
 - **vztah, jména, poznámky a obrázky** – vztah k autorovi z čísla osoby, jména podle zápisu, nejistota do písmenné poznámky,
   obrázek čitelný nebo žádný;
 - **kotvy v rukopisu** – čísla osob a klíče zápisů u každého odstavce, aby šlo po změně dat najít odstavce k přepsání;
-- **zadání pro pisatele kapitoly a kontrolní seznam kritika** (`reference/zadani-pisatele-kapitoly.md`);
+- **zadání pro pisatele kapitoly, kontrolní seznam kritika a kontrola celé knihy** (`reference/zadani-pisatele-kapitoly.md`);
 - **pravidla češtiny vyprávění** (`reference/cestina-vypraveni.md`);
 - **sazba v Typstu** – šablona A4 (hlavní sloupec 120 mm, postranní 42 mm na glosy, obrázky přes 170 mm), která sází podobu
   [ukázky podoby](https://github.com/adamkovicmarek/rodokmen-knowhow/tree/main/znalosti/genealogie/rodokmen/kniha-sazba/ukazka-podoby):
@@ -112,7 +112,7 @@ formátu a soukromí.“ Na sazbu hotové kapitoly: „Vysázej kapitolu `kapito
 | [`SKILL.md`](SKILL.md) | postup v sedmi krocích, zajímavosti, vojáci, povolání, vztahy, kotvy, sazba, časté chyby |
 | [`reference/cestina-vypraveni.md`](reference/cestina-vypraveni.md) | pravidla češtiny pro text knihy, hesla a karty doby |
 | [`reference/zadani-pisatele-kapitoly.md`](reference/zadani-pisatele-kapitoly.md) | zadání pro pisatele kapitoly a kontrolní seznam kritika |
-| [`sazba/sablona.typ`](sazba/sablona.typ) | rozvržení A4 a prvky ukázky podoby: strana, záhlaví, kapitola, iniciála, citace, rámeček, rodinný list, glosy, stromek, osa, mapa se špendlíky, část, znaky, viněta; barvy rodů |
+| [`sazba/sablona.typ`](sazba/sablona.typ) | rozvržení A4 nebo fotoknihy se spadávkou (`--input format=a4 \| fotokniha`) a prvky ukázky podoby: strana, záhlaví, kapitola, iniciála, citace, rámeček, rodinný list, glosy, stromek, osa, mapa se špendlíky, část, znaky, viněta; barvy rodů |
 | [`sazba/vineta.svg`](sazba/vineta.svg) | koncová viněta (dvě zúžené linky), barvu dává šablona |
 | [`sazba/md_na_typst.py`](sazba/md_na_typst.py) | převod rukopisu (Markdown se značkami) na Typst, stranu po straně |
 | [`sazba/mereni.py`](sazba/mereni.py) | měření hotového PDF: písmo, velikost textu, přetékání, čísla stran; rámečky, výplně, síla linek a barvy |
@@ -120,7 +120,7 @@ formátu a soukromí.“ Na sazbu hotové kapitoly: „Vysázej kapitolu `kapito
 | [`sazba/znaky-vzor.json`](sazba/znaky-vzor.json) | vzor evidence znaků ukázky: historické znaky s platností, jeden s důvodem „nepoužívat“ |
 | [`sazba/test_sazba.py`](sazba/test_sazba.py) | testy značek, měření a kontroly znaků |
 | `sazba/test_data/` | dřívější ukázkový rukopis se smyšleným rodem (vzor věty o vojákovi v `SKILL.md`); testy ho nepoužívají |
-| [`sazba/sestav.sh`](sazba/sestav.sh) | celý běh jedním příkazem (volba písma, převod, sazba, měření); spouštět jen v kopii složky `sazba/` |
+| [`sazba/sestav.sh`](sazba/sestav.sh) | celý běh jedním příkazem (volba písma, převod, sazba, měření); formát `FORMAT=a4` (výchozí) nebo `FORMAT=fotokniha`; spouštět jen v kopii složky `sazba/` |
 | [`sazba/ukazka.md`](sazba/ukazka.md), [`sazba/ukazka.typ`](sazba/ukazka.typ), [`sazba/ukazka.pdf`](sazba/ukazka.pdf) | ukázkový rukopis (15 stran ukázky podoby, osoby z 18.–20. století), hlavní soubor a výsledek |
 | [`sazba/ukazka-obr/`](sazba/ukazka-obr/) | obrázky ukázky převzaté z ukázky podoby: mapy, výřezy z pramenů, fotografie, znaky, ikony |
 | [`sazba/PUVOD-OBRAZKU.md`](sazba/PUVOD-OBRAZKU.md) | původ a licence obrázků ukázky |

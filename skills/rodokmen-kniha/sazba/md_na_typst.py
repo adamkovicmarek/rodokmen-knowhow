@@ -294,6 +294,12 @@ def polozky(md: str) -> list:
                                         f"ne do textu.")
                 kusy.append(radky[i].strip())
                 i += 1
+            if not kusy:
+                # Řádek začíná „![“ nebo „[^“, ale neodpovídá tvaru obrázku ani poznámky: bez chyby by se smyčka nepohnula.
+                if s.startswith("!["):
+                    raise ChybaRukopisu(f"Řádek {n}: obrázek „{s}“ nejde přečíst – čekám ![popisek](cesta){{atributy}} na vlastním "
+                                        f"řádku a cestu bez mezer (soubor s mezerou v názvu přejmenuj).")
+                raise ChybaRukopisu(f"Řádek {n}: poznámka „{s}“ nejde přečíst – čekám [^písmeno]: text.")
             ven.append(("odstavec", "\n".join(kusy), n))
     return ven
 

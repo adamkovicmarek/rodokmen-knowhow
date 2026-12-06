@@ -5,7 +5,8 @@ Písmo: `pdffonts` – Iowan Old Style (Mac), nebo náhradní Libertinus Serif (
 Velikost písma: nejčastější výška slova z `pdftotext -bbox` dělená poměrem výška/velikost daného písma. Poměry jsou změřené
 1. 12. 2026 na ukázce (hlavní text 10,6 b.): Iowan Old Style 14,47 / 10,6 = 1,365; Libertinus Serif 12,08 / 10,6 = 1,14
 (sedí s měřením 18. 11. 2026: 11 b. → 12,54 b.). Obecné „0,9 × velikost“ pro tato písma neplatí.
-Přetékání: každé slovo leží v sazebním obrazci strany (lichá strana x 24–194 mm, sudá 16–186 mm, y 17–281 mm); výjimkou je
+Přetékání: každé slovo leží v sazebním obrazci strany (A4: lichá strana x 24–194 mm, sudá 16–186 mm, y 17–281 mm;
+u fotoknihy se spadávkou se obrazec posune o spadávku, viz FORMATY); výjimkou je
 číslo strany dole a interpunkce visící na konci řádku. Svisle se měří střed rámečku slova: pdftotext dává rámeček přes celou
 výšku řádku písma, takže dolní hrana posledního řádku smí okraj přesáhnout o necelý milimetr i ve vzoru (ukázka podoby, s. 10).
 Strana je v šabloně blok pevné výšky, takže přetečení se neprojeví další stranou – projeví se textem pod spodním okrajem;
@@ -29,6 +30,7 @@ Návratový kód 1 = něco přetéká, hlavní text nevyšel 10,6 b. nebo sazba 
 import argparse
 import collections
 import math
+import os
 import re
 import subprocess
 import sys
@@ -40,8 +42,14 @@ from md_na_typst import barva, barvy_rodu
 MM = 72 / 25.4
 POMER_VYSKA = {"Iowan Old Style": 14.47 / 10.6, "Libertinus Serif": 12.08 / 10.6}
 VELIKOST = 10.6
-OBRAZEC_Y = (17, 297 - 16)
-OBRAZEC_X = {"licha": (24, 194), "suda": (16, 186)}
+# Formát musí sedět se sablona.typ (FORMATY); volí se proměnnou prostředí FORMAT (a4 | fotokniha), sestav.sh ji předá.
+FORMATY = {"a4": (297, 0), "fotokniha": (280, 3)}   # výška ořezu v mm, spadávka v mm
+FORMAT = os.environ.get("FORMAT", "a4")
+if FORMAT not in FORMATY:
+    sys.exit(f"Formát „{FORMAT}“ mereni.py nezná; povolené: {', '.join(FORMATY)}")
+_VYSKA, _SP = FORMATY[FORMAT]
+OBRAZEC_Y = (17 + _SP, _VYSKA - 16 + _SP)
+OBRAZEC_X = {"licha": (24 + _SP, 194 + _SP), "suda": (16 + _SP, 186 + _SP)}
 TOLERANCE = 0.6 / MM   # mm
 PRESAH = 1.2           # mm: Typst nechává čárku, tečku a pomlčku na konci řádku přesahovat do okraje
 KONCOVE = ",.;:-–­“”)!?"

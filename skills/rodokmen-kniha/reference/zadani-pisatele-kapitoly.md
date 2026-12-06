@@ -6,7 +6,7 @@ rodokmenu nemění.
 
 ## Co pisatel dostane
 - **Balíček podkladů kapitoly** vypsaný z dat projektu, ne ručně vybraný: osoby kapitoly s čísly, zápisy s celým přepisem
-  (originál i překlad), zajímavosti s umístěním (`příběh`, `okraj`, `příloha`), vojáci, povolání s odkazem na kartu doby, domy,
+  (originál i překlad), zajímavosti s umístěním (`příběh`, `okraj`, `co-hledame`), vojáci, povolání s odkazem na kartu doby, domy,
   obce, obrázky s cestou a popisem, karty doby, vyprávění rodiny (s tím, kdo co řekl) a otevřené otázky.
 - **Pravidla:** `SKILL.md` tohoto skillu (zajímavosti, vojáci, povolání, vztah, jména, poznámky, obrázky, kotvy) a pravidla
   češtiny v `cestina-vypraveni.md`. Obojí je závazné; hotový text pisatel projde podle kontrolního seznamu na konci pravidel češtiny.
@@ -18,6 +18,8 @@ Rukopis kapitoly v Markdownu se značkami, které čte převod do Typstu:
 - poznámka pod čarou `[^a]` v textu a definice `[^a]: text` pod odstavcem (písmena od `a` v každé kapitole; pramen a jistota
   v 1–2 větách);
 - glosa do postranního sloupce jako blok `::: glosa` … `:::` hned za odstavcem, ke kterému patří (1–3 věty, pramen v závorce);
+- otevřené otázky jako `::: ramecek Co hledáme` u odstavce, kterého se týkají (co chybí, co ověřit, kde nemáme data, co chceme
+  potvrdit); hlavní text o mezeře mlčí;
 - obrázek `![popisek](cesta){sirka=170mm}` na vlastním řádku; popisek říká, co na obrázku je a kde na něm najít hledané jméno;
 - u každého odstavce neviditelná kotva `<!-- osoby: 12, 13; zapisy: klic_zapisu, … -->`.
 
@@ -26,7 +28,7 @@ Na konci rukopisu oddíl `## Pro řídící session` (nesází se): (1) seznam z
 
 ## Co pisatel nesmí
 - **Domýšlet.** Žádné jméno, datum, číslo domu, útvar ani příbuzenský vztah, které nejsou v podkladech. Vztah k autorovi jen
-  z čísla osoby.
+  z čísla osoby; v textu knihy se ale osoba č. 1 jmenuje jménem nebo vztahem, slovo „autor“ se netiskne.
 - **Psát výklad doby z hlavy.** Výklad povolání, útvaru nebo události jen z karty doby s pramenem. Obecný popis doby nikdy jako
   tvrzení o konkrétním předkovi.
 - **Brát jako fakt řádek karty, který není ověřený:** řádek s jediným pramenem z otevřené encyklopedie, řádek označený „z druhé
@@ -48,7 +50,7 @@ s důvodem a soubor existuje na zadané cestě.
 Kritik dostane rukopis, balíček podkladů a karty doby a hledá chyby oběma směry: tvrzení bez opory i oporu, kterou text podcenil.
 1. **Tvrzení:** každá věta s údajem má oporu v zápisu, listině nebo kartě doby; co oporu nemá, je chyba, ne styl.
 2. **Zajímavosti:** projdi seznam zajímavosti → odstavec nebo glosa; co vypadlo, je nález. Položka `příběh` nesmí skončit jen jako glosa.
-3. **Vojáci:** každý voják kapitoly má devítibodovou osnovu; chybějící bod je řečený jednou větou a otázka jde do přílohy.
+3. **Vojáci:** každý voják kapitoly má devítibodovou osnovu; chybějící bod je v rámečku Co hledáme u vojákova odstavce.
 4. **Povolání:** při prvním výskytu tvar ze zápisu, překlad a jedna věta výkladu z karty; výklad doby není tvrzení o předkovi.
 5. **Vztahy a jména:** každé „babička“, „pradědeček“, „prapra-“ sedí s číslem osoby; cizí příjmení bez přechýlení, česká na -ová
    skloňovaná; křestní jméno v podobě prvního zápisu.
@@ -60,5 +62,32 @@ Kritik dostane rukopis, balíček podkladů a karty doby a hledá chyby oběma s
 9. **Čeština:** kontrolní seznam na konci `cestina-vypraveni.md`; po jazykové úpravě porovnat verze po větách a každé změněné
    jméno, číslo a pramen ověřit ve zdroji.
 
+10. **Výzkumný deník místo vyprávění:** spočítej v textu slova „nevíme“, „zatím“, „nenašli“, „neříkají“ a záporné věty
+    na konci odstavců. Odstavec končí pointou z dokladu, ne mezerou; otázky patří do rámečku Co hledáme.
+11. **Pracovní stopy:** názvy a cesty souborů, klíče zápisů, „pomocník přečetl“, „čteno vlastním okem“, nástroj nebo data
+    jako postava („rodokmen řadí“, „databáze uvádí“), slovo „autor“. Nic z toho do tištěného textu, popisku ani poznámky nepatří.
+
 Kritik nic nepřepisuje; vrací nálezy s místem (odstavec, věta) a s tím, co by text opravilo. Po opravě pisatelem jde kapitola
 ke kritikovi ještě jednou.
+
+## Kontrolní seznam celé knihy (hotové PDF)
+Kontrola po stranách hotového PDF, ne po rukopisu: kritik s čerstvým kontextem dostane PDF, data rodokmenu a tento seznam.
+Vznikl z revize první celé zkušební knihy (6. 12. 2026); každý bod v ní měl víc nálezů.
+1. **Poloprázdné strany:** strana, kde je víc než polovina prázdná (jeden odstavec, úzká fotka, samostatný rodinný list),
+   je nález. Řešení je spojit se sousední stranou nebo doplnit obraz, ne roztáhnout text.
+2. **Slova výzkumného deníku:** počty „nevíme“, „zatím“ a záporných vět za celou knihu a po kapitolách (`pdftotext` a hledání);
+   kapitola, která končí mezerou místo pointy, je nález.
+3. **Pracovní stopy** (bod 11 výš) v celém PDF včetně popisků, poznámek, pramenů a rejstříku.
+4. **Rozpory mezi pohledy:** tentýž údaj (narození, úmrtí, jméno manželky, otec) porovnej ve vějíři, v linii předků, na rodinném
+   listu, na časové ose a v kapitole. Kde se liší, platí doložený zápis a ostatní místa se opraví ze stejných dat skriptem.
+5. **Surová data v textu:** datum ve tvaru GEDCOM („ABT 1646“, „22 NOV 1773“, „mezi … a …“, „před …“ bez převodu), dvě podoby
+   jména oddělené svislítkem, nepřeložené stavy, nesklonění („dcera Matěj“).
+6. **Vějíř a počty:** počet osob ve vějíři a v popisku spočítej skriptem z dat a porovnej s tím, co je vytištěno.
+7. **Rejstřík:** odkazuje na čísla stran, ne na čísla kapitol nebo souborů rukopisu; obsahuje všechny osoby a místa z vějíře
+   a z mapy; iniciála nebo nadpis nic nepřekrývá.
+8. **Kostra knihy:** titulní list, obsah se stranami, strana „Jak knihu číst“ (značky, barvy, poznámky, stupně jistoty)
+   a tiráž (vydání, stav dat, soukromí, prameny). Chybí-li některá, je to nález.
+9. **Obrázky pro tisk:** rozlišení na vytištěnou šířku (300 dpi), popisek vepsaný do obrázku (nahradit čistým skenem),
+   popisek, který neříká, kde je hledané jméno.
+
+Kritik vrací nálezy jako tabulku: strana · co je špatně · návrh opravy · závažnost.
