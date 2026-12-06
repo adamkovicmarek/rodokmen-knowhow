@@ -89,6 +89,9 @@ Nechali jsme model napsat tentýž sňatek (1833, podruh a dcera sedláka, smí�
 13. **Z rodinných dokladů se cituje doslova** tam, kde to zní dobově, s poznámkou, odkud citace je.
 14. **Vojáci s úplnými podrobnostmi** (oddíl níže).
 15. **Povolání v původním tvaru, překlad a výklad** (oddíl níže).
+16. **Bez slova „autor“ v tištěném textu** (6. 12. 2026, z korektury první celé zkušební knihy): „Cesta k autorovi“ a „vztah
+    k autorovi“ nahradí jméno osoby, pro kterou kniha vzniká („Cesta k Janovi“, „prapraděd Jana“), nebo vztah. Osoba č. 1
+    zůstává „autorem“ jen v datech a v zadání pro pisatele.
 
 ## Zajímavosti
 
@@ -294,7 +297,8 @@ a rámečky „use sparingly“ (šetrně) a nejdřív zkusit víc místa, žád
     seznam let; události rodiny jsou v ní kurzívou, bez podbarvení.
 11. **Nejistý údaj se značí jen v poznámce pod čarou** (rozhodnuto 29. 11. 2026): text tvrdí prostě, nejistota a pramen jdou do poznámky.
 12. **Začátek části knihy:** mapa tehdejšího státu s tečkami míst rodiny a tři údaje o době (stát, panovník, peníze a úřední řeč);
-    **cesta k autorovi** (řádek jmen od předka k autorovi knihy) pod nadpisem kapitoly rodu.
+    **cesta k osobě č. 1** (řádek jmen od předka k té, pro kterou kniha vzniká; v knize nadpis jejím jménem, ne „k autorovi“)
+    pod nadpisem kapitoly rodu.
 13. **Papír je bílý i na obrazovce a v PDF** (1. 12. 2026). Kniha se tiskne na bílý papír a náhled má ukazovat výsledek tisku.
     Do 30. 11. měla ukázka nažloutlý tón (#fbf8f1) a mapy i šedé písmo na něm vypadaly jinak než na bílé. Nažloutlé pozadí
     patří jen do obrázků, kterými se kniha ukazuje na webu.
@@ -370,7 +374,8 @@ skillu `rodokmen-kniha`, oddíl Sazba, odrážka „V šabloně zatím není“.
 - **Kontext doby smí knihu rozšířit** („rodokmen a zároveň dějepis“): panovník, doprava před železnicí a po ní, plat povolání
   a co znamenal. Karty povolání stavíme na Slovníku spisovného jazyka českého a Ottově slovníku naučném (28 karet), karty vojenských útvarů na
   schematismech z let 1897, 1907 a 1914; 308 tvrzení převzatých z druhé ruky jsme prošli a označili doloženo / opraveno / jen sekundární.
-- **Vztah k autorovi u prvního představení předka v kapitole** („prapraděd autora“); čtenáři z rodiny si vztah k sobě odvodí.
+- **Vztah k osobě č. 1 u prvního představení předka v kapitole**, jménem („prapraděd Jana“, ne „prapraděd autora“ – pravidlo
+  stylu 16); čtenáři z rodiny si vztah k sobě odvodí.
 - **Stromek příbuzenství:** podobu jsme vybírali ve třech kolech obrázků; čtrnáct podob na vymyšlené rodině je ve skillu
   `rodokmen-kniha` (`sazba/stromky/`), osm z nich kreslí přiložené skripty. Kartuši čekáme jen na slavnostních stranách, ne
   u každého příběhu – v sazbě ani v tisku zatím nevyzkoušeno.

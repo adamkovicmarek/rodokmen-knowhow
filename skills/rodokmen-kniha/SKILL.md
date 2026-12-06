@@ -136,6 +136,10 @@ nemocnici ani propuštění zápis neuvádí.“ Sousedé u téhož pluku jsou d
   | 32–63 | praprapra- |
   | 64 a výš | „předek v N. generaci“ |
 
+- **Slovo „autor“ do tištěné knihy nepatří.** Osoba č. 1 je pro data „autor“, v knize ji čtenář zná jménem: „Cesta k Janovi“,
+  „prapraděd Jana“, ne „Cesta k autorovi“ ani „vztah k autorovi“. Kde jméno nesedí (kniha pro celou rodinu), stačí vztah
+  („prapraděd dnešních vnuků“). Uživatel to slovo v první zkušební knize odmítl: kniha je pro někoho, ne od někoho.
+
 - **Jména podle zápisu:** cizí příjmení bez umělého přechýlení a bez skloňování (Catharina Figura, „s Annou Rosztás“), křestní jméno
   v podobě prvního zápisu, pravopis podle doby (Adamkovits → Adamkovics → Adamkovič), v rejstříku všechny podoby. Česká příjmení
   na -ová se skloňují („s Alžbětou Nálevkovou“).

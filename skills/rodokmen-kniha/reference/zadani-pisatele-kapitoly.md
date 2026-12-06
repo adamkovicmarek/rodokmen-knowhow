@@ -26,7 +26,7 @@ Na konci rukopisu oddíl `## Pro řídící session` (nesází se): (1) seznam z
 
 ## Co pisatel nesmí
 - **Domýšlet.** Žádné jméno, datum, číslo domu, útvar ani příbuzenský vztah, které nejsou v podkladech. Vztah k autorovi jen
-  z čísla osoby.
+  z čísla osoby; v textu knihy se ale osoba č. 1 jmenuje jménem nebo vztahem, slovo „autor“ se netiskne.
 - **Psát výklad doby z hlavy.** Výklad povolání, útvaru nebo události jen z karty doby s pramenem. Obecný popis doby nikdy jako
   tvrzení o konkrétním předkovi.
 - **Brát jako fakt řádek karty, který není ověřený:** řádek s jediným pramenem z otevřené encyklopedie, řádek označený „z druhé
