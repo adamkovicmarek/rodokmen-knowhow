@@ -59,6 +59,21 @@ z dat webu tak, aby kniha a web říkaly totéž a aby text netvrdil nic, co dok
   v rámečku Co hledáme na místě, kterého se týkají (oddíl Zajímavosti).
 - Odhad rozsahu: 150–190 stran A4. Je to odhad z množství látky, ne měření.
 
+**Z korektury první celé zkušební knihy (6. 12. 2026).** Uživatel ji nazval „dobrý základ, ale hodně nedotažené“; tyhle
+čtyři věci chyběly nejvíc:
+
+- **Doklady v obraze, ne jen v popisu.** Kniha má ukazovat výřezy a snímky skutečných matrik, kronik, listin a map – čitelně
+  (170 mm nebo půl strany) a s popiskem, kde na nich je hledané jméno. Ke každé kapitole se vypíše, které snímky v datech
+  už jsou; chybí-li snímek zápisu, o který se text opírá, jde na seznam ke stažení dřív, než se kapitola sází.
+- **Vějíř předků ukazuje, co data mají.** Prázdnější vějíř, než je strom v datech, čtenář bere jako chybu. Počet osob ve vějíři
+  se skriptem porovná s počtem předků v datech pro tytéž generace a rozdíl se vypíše. Nejistý předek ve vějíři zůstane
+  a odliší se stylem (čárkovaně, šedě), nevynechá se. Celý strom dál jen jako vývod (oddíl Co neumí).
+- **Rodinné listy uvnitř kapitol, ne blok poloprázdných stran.** Rodinný list stojí v kapitole u generace, o které vypráví,
+  a je plný: rodiče, všechny děti s daty a místy, sňatky, domy, povolání, prameny. List s jedním dvěma údaji na celé straně
+  nepatří do knihy; jeho údaje jdou do textu nebo do stromku.
+- **Jedna číselná řada generací v celé knize.** Vějíř, rodinné listy, nadpisy a rejstřík počítají generace stejně, od osoby
+  č. 1 a skriptem z čísla osoby; dvě různá číslování (jedno ve vějíři, jiné v kapitolách) čtenáře zmate.
+
 ## Styl psaní
 
 Nechali jsme model napsat tentýž sňatek (1833, podruh a dcera sedláka, smíšené vyznání) třemi způsoby:

@@ -159,6 +159,12 @@ nemocnici ani propuštění zápis neuvádí.“ Sousedé u téhož pluku jsou d
   2 000 px (300 dpi). **Popisek a glosa tvrdí jen to, co je na obrázku nebo v dokladu vidět:** název úřadu na razítku není osoba,
   každé sloveso děje (vydal, podepsal, sloužil) potřebuje oporu v dokladu, cizí slovo se překládá podle slovníku, ne podle podoby.
   Dobu odvozenou z razítka, jazyka formuláře nebo ateliéru popisek říct smí, pokud nepředstírá přímý doklad.
+- **Kniha doklady ukazuje, ne jen popisuje:** výřezy matrik, kronik, listin a map u textu, který se o ně opírá, čitelně
+  a s popiskem, kde je jméno. Chybějící snímek zápisu jde na seznam ke stažení před sazbou kapitoly.
+- **Vějíř předků ukazuje všechny předky, které data mají** pro jeho generace (počet ověř skriptem proti datům), nejistého
+  předka odliší stylem (čárkovaně, šedě), nevynechá. **Rodinné listy stojí uvnitř kapitol** u své generace a jsou plné
+  (rodiče, děti s daty a místy, sňatky, domy, povolání, prameny); blok poloprázdných listů ne. **Generace se číslují jednou
+  řadou** v celé knize, skriptem z čísla osoby.
 - **Úpravy obrázků uživateli sám navrhuj.** Při výběru obrázků kapitoly projdi každou fotku a každý sken a vypiš, co by šlo zlepšit;
   ke každému návrhu řekni, co se změní a co se tím ztratí, a zeptej se, jestli to uživatel chce – bez souhlasu neupravuj nic.
   Na co se dívat: utržený roh nebo díra · škrty a pozdější čmáranice přes doklad · snímek nakřivo (narovnat podle okraje karty nebo
