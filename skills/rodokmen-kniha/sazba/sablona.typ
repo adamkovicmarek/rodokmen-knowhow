@@ -209,7 +209,7 @@
 })
 // Vzpomínka z nahrávky, odlišená od dokladů: citát kurzívou a kdo ji řekl.
 #let vypravi(rod, citat, kdo) = linka_nad(rod, tb(9.4pt, 1.42, kap4_(rod, "Vypráví rodina"), fill: rod) + v(0.4mm)
-  + tb(9.6pt, 1.35, ["„] + citat + ["“], styl: "italic", fill: POPIS) + v(0.8mm)
+  + tb(9.6pt, 1.35, [„] + citat + [“], styl: "italic", fill: POPIS) + v(0.8mm)
   + tb(7.6pt, 1.42, kdo, fill: SEDA))
 
 // --- bloky hlavního textu -------------------------------------------------------------------------------------

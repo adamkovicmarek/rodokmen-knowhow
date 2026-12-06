@@ -411,6 +411,15 @@ class SazbaPdf(unittest.TestCase):
         self.assertEqual(vysledek.returncode, 1, vysledek.stdout)
         self.assertIn("leží mimo sazební obrazec", vysledek.stdout)
 
+    def test_vypravi_ma_jedny_uvozovky(self):
+        """Citát ve vzpomínce rodiny má jednu dvojici uvozovek „…“, ne zdvojené „„…““."""
+        vysledek = self.sazej(preved(rukopis(ODSTAVEC + "\n\n::: vypravi\nTo bylo za války.\nkdo: vnučka, 1990\n:::\n"), RODY))
+        self.assertEqual(vysledek.returncode, 0, vysledek.stdout + vysledek.stderr)
+        text = subprocess.run(["pdftotext", str(self.d / "kniha.pdf"), "-"], capture_output=True, text=True, check=True).stdout
+        self.assertIn("„To bylo za války.“", text)
+        self.assertNotIn("„„", text)
+        self.assertNotIn("““", text)
+
     def test_dva_ramecky_na_jedne_strane_neprojdou(self):
         vysledek = self.sazej(preved(rukopis("::: ramecek První\na | b\n:::\n\nKrátký text.\n\n::: ramecek Druhý\nc | d\n:::\n"), RODY))
         self.assertEqual(vysledek.returncode, 1, vysledek.stdout)
