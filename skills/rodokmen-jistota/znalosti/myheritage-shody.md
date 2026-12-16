@@ -181,12 +181,12 @@ křest dřív než FamilySearch; jak je to u jiných farností, nevíme.
 Weby s fotkami hrobů a přepsanými nápisy (u nás jeden hřbitov, 137 přepsaných záznamů) a indexy matrik bez snímku matriky jsou
 stejný druh pramene jako cizí strom: přepis dělal dobrovolník, ne matrikář.
 - **Náhrobek je evidence, ne matrika.** Zapisuje se jako zápis hrobu se stavem „z evidence“. Přepis hrobu a index matriky
-  jdou k osobě jako hypotéza (úroveň 6) a do fronty k ověření jen tam, kde matrika k osobě online není; kde je, čte se matrika.
+  jdou k osobě jako hypotéza a do fronty k ověření jen tam, kde matrika k osobě online není; kde je, čte se matrika.
 - **K osobě ve stromu se hrob připojí jen při shodě celého data narození** (den, měsíc, rok), **nebo když leží ve
   společném hrobě s doloženými příbuznými.** Jméno a rok nestačí: u jednoho náhrobku se jménem a rokem úmrtí jsme našli ve
   sčítání druhého muže téhož jména v téže vsi – hrob zůstal nepřipojený, dokud další pramen neřekne, který z nich to je.
 - **Kámen proti našemu údaji:** když náhrobek říká jiné datum než zápis v datech, nic se nepřepisuje – rozpor se zapíše jako
-  nejistota (úroveň 7) a rozhodne matrika.
+  rozpor (stav „zápisy si odporují“) a rozhodne matrika.
 - Cizí stromy u hrobů a záznamů jdou jen do fronty, stejně jako shody stromů výš.
 
 ## Časté chyby

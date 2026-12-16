@@ -2,7 +2,7 @@
 tema: Rodokmen s Claude Code – archivy a zdroje pro Česko, Slovensko a Uhry
 autor: Marek
 vytvoreno: 2026-11-05
-aktualizovano: 2026-11-29
+aktualizovano: 2026-12-16
 platnost_do: 2027-05        # adresy portálů a ceny ověřit před použitím
 jistota: vyzkouseno         # řádky označené „jen přečteno" jsme sami nepoužili
 tagy: [genealogie, archivy, aron, familysearch, slovensko, uhry, mapy]
@@ -148,6 +148,31 @@ Pasti:
   se neptali. Je to zkušenost, ne doporučení ani výklad, že je to dovoleno. Poučení: podmínky čtěte před prvním přístupem
   pomocníka. Cesta, při které pomocník na portál vůbec nepřistupuje: portál čtete sami a pomocníkovi předáte jen svoje výpisky.
   Plný tarif pro českou verzi webu byl ve zkušebním provozu do 31. 12. 2026 zdarma, potom 799 Kč ročně.
+
+## Doplněno 6.–13. 12. 2026: gruntovní knihy, urbáře, soupisy
+Kde matriky končí (u nás kolem let 1790–1810) nebo mlčí o domě, pokračují **gruntovní knihy** (převody usedlostí, „vlastnímu synu“,
+výměnek, pozůstalost), **knihy listin** (svatební smlouvy, kvitance, obligace), **soupisy poddaných** (domácnost s dětmi), **urbáře**
+(tereziánské 1767–1774) a soupis poddaných 1651. Tři běhy 11.–13. 12. 2026 (knihy a s nimi matriky, na které knihy ukázaly)
+přidaly 16, 15 a 84 zápisů a 24 předků.
+- **Co z nich plyne pro jistotu:** gruntovní kniha je kniha jako matrika – jediný zápis je „přečteno“, ztotožnění osoby z knihy
+  „odvozeno“ nebo hypotéza. Knihy a listiny jedné kanceláře nejsou dva nezávislé doklady. Vlastní kvitance osoby dokládá, že k jejímu
+  datu žila (u nás vlastní kvitance jedné předkyně z roku 1842).
+- **Čtení:** u všech 15 zápisů z knih jedné noci se čtení naslepo s naším v něčem rozcházelo (u zápisů celého stromu, převážně
+  matrik, byl po noci 10.–11. 12. spor u 550 ze 767 zápisů se sporem nebo shodou, 72 %; přímo srovnané to není)
+  a jedno příjmení přečetl ve třech zápisech pokaždé jinak. Spor jen v první hlásce německého tvaru příjmení (R × K) při shodě domu,
+  křestních jmen a vztahu je hraniční: řídící konverzace ho vedla jako přečtené, pravidlo běhu o den dřív by ho počítalo jako spor –
+  rozhoduje uživatel.
+- **Porta fontium (SOA Plzeň a okresní archivy kraje):** gruntovní knihy, urbáře a knihy listin plzeňských panství mají snímky;
+  od pluginu 0.12.3 je stahuje nástroj `portafontium.py` v plném rozlišení (adresa knihy `…/amtsbuch/…`). Tempo 10 s mezi
+  požadavky (robots.txt „Crawl-delay: 10“); 147 snímků za den bez odmítnutí. Pozemkové knihy po roce 1850 bývají u okresních soudů.
+- **Východní Čechy (SOA Hradec Králové):** snímky gruntovních knih panství na ARON ani na FamilySearch dotazem nenalezeny
+  (12 svazků z 8 fondů otevřeno, ostatní jen filtrem „Digitální podoba: Ano“ – zda je to druhá cesta, nerozhodli jsme). Na FamilySearch
+  jsou ale **urbáře Zámrsku** (sbírka „Urbarios“) a některé gruntovní knihy; popis svazku může mást – kniha vedená pod jednou vsí
+  byla gruntovní knihou sousedního městečka.
+- **Soupisy a urbáře na Slovensku** (urbář 1772, soupis 1828) jsou na Hungaricaně – u nás čekají na přihlášení v prohlížeči.
+- **Hromadné stahování z FamilySearch v Chromu** se po asi 60 souborech zastavilo – prohlížeč blokuje automatické stahování;
+  povol ho pro familysearch.org předem. Kontrola oprávnění v automatickém režimu Claude Code nám jindy stažení stran zamítla –
+  domluv si stahování s uživatelem před nočním během.
 
 ## Co nám nefungovalo bez prohlížeče
 

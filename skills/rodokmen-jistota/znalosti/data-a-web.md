@@ -7,7 +7,7 @@
 Za 18 dní se nám rodokmen přestěhoval z několika souborů skillu sarsonj do **wiki: jeden soubor Markdown na jednu věc**
 (osoba, obec, dům, povolání, vojenský útvar, desetiletí, pramen). Zápisy z matrik zůstaly v JSON skillu. Web si z toho
 skládá stránky sám; osoby, místa a karty se upravují jen ve wiki, zápisy skriptem skillu. Každý údaj o osobě nese **stav** (odkud je)
-a **jistotu 1–7** (jak moc mu věříme), každé tvrzení v kartách doby **štítek** a každá citace pramene „co dokládá“.
+a **stav jistoty** (jak moc mu věříme; do 11. 12. 2026 číslo 1–7), každé tvrzení v kartách doby **štítek** a každá citace pramene „co dokládá“.
 Hlídá to **lint** (kontrola souborů), který při chybě zastaví obnovu webu, a sada **2 013 testů** (poslední zapsaný celý běh 14. 11.: 1 935 prošlo, sada od té doby narostla).
 **Verdikt:** pro strom nad ~100 osob a s více sessions najednou se to vyplatilo. Pro malý strom stačí formát skillu
 a jeden soubor osob – wiki dělej, až ti začne vadit, že dvě session přepisují tentýž soubor.
@@ -64,13 +64,13 @@ st: doc                     # stav osoby (tabulka v oddílu 3)
 r: [lhota_krty_1801, lhota_umrti_1866]   # zápisy, které jsou VLASTNÍ události osoby
 zije: ne
 stav_k: '2026-11-14'        # kdy byla osoba naposledy celá revidována
-udaje:                      # věty s jistotou 1–7 a zápisy, o které se opírají
-- {u: 2, t: '* 3. 3. 1801 Lhota č. 12', z: [lhota_krty_1801]}
+udaje:                      # věty se stavem jistoty a zápisy, o které se opírají
+- {u: precteno, t: '* 3. 3. 1801 Lhota č. 12', z: [lhota_krty_1801]}
 zakl:                       # strukturované údaje – z nich se skládá tahák, mapa, stránky obcí a domů
-  narozeni: {datum: '1801-03-03', presnost: den, misto: Lhota, dum: lhota-c12, jistota: 2, zdroje: [lhota_krty_1801]}
-  povolani: [{pojem: chalupnik, od: '1830', jistota: 2, zdroje: [...]}]
-  bydliste: [{misto: Lhota, dum: lhota-c12, radky_domu: [...], jistota: 2}]
-  sluzba:  [{sekce: rakousko, utvar: pesi-pluk-18, jistota: 3, zdroje: [...]}]
+  narozeni: {datum: '1801-03-03', presnost: den, misto: Lhota, dum: lhota-c12, jistota: precteno, zdroje: [lhota_krty_1801]}
+  povolani: [{pojem: chalupnik, od: '1830', jistota: precteno, zdroje: [...]}]
+  bydliste: [{misto: Lhota, dum: lhota-c12, radky_domu: [...], jistota: precteno}]
+  sluzba:  [{sekce: rakousko, utvar: pesi-pluk-18, jistota: nejiste_cteni, zdroje: [...]}]
 ---
 ## Co víme
 - Narodil se v [[m:Lhota|Lhotě]] v domě [[d:lhota-c12|č. 12]] jako syn [[o:74|Josefa]]; byl [[chalupník|chalupnik]].
@@ -134,7 +134,7 @@ Běžně jedou 2–3 session nad jedním repem (hledání v archivech, web, knih
 | Vrstva | Na čem | Hodnoty |
 |---|---|---|
 | **Stav osoby / zápisu** | osoba, zápis | doloženo matrikou · doloženo listinou (rodný, oddací, úmrtní list, parte) · evidence hřbitova nebo sčítání · pravděpodobné · dedukce · od rodiny · z cizího stromu · spor. **Kandidát do dat nejde**, jen do deníku s filmem, snímkem, stranou a plným čtením. |
-| **Jistota údaje 1–7** | každý údaj osoby i strukturovaný údaj | 1 potvrzeno druhým zápisem jinou rukou · 2 přečteno z jednoho zápisu · 3 nejisté čtení · 4 odvozeno · 5 od rodiny · 6 hypotéza (smí jmenovat kandidáta) · 7 zápisy si odporují. Pravidla hlídá skript (jednička jen se dvěma zápisy z různých knih nebo 5+ let od sebe; text s „(?)“ nejvýš trojka). |
+| **Stav jistoty údaje** (do 11. 12. 2026 číslo 1–7) | každý údaj osoby i strukturovaný údaj | doloženo · přečteno · nejisté čtení · odvozeno · od rodiny · hypotéza (smí jmenovat kandidáta) · zápisy si odporují. Pravidla hlídá skript (doloženo jen z listu, dokladu, evidence nebo dvou nezávislých zápisů v knihách podle pole zápisu `trida_pramene`; jediná matrika = přečteno; text s „(?)“ nejvýš nejisté čtení) – [`jistota-a-kontrola.md`](jistota-a-kontrola.md), oddíl 2. |
 | **Ověření čtení zápisu** | zápis | počet čtení, zda naslepo, kdy a kde je protokol; na webu u roku značka „3×◦“ |
 | **Štítek výkladu** | tvrzení v kartách doby, povolání, obcí | doloženo · dobový kontext · pravděpodobné · domněnka · nevíme |
 | **Citace pramene** | každý řádek oddílu Prameny | adresa, kdy čteno, štítek, co přesně dokládá; tvrzení opřená jen o Wikipedii nebo druhou ruku se sama sepíšou do fronty k ověření (u nás 202 tvrzení na 39 stránkách) |
@@ -237,7 +237,7 @@ z deseti dávek prošla kritikem.
 ## 7. Jak začít, když to chceš taky
 
 1. Začni formátem skillu sarsonj. Zdroj pravdy (data webu) urči první den.
-2. Stav osoby a zápisu zaveď hned; jistotu 1–7 aspoň u nových osob.
+2. Stav osoby a zápisu zaveď hned; stav jistoty údajů (podle druhu pramene, ne podle počtu čtení) aspoň u nových osob.
 3. Soubor na osobu, až budeš mít ~100 osob nebo dvě session najednou. Převod udělej skriptem, s testem, že generovaný
    soubor sedí znak po znaku se starým.
 4. Lint pusť do obnovy webu od prvního dne wiki – chyby zastavují, varování jsou fronta.

@@ -12,7 +12,7 @@ Příklady jmen níž jsou vymyšlené.
 - Každý kandidát nese: nahrávku, čísla replik, mluvčího, **druh zdroje** a vztah k datům (nové / potvrzuje / doplňuje / rozporuje –
   porovnat se strukturovanými údaji a větami osoby a se seznamem údajů od rodiny).
 - **Druh zdroje:** *čteno* (mluvčí předčítá papír, nápis na fotce) · *vyprávění* (vlastní paměť) · *z doslechu* (opakuje, co mu kdo
-  řekl) · *dohad* („asi“, „myslím“, „podle podoby“, „že jo“) · *tazatel z paměti* (úroveň 5, u dohadu 6 – nevynechat) ·
+  řekl) · *dohad* („asi“, „myslím“, „podle podoby“, „že jo“) · *tazatel z paměti* (od rodiny, u dohadu hypotéza – nevynechat) ·
   *tazatel z dat* (tazatel předčítá naše data – není nový zdroj, vynechat).
 - **Na začátku tabulka, koho který mluvčí myslí slovy babička, prababička, děda** – u matky tazatele je „babička“ jiná osoba než u otce.
 - **Citovaná replika musí nést celé tvrzení.** Když tvrzení skládáš ze dvou replik, cituj obě; co žádná replika neříká, nepiš
@@ -39,17 +39,17 @@ Když není jasné, o kom se mluví, ke komu patří fotka nebo jestli dvě zmí
 
 ## 2. Uživatel ověří poslechem
 Stránka v prohlížeči: u kandidáta přehrávač úseku nahrávky, citace a návrh; uživatel vrátí blok „K1 potvrzuji – poznámka“.
-**Potvrzení poslechem ověřuje, že věta zazněla.** Úroveň jistoty, mluvčího a vývod z výpovědi kontroluje kritik (krok 4).
+**Potvrzení poslechem ověřuje, že věta zazněla.** Stav jistoty, mluvčího a vývod z výpovědi kontroluje kritik (krok 4).
 Poznámky uživatele („to je domněnka mamky“) mají přednost před návrhem.
 
 ## 3. Zápis do stromu
-- **Úroveň 5 (od rodiny) nese jen to, co mluvčí řekl.** Vývod z výpovědi (jezdila tam o prázdninách → bydlela tam) je domněnka 6
-  nebo dedukce 4. Údaj rozděl na pevnou a domnělou část („podruhé vdaná za X“ = 5; „po smrti prvního manžela“ = 6).
-- *Dohad* mluvčího a domněnka tazatele = úroveň 6 s tím, čí domněnka to je.
-- **Osobu jmenovanou v listině jen křestním jménem ztotožňuje rodina:** jistota vazby 5, i když listina sama je úroveň 2
+- **Stav „od rodiny“ nese jen to, co mluvčí řekl.** Vývod z výpovědi (jezdila tam o prázdninách → bydlela tam) je hypotéza
+  nebo „odvozeno“. Údaj rozděl na pevnou a domnělou část („podruhé vdaná za X“ = od rodiny; „po smrti prvního manžela“ = hypotéza).
+- *Dohad* mluvčího a domněnka tazatele = hypotéza s tím, čí domněnka to je.
+- **Osobu jmenovanou v listině jen křestním jménem ztotožňuje rodina:** jistota vazby „od rodiny“, i když listina sama údaj dokládá
   (parte „manželka Božena“ – že je to konkrétní Božena ze stromu, řekla rodina; jméno vymyšlené).
 - **Rozpor paměti s dokladem nejde mezi otevřené otázky stromu:** data z dokladu platí, rozpor se zapíše do poznámky osoby.
-- Technika (u nás): údaj s `jistota: 5`, bez zdrojových zápisů a s poznámkou nahrávka + čísla replik + mluvčí; u přímé linie řádek
+- Technika (u nás): údaj s `jistota: od_rodiny`, bez zdrojových zápisů a s poznámkou nahrávka + čísla replik + mluvčí; u přímé linie řádek
   `nejisté: Od rodiny (…)` v poznámce; přehled údajů s datem a mluvčím do `data/udaje_od_rodiny.md`. Parte uložené v rodině =
   příbuzný (`zadani-oponenta.md`, bod 2).
 - Pak obnova dat, testy a výpis dopadu změny (SKILL.md, krok 7b postupu).
@@ -62,7 +62,7 @@ neměnilo strom) a 41 míst „na hraně“ k poslechu (19 + 22).
 Nález jde zpět do kroků 1–3.
 
 ## 4. Oponentura
-Zadání podle `zadani-oponenta.md` plus tato kritéria: úroveň 5 jen u toho, co replika doslova říká; vývod oddělený jako 4 nebo 6;
+Zadání podle `zadani-oponenta.md` plus tato kritéria: „od rodiny“ jen u toho, co replika doslova říká; vývod oddělený jako „odvozeno“ nebo hypotéza;
 mluvčí u každé citace ověřený v přepisu; citace nese celé tvrzení. Kritik dostane i výsledek kontroly úplnosti (3b); celý přepis
 znovu nečte. Podceněná výpověď je nález stejně jako přeceněná.
 Pět výhrad z první dávky: vazba manželství z parte vedená jako listinou místo „od rodiny“; „bydlela tam“ odvozené z „jezdila tam

@@ -2,7 +2,7 @@
 tema: Rodokmen s Claude Code – kniha rodu (styl psaní, zajímavosti, vojáci, povolání, sazba)
 autor: Marek
 vytvoreno: 2026-11-08
-aktualizovano: 2026-12-06
+aktualizovano: 2026-12-16
 platnost_do: 2027-11
 jistota: vyzkouseno         # pravidla vznikla z korektury tří zkušebních sazeb (poslední 33 stran A4); celá kniha ještě vytištěná není
 tagy: [genealogie, kniha, typst, sazba, styl, vojaci, povolani]
@@ -78,7 +78,8 @@ Nechali jsme model napsat tentýž sňatek (1833, podruh a dcera sedláka, smí�
 ### Pravidla stylu (vznikla z korektury; každé má za sebou konkrétní chybu)
 
 1. **Tvrdit prostě.** Věta tvrdí; jistota a pramen jdou do poznámky pod čarou označené písmenem (a, b, c… od začátku v každé
-   kapitole, 1–2 věty: pramen, jistota, nebo „dobový kontext"). V textu nikdy „pravděpodobně", „(?)", „ztotožnění stojí na…".
+   kapitole, 1–2 věty: pramen, jistota, nebo „dobový kontext"). V textu nikdy „(?)", „ztotožnění stojí na…"; „pravděpodobně" jen u údajů
+   ve stavu jistoty nejisté čtení nebo odvozeno (tabulka tisku stavů ve skillu `rodokmen-kniha`, od 12. 12. 2026).
 2. **Co nevíme, nepíšeme** – nebo jednou větou jako otázku, když je zajímavá sama o sobě.
 3. **Doba do věty, ne do přednášky.** Krátké vysvětlení hned za pojmem; delší výklad do rámečku Doba nebo do glosy.
 4. **Lidé jednají** (vedl k oltáři, koupil, odešel); věk, dům a povolání jsou kostra každé životní zastávky.

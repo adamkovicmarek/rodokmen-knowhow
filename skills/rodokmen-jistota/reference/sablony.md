@@ -16,13 +16,23 @@
 U `prob` napsat proč a co by to vyvrátilo; u `ded` řetěz úsudku; u kandidáta v deníku proč je ztotožnění slabé (jiná manželka, věk,
 dům) a film/signaturu, číslo snímku, stranu, polohu zápisu a plné čtení – povýšení na zápis je pak jen stažení snímku a šest kroků.
 Cizí strom a rodina jsou vodítko, nikdy doklad.
+Tohle je stav osoby a zápisu. **Jistota jednotlivého údaje osoby** (`x.udaje[].u`) je jiná stupnice o sedmi stavech
+(`dolozeno`, `precteno`, `nejiste_cteni`, `odvozeno`, `od_rodiny`, `hypoteza`, `rozpor`) – tabulka v `SKILL.md`, oddíl Jistota u každého údaje.
 
 ## Zápis do `data/zaznamy.json` (autoritativní seznam nálezů)
 ```json
 {"klic": "obec_druh_kdo_rok", "svazek": "<film>", "snimek": "<číslo v celém filmu>", "druh": "N", "datum": "14. 2. 1810",
  "nazev": "Křest: Jméno, rok", "shrnuti": "* datum, křest datum obec, dům, rodiče", "odkaz": "<ark>", "osoby": [16],
- "nejiste": false, "stav": "doc", "stav_pozn": "", "overeni": {"cteni": 2, "naslepo": true, "kdy": "5. 11. 2026", "kde": "<protokol>"}}
+ "nejiste": false, "stav": "doc", "stav_pozn": "", "trida_pramene": "kniha",
+ "overeni": {"cteni": 2, "naslepo": true, "kdy": "5. 11. 2026", "kde": "<protokol>"}}
 ```
+`trida_pramene` (u nás povinné od 13. 12. 2026, řídí stav „doloženo“; zápis bez pole skript bere jako knihu): `list` = rodný, oddací,
+úmrtní list, výpis, sken zápisu od matričního úřadu (matrika 20. století nalezená v archivu zůstává `kniha`) · `listina` = jiná úřední
+listina v rodině (pas, průkaz, vysvědčení, výuční a propouštěcí list, smlouva) · `doklad` = dotazník, posudek, parte,
+sčítání, přihláška, odvodní karta, hrob, seznam ztrát, noviny · `kniha` = matrika, gruntovní kniha, soupis, urbář · `rejstrik`
+(zápis druhu `I` bez pole skript bere jako rejstřík).
+Opis jiného zápisu v knihách (druhá řada matriky, opis do jiné farnosti; na listy se to nevztahuje) nese `"opis_z": "<klíč originálu>"` – opis a originál jsou pro stav
+„doloženo“ jeden zápis.
 Pole `osoby`, `nejiste`, `stav`, `stav_pozn` a `overeni` jsou naše rozšíření; šablona webu je ignoruje (na web nejdou).
 Kekulého číslo: výchozí osoba 1, otec 2n, matka 2n+1. Zápis přidávej přes `python3 -I tools/zapis.py` pluginu.
 **Doplnění pole do existujícího zápisu** (`overeni`, `stav_pozn`, `osoby`) vždy

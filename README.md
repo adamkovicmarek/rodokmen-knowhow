@@ -4,7 +4,7 @@
 
 *Ilustrační ukázka: dvě strany z knihy rodu, kterou takhle skládáme.*
 
-Zkušenosti z měsíce intenzivní stavby rodokmenu z matrik s Claude Code a tři skilly, které doplňují veřejný plugin
+Zkušenosti z intenzivní stavby rodokmenu z matrik s Claude Code od října 2026 a tři skilly, které doplňují veřejný plugin
 [rodokmen od J. Šaršona](https://github.com/sarsonj/rodokmen-skill). Plugin vás provede od rodinných vzpomínek přes matriky
 k rodinnému webu. Tady je to, co jsme k němu dopsali a co jsme se při práci naučili. Většina platí pro každý rodokmen z matrik:
 jak poznat, čemu ve stromu věřit, jak kontrolovat čtení starého písma, jak nechat agenta pracovat přes noc, jak přepsat a vytěžit
@@ -13,7 +13,7 @@ vyprávění rodiny a jak z toho vysázet knihu. Jednou z částí jsou i Sloven
 **Bez pluginu rodokmen skill `rodokmen-jistota` nedává smysl. Začněte jím.** Skilly `rodokmen-kniha` a `rodokmen-rozhovory`
 fungují i samostatně.
 
-**Autor:** Marek Adamkovič · **Stav:** verze 1.3.0, 6. 12. 2026 · návody ověřené s pluginem rodokmen 0.7.0–0.10.2, běžíme na 0.12.1
+**Autor:** Marek Adamkovič · **Stav:** verze 1.4.0, 16. 12. 2026 · návody ověřené s pluginem rodokmen 0.7.0–0.10.2, běžíme na 0.12.3
 
 > **Než začnete**
 >
@@ -53,7 +53,7 @@ do Ameriky. Skilly se spouštějí podle toho, co napíšete (oddíl „Jak se s
 
 | Skill | Co umí | Co potřebuje | Kde začít |
 |---|---|---|---|
-| `rodokmen-jistota` | stav a úroveň jistoty 1–7 u každého údaje, čtení naslepo, zadání kritika, kontrola návaznosti stromu, noční běh, „není“ až po druhé cestě, žádosti úřadům, uherské a slovenské matriky | plugin rodokmen, Python 3.9+, bash | [`skills/rodokmen-jistota/README.md`](<skills/rodokmen-jistota/README.md>) |
+| `rodokmen-jistota` | stav jistoty u každého údaje podle druhu pramene (sedm pojmenovaných stavů; „doloženo“ jen úřední nebo rodinný doklad, nebo dva nezávislé zápisy), čtení naslepo, zadání kritika, kontrola návaznosti stromu, noční běh, „není“ až po druhé cestě, žádosti úřadům, uherské a slovenské matriky | plugin rodokmen, Python 3.9+, bash | [`skills/rodokmen-jistota/README.md`](<skills/rodokmen-jistota/README.md>) |
 | `rodokmen-kniha` | pravidla psaní knihy rodu (zajímavosti, vojáci, povolání, vztahy, kotvy), zadání pro pisatele kapitoly a kontrolní seznam kritika, sazba A4 v Typstu s měřením PDF | na sazbu Typst 0.15+, Python 3.9+ a `pdftotext`; plugin rodokmen není nutný | [`skills/rodokmen-kniha/README.md`](<skills/rodokmen-kniha/README.md>) |
 | `rodokmen-rozhovory` | přepis nahrávky rozhovoru s rodinou se jmény mluvčích podle otisku hlasu, banka hlasů, opravy jmen, jedna stránka ke kontrole | Mac s Apple Silicon na lokální přepis, `ffmpeg`, Python 3.10+ ve dvou prostředích, účet na Hugging Face pro model rozdělení mluvčích | [`skills/rodokmen-rozhovory/README.md`](<skills/rodokmen-rozhovory/README.md>) |
 
@@ -66,7 +66,7 @@ rozhoduje uživatel na vlastní riziko ([`scripts/myheritage/README.md`](<skills
 
 | Řešíte | Začněte tady |
 |---|---|
-| otázku, čemu ve stromu věřit | [jistota a kontrola](<znalosti/genealogie/rodokmen/jistota-a-kontrola.md>): sedm úrovní jistoty, čtení naslepo, kritik; skill [`rodokmen-jistota`](<skills/rodokmen-jistota/SKILL.md>) |
+| otázku, čemu ve stromu věřit | [jistota a kontrola](<znalosti/genealogie/rodokmen/jistota-a-kontrola.md>): sedm stavů jistoty podle pramene, čtení naslepo, kritik; skill [`rodokmen-jistota`](<skills/rodokmen-jistota/SKILL.md>) |
 | staré písmo, které modely čtou s chybami | [čtení a OCR](<znalosti/genealogie/rodokmen/cteni-a-ocr.md>): co který model umí a kde se plete; [čtení zápisu](<skills/rodokmen-jistota/reference/cteni-zapisu.md>) |
 | kde hledat dál, když matriky nestačí | seznam archivů a pořadí kroků: plugin [rodokmen](https://github.com/sarsonj/rodokmen-skill); naše zkušenosti: [postup](<znalosti/genealogie/rodokmen/postup.md>), [archivy v Česku a na Slovensku](<znalosti/genealogie/rodokmen/archivy-cesko-slovensko.md>); po každé dávce: [doplňkové kolo](<skills/rodokmen-jistota/reference/doplnkove-kolo.md>) (sčítání, mapy, kroniky, tisk, legie) |
 | agenta, který pracuje přes noc bez vás | [kontrolní seznam nočního běhu](<skills/rodokmen-jistota/reference/nocni-beh.md>) |
@@ -77,6 +77,7 @@ rozhoduje uživatel na vlastní riziko ([`scripts/myheritage/README.md`](<skills
 | žádost na matriční úřad o mladší zápis | [žádosti úřadům](<skills/rodokmen-jistota/reference/zadosti-uradum.md>) |
 | dobu, ve které předci žili | [doba, povolání a vojáci](<znalosti/genealogie/rodokmen/kontext-doby-a-vojaci.md>) |
 | předky na Slovensku nebo v bývalých Uhrách | [čtení uherských matrik](<znalosti/genealogie/rodokmen/cteni-uherskych-matrik.md>): latinské, maďarské a řeckokatolické zápisy |
+| předky před začátkem matrik nebo jejich dům a grunt | [gruntovní knihy, urbáře a soupisy](<znalosti/genealogie/rodokmen/archivy-cesko-slovensko.md>) (oddíl z prosince 2026): co z nich jde do stromu a s jakou jistotou |
 | příbuzné, kteří odjeli do Ameriky | [vystěhovalci a lodní seznamy](<znalosti/genealogie/rodokmen/usa-vystehovalci-a-lode.md>) |
 | chuť poučit se z cizích chyb | [chyby a poučení](<znalosti/genealogie/rodokmen/chyby-a-pouceni.md>) |
 
@@ -116,7 +117,7 @@ v [jeho README](<skills/rodokmen-rozhovory/README.md>)). Poslední řádek kontr
 
 | Skill | Poslední řádek kontroly |
 |---|---|
-| `rodokmen-jistota` | `SELFTEST PROŠEL (15 kontrol)`; bez `zsh` kontrola přeskočí syntaxi skriptu pro schránku macOS a počet je 14 |
+| `rodokmen-jistota` | `SELFTEST PROŠEL (22 kontrol)`; bez `zsh` kontrola přeskočí syntaxi skriptu pro schránku macOS a počet je o jednu menší |
 | `rodokmen-kniha` | `SELFTEST PROŠEL (8 kontrol)`; bez Typstu, `pdftotext` nebo `pdftocairo` kontrola sazbu přeskočí a počet je nižší (bez Typstu 6) |
 | `rodokmen-rozhovory` | `SELFTEST PROŠEL (262 testů)` (v této verzi) |
 
@@ -197,7 +198,7 @@ mapa a znaky států s roky platnosti), jsou v [psaní knihy](<znalosti/genealog
 
 ## Co umí a co ne
 
-- **Umí:** vést u každého údaje stav a úroveň jistoty, pustit druhé čtení naslepo, zadat kritika, hlídat návaznost
+- **Umí:** vést u každého údaje stav jistoty podle druhu pramene, pustit druhé čtení naslepo, zadat kritika, hlídat návaznost
   stromu skriptem, vytěžit nahrávku rozhovoru, připravit žádost na matriční úřad a číst uherské a slovenské matriky
   (`rodokmen-jistota`); napsat a vysázet kapitolu knihy rodu a změřit hotové PDF (`rodokmen-kniha`); přepsat rozhovor s rodinou
   se jmény mluvčích v počítači uživatele, bez odesílání zvuku (`rodokmen-rozhovory`).
@@ -208,7 +209,7 @@ mapa a znaky států s roky platnosti), jsou v [psaní knihy](<znalosti/genealog
   tiskárnu jsme nezkoušeli a celá kniha podle těchto pravidel zatím napsaná ani vytištěná není.
 - **Rozhovory:** lokální přepis běží jen na počítači Apple Silicon (jinde jde dodat soubor slov z jiného přepisovače). Cesta
   z telefonu je vyzkoušená na pětiminutovém výřezu jedné nahrávky, ne změřená; přesnost textu ani mluvčích jsme na ní neměřili.
-- **Počítejte s časem.** U nás to byl měsíc večerů a nocí a nejvíc času spolklo ověřování, ne hledání.
+- **Počítejte s časem.** U nás to jsou od října 2026 večery a noci a nejvíc času spolklo ověřování, ne hledání.
 - **Některé archivy strojové čtení omezují nebo zakazují** a nasazují ochranu proti robotům. Čtěte oddíl o podmínkách níž.
 
 ## Co tu je

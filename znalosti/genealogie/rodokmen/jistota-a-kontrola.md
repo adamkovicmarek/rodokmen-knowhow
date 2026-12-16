@@ -1,14 +1,14 @@
 ---
-tema: Rodokmen s Claude Code – stavy údajů, stupnice jistoty a kontrola
+tema: Rodokmen s Claude Code – stavy údajů, stavy jistoty a kontrola
 autor: Marek
 vytvoreno: 2026-11-05
-aktualizovano: 2026-12-06
+aktualizovano: 2026-12-16
 platnost_do: 2027-11
-jistota: vyzkouseno         # stupnice 1–7 na celém stromu (100 osob, 965 údajů) od 6. 11. 2026
+jistota: vyzkouseno         # stupnice 1–7 na celém stromu od 6. 11. 2026, sedm pojmenovaných stavů podle zdroje od 13. 12. 2026
 tagy: [genealogie, jistota, dukazy, kontrola, oponentura]
 ---
 
-# Stavy údajů, stupnice jistoty a kontrola
+# Stavy údajů, stavy jistoty a kontrola
 
 ## 1. Stav osoby a zápisu
 
@@ -22,41 +22,73 @@ Skill sarsonj zná u osoby jen „doloženo" a „pravděpodobné". To nám nest
 | pravděpodobné | shoda jména a doby bez přímého dokladu | vždy s poznámkou proč |
 | dedukce | odvozeno z jiných údajů | |
 | kandidát | zápis existuje, ztotožnění slabé | **ne do dat**, jen řádek deníku: film, snímek, strana, souřadnice, plné čtení |
-| od rodiny | vyprávění, rodinný strom; osoba z parte nebo listiny uložené v rodině | parte uložené v rodině dokládá příbuzného (otevřené je jen, jaké příbuzenství); úroveň 5 nese jen to, co rodina skutečně řekla |
+| od rodiny | vyprávění, rodinný strom; osoba z parte nebo listiny uložené v rodině | parte uložené v rodině dokládá příbuzného (otevřené je jen, jaké příbuzenství); stav jistoty „od rodiny“ nese jen to, co rodina skutečně řekla |
 | cizí strom | Smart Match, stromy jiných lidí | jen vodítko, nikdy doklad |
 | sporné | zdroje si odporují | otevřená otázka na stránce „Co hledáme" |
 
 Nejisté čtení se značí „(?)", nečitelné „[…]". Nic se nedomýšlí.
 
-## 2. Jistota u každého údaje (stupnice 1–7)
+## 2. Jistota u každého údaje: sedm stavů podle zdroje
 
-Převzali jsme z jiného rodokmenového projektu a upravili. Osoba nese seznam údajů (narození, dům, rodiče, povolání…),
-každý s úrovní a seznamem zápisů, o které se opírá:
+Osoba nese seznam údajů (narození, dům, rodiče, povolání…), každý se stavem jistoty a seznamem zápisů, o které se opírá.
+Do 11. 12. 2026 jsme psali číslo 1–7 (stupnici jsme převzali z jiného rodokmenového projektu a upravili); od 12. 12. píšeme
+název stavu (kód do dat, název do vět). Starší odstavce níž čísla ještě nesou –
+převod: 1 = doloženo · 2 = přečteno · 3 = nejisté čtení · 4 = odvozeno · 5 = od rodiny · 6 = hypotéza · 7 = zápisy si odporují.
 
-| Úroveň | Význam |
+| Stav | Kdy |
 |---|---|
-| 1 | potvrzeno druhým zápisem jinou rukou nebo dokladem jiného druhu |
-| 2 | přečteno z jednoho zápisu |
-| 3 | nejisté čtení |
-| 4 | odvozeno |
-| 5 | od rodiny |
-| 6 | hypotéza (smí jmenovat kandidáta i s datem a domem) |
-| 7 | zápisy si odporují (např. dům 13 ve dvou zápisech, dům 14 ve třech) |
+| doloženo | údaj stojí v úředním listu (rodný, oddací, úmrtní list, výpis z matriky i opis), v jiné úřední listině v rodině, v dokladu psaném lidmi nebo v evidenci (dotazník, parte, sčítání, hrob, seznam ztrát, noviny) – i jediném; nebo ho shodně říkají **dva nezávislé zápisy v knihách** |
+| přečteno | stojí v **jednom** zápisu v matrice, gruntovní knize, knize smluv, soupisu nebo urbáři – i když je čtení bez chyby |
+| nejisté čtení | v zápisu je, ale sporné je čtení právě té hodnoty |
+| odvozeno | rok z věku, ztotožnění osoby, úsudek z jiných údajů |
+| od rodiny | vyprávění, rodinný strom – jen to, co rodina skutečně řekla |
+| hypotéza | návrh k ověření; smí jmenovat kandidáta i s datem a domem |
+| zápisy si odporují | např. dům 13 ve dvou zápisech, dům 14 ve třech; rozpor křtu a věku o 2 roky a víc |
+
+Pravidlo sepsal uživatel 13. 12. 2026 po dvou chybách řídící konverzace v jednom dni: nejdřív snížila údaje z rodných listů
+(„jen opis“) – to uživatel vrátil, list dokládá sám i jako opis; v noci naopak vlastním výkladem zvedla na „doloženo“ 2 566 údajů,
+z nich 2 153 jen z matrik, z toho 1 322 z jediného zápisu. Tu část uživatel odmítl, zvýšení z listů a dokladů pravidlo potvrdilo.
+Jediná matrika je od té doby vždy „přečteno“. **Rozpory** se řeší podle váhy pramene: list má přednost před dotazníkem, parte a sčítáním (údaj
+zůstane doložený a dostane větu „v … je jinak, pravděpodobně chyba“); proti zápisu v knize platí list jen pro událost, kterou sám
+osvědčuje; při stejné váze dva proti jednomu, jinak „zápisy si odporují“. Plné znění s pořadím řádků je ve skillu
+[`rodokmen-jistota`](../../../skills/rodokmen-jistota/SKILL.md), oddíl Jistota u každého údaje.
+
+**Převod dat podle zdroje (13. 12. 2026 odpoledne):** 2 618 údajů posoudili pomocníci podle přepisů zápisů, 299 údajů s jediným
+zápisem stroj a 37 srovnáním s týmž údajem jinde; čtyři oponentury s 19 zásadními nálezy, všechny opravené.
+
+| Stav | Před | Po |
+|---|---|---|
+| doloženo | 3 231 (před nocí 13. 12. 491, po nočním zvýšení 3 057) | 1 375 |
+| přečteno | 122 | 1 934 |
+| odvozeno | 2 014 | 2 044 |
+| nejisté čtení | 466 | 497 |
+
+Ostatní stavy se změnily nejvýš o jeden údaj. Výklady, které jsme k pravidlu přidali sami: sporné čtení se nepočítá jako druhý
+zápis; víc dokladů téhož pisatele je jeden hlas; den narození a den křtu jsou dva údaje a dům má vlastní stav; rodiče mají stav
+slabšího z obou; dva zápisy téže knihy jsou nezávislé až s odstupem pěti let podle celých dat.
+
+**Pravidlo opisu (11. 12. 2026, platí jen pro zápisy v knihách):** opis potvrzuje čtení, ne událost. Druhá řada matriky, opis do
+jiné farnosti nebo novější kniha přebírající starší je s originálem **jeden** zápis (u nás pole `opis_z` s klíčem originálu).
+Na listy se nevztahuje: 12. 12. jsme kvůli opisu snížili i údaje z rodinných listin (rodný list dítěte opisuje rodiče z dokladů)
+a uživatel to 13. 12. vrátil – úřední list dokládá sám, i jako opis. Plošné pravidlo „dvě listiny nikdy“ jsme zkusili už 12. 12.
+a vrátili – shodilo by 37 údajů včetně nezávislých (povolání, bydliště, manžel).
 
 Co hlídá stroj (skript `jistota_udaju.py` ve skillu [`rodokmen-jistota`](../../../skills/rodokmen-jistota/), porušení zastaví export webu):
-- jednička cituje dva zápisy z **různých svazků nebo s odstupem aspoň 5 let**,
-- dvojka cituje aspoň jeden zápis, sedmička aspoň dva,
-- text s „(?)" má nejvýš trojku,
-- každý citovaný zápis se týká osoby nebo jejích nejbližších.
+- „doloženo“ cituje zápis třídy list, listina nebo doklad (pole zápisu `trida_pramene`), nebo dva zápisy v knihách z **různých
+  svazků nebo s odstupem aspoň 5 let**; rejstřík a opis (`opis_z`) se do dvojice nepočítají,
+- „přečteno“ cituje aspoň jeden zápis, „zápisy si odporují“ aspoň dva,
+- text s „(?)" není „doloženo“ ani „přečteno“,
+- číslo staré stupnice skript odmítne s návodem k převodu.
 
-Co stroj nepozná: jedničku opřenou o zápis, kde je právě ten údaj čten nejistě. Oponent takových našel 6 ze 72 údajů, které první
+Co stroj nepozná: „doloženo“ opřené o zápis, kde je právě ten údaj čten nejistě, nebo o druhý zápis, který nenese přesné datum,
+jen věk. Oponent takových našel 6 ze 72 údajů, které první
 větev tehdy měla (dnes 76); pomohl vždy další, čistý zápis. Proto úrovně přidělujeme podle přepisu (skript `podklad_jistot.py` vypíše přepisy
 zápisů osoby), ne podle poznámky u osoby, a oponent je prochází řádek po řádku.
 
 **Celý strom (noc 5.–6. 11. 2026):** 100 osob, 965 údajů, přidělováno v 11 dávkách po zhruba deseti osobách; každou dávku
 oponoval kritik (celkem 100 nálezů, z toho 4 zásadní, mezi nimi nerozhodnuté povolání „pekaře" × „sedláka", neúplný průchod křtů
-jednoho roku, místo narození). Rozhodnutí z běhu: rodiče uvedení v listině, kterou vydal matriční úřad z matriky, mají
-úroveň 2 (přečteno z jednoho zápisu), ne 5 (od rodiny).
+jednoho roku, místo narození). Rozhodnutí z běhu tehdy: rodiče uvedení v listině, kterou vydal matriční úřad z matriky, mají
+úroveň 2 (přečteno), ne 5 (od rodiny); od 13. 12. 2026 platí silněji – úřední list dokládá i rodiče, které jmenuje (doloženo).
 
 Zkušenosti ze zkoušky na první větvi (8 osob, 76 údajů: 18 potvrzených druhým zápisem, 25 z jednoho zápisu, 12 nejistě
 čtených, 12 odvozených, 9 hypotéz):
@@ -67,24 +99,23 @@ Zkušenosti ze zkoušky na první větvi (8 osob, 76 údajů: 18 potvrzených dr
 
 **Co přibylo 9.–14. 11. 2026:**
 - **Jistota i u strukturovaných údajů.** Každá osoba (9. 11. všech 200, dnes 268) má strukturované údaje – narození, křest,
-  sňatky, úmrtí, hrob, rodiče, povolání, bydliště, vojenská služba – a každý nese úroveň 1–7, zdroje a případnou poznámku.
+  sňatky, úmrtí, hrob, rodiče, povolání, bydliště, vojenská služba – a každý nese stav jistoty (tehdy číslo 1–7), zdroje a případnou poznámku.
   Z nich se skládá „tahák“ nahoře na stránce osoby, stránky obcí a domů i seznam vojáků. Dávky po zhruba 13 osobách,
   každou oponoval kritik: 110 nálezů, z toho 14 zásadních, vše zapracováno.
 - **Na webu** od 12. 11. místo samostatného bloku: „Co víme“ se značkou jistoty u každého údaje, „Co je nejisté a co hledáme“
   a sbalená „Poznámka badatele“. Značka jistoty jen u údaje, ne u vět poznámky – jinak jí byla půlka stránky.
-- **Výjimka pro údaje ze zápisu označeného jako nejistě čtený** (rozhodnutí 14. 11.; „(?)“ přímo v textu údaje dál znamená nejvýš 3): strop úrovně 4 platí, jen když nejisté slovo nese ztotožnění
+- **Výjimka pro údaje ze zápisu označeného jako nejistě čtený** (rozhodnutí 14. 11.; „(?)“ přímo v textu údaje dál znamená nejvýš „nejisté čtení“): strop „odvozeno“ platí, jen když nejisté slovo nese ztotožnění
   osoby. Nejistě čtené povolání v jinak jasném zápisu nesnižuje jistotu jména a data.
 - Jak to celé drží pohromadě (soubory, lint, web): [`data-a-web.md`](data-a-web.md).
 
 **Co přibylo 15.–23. 11. 2026:**
-- **Jednička jen z nezávislých dokladů.** Skript pustí jedničku za dva zápisy z různých svazků nebo 5+ let od sebe – to je nutná
-  podmínka, ne postačující. Opis (oddací list sestavený z rodného listu snoubence, rejstřík z knihy, úřední výpis z matriky, vlepený
-  výpis, tři čtení téhož výřezu) a kruh (zápis nalezený podle pramene A a pak pramenem A „potvrzený“) druhým dokladem nejsou. Opis
-  počítáme jen tam, kde to autor výslovně rozhodl (úřední opis matriky). Ptá se na to kritik u každé jedničky; strojově to hlídat neumíme.
+- **Jednička jen z nezávislých dokladů.** Rejstřík z knihy, vlepený výpis, tři čtení téhož výřezu a kruh (zápis nalezený podle
+  pramene A a pak pramenem A „potvrzený“) druhým dokladem nejsou. Od 13. 12. 2026 to celé nahradilo pravidlo podle zdroje (výš):
+  úřední list, i opis, dokládá sám; dvojici tvoří jen dva nezávislé zápisy v knihách.
 - **Parte a listiny uložené v rodině mají velkou váhu.** Rodina neschovává parte cizích lidí: osoba z rodinného parte je přímý nebo
   nepřímý příbuzný a data, věk a jména pozůstalých z parte jsou doložené listinou. Otevřené zůstává jen, jaké příbuzenství to přesně je.
-- **Údaje z rozhovorů s rodinou:** úroveň 5 jen pro to, co mluvčí řekl; vývod z výpovědi je 4 (odvozeno) nebo 6 (domněnka); dohad
-  mluvčího („asi“, „myslím“) je 6 s tím, čí dohad to je. Podrobně [`rozhovory-s-rodinou-nahravky.md`](rozhovory-s-rodinou-nahravky.md).
+- **Údaje z rozhovorů s rodinou:** „od rodiny“ jen pro to, co mluvčí řekl; vývod z výpovědi je odvozeno nebo hypotéza; dohad
+  mluvčího („asi“, „myslím“) je hypotéza s tím, čí dohad to je. Podrobně [`rozhovory-s-rodinou-nahravky.md`](rozhovory-s-rodinou-nahravky.md).
 - **Kdo rozhoduje sporná čtení písma** (od 22. 11. 2026): člověk nad stránkou v prohlížeči – výřez s rámečkem, zvětšenina, poloha na
   straně, srovnávací tvary písmen, náš názor a co četl který model. Kde si je jistý, dá verdikt a ten se zapíše s poznámkou „rozhodl
   člověk, ne znalec písma“ vedle čtení modelů; kde neví, spor zůstává. Kritik spory čtení nerozhoduje (oddíl 3).
@@ -92,6 +123,10 @@ Zkušenosti ze zkoušky na první větvi (8 osob, 76 údajů: 18 potvrzených dr
   (7 z 61), zbytek nese sílu doporučení silné / slabé / žádné (8 / 31 / 15 z 54) a větu, co se v datech změní. Doporučení je rada;
   přejmenování osoby a sloučení při ztrátě předků (stejný pár ve dvou větvích stromu) jen po verdiktu člověka. Postup:
   [`skills/rodokmen-jistota/reference/sporna-mista.md`](../../../skills/rodokmen-jistota/reference/sporna-mista.md).
+- **Komise tří modelů (od 13. 12. 2026, na výslovné rozhodnutí uživatele před uzávěrkou prvního vydání):** tři silné modely,
+  z toho jeden jiného výrobce, hlasují nad kartou sporného místa a rozhodnou, co se píše; přejmenování, sloučení, odpojení
+  a nový předek jen 3 : 0. Rozhodnutí není doklad a stav jistoty nezvedá; uživatel ho může zvrátit. V jednom běhu 666 rozhodnutí,
+  data změnilo 174. Shoda modelů nad stejným podkladem není nezávislé ověření – chyba v podkladu karty projde všemi třemi.
 
 ### Cizí stromy (MyHeritage): od 27. 11. 2026 fronta k ověření, ne hypotézy u osoby
 
@@ -129,7 +164,7 @@ stromu. Postup, čtení shod v prohlížeči a změřený výtěžek: [`myherita
 Kritik na silném modelu našel od 18. 11. zásadní chybu nejméně v 8 z 21 oponentur dávek, takže oponentura zůstává u každé dávky.
 Většinu ostatních nálezů ale tvořily dva druhy, které jde hlídat strojem: úroveň 1 bez dvou nezávislých zápisů a opora vedená níž,
 než data dovolují. Proto:
-- **rejstřík se nepočítá jako nezávislý doklad úrovně 1** – je to opis téže knihy (kontrola našla 12 z 526 údajů úrovně 1, 11 jsme snížili na úroveň 2 a u jednoho doplnili druhý doklad);
+- **rejstřík se nepočítá jako nezávislý doklad úrovně 1** (dnes: rejstřík sám „doloženo“ nedá) – je to opis téže knihy (kontrola našla 12 z 526 údajů úrovně 1, 11 jsme snížili na úroveň 2 a u jednoho doplnili druhý doklad);
 - **zápis, který necituje žádná osoba, zastaví obnovu dat** (jmenovité výjimky s důvodem);
 - **úplnost dávky podle protokolu** a výpis výsledků pomocníků, které nejsou v deníku, je povinný krok konce dávky.
 
@@ -151,7 +186,8 @@ nad daty (čísla sečetl skript pomocníka, jsou přibližná; ručně přečte
 | nálezy kritika nad daty | asi 790; zamítnuto 19 (10 z nich v jediném běhu) – co navrhl snížit, se snížilo |
 | čtení písma, ve kterém se kritik otočil (čte se znalostí všech předchozích čtení) | 4 |
 
-Opačná chyba (přecenění) existuje taky: jedničku pustí skript i za dva doklady, z nichž jeden vznikl opsáním z druhého.
+Opačná chyba (přecenění) existuje taky: skript pustí „doloženo“ i za dva zápisy, z nichž jeden vznikl opsáním z druhého, když
+opis nikdo neoznačil.
 Definici agenta-kritika jsme neměnili (slouží i jiným projektům); váhu dokladů mu dává **zadání**, které od 23. 11. 2026 obsahuje:
 
 1. **Nález má dva směry:** nálezem je i podceněná nebo vyřazená opora; verdikt může být „zvýšit na N“. Zásadní nález je i doložený
@@ -160,7 +196,8 @@ Definici agenta-kritika jsme neměnili (slouží i jiným projektům); váhu dok
    shodná adresa; údaj od rodiny; dvě listiny o téže věci) – u každé, co dokládá a co ne.
 3. **„Nerozlišuje“ není „nemá váhu“:** opora, která nerozhodne mezi dvěma kandidáty, zůstává jako opora příbuzenství; řídící session ji
    při zapracování neodstraní, jen zpřesní, co nese.
-4. **Nezávislost dokladů** u každé jedničky (opis, kruh – oddíl 2).
+4. **Váha pramene oběma směry** u každého údaje „doloženo“ (list, doklad, nebo opravdu dva nezávislé zápisy? opis, kruh – oddíl 2)
+   a u každého „přečteno“ a „odvozeno“ (neleží v datech doklad, který údaj potvrzuje?).
 5. **Obě otázky ke ztotožnění:** co by ho vyvrátilo i co by ho potvrdilo, a které z toho už v datech leží.
 6. **Čtení písma kritik nerozhoduje** – rozhodne druhý zápis jinou rukou, pramen jiného druhu, nebo člověk nad stránkou sporných míst.
 7. **Kandidáti jen v deníku:** u každého věta, co chybí k zápisu; s druhou oporou se povyšují (u nás tak vyšly dva křty z let 1782 a 1787).

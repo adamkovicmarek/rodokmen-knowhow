@@ -31,7 +31,9 @@ UMRTI = re.compile(r"†\s*(?:asi\s*|~\s*|před\s*)?(?:\d{1,2}\.\s*\d{1,2}\.\s*)
 KREST = re.compile(r"k[řr]est\s*(?:\d{1,2}\.\s*\d{1,2}\.\s*)?(1[5-9]\d\d)")
 DOLOZENO = re.compile(r"(?<![a-zá-ž])doložen[oaý]", re.IGNORECASE)
 NEDOLOZENE = ("prob", "ded", "cizi", "fam", "spor", "mh", "unk")   # mh, unk = stavy šablony pluginu
-ZAPOR = re.compile(r"(nedoložen|není doložen|nejsou doložen|bez doložen|doloženo listinou|doložen listinou|doložena listinou|doloženo jen|doloženo pouze|ne doložen)", re.IGNORECASE)
+ZAPOR = re.compile(r"(nedoložen|není doložen|nejsou doložen|bez doložen|doloženo listinou|doložen listinou|doložena listinou|doloženo jen|doloženo pouze|ne doložen"
+                   # název stavu jistoty údaje (sedm stavů od 12. 12. 2026), ne tvrzení, že osoba je doložena
+                   r"|stav doložen|stavu doložen|stavem doložen|→ doložen|„doloženo“)", re.IGNORECASE)
 
 
 class Osoba:

@@ -1,22 +1,29 @@
 #!/usr/bin/env python3
-"""Jistota u každého údaje osoby (zavedeno 5. 11. 2026).
+"""Jistota u každého údaje osoby (zavedeno 5. 11. 2026, od 12. 12. 2026 sedm pojmenovaných stavů místo stupnice 1–7).
 
 Osoba v `data/osoby.py` může v našem poli `x` nést seznam `udaje`:
 
     x=dict(st='doc', udaje=[
-        dict(u=1, t='rodné příjmení Malá', z=['klic_zapisu_1', 'klic_zapisu_2']),
-        dict(u=4, t='narozena asi 1791 (z věku 18 let při sňatku)', z=['klic_zapisu_1']),
+        dict(u='dolozeno', t='rodné příjmení Malá', z=['klic_zapisu_1', 'klic_zapisu_2']),
+        dict(u='odvozeno', t='narozena asi 1791 (z věku 18 let při sňatku)', z=['klic_zapisu_1']),
     ])
 
-`u` je úroveň 1–7 (stupnice 1–6 převzatá z jiného projektu rodokmenu, úroveň 1 zpřísněná podle zkušenosti ze 3. 11. 2026:
-shoda více čtení téhož zápisu není nezávislé potvrzení; úroveň 7 „zápisy si odporují“ je naše, stupnici chyběla), `t` text
-údaje, `z` klíče zápisů ze `zaznamy.json`, o které se údaj opírá. Pravidla, která hlídá `chyby_udaju`:
-- úroveň 1 potřebuje dva zápisy, které jsou buď z různých svazků, nebo je dělí aspoň `ODSTUP_LET` let (jiný písař); týž zápis
-  vedený dvakrát (sňatek a „pramen“ pro rodiče) ani dva křty téhož písaře rok po sobě nestačí. Že potvrzující zápis nese
-  právě ten údaj bez „(?)“, stroj nepozná – hlídá ten, kdo úroveň přiděluje, a kritik;
-- úroveň 2 potřebuje aspoň jeden zápis; úroveň 7 aspoň dva zápisy lišící se svazkem nebo datem;
-- text se značkou nejistého čtení „(?)“ nesmí mít úroveň 1 ani 2;
+`u` je kód stavu jistoty (`STAVY`, od nejsilnějšího): dolozeno · precteno · nejiste_cteni · odvozeno · od_rodiny ·
+hypoteza · rozpor. Číslo staré stupnice 1–7 je chyba s návodem, jak ho přepsat (1 → dolozeno … 7 → rozpor).
+`t` text údaje, `z` klíče zápisů ze `zaznamy.json`, o které se údaj opírá. Pravidla, která hlídá `chyby_udaju`:
+- doloženo potřebuje buď jeden doklad mimo knihy (pole zápisu `trida_pramene` = list, listina, doklad), nebo dva nezávislé
+  zápisy v knihách – z různých svazků, nebo s odstupem aspoň `ODSTUP_LET` let. Jeden zápis v matrice nebo gruntovní knize
+  je přečteno. Zápis bez pole `trida_pramene` je kniha, zápis druhu `I` bez pole rejstřík. Rejstřík se nepočítá (je výtah z knihy); opis (`opis_z` s klíčem originálu: druhá řada matriky, opis do jiné
+  farnosti) a jeho originál jsou jeden zápis – opis potvrzuje čtení, ne událost. Že údaj opravdu nesou oba zápisy, že čtení
+  té hodnoty není sporné a že jí neodporuje silnější pramen, stroj nepozná – hlídá ten, kdo stav přiděluje, a kritik;
+- přečteno potřebuje aspoň jeden zápis; rozpor aspoň dva zápisy lišící se svazkem nebo datem;
+- text se značkou nejistého čtení „(?)“ nesmí být doloženo ani přečteno;
 - každý klíč v `z` musí existovat v `zaznamy.json`.
+Třída pramene zápisu (`trida_pramene`): list = rodný, oddací, úmrtní list, výpis z matriky i opis, sken zápisu od matričního
+úřadu · listina = jiná úřední listina v rodině (pas, průkaz, vysvědčení, smlouva) · doklad = psaný lidmi a evidence (dotazník,
+posudek, parte, sčítání, přihláška, odvodní karta, hrob, seznam ztrát, noviny) · kniha = matrika, gruntovní kniha, kniha smluv,
+soupis poddaných, urbář · rejstrik = rejstřík matriky. Zápis bez pole se bere jako kniha (nejpřísnější výklad); neplatná
+hodnota je chyba.
 Jak spolehlivě je přečten sám zápis (kolikrát, zda i naslepo), nese pole `overeni` zápisu v `zaznamy.json`:
 `{"cteni": 3, "naslepo": true, "kdy": "3. 11. 2026", "kde": "docs/beh-…/04-….md"}` – kontroluje `chyby_overeni`.
 
@@ -30,33 +37,84 @@ import json
 import re
 import sys
 
-UROVNE: dict[int, str] = {
-    1: "potvrzeno druhým zápisem nebo dokladem",
-    2: "přečteno z jednoho zápisu",
-    3: "nejisté čtení",
-    4: "odvozeno",
-    5: "od rodiny",
-    6: "hypotéza",
-    7: "zápisy si odporují",
+STAVY: tuple[str, ...] = ("dolozeno", "precteno", "nejiste_cteni", "odvozeno", "od_rodiny", "hypoteza", "rozpor")
+NAZVY: dict[str, str] = {
+    "dolozeno": "doloženo",
+    "precteno": "přečteno",
+    "nejiste_cteni": "nejisté čtení",
+    "odvozeno": "odvozeno",
+    "od_rodiny": "od rodiny",
+    "hypoteza": "hypotéza",
+    "rozpor": "zápisy si odporují",
 }
-KRATCE: dict[int, str] = {
-    1: "potvrzeno",
-    2: "z jednoho zápisu",
-    3: "nejisté čtení",
-    4: "odvozeno",
-    5: "od rodiny",
-    6: "hypotéza",
-    7: "rozpor zápisů",
+POPISY: dict[str, str] = {
+    "dolozeno": "stojí v úředním listu, rodinném dokladu, sčítání nebo na hrobě, nebo shodně ve dvou nezávislých zápisech v knihách",
+    "precteno": "přečteno v jednom zápisu v matrice nebo gruntovní knize, jiný doklad to zatím nepotvrzuje",
+    "nejiste_cteni": "v zápisu to stojí, ale čtení toho místa je sporné",
+    "odvozeno": "vypočteno z věku nebo usouzeno z jiných údajů",
+    "od_rodiny": "z vyprávění nebo rodinného stromu",
+    "hypoteza": "návrh, který zatím nic nepotvrdilo",
+    "rozpor": "zápisy si odporují",
 }
-ODSTUP_LET = 5
+Z_CISLA: dict[int, str] = dict(enumerate(STAVY, start=1))   # jen pro hlášku u čísla staré stupnice
+TRIDY_PRAMENE: tuple[str, ...] = ("list", "listina", "doklad", "kniha", "rejstrik")
+STACI_SAMY = frozenset({"list", "listina", "doklad"})
+ODSTUP_LET = 5         # dva zápisy z téhož svazku jsou nezávislé, dělí-li je aspoň tolik let
+POLE_OPISU = "opis_z"  # pole zápisu: klíč zápisu, ze kterého je opsán (opis a originál = jeden zápis)
 POLE_OVERENI = {"cteni", "naslepo", "kdy", "kde"}
 POLE_UDAJE = {"u", "t", "z"}
 ROK = re.compile(r"(?<!\d)(1[5-9]\d\d|20[0-4]\d)(?!\d)")
+CELE_DATUM = re.compile(r"(?P<den>\d{1,2})\. ?(?P<mesic>\d{1,2})\. ?\d{4}")
 NEJISTE = "(?)"
 
 
 class ChybaJistoty(Exception):
-    """Údaje s úrovní jistoty porušují pravidla – export se zastaví."""
+    """Údaje se stavem jistoty porušují pravidla – export se zastaví."""
+
+
+class ChybaStavu(ValueError):
+    """Hodnota jistoty není kód stavu."""
+
+
+def stav(hodnota: object) -> str:
+    """Kód stavu; číslo staré stupnice 1–7 i cokoli jiného = `ChybaStavu` s návodem."""
+    if isinstance(hodnota, str) and hodnota in STAVY:
+        return hodnota
+    if isinstance(hodnota, int) and not isinstance(hodnota, bool) and hodnota in Z_CISLA:
+        preklad = " · ".join(f"{cislo} → {kod}" for cislo, kod in Z_CISLA.items())
+        raise ChybaStavu(f"{hodnota} je číslo staré stupnice jistoty 1–7; piš název stavu: {preklad}"
+                         " (u bývalé jedničky ověř, že splňuje pravidlo stavu doloženo)")
+    raise ChybaStavu(f"neznámý stav jistoty {hodnota!r} (platí: {', '.join(STAVY)})")
+
+
+def rok_zapisu(zaznam: dict) -> int | None:
+    """První rok v datu zápisu („12. 9. 1809“ → 1809)."""
+    nalez = ROK.search(str(zaznam.get("datum") or ""))
+    return int(nalez.group(1)) if nalez else None
+
+
+def trida_pramene(zapis: dict) -> str:
+    """Třída pramene zápisu; zápis bez pole: druh `I` (rejstřík) je rejstřík, jinak kniha (nejpřísnější výklad)."""
+    return zapis.get("trida_pramene") or ("rejstrik" if zapis.get("druh") == "I" else "kniha")
+
+
+def chyby_tridy(klic: str, zapis: dict) -> list[str]:
+    """Neplatná hodnota pole `trida_pramene` u zápisu (prázdný seznam = v pořádku nebo pole chybí)."""
+    if "trida_pramene" not in zapis or zapis["trida_pramene"] in TRIDY_PRAMENE:
+        return []
+    return [f"zápis {klic}: trida_pramene má být {', '.join(TRIDY_PRAMENE)} (je {zapis['trida_pramene']!r}) – "
+            "matrika a gruntovní kniha = kniha"]
+
+
+def chyby_opisu(klic: str, zapis: dict, zaznamy: dict[str, dict]) -> list[str]:
+    """Pole `opis_z` musí nést klíč jiného zápisu, který v datech je (prázdný seznam = v pořádku nebo pole chybí)."""
+    if POLE_OPISU not in zapis:
+        return []
+    original = zapis[POLE_OPISU]
+    if not isinstance(original, str) or original not in zaznamy or original == klic:
+        return [f"zápis {klic}: {POLE_OPISU} má nést klíč originálu, který je v zaznamy.json (je {original!r}) – "
+                "oprav klíč, nebo pole smaž, není-li zápis opis"]
+    return []
 
 
 def _ruzne_zapisy(klice: list[str], zaznamy: dict[str, dict]) -> int:
@@ -64,23 +122,36 @@ def _ruzne_zapisy(klice: list[str], zaznamy: dict[str, dict]) -> int:
     return len({(zaznamy[k].get("svazek"), zaznamy[k].get("datum")) for k in klice if k in zaznamy})
 
 
-DRUH_REJSTRIK = "I"   # rejstřík se do nezávislé dvojice úrovně 1 nepočítá
+def _odstup_staci(a: dict, b: dict) -> bool:
+    """Dělí dva zápisy téhož svazku aspoň ODSTUP_LET let? Podle celých dat; nemá-li jeden z nich den a měsíc, podle letopočtu."""
+    rok_a, rok_b = rok_zapisu(a), rok_zapisu(b)
+    if rok_a is None or rok_b is None:
+        return False
+    dny = [CELE_DATUM.fullmatch(str(z.get("datum") or "")) for z in (a, b)]
+    if not all(dny):
+        return abs(rok_a - rok_b) >= ODSTUP_LET
+    starsi, mladsi = sorted((rok, int(d["mesic"]), int(d["den"])) for rok, d in zip((rok_a, rok_b), dny))
+    return mladsi >= (starsi[0] + ODSTUP_LET, *starsi[1:])
 
 
 def _nezavisle_zapisy(klice: list[str], zaznamy: dict[str, dict]) -> bool:
-    """Je mezi zápisy dvojice z různých svazků nebo s odstupem aspoň ODSTUP_LET let?
+    """Je mezi zápisy v knihách dvojice z různých svazků nebo s odstupem aspoň ODSTUP_LET let?
 
-    Zápis druhu rejstřík (`druh` == "I" ve formátu pluginu rodokmen) se nepočítá: rejstřík je výtah z knihy,
-    ne nezávislý doklad (od 24. 11. 2026)."""
-    popisy = [(zaznamy[k].get("svazek"), rok_zapisu(zaznamy[k])) for k in klice
-              if k in zaznamy and zaznamy[k].get("druh") != DRUH_REJSTRIK]
-    for i, (svazek_a, rok_a) in enumerate(popisy):
-        for svazek_b, rok_b in popisy[i + 1:]:
-            if svazek_a != svazek_b:
-                return True
-            if rok_a is not None and rok_b is not None and abs(rok_a - rok_b) >= ODSTUP_LET:
-                return True
-    return False
+    Rejstřík se nepočítá. Opis (`opis_z` s klíčem zápisu) platí jako svůj originál."""
+    def puvod(klic: str) -> str:
+        original = zaznamy[klic].get(POLE_OPISU)
+        return original if isinstance(original, str) and original in zaznamy else klic
+
+    zdroje = [zaznamy[k] for k in dict.fromkeys(puvod(k) for k in klice
+                                                if k in zaznamy and trida_pramene(zaznamy[k]) == "kniha")]
+    return any(a.get("svazek") != b.get("svazek") or _odstup_staci(a, b)
+               for i, a in enumerate(zdroje) for b in zdroje[i + 1:])
+
+
+def staci_na_dolozeno(klice: list[str], zaznamy: dict[str, dict]) -> bool:
+    """Stačí citované zápisy na stav doloženo: jeden doklad mimo knihy, nebo dva nezávislé zápisy v knihách?"""
+    return (any(k in zaznamy and trida_pramene(zaznamy[k]) in STACI_SAMY for k in klice)
+            or _nezavisle_zapisy(klice, zaznamy))
 
 
 def chyby_overeni(klic: str, overeni: object) -> list[str]:
@@ -110,9 +181,11 @@ def chyby_udaju(k: int, udaje: object, zaznamy: dict[str, dict]) -> list[str]:
         if not isinstance(udaj, dict) or set(udaj) - POLE_UDAJE or not {"u", "t"} <= set(udaj):
             chyby.append(f"{kde}: údaj má mít pole u, t a případně z")
             continue
-        uroven, text, klice = udaj["u"], udaj["t"], udaj.get("z", [])
-        if uroven not in UROVNE:
-            chyby.append(f"{kde}: neznámá úroveň {uroven!r} (platí 1–7)")
+        text, klice = udaj["t"], udaj.get("z", [])
+        try:
+            kod = stav(udaj["u"])
+        except ChybaStavu as chyba:
+            chyby.append(f"{kde}: {chyba}")
             continue
         if not isinstance(text, str) or not text.strip():
             chyby.append(f"{kde}: prázdný text")
@@ -124,48 +197,48 @@ def chyby_udaju(k: int, udaje: object, zaznamy: dict[str, dict]) -> list[str]:
         if nezname:
             chyby.append(f"{kde}: zápis neexistuje: {', '.join(nezname)}")
             continue
-        if uroven in (1, 2) and NEJISTE in text:
-            chyby.append(f"{kde}: text s „(?)“ nesmí mít úroveň {uroven} – nejisté čtení je úroveň 3")
-        if uroven == 1 and not _nezavisle_zapisy(klice, zaznamy):
-            chyby.append(f"{kde}: úroveň 1 potřebuje dva zápisy z různých svazků nebo s odstupem aspoň {ODSTUP_LET} let"
-                         " (rejstřík se nepočítá – je výtah z knihy)")
-        if uroven == 7 and _ruzne_zapisy(klice, zaznamy) < 2:
-            chyby.append(f"{kde}: úroveň 7 (rozpor) potřebuje aspoň dva zápisy, které si odporují")
-        if uroven == 2 and not klice:
-            chyby.append(f"{kde}: úroveň 2 potřebuje zápis, ze kterého je údaj přečten")
+        if kod in ("dolozeno", "precteno") and NEJISTE in text:
+            chyby.append(f"{kde}: text s „(?)“ nesmí být {NAZVY[kod]} – nejisté čtení je stav nejiste_cteni")
+        if kod == "dolozeno" and not staci_na_dolozeno(klice, zaznamy):
+            chyby.append(f"{kde}: doloženo potřebuje zápis v dokladu mimo knihy (list, listina, dotazník, parte, sčítání, hrob),"
+                         f" nebo dva nezávislé zápisy v knihách (jiný svazek nebo odstup aspoň {ODSTUP_LET} let; rejstřík"
+                         " ani opis se nepočítají) – jeden zápis v matrice nebo gruntovní knize je přečteno;"
+                         " je-li zápis list nebo doklad, doplň mu pole trida_pramene (zápis bez pole je kniha)")
+        if kod == "rozpor" and _ruzne_zapisy(klice, zaznamy) < 2:
+            chyby.append(f"{kde}: rozpor potřebuje aspoň dva zápisy, které si odporují")
+        if kod == "precteno" and not klice:
+            chyby.append(f"{kde}: přečteno potřebuje zápis, ze kterého je údaj přečten")
     return chyby
 
 
-def rok_zapisu(zaznam: dict) -> int | None:
-    """První rok v datu zápisu („12. 9. 1809“ → 1809)."""
-    nalez = ROK.search(str(zaznam.get("datum") or ""))
-    return int(nalez.group(1)) if nalez else None
-
-
 def jistota_osoby(udaje: list[dict], zaznamy: dict[str, dict]) -> dict:
-    """Údaje seřazené podle úrovně (v úrovni v pořadí zápisu) a souhrn počtů pro stránku osoby."""
-    serazene = sorted(enumerate(udaje), key=lambda dvojice: (dvojice[1]["u"], dvojice[0]))
+    """Údaje seřazené podle pořadí stavu (ve stavu v pořadí zápisu) a souhrn počtů pro stránku osoby."""
+    serazene = sorted(enumerate(udaje), key=lambda dvojice: (STAVY.index(stav(dvojice[1]["u"])), dvojice[0]))
     polozky = [
         {
-            "u": udaj["u"],
-            "popis": UROVNE[udaj["u"]],
+            "u": stav(udaj["u"]),
+            "nazev": NAZVY[stav(udaj["u"])],
+            "popis": POPISY[stav(udaj["u"])],
             "t": udaj["t"],
             "zapisy": [{"klic": z, "rok": rok_zapisu(zaznamy[z]), "nazev": zaznamy[z].get("nazev", ""),
+                        "trida_pramene": trida_pramene(zaznamy[z]),
                         "cteni": (zaznamy[z].get("overeni") or {}).get("cteni"),
                         "naslepo": bool((zaznamy[z].get("overeni") or {}).get("naslepo"))}
                        for z in udaj.get("z", [])],
         }
         for _, udaj in serazene
     ]
-    souhrn = [{"u": u, "kratce": KRATCE[u], "pocet": sum(1 for p in polozky if p["u"] == u)}
-              for u in UROVNE if any(p["u"] == u for p in polozky)]
+    souhrn = [{"u": kod, "nazev": NAZVY[kod], "pocet": sum(1 for p in polozky if p["u"] == kod)}
+              for kod in STAVY if any(p["u"] == kod for p in polozky)]
     return {"udaje": polozky, "souhrn": souhrn}
 
 
 def export_jistot(osoby: dict[int, dict], zaznamy_seznam: list[dict]) -> dict[str, dict]:
-    """Kekulého číslo (text) → údaje s úrovní a souhrn; jen osoby, které mají `x.udaje`."""
+    """Kekulého číslo (text) → údaje se stavem jistoty a souhrn; jen osoby, které mají `x.udaje`."""
     zaznamy = {z["klic"]: z for z in zaznamy_seznam}
     chyby: list[str] = [ch for z in zaznamy_seznam if "overeni" in z for ch in chyby_overeni(z["klic"], z["overeni"])]
+    chyby += [ch for z in zaznamy_seznam for ch in chyby_tridy(z["klic"], z)]
+    chyby += [ch for z in zaznamy_seznam for ch in chyby_opisu(z["klic"], z, zaznamy)]
     vystup: dict[str, dict] = {}
     for k in sorted(osoby):
         udaje = (osoby[k].get("x") or {}).get("udaje")
@@ -176,7 +249,7 @@ def export_jistot(osoby: dict[int, dict], zaznamy_seznam: list[dict]) -> dict[st
         if not nalezene:
             vystup[str(k)] = jistota_osoby(udaje, zaznamy)
     if chyby:
-        raise ChybaJistoty("Údaje s úrovní jistoty v osoby.py porušují pravidla:\n" + "\n".join(chyby))
+        raise ChybaJistoty("Údaje se stavem jistoty v osoby.py porušují pravidla:\n" + "\n".join(chyby))
     return vystup
 
 
@@ -196,7 +269,7 @@ def main(argv: list[str]) -> int:
         print(f"CHYBA: {chyba}", file=sys.stderr)
         return 1
     pocet = sum(len(v["udaje"]) for v in vystup.values())
-    print(f"Úrovně jistoty: {len(vystup)} z {len(osoby)} osob, {pocet} údajů, pravidla drží.")
+    print(f"Stavy jistoty: {len(vystup)} z {len(osoby)} osob, {pocet} údajů, pravidla drží.")
     return 0
 
 

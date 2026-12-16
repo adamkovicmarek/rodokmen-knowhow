@@ -2,7 +2,7 @@
 tema: Rodokmen s Claude Code – rozhovory s rodinou, přepis s mluvčími a fakta do stromu
 autor: Marek
 vytvoreno: 2026-11-23
-aktualizovano: 2026-12-01
+aktualizovano: 2026-12-16
 platnost_do: 2027-05        # Plaud, modely Whisper a pyannote se rychle mění; postup kontroly a pasti vydrží déle
 jistota: vyzkouseno         # sedm nahrávek jedné návštěvy, jeden zlatý vzorek; čísla jsou z toho, ne obecná
 tagy: [genealogie, rodokmen, nahravky, prepis, plaud, whisper, pyannote, mluvci, otisk-hlasu, oponentura]
@@ -157,15 +157,15 @@ Podrobný postup je ve skillu [`rodokmen-jistota`](../../../skills/rodokmen-jist
    dohad („asi“, „myslím“), tazatel z paměti, tazatel z dat (to není nový zdroj – vynechat). Na začátku tabulka, koho který mluvčí
    myslí slovy babička, děda – u matky tazatele je „babička“ jiná osoba než u otce.
 3. **Citovaná replika musí nést celé tvrzení** a musí patřit skutečnému mluvčímu: otázka tazatele s přitakáním není výpověď rodiče.
-4. **Poslech člověkem** na stránce s přehrávačem úseku. **Poslech potvrzuje, že věta zazněla – ne vývod z ní.** Úroveň jistoty,
+4. **Poslech člověkem** na stránce s přehrávačem úseku. **Poslech potvrzuje, že věta zazněla – ne vývod z ní.** Stav jistoty,
    mluvčího a vývod kontroluje kritik.
-5. **Zápis:** úroveň 5 (od rodiny) jen pro to, co mluvčí řekl; vývod z výpovědi je 4 (odvozeno) nebo 6 (domněnka); dohad mluvčího
-   je 6 s tím, čí dohad to je. Údaj rozděl na pevnou a domnělou část („podruhé vdaná“ = 5, „po smrti prvního manžela“ = 6). Rozpor
+5. **Zápis:** stav „od rodiny“ jen pro to, co mluvčí řekl; vývod z výpovědi je „odvozeno“ nebo hypotéza; dohad mluvčího
+   je hypotéza s tím, čí dohad to je. Údaj rozděl na pevnou a domnělou část („podruhé vdaná“ = od rodiny, „po smrti prvního manžela“ = hypotéza). Rozpor
    paměti s dokladem: platí doklad, rozpor do poznámky osoby. Zkomolená čísla a data se nezapisují – jdou k ověření ze skenu.
 6. **Kontrola úplnosti jako samostatný krok:** samostatný pomocník přečte všechny repliky a vypíše, co v kandidátech ani v datech není.
    U nás: **2 357 replik** sedmi nahrávek, **53 chybějících informací** (příběhy, kde kdo pracoval, jak se poznali), 10 míst se špatným
    výkladem (věta tazatele připsaná rodiči, míra jistoty) a 41 míst „na hraně“ k poslechu.
-7. **Oponentura:** zadání oběma směry ([`jistota-a-kontrola.md`](jistota-a-kontrola.md), oddíl 3) plus kritéria: úroveň 5 jen pro
+7. **Oponentura:** zadání oběma směry ([`jistota-a-kontrola.md`](jistota-a-kontrola.md), oddíl 3) plus kritéria: „od rodiny“ jen pro
    doslova řečené, vývod oddělený, mluvčí ověřený u každé citace, citace nese celé tvrzení.
 
 **Výsledek první dávky:** 66 kandidátů, **66 z 66 potvrzeno poslechem**, a kritik přesto našel **5 vážných výhrad** a 4 drobné opravy

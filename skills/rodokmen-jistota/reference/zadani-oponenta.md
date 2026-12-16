@@ -11,39 +11,44 @@ Váhu dokladů mu proto musí dát **zadání**. Každé zadání kritika nad da
 
 ## 1. Nález má dva směry
 Do zadání napiš: „Nálezem je i **podceněná nebo vyřazená opora** – údaj vedený níž, než pravidla dovolují, opora vynechaná z výčtu,
-ztotožnění shozené důvodem, který jen nerozlišuje mezi kandidáty.“ Verdikt u každé položky: sedí / snížit na N / **zvýšit na N** /
-přeformulovat. Zásadní nález („zabiják“) je nepravdivý údaj v datech, ztotožnění vydané za doklad **a také doložený údaj shozený na domněnku**.
+ztotožnění shozené důvodem, který jen nerozlišuje mezi kandidáty.“ Verdikt u každé položky: sedí / snížit na <stav> / **zvýšit na <stav>**
+(název stavu, ne číslo) / přeformulovat. Zásadní nález („zabiják“) je nepravdivý údaj v datech, ztotožnění vydané za doklad **a také doložený údaj shozený na domněnku**.
 
 ## 2. Opory z rodinného archivu a jejich váha
 | Opora | Co dokládá | Co nedokládá |
 |---|---|---|
 | parte, fotka nebo listina uložená v rodině | osoba je přímý nebo nepřímý příbuzný – stav „od rodiny“ | které příbuzenství to přesně je |
-| data, věk a jména pozůstalých na parte | doloženo listinou (úroveň 2); místo vydání = bydliště pozůstalých (odvozeno, 4) | místo úmrtí; příbuzenství nejmenovaných |
-| označení na parte („sestra“, „švagr“, „strýc“, „bratr“) | přečtený údaj (2) | že sourozenec v té době žil (odvozeno, 4) |
+| data, věk a jména pozůstalých na parte | doloženo; místo vydání = bydliště pozůstalých (odvozeno) | místo úmrtí; příbuzenství nejmenovaných |
+| označení na parte („sestra“, „švagr“, „strýc“, „bratr“) | doloženo | že sourozenec v té době žil (odvozeno) |
 | svědek na rodinné svatbě, kmotr | blízký člověk rodiny; s jinou oporou (parte v rodině, příjmení) příbuzný | příbuzenství samo o sobě |
-| shodná adresa s příbuzným v jiné listině | tatáž domácnost nebo dům (odvozeno, 4) | – |
-| údaj od rodiny (rozhovor, zpráva uživatele) | úroveň 5; nesnižovat pod 5 a nevydávat za domněnku | – |
-| dvě listiny o téže věci | úroveň 1, **jen když jedna nevznikla opsáním z druhé** (bod 4) | – |
+| shodná adresa s příbuzným v jiné listině | tatáž domácnost nebo dům (odvozeno) | – |
+| údaj od rodiny (rozhovor, zpráva uživatele) | od rodiny; nesnižovat na hypotézu a nevydávat za domněnku | – |
+| dvě listiny o téže věci | doloženo (stačí i jedna) | víc dokladů téhož pisatele je jeden hlas |
 
 ## 3. „Nerozlišuje“ není „nemá váhu“
 Když opora nerozhodne mezi dvěma kandidáty (bratr × bratranec téhož jména), **zůstává v datech jako opora příbuzenství** a jako
 důvod, proč je ztotožnění nejpravděpodobnější; otevřená zůstane jen ta část, kterou nerozhoduje. Kritik má napsat, co opora dokládá
 a co ne – ne ji škrtnout. Řídící session při zapracování nálezu oporu neodstraňuje, jen zpřesní, co nese.
 
-## 4. Nezávislost dokladů je povinná otázka
-U každé úrovně 1 se kritik ptá: vznikl druhý doklad nezávisle, nebo z prvního (oddací list z rodného listu snoubence, rejstřík
-z knihy, úřední opis z matriky, dotazník vyplněný podle staršího dotazníku, tři čtení téhož výřezu, vlepený výpis z matriky je opis;
-zápis nalezený podle údaje z pramene A a pak pramenem A „potvrzený“ – kruh)? Výpis a kruh převzaty od druhého rodokmenu (projekt kamaráda)
-23. 11. 2026. Sčítací arch se jako pramen jiného druhu počítá (SKILL.md, Jistota); kritik se jen ptá, zda datum narození na den
-nemohl sčítací komisař opsat z křestního listu (naše úvaha, neměřeno, kolik jedniček na tom stojí). Skript `scripts/jistota_udaju.py`
-pustí jedničku už za dva zápisy z různých svazků nebo s odstupem pěti let – to je nutná podmínka, ne postačující. Opis se počítá jako
-druhý doklad jen tam, kde to uživatel výslovně rozhodl (u nás úřední opis matriky, 9. 11. 2026); jinak úroveň 2 s poznámkou.
+## 4. Váha pramene je povinná otázka – oběma směry
+Dej kritikovi celé platné pravidlo jistoty podle zdroje (`SKILL.md`, oddíl Jistota u každého údaje). U každého údaje ve stavu
+„doloženo“ se ptá: stojí na listu, rodinném dokladu nebo evidenci, nebo ho opravdu říkají **oba** zápisy v knihách (nejčastější chyba:
+druhý zápis nenese přesné datum, jen věk)? Je sporné čtení právě té hodnoty? Odporuje mu silnější pramen? Vznikl druhý zápis
+nezávisle, nebo opsáním (druhá řada matriky, opis do jiné farnosti, rejstřík z knihy, tři čtení
+téhož výřezu)? Oddací zápis, který opisuje křestní list, se jako druhý zápis počítá (pravidlo uživatele 13. 12. 2026). U každého „přečteno“, „odvozeno“ a „rozpor“ se ptá opačně: neleží v datech doklad nebo druhý zápis, který údaj potvrzuje?
+Jediná matrika nebo gruntovní kniha je vždy „přečteno“, i když je čtení bez chyby. Kruh (zápis nalezený podle údaje z pramene A
+a pramenem A „potvrzený“) zůstává chybou; výpis a kruh jsme převzali od druhého rodokmenu (projekt kamaráda) 23. 11. 2026.
+Skript `scripts/jistota_udaju.py` hlídá jen nutnou podmínku (třída pramene, různé svazky nebo odstup, opis, rejstřík), ne obsah zápisu.
 
 ## 5. Obě otázky ke ztotožnění
 „Co by ztotožnění vyvrátilo“ i „co by ho potvrdilo“ – a které z těch dokladů už v datech nebo v deníku leží. U snížené hypotézy
-(úroveň 6) vypsat námitky jednotlivě; když námitka odpadne (rozhodnutí uživatele, nový zápis), úroveň se přepočítá, ne nechá být.
+(stav „hypotéza“) vypsat námitky jednotlivě; když námitka odpadne (rozhodnutí uživatele, nový zápis), stav se přepočítá, ne nechá být.
 
 ## 6. Čtení písma kritik nerozhoduje
+Výjimka: rozhodnutí komise tří modelů, kterou uživatel výslovně zavedl (`sporna-mista.md`). U nich kritik nehlásí jako porušení, že
+rozhodly modely; kontroluje, že poměr hlasů sedí s pravidly, že stav jistoty nestoupl, že u údaje stojí poznámka o komisi a že se
+oprava promítla všude.
+
 Kritik čte sporné místo se znalostí všech předchozích čtení – jeho „třetí zvětšení“ není nezávislé čtení a u nás se čtyřikrát otočilo
 (obec matky ve sňatku 1839, rodné příjmení, číslo domu 1788 a číslo na jednom razítku). Spor čtení rozhodne druhý zápis jinou rukou,
 pramen jiného druhu, nebo uživatel nad stránkou sporných míst v prohlížeči (výřez, zvětšenina, poloha na straně, co četl který model;

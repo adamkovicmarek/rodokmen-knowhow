@@ -2,7 +2,7 @@
 tema: Rodokmen s Claude Code (Česko, Slovensko a Uhry, USA)
 autor: Marek
 vytvoreno: 2026-11-05
-aktualizovano: 2026-12-01
+aktualizovano: 2026-12-16
 platnost_do: 2027-05        # portály, ceny a modely se mění; postup a pasti čtení vydrží déle
 jistota: vyzkouseno
 tagy: [genealogie, rodokmen, matriky, familysearch, aron, ocr, claude-code, kniha, typst, wiki, astro, nahravky, plaud, oponentura]
@@ -142,14 +142,14 @@ slovenská o generaci výš (rodiče předků narozených 1837–1838); dva nov�
 
 | Soubor | O čem |
 |---|---|
-| [`data-a-web.md`](data-a-web.md) | **jak máme postavená data a web (14. 11., doplněno 23. 11.)**: wiki soubor na věc, ukázka souboru osoby, třídění (stav, jistota 1–7, štítky, citace), co sbíráme a odkud, lint, kontrola dat ve větách, výpis dopadu změny, kolize klíče, web, poučení z kontroly |
+| [`data-a-web.md`](data-a-web.md) | **jak máme postavená data a web (14. 11., doplněno 23. 11.)**: wiki soubor na věc, ukázka souboru osoby, třídění (stav, stav jistoty, štítky, citace), co sbíráme a odkud, lint, kontrola dat ve větách, výpis dopadu změny, kolize klíče, web, poučení z kontroly |
 | [`postup.md`](postup.md) | jak pracujeme: zásady, procházení knih, „není“ až po druhé cestě, rejstříky po sloupcích, skeny od rodiny, co uložit k nálezu, pomocníci a dlouhé běhy, šetrnost k serverům archivů |
 | [`rozhovory-s-rodinou-nahravky.md`](rozhovory-s-rodinou-nahravky.md) | **nové 23. 11.**: nahrávání rozhovorů s rodinou, Plaud × lokální Whisper (měřeno), mluvčí podle otisku hlasu, kontrola na stránce v prohlížeči, slovníček zkomolenin, pasti, fakta do stromu; postup a kód jako skill [`rodokmen-rozhovory`](../../../skills/rodokmen-rozhovory/) (i pro nahrávku z telefonu) |
 | [`archivy-cesko-slovensko.md`](archivy-cesko-slovensko.md) | zdroje pro Česko, Slovensko a Uhry: co dávají, co stojí, co nefunguje; mapy, pohlednice, erby |
 | [`usa-vystehovalci-a-lode.md`](usa-vystehovalci-a-lode.md) | jak jsme našli vystěhovalce, lodní seznamy, Brémy a Ellis Island, americké prameny |
 | [`cteni-a-ocr.md`](cteni-a-ocr.md) | čtení rukopisu modely: co jsme změřili, čtení naslepo, třetí čtení, písařské pasti, strojové čtení (PERO) |
 | [`myheritage-shody.md`](myheritage-shody.md) | **nové 29. 11.**: shody s cizími stromy na MyHeritage jako fronta k ověření v matrikách, čtení shod v prohlížeči, třídění, změřený výtěžek, nahrání stromu jako nového |
-| [`jistota-a-kontrola.md`](jistota-a-kontrola.md) | stavy údajů, stupnice jistoty 1–7, kandidát mimo data, kontrola stromu, kritik a jeho zadání oběma směry (parte v rodině, nezávislost dokladů, kdo rozhoduje spory čtení), výklad doby se štítky |
+| [`jistota-a-kontrola.md`](jistota-a-kontrola.md) | stavy údajů, sedm stavů jistoty podle zdroje (doloženo jen doklad nebo dva nezávislé zápisy, pravidlo opisu, komise tří modelů), kandidát mimo data, kontrola stromu, kritik a jeho zadání oběma směry (parte v rodině, nezávislost dokladů, kdo rozhoduje spory čtení), výklad doby se štítky |
 | [`chyby-a-pouceni.md`](chyby-a-pouceni.md) | tabulka chyb, které se nám staly, s obranou; co bychom příště udělali jinak |
 | [`cteni-uherskych-matrik.md`](cteni-uherskych-matrik.md) | příručka ke čtení latinských a maďarských matrik z okolí Košic 1770–1910 (sloupce, stavy, příčiny úmrtí, měsíce, řeckokatolický kalendář) |
 | [`kniha-rodu.md`](kniha-rodu.md) | kniha rodu: struktura, styl psaní a jeho pravidla, zajímavosti, vojáci, povolání, karty doby, rozhovor s rodinou; sazba v Typstu (jak běží, rozvržení strany, písmo, okrasné prvky, mapy, fotky, kontrola PDF), ceny tisku, zásobník střípků; postup psaní a sazby jako skill [`rodokmen-kniha`](../../../skills/rodokmen-kniha/) |

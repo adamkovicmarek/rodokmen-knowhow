@@ -2,7 +2,7 @@
 
 # Časté chyby a poučení
 
-Každý řádek se nám skutečně stal (28. 10. – 29. 11. 2026). Většinu chytil kritik (agent s čerstvým kontextem; do 10. 11. jsme
+Každý řádek se nám skutečně stal (28. 10. – 13. 12. 2026). Většinu chytil kritik (agent s čerstvým kontextem; do 10. 11. jsme
 chtěli jiný model než autor dávky), druhé čtení naslepo nebo test. Chyby z nahrávání a přepisu rozhovorů jsou
 v [`rozhovory-s-rodinou-nahravky.md`](rozhovory-s-rodinou-nahravky.md), oddíl Pasti.
 
@@ -36,6 +36,8 @@ v [`rozhovory-s-rodinou-nahravky.md`](rozhovory-s-rodinou-nahravky.md), oddíl P
 | C. a k. pluk hledaný pod svým číslem | „matriky pluku online nejsou“; byly, vedené pod nástupnickým československým plukem („matriky pěšího pluku 22 a předchůdců“) | útvar hledat i pod nástupcem a předchůdci |
 | Hledání bez diakritiky | databáze policejních přihlášek hledá doslova; dotaz bez háčku nositele s háčkem nenašel | dotaz vždy s diakritikou i bez ní a ve všech pravopisech |
 | Rejstřík s chybným datem | rejstřík uváděl křest k 14. lednu 1789; v sedmi oddílech knihy k tomu dni zápis není, křest téhož jména byl 17. června jiným rodičům (28. 11. 2026) | nález i negativ z rejstříku potvrdit v knize |
+| Rejstřík čtený na straně jiného písmene | dva pomocníci četli stranu písmene R jako P a vyvodili „křest v rejstříku chybí“ a „rejstřík je neúplný“ (13. 12. 2026) | k negativu opsat první a poslední tři příjmení strany |
+| Tvar téhož jména vzatý za spor | latinský, německý a český tvar jedné vsi a jednoho příjmení (Omplotz × Amplotz) snížil jistotu údaje; kritik to vrátil u tří osob (12. 12. 2026) | pravopisné a jazykové podoby téhož jména spor nejsou |
 
 ## 2. Chyby v úsudku
 
@@ -62,8 +64,13 @@ v [`rozhovory-s-rodinou-nahravky.md`](rozhovory-s-rodinou-nahravky.md), oddíl P
 | Kruhová opora | číslo domu podpíralo ztotožnění, ale samo bylo z téhož ztotožnění odvozené (zásadní nález kritika, 21. 11.) | u každé opory se zeptat, zda nevznikla z věci, kterou podpírá |
 | Skrytý negativ „jediný“ | „jediný ženich toho jména v rejstřících oddaných 1711–1806“ jako opora ztotožnění, ač rejstřík byl čtený zčásti; s větami „není / nenalezen“ bez stupně 14 zásadních nálezů kritika za 26.–29. 11. 2026 – nejčastější zásadní nález vůbec | „jediný“, „žádný jiný“, „první“ potřebují doklad rozsahu a stupeň ověření jako „není“; ztotožnění opřít o jiný doklad (`skills/rodokmen-jistota/reference/negativ-a-opakovani.md`, bod 8) |
 | Návrh cizího stromu zapsaný k osobě | do 27. 11. jsme shody z MyHeritage vedli jako hypotézy úrovně 6 u osoby; z návrhů ověřených v matrikách bylo pak vyvrácených 191 a potvrzených 94 (řádky návrhů, 29. 11. 2026) | návrhy do fronty k ověření, do dat až přečtený zápis ([`myheritage-shody.md`](myheritage-shody.md)) |
-| Sloučení páru ve dvou větvích bez dokladu | pomocník navrhl, že stejný manželský pár ve dvou liniích je jedna dvojice předků (ztráta předků); opora jen úroveň 4 a kontrola průběhu našla výklad, na který věk seděl lépe (29. 11. 2026) | obě osoby, oba výklady, otázka a sporné místo; slučuje až člověk ([`skills/rodokmen-jistota/reference/sporna-mista.md`](../reference/sporna-mista.md)) |
+| Sloučení páru ve dvou větvích bez dokladu | pomocník navrhl, že stejný manželský pár ve dvou liniích je jedna dvojice předků (ztráta předků); opora jen stav „odvozeno“ a kontrola průběhu našla výklad, na který věk seděl lépe (29. 11. 2026) | obě osoby, oba výklady, otázka a sporné místo; slučuje až člověk ([`skills/rodokmen-jistota/reference/sporna-mista.md`](../reference/sporna-mista.md)) |
 | Pomocník „rozhodl“ spor | výsledek pomocníka nesl „rozhoduji pro…“ u sporu dvou příjmení matky (29. 11. 2026) | rozhodnutí pomocníka se nepřebírá; nové doklady do dávky, přejmenování až po verdiktu člověka |
+| „Doloženo“ z matrik vlastním výkladem | řídící konverzace v noci zvedla na „doloženo“ 2 566 údajů; 2 153 z nich jen z matrik, 1 322 z jediného zápisu – tuhle část uživatel odmítl, zvýšení z listů a dokladů pravidlo potvrdilo (13. 12. 2026) | pravidlo jistoty podle zdroje schvaluje uživatel a řídící konverzace ho nerozšiřuje ([`jistota-a-kontrola.md`](jistota-a-kontrola.md), oddíl 2) |
+| Údaje z rodinných listin snížené jako „opis“ | rodný list dítěte opisuje rodiče z dokladů – 12. 12. 2026 sníženo 12 údajů; uživatel pravidlo 13. 12. zrušil, snížení jsme vraceli (deník uvádí 11 opravených poznámek o snížení) | list dokládá sám, i jako opis, i rodiče a děti, které jmenuje; pravidlo opisu (opis a originál jsou jeden zápis) platí jen pro zápisy v knihách |
+| Výpočet sporu bral starší čtení proti novému | verdikt „spor potvrzen“ počítal i dvojici starších čtení proti novému a u 10 ze 41 polí snižoval neprávem (zásadní nález kritika, 12. 12. 2026) | rozchod potvrzuje jen dvojice, v níž je nové čtení, a žádné nové čtení nesmí číst jako my |
+| Tabulka „kdo co četl“ psaná z hlavy | na stránce sporných míst prohozené „náš přepis × čtenář bez nápovědy“, čtení jiného křtu připsané sousednímu, úmrtí syna vydané za úmrtí otce (13. 12. 2026) | řádky „kdo co četl“ skládat skriptem z přepisů a souborů čtení podle klíče zápisu; stránku dostane kritik před otevřením uživateli |
+| Plán, který měnil data podle shody čtení | první verze plánu dovolovala sundat značku nejistoty po shodě nového čtení s naším a brala zápisy citované u doloženého údaje za pravdu i pro jiné pole (dva zásadní nálezy kritika, 10. 12. 2026) | shoda čtení jednoho výřezu není doklad; zkušební sadu se „známou pravdou“ ověřit po polích, ne po zápisech |
 | Matriční úřad podle bydliště | koncepty e-mailů úřadům určily obvod podle bydliště rodiny, ne podle místa události; obec vedená jako část sousední byla samostatná (zásadní nález kritika, 26. 11. 2026) | obvod z přílohy vyhlášky 207/2001 Sb. podle místa události ([`skills/rodokmen-jistota/reference/zadosti-uradum.md`](../reference/zadosti-uradum.md)) |
 
 ## 3. Chyby v provozu
@@ -99,7 +106,11 @@ v [`rozhovory-s-rodinou-nahravky.md`](rozhovory-s-rodinou-nahravky.md), oddíl P
 | Noční plán stál na druhém modelu | GPT přes Codex vyčerpal ve 3:16 limit předplatného (13 z 51 výřezů), úloha PERO čekala ve frontě služby do konce běhu (29. 11. 2026) | na noční dávku GPT a PERO nespoléhat; u každého čtenáře psát, kolik výřezů skutečně četl |
 | Starý katalog archivu končí | katalog pražského archivu oznámil ukončení k 30. 11. 2026; nástroje na něm postavené od 1. 12. 2026 nefungují a zbývá pomalejší cesta prohlížečem | při každé aktualizaci skillu sarsonj přečíst změny návodů k archivům a rozdělanou práci v končícím katalogu dodělat včas |
 | Test, který kopíruje celý projekt | jeden běh sady testů zapsal 79 GB (3,6 GB na test) a disk počítače došel uprostřed nočního běhu (5. 12. 2026) | test, který potřebuje kopii projektu, bere klon jedné vzorové kopie za běh, uklízí hned po sobě a má strop velikosti |
-| Hledání v gitu přes skeny | `git grep` se vzorem přes repozitář se skeny vyčerpalo paměť počítače a systém ukončil 509 procesů (macOS, 5. 12. 2026) | hledat jen v textových souborech (`git grep -I`) |
+| Hledání v gitu přes skeny | `git grep` se vzorem přes repozitář se skeny vyčerpalo paměť počítače a systém ukončil 509 procesů (macOS, 5. 12. 2026); paměť ztrácí knihovna macOS pro hledání vzorů na řádcích binárních souborů, git ji volá na každý řádek | hledat jen v textových souborech (`git grep -I`, hledání změn vzorem v historii nikdy s přepínačem, který čte binární soubory jako text); u nás to od 6. 12. 2026 hlídá hook, který `git grep` bez `-I` zablokuje |
+| Vlastní strop počtu snímků | řídící konverzace si do plánu dopsala strop 150 snímků jednoho portálu a v souhrnu ho vydávala za strop portálu; celodenní běh skončil kolem 14:00 místo nejpozději ve 23:10 (11. 12. 2026) | stropy počtu snímků a stažení jen se souhlasem uživatele; platí tempo brzdy a odmítnutí archivem |
+| Čtenář naslepo s příkazovým řádkem | `--allowedTools "Read"` čtenáře neomezilo, při zkoušce si pouštěl příkazový řádek na ořez obrázků (10. 12. 2026) | spouštět s `--tools "Read"` ([`cteni-a-ocr.md`](cteni-a-ocr.md), oddíl 4) |
+| Limit nejsilnějšího modelu došel uprostřed běhu | samostatný týdenní limit jednoho modelu došel ve 23:50 a zastavil poslední třetí zvětšení 39 polí (12. 12. 2026) | před během zjistit limit každého modelu, na kterém plán stojí, a v plánu napsat, co se při jeho vyčerpání odloží |
+| Oponentura souhrnu před hotovými výstupy | kritik souhrnu běhu nenašel stránku sporných míst a výsledek testů – v době kontroly ještě nebyly (zásadní nález, 11. 12. 2026) | souhrn dát kritikovi až po vzniku všech výstupů, na které odkazuje |
 | „Vymyšlená“ rodina se skutečnými daty | vzorová rodina pro obrázkový i jazykový model mimo počítač měla jiná jména, ale data narození a úmrtí odvozená od skutečných příbuzných (5. 12. 2026); přišlo se na to až při kontrole před sdílením | vzor pro model mimo počítač vymyslet celý, i data; před sdílením porovnat každé datum vzoru – den, měsíc i rok zvlášť – s daty v projektu |
 
 ## 4. Co bychom příště udělali jinak
@@ -121,6 +132,8 @@ v [`rozhovory-s-rodinou-nahravky.md`](rozhovory-s-rodinou-nahravky.md), oddíl P
     našla 30 tvrzení „pramen není“ na jednom nebo dvou dotazech téhož nástroje.
 13. Zadání kritika psát oběma směry od první oponentury a dát mu tabulku, co která rodinná listina dokládá.
 14. Rozhovory s rodinou nahrávat a přepisovat s mluvčími hned; fakta brát jen z doslovného přepisu po poslechu.
+15. Pravidlo, co je „doloženo“ (podle druhu pramene, ne podle počtu čtení), sepsat a nechat schválit dřív, než dostane stav první
+    údaj – převod 2 954 údajů podle nového pravidla byl u nás samostatný běh se čtyřmi oponenturami a 19 zásadními nálezy.
 
 ## 5. Kde jsme byli nejúspěšnější a kde ne
 

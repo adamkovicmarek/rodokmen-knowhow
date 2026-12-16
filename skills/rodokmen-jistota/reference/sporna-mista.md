@@ -3,6 +3,15 @@
 Založeno 29. 11. 2026 z našeho pravidla z 22. 11. 2026 (uživatel je rozhodčí sporných čtení) a z běhů 26.–29. 11. 2026.
 Spor čtení nerozhoduje model, kritik ani pomocník – rozhoduje jiný doklad splňující podmínky bodu 2 (uživatel ho na stránce jen vidí), jinak uživatel.
 
+**Výjimka jen na výslovné rozhodnutí uživatele: komise tří modelů** (u nás od 13. 12. 2026 před uzávěrkou prvního vydání).
+Tři silné modely (u nás dva modely Claude a jeden model jiného výrobce) hlasují nad stejnou kartou podle pravidel hlasování sepsaných
+předem a rozhodnou, **co se píše** (čtení, jméno, datum, dům, ztotožnění). Rozhodnutí komise **není doklad a nezvedá stav jistoty**,
+vede se v samostatném seznamu rozhodnutí a uživatel ho může kdykoli zvrátit; jeho vlastní verdikty komise nepřehlasuje.
+Přejmenování osoby, sloučení osob, odpojení větve a nový předek jen jednomyslně (3 : 0), odpojení blízkých generací navíc se
+souhlasem uživatele. U nás 666 rozhodnutí, data změnilo 174, 223 míst komise nerozhodla. Meze, které jsme zapsali: shoda modelů
+nad stejným podkladem není nezávislé ověření a chyba v podkladu karty projde všemi třemi (u jedné karty se to stalo).
+Mimo komisi (samotný pomocník, kritik, jeden model) platí pravidla níž beze změny.
+
 ## Co je sporné místo
 Místo v zápisu, kde se čtení rozcházejí a rozdíl mění údaj v datech nebo ztotožnění osoby: číslice (věk, dům, den), příjmení,
 slovo nesoucí vztah. Pravopisné podoby téhož jména (cz/tz, w/v) sporné místo nejsou.
@@ -44,14 +53,15 @@ slovo nesoucí vztah. Pravopisné podoby téhož jména (cz/tz, w/v) sporné mí
    sloupce podle obrázku, na který odpovídal, a obojí zapiš do deníku.
 7. **Zápis verdiktu:** jen kde si je uživatel jistý. Zapisuje se vedle čtení modelů s poznámkou „rozhodl uživatel (člověk, ne znalec
    paleografie), datum“; nic se nemaže. Kde nehodnotí, spor zůstává. Verdikt smí být i „pracovní volba pro další hledání“ – pak se
-   jméno osoby a úroveň jistoty nemění do dokladu (26. 11. 2026 u rodného příjmení jedné osoby s odhadem uživatele „asi 90 %“).
+   jméno osoby a stav jistoty nemění do dokladu (26. 11. 2026 u rodného příjmení jedné osoby s odhadem uživatele „asi 90 %“).
 
 ## Co se bez uživatele nedělá
+(Neplatí pro rozhodnutí komise modelů podle výjimky nahoře; ta má vlastní pravidlo 3 : 0.)
 - **Přejmenování osoby** podle nového čtení, i když nové doklady vypadají jednoznačně (29. 11. 2026: tři křty z 90. let 18. století
   s jiným příjmením matky – zapsány, osoba nepřejmenována, doporučení na stránce).
 - **Sloučení při ztrátě předků.** Když se stejný manželský pár objeví ve dvou větvích stromu (sestry provdané do dvou linií),
   osoby se neslučují: zapíšou se obě osoby, oba výklady, otázka do seznamu otevřených otázek a sporné místo. 29. 11. 2026 stála
-  ztráta předků jen na úrovni 4 a kontrola průběhu našla výklad, na který věk seděl lépe.
+  ztráta předků jen na stavu „odvozeno“ a kontrola průběhu našla výklad, na který věk seděl lépe.
 - **Převzetí „spor rozhodnut“ z výsledku pomocníka** (viz `nocni-beh.md`).
 
 ## Časté chyby
@@ -61,4 +71,5 @@ slovo nesoucí vztah. Pravopisné podoby téhož jména (cz/tz, w/v) sporné mí
 | sloupec čtenáře vypadá úplný, ač četl jen část (GPT 13 z 51) | u každého čtenáře napsat, kolik výřezů četl a proč ne všechny |
 | spor, který rozhodne jiný doklad, poslaný čtenářům | krok 2 – nejdřív oddělit |
 | stránka bez věty, co se v datech změní | uživatel pak neví, na čem jeho volba visí |
+| tabulka „kdo co četl“ psaná autorem karty z hlavy (13. 12. 2026: prohozené „náš přepis × čtenář bez nápovědy“, čtení jiného křtu připsané sousednímu, úmrtí syna vydané za úmrtí otce) | řádky „kdo co četl“ a počty čtení skládat skriptem z přepisů a ze souborů čtení naslepo podle klíče zápisu, ne opisem; stránku před otevřením uživateli dostane kritik a po přidání karet znovu |
 | u tabulkového dokladu uživatel čte jiný sloupec, než o který jde, nebo mu ho přiřadíme | záhlaví s čísly sloupců, barevné rámečky, otázka jmenuje sloupec (bod 5); čtení uživatele jen ze souboru odpovědí (bod 6) |

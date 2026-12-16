@@ -91,7 +91,7 @@ narozených farnosti (po sloupcích) nebo křty týchž rodičů od jejich sňat
 „stejnojmenní sourozenci nehledáni“ a dej položku do fronty. Najde-li se sourozenec – starší i mladší, i nevlastní – se jménem,
 pod kterým předek vystupuje v pozdějších zápisech (Josef Václav vedený jako Josef se počítá jako Josef), a nemá-li zapsané úmrtí
 před sňatkem předka, dokládají dům, rodiče a kmotři jen příslušnost k rodině, ne který z nich je předek. Zápis křtu pak dostane
-stav nejvýš „pravděpodobné“, údaje narození a křtu úroveň nejlépe 4 a poznámka jmenuje oba křty („jeden ze dvou křtů“). Strop
+stav nejvýš „pravděpodobné“, údaje narození a křtu nejlépe „odvozeno“ a poznámka jmenuje oba křty („jeden ze dvou křtů“). Strop
 odpadá, když předka rozliší: (a) datum narození na den v jeho oddacím nebo úmrtním zápisu, i v rejstříku; (b) věk v oddacím
 zápisu, který sedí na jeden křest do 2 let a od druhého se liší o víc než 4 roky (u úmrtního věku nad 60 let do 5 a o víc
 než 10); (c) úmrtí druhého sourozence – zápis, nebo poznámka či křížek u jeho křtu; (d) druhý sourozenec doložený jako jiná
@@ -105,19 +105,19 @@ tři další dvojice rozlišil rejstřík oddaných z roku 1877 podle (a) a (b).
 ## Zmínka osoby v zápisu potomka – žil, bydlel, nebo jen zmíněn (4.–5. 12. 2026)
 Rodič snoubence, děd křtěnce nebo otec zemřelého dítěte bývá v zápisu jmenován s povoláním a číslem domu. Co z toho plyne:
 1. **Obsah zápisu se nesnižuje.** Co zápis o osobě výslovně říká (povolání, stav, „familiant v č. 61“, „výměnkář z č. 66“), je
-   přečtený údaj s úrovní podle zápisu. Pravidla níž se týkají jen časového tvrzení „v roce zápisu žil / bydlel v domě“ a „od roku X“.
+   přečtený údaj se stavem podle zápisu. Pravidla níž se týkají jen časového tvrzení „v roce zápisu žil / bydlel v domě“ a „od roku X“.
 2. **Zmínka sama nedokládá, že osoba v roce zápisu žila ani bydlela** (písaři opisují starší údaje; dům bývá posledním bydlištěm).
-   V datech: bydliště bez roku, úroveň 4 odvozené, nebo zmínka úrovně 6 – nikdy rozmezí bydlení s rokem zápisu, jinak osobu
+   V datech: bydliště bez roku ve stavu „odvozeno“, nebo zmínka ve stavu „hypotéza“ – nikdy rozmezí bydlení s rokem zápisu, jinak osobu
    výpis obyvatel obce v tom roce ukáže jako žijící. Má-li zůstat na ose domu, veď ji jako „zmíněn v zápisu roku X“, ne „bydlel“.
 3. **Kalibrace písaře:** když písař téhož zápisu (nebo prokazatelně téže knihy a téhož oddávajícího) u jiné osoby **ve stejné roli**
-   píše „†“, „zemřelý“, „po +“, je osoba bez označení doložena jako živá v roce zápisu (úroveň podle zápisu) a bydliště v uvedeném
-   domě je odvozené (úroveň 4). Kalibraci zapiš: zápis, role, kdo je v něm označen jako zemřelý. Jiná role (otec svědka × otec
+   píše „†“, „zemřelý“, „po +“, je osoba bez označení doložena jako živá v roce zápisu (stav podle zápisu) a bydliště v uvedeném
+   domě je „odvozeno“. Kalibraci zapiš: zápis, role, kdo je v něm označen jako zemřelý. Jiná role (otec svědka × otec
    ženicha, praděd × děd) nekalibruje; v zápisu bez osoby se známým úmrtím piš „kalibrovat nejde“, ne „písař zemřelé neoznačuje“.
 4. **Výjimky:** osoba, které by bylo přes 90 let, bez jiného dokladu = jen zmínka; zápis, který blok údajů opisuje ze staršího,
    se nekalibruje – opsání dokládá údaj, o kterém jiný doklad ukazuje, že v době zápisu už neplatil (stěhování, změna stavu);
    samotná shoda bydliště a povolání opsání nedokládá (rodiny sedí v jednom domě po generace); rodič jmenovaný při úmrtí malého
    dítěte = zmínka; manžel při úmrtí manželky („manželka“, ne „vdova“) = doklad, že žil.
-5. **Údaj „žil“ a „bydlel“ veď odděleně** (různé úrovně) a propiš do všech míst, kde se objevuje: domy, karty obcí, věty o osobě, manželé.
+5. **Údaj „žil“ a „bydlel“ veď odděleně** (různé stavy jistoty) a propiš do všech míst, kde se objevuje: domy, karty obcí, věty o osobě, manželé.
 Doklady: sňatek 1845 se „zemřelou manželkou“ u jednoho rodiče (kalibrace: druhý rodič bez označení žil), sňatek 1838 se třemi
 „po +“, křest vnuka 1914 opisující blok ze sňatku 1904, zmínka z roku 1921 u muže, kterému by bylo 105 let. Pravidlo jsme napsali
 nejdřív bez výjimek a shodili tím dva přečtené údaje na hypotézu – pravidlo pro budoucí zápisy formuluj s podmínkou, kdy neplatí,

@@ -23,7 +23,10 @@ kontextu podagenta, že automaticky dostává posledních pět zpráv uložení 
    **Složka čtenáře mimo repozitář** (např. `~/.cache/rodokmen_slepe/<datum>_<pořadí>/`; pořadí je číslo, ne příjmení větve) –
    skript varuje, když leží v repozitáři. Klíč zůstává v projektu (např. `pracovni/slepe_klic_<datum>_<pořadí>.json`).
 2. **Čtenář je samostatný proces spuštěný v té složce**, ne podagent:
-   `cd <složka čtenáře> && claude -p "<zadání>" --model opus --allowedTools "Read" > vysledek.md`
+   `cd <složka čtenáře> && claude -p "<zadání>" --model opus --tools "Read" --allowedTools "Read" --strict-mcp-config > vysledek.md`
+   **Samotné `--allowedTools "Read"` čtenáře neomezí** (zkouška 10. 12. 2026: čtenáři pouštěli příkazový řádek na ořez obrázků;
+   s ním by mohl přečíst klíč dávky v repozitáři). Omezení dělá `--tools "Read"`; ověřeno zkušební dávkou – čtenář použil jen Read.
+   Čtení naslepo puštěná u nás do 10. 12. 2026 jen s `--allowedTools` měla příkazový řádek k dispozici.
    Zadání: typ pramene, jazyk a přibližné období, názvy souborů `z_NN.jpg` (a `z_NN_zahlavi.jpg`), „přepiš doslova po sloupcích,
    nejisté čtení (?)“, bez jmen, obcí a očekávaného výsledku; jeden obrázek na jedno čtení, nejvýš 10 výřezů na jedno spuštění.
    Ověřeno 5. 11. 2026 na jednom výřezu: 37 s, přepis po sloupcích; na otázku, co zná z kontextu, čtenář z projektu nevyjmenoval
@@ -48,8 +51,9 @@ kontextu podagenta, že automaticky dostává posledních pět zpráv uložení 
 - Codex CLI přihlášený předplatným ChatGPT (`codex login status` → „Logged in using ChatGPT"). Žádné placené API.
 - Model s podporou obrázků: slug podle nabídky Codexu (29. 10. 2026: `gpt-6-astra`; výchozí model z konfigurace Codexu nemusí být
   s předplatným dostupný – chyba `model_not_found`). Úsilí `high`.
-  **`gpt-6-sol` a `gpt-6.1-sol` s předplatným ChatGPT v Codexu nešly** („not supported when using Codex with a ChatGPT account“,
-  ověřeno 1. 11. a znovu 3. 11. 2026) – pak jen Astra; druhým nezávislým čtenářem je stejně Claude naslepo.
+  **Dostupnost modelů s předplatným se mění:** silnější modely, které 1. a 3. 11. 2026 v Codexu s předplatným ChatGPT nešly
+  („not supported when using Codex with a ChatGPT account“), 13. 12. 2026 zkušebním dotazem prošly. Před plánem s druhým modelem
+  pusť zkušební dotaz; starší věta „model nejde“ v protokolech nemusí platit. Druhým nezávislým čtenářem je stejně Claude naslepo.
 - **Soukromí:** k OpenAI posílej jen výřezy zápisů starších 100 let; údaje o žijících ne. Uživateli napiš jednou větou, co se posílá.
 
 ## GPT – postup

@@ -1,5 +1,25 @@
 # Změny
 
+## 1.4.0 – 16. 12. 2026
+
+- **Jistota podle zdroje místo stupnice 1–7** (`rodokmen-jistota`, `SKILL.md` a `znalosti/jistota-a-kontrola.md`): sedm
+  pojmenovaných stavů (doloženo, přečteno, nejisté čtení, odvozeno, od rodiny, hypotéza, zápisy si odporují). „Doloženo“ dává
+  úřední list nebo výpis (i opis; dokládá i rodiče a děti, které jmenuje), jiná listina v rodině, dotazník, parte, sčítání, hrob –
+  nebo dva nezávislé zápisy v knihách. Jediný zápis v matrice nebo gruntovní knize je „přečteno“.
+- **Skript `jistota_udaju.py` stará čísla 1–7 odmítne.** Čte nová pole zápisu `trida_pramene` a `opis_z` a „doloženo“ z jediné
+  knihy nepustí; selftest má 22 kontrol. **Máte-li data se starými čísly, nejdřív je převeďte, pak skill aktualizujte** –
+  postup ve čtyřech krocích je v `skills/rodokmen-jistota/README.md`, oddíl Co je nového 7.–16. 12. 2026.
+- **Čtení naslepo:** samostatný čtenář se omezí jen s `--tools "Read"`; samotné `--allowedTools "Read"` ho neomezí. Čtení
+  puštěná podle starší verze návodu přečtěte znovu, nebo jim sundejte značku „naslepo“.
+- **Nové znalosti:** gruntovní knihy, urbáře a soupisy poddaných (co dávají a s jakou jistotou), kmotři a svědci jako stopy,
+  komise tří modelů pro sporná čtení (rozhoduje, co se píše, stav jistoty nezvedá), měření modelu jiného výrobce jako čtenáře
+  sporných polí, další řádky chyb a poučení (negativ z rejstříku podle písmene, tabulka „kdo co četl“ jen skriptem, plán měnící
+  data podle nového čtení).
+- **Kniha:** tabulka, jak se v textu knihy píšou jednotlivé stavy jistoty (`rodokmen-kniha`, `SKILL.md`).
+- **Plugin rodokmen 0.12.3:** co z něj bereme (Porta fontium i pro gruntovní knihy a urbáře).
+- **Aktualizace z 1.3.0:** `/plugin marketplace update rodokmen-knowhow`; kdo skilly kopíroval ručně, zkopíruje znovu tři složky
+  ze `skills/`. Nic se nepřejmenovalo ani neodebralo.
+
 ## 1.3.0 – 6. 12. 2026
 
 - **Galerie stromků příbuzenství** ve skillu `rodokmen-kniha` (`sazba/stromky/`): čtrnáct podob malého rodového stromku na

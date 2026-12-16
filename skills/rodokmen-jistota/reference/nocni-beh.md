@@ -20,12 +20,20 @@ běhu (Mac nesmí usnout, strop spotřeby, závěrečné upozornění) si řeš 
 3. **Strop spotřeby patří do plánu běhu a určuje ho uživatel při spuštění** – měř ho, ne odhaduj (u nás procento limitu ukládá
    stavový řádek do souboru, který autonomní běh čte). U nás 3. 11. 2026 „týdenní využití do 50 %“, 26. a 27. 11. „nejvýš 80 %, od 75 %
    nové pomocníky nespouštět“, 28. 11. „týdenní limit neřešit“ – bez jeho slova strop neměň.
+   **Vlastní stropy počtu snímků, stran nebo stažení nezaváděj** (pravidlo uživatele od 11. 12. 2026). Běh má neomezený počet
+   snímků; platí jen tempo brzdy (`slusne.py`) a odmítnutí archivem (403/429/503, CAPTCHA = na tom webu ten den konec). Chceš-li
+   strop zavést, zeptej se uživatele předem. Doklad: celodenní běh 11. 12. 2026 skončil kolem 14:00 na stropu 150 snímků jednoho
+   portálu, který si řídící konverzace dopsala do plánu sama, a v souhrnu ho vydávala za strop portálu.
 4. **Výchozí stav dat:** `python3 -I tools/kontrola.py` (plugin), `python3 <SKILL_DIR>/scripts/kontrola_stromu.py --data data`,
    případné testy projektu – ať se pozná, co rozbil běh a co bylo rozbité před ním.
 5. Z fronty (`data/STAV.md`) vypiš, **co ještě neprošlo kritikem** – běh 2.–3. 11. 2026 skončil dřív, než kritik viděl dva zápisy;
    oponentura je součást zápisu, ne volitelný krok na konci.
 6. Založ plán běhu (zadání, kritérium hotovosti, strop spotřeby, vlny, průběh) a aktuální pravidla pomocníků pro tento běh
    (nový běh = kopie posledních pravidel) – stará verze z 1. 11. dovolovala paralelní stahování `xargs -P 5` (bod Souběh níže).
+7. **Plán, který mění data podle nového čtení:** nejdřív si v pravidlech najdi „shoda čtení jednoho výřezu není doklad“
+   (`validace-druhym-modelem.md`, bod 4) a zkušební sadu se „známou pravdou“ ověř po polích (na tom poli opravdu doložená hodnota),
+   ne po zápisech. Doklad: 10. 12. 2026 první verze plánu dovolovala sundat značku nejistoty po shodě nového čtení s naším a brala
+   zápisy citované u doloženého údaje za pravdu i pro jiné, sporné pole – dva zásadní nálezy kritika.
 
 ## Souběh a modely
 - **ARON: nejvýš 2 pomocníci najednou, každý po jednom snímku s pauzou 3 s.** ARON byl 6,5 h nedostupný v době, kdy běželi čtyři pomocníci po

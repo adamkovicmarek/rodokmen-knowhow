@@ -22,6 +22,8 @@ negativu stupně 2 (`negativ-a-opakovani.md`).
 - Forma podle toho, co uživatel 27. 11. 2026 skutečně odeslal (7 odeslaných e-mailů porovnáno s koncepty): předmět „druh dotazu -
   věc, jméno a rok“ bez dovětku o rodokmenu; žádná prosba, aby úřad předával kontakt nebo oslovoval pamětníky; podpis jménem
   a kontakt pod ním. Porovnat koncepty s odeslanou verzí se vyplatí – úpravy uživatele jsou nejrychlejší pravidla formy.
+- **Odpověď úřadu → koncept na jeho poslední zprávu ve vlákně**, ne na původní e-mail uživatele; před předáním konceptu
+  ověř celé vlákno (11. 12. 2026 koncept citoval e-mail o den starší než poslední zprávu úřadu).
 - **Texty žádostí s rodinnými daty nejdou ke kontrole jinému poskytovateli** (GPT) – kontroluje jen kritik.
 
 ## Evidence

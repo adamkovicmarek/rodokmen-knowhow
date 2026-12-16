@@ -1,6 +1,6 @@
 ---
 name: rodokmen-jistota
-description: Use when uživatel hledá předky nebo rozvíjí rodokmen, i u úvodní otázky po konkrétním předkovi – vždy ve dvojici, nejdřív obecný skill `rodokmen:rodokmen` (sarsonj/rodokmen-skill), hned po něm tento. Situace – „najdi předky“, „pokračuj v rodokmenu“, „přečti matriku“; matriky končí a není jasné, kam dál; latinský, maďarský, německý nebo cyrilský zápis; předek jako vystěhovalec do Ameriky (lodní seznamy, sčítání USA); „jak jisté to je“, „ověř zápis“, „zkontroluj strom“; noční běh, kdy hledání pokračuje samo bez uživatele; zápis nálezu do data/. Umí důkazní stavy údajů, úrovně jistoty 1–7 u každého údaje, čtení naslepo druhým čtenářem, prameny mimo matriky (sčítání, pozemkové knihy, vojenské prameny), zdroje pro Česko, Slovensko, Uhry, USA a FamilySearch a kontrolu návaznosti stromu. NEPOUŽÍVEJ na psaní a sazbu knihy rodu (rodokmen-kniha) ani na přepis nahraných rozhovorů (rodokmen-rozhovory).
+description: Use when uživatel hledá předky nebo rozvíjí rodokmen, i u úvodní otázky po konkrétním předkovi – vždy ve dvojici, nejdřív obecný skill `rodokmen:rodokmen` (sarsonj/rodokmen-skill), hned po něm tento. Situace – „najdi předky“, „pokračuj v rodokmenu“, „přečti matriku“; matriky končí a není jasné, kam dál; latinský, maďarský, německý nebo cyrilský zápis; předek jako vystěhovalec do Ameriky (lodní seznamy, sčítání USA); „jak jisté to je“, „ověř zápis“, „zkontroluj strom“; noční běh, kdy hledání pokračuje samo bez uživatele; zápis nálezu do data/. Umí důkazní stavy údajů, sedm pojmenovaných stavů jistoty u každého údaje (doloženo jen doklad nebo dva nezávislé zápisy), čtení naslepo druhým čtenářem, prameny mimo matriky (sčítání, pozemkové knihy, vojenské prameny), zdroje pro Česko, Slovensko, Uhry, USA a FamilySearch a kontrolu návaznosti stromu. NEPOUŽÍVEJ na psaní a sazbu knihy rodu (rodokmen-kniha) ani na přepis nahraných rozhovorů (rodokmen-rozhovory).
 ---
 
 # Rodokmen – doplněk: důkazní řetěz, Slovensko a Uhry, ověřování čtení
@@ -25,8 +25,8 @@ domu. Číslo domu je kotva identity (pozor na přečíslování). Nic se nedom�
   `mista.py`, `export_web.py`, `aron_*.py`, `kramerius.py`, brzda sítě `slusne.py` – a web (Astro, `web/`; vějíř, osoby, zápisy,
   mapa). Postup pro české archivy (ARON, Třeboň, Plzeň, Praha) ber z pluginu; jeho nástroje mají přednost před vlastním `curl`.
   Soubory `tools/` a `web/` jsou ze šablony – neupravovat, aktualizace pluginu je přepíše (vlastní úpravy webu drž jako záplaty).
-- **Tento skill přidává:** pole `x` v `osoby.py` a rozšíření zápisů (`stav`, `stav_pozn`, `osoby`, `overeni`); úrovně jistoty
-  (`x.udaje`); čtení uherských matrik (`reference/cteni-zapisu.md`); zdroje pro Slovensko, Uhry a USA
+- **Tento skill přidává:** pole `x` v `osoby.py` a rozšíření zápisů (`stav`, `stav_pozn`, `osoby`, `overeni`); stavy jistoty
+  (`x.udaje`, třída pramene zápisu `trida_pramene`); čtení uherských matrik (`reference/cteni-zapisu.md`); zdroje pro Slovensko, Uhry a USA
   (`reference/zdroje-a-archivy.md`); FamilySearch jen v přihlášeném prohlížeči uživatele; nezávislé čtení naslepo a GPT;
   doplňkové kolo; skripty v `<SKILL_DIR>/scripts/`.
 - **Pořadí:** nejdřív plugin, pak tento skill. Kde se liší, platí tento skill (pole `x`, stav `lst`).
@@ -40,6 +40,11 @@ domu. Číslo domu je kotva identity (pozor na přečíslování). Nic se nedom�
   typické chyby) a nástroj `tools/mapa_knihy.py … --sloupce` na čtení rejstříku po svislých pruzích. Obojí tenhle skill používá
   v krocích 3 a 4 postupu; `zapis.py` od 0.10.x tiše nepřepíše položku se ztrátou pole, ale se `--sloucit` nevaruje vůbec (oddíl Zápis nálezu).
 - **Plugin 0.12.1** převzat 3. 12. 2026 (podle přehledu změn pluginu: export a kontrola souboru GEDCOM; v práci jsme nové nástroje zatím nevyzkoušeli).
+- **Plugin 0.12.3** převzat 10. 12. 2026: `tools/portafontium.py` stahuje v plném rozlišení i gruntovní knihy a urbáře na Porta fontium
+  (adresa knihy `…/amtsbuch/…`; použili jsme ho 11.–13. 12. 2026 na gruntovní knihy, soupisy a knihy listin plzeňských panství) a návod „Když se zápis nedaří přečíst“
+  (`reference/matriky.md` pluginu, 0.12.2: nejdřív zjistit příčinu – rozlišení, kontrast, písmo, kontext). Rada pluginu číst husté
+  písmo z úzkých pruhů se zvýšeným kontrastem nám nepomohla: na 47 polích se známou pravdou čtenáři s pruhy nepřečetli nic navíc,
+  čteme výřez bez úprav (10. 12. 2026). Web beze změny.
 - **Plugin 0.11.x (poslední verze 0.11.1 převzata 25. 11. 2026; nástroje níž jsme zatím v práci nevyzkoušeli, popis je z přehledu změn a kódu pluginu) – co přebíráme:** `tools/folio.py` (ze 2–3 známých dvojic snímek=folio
   dopočítá snímek hledaného folia nebo strany, `--pagina`; místo listování naslepo, když rejstřík nebo jiný zápis uvádí folio),
   `mista.py pridej "Název" --souradnice <šířka>,<délka>` pro osadu, kterou OpenStreetMap nenajde, pojistku `vyrez.py` (odmítne
@@ -118,7 +123,8 @@ uživatele, ne se skripty a dávkami; čtení shod na MyHeritage skriptem v kart
 5. **Dvojí kontrola.** (a) Kritik nad přepisy a závěry – opravuje závěry (ztotožnění, „nenalezen" ≠ „nebyl"). Rozhoduje čerstvý
    kontext bez autorových úvah; kritik smí být stejný model jako autor dávky, nikdy slabší (od 10. 11. 2026; dřív jsme chtěli jiný model).
    **Zadání kritika piš podle `reference/zadani-oponenta.md`** (od 23. 11. 2026): nálezem je i podceněná nebo vyřazená opora,
-   parte a listiny uložené v rodině dokládají příbuzného, u každé úrovně 1 otázka nezávislosti dokladů, spory čtení kritik nerozhoduje.
+   parte a listiny uložené v rodině dokládají příbuzného, váha pramene u každého údaje „doloženo“ (i zbytečně nízký stav je nález),
+   spory čtení kritik nerozhoduje.
    (b) Klíčové zápisy přímé linie čte **druhý čtenář naslepo** (`reference/validace-druhym-modelem.md`); neshody se
    rozhodují třetím zvětšením snímku, ne hlasováním. **Čtenář naslepo je samostatný proces mimo repozitář** (`claude -p` ve složce
    připravené `scripts/slepa_davka.py`), ne podagent: podagent dostává do kontextu poslední zprávy uložení v gitu, seznam souborů,
@@ -143,7 +149,7 @@ uživatele, ne se skripty a dávkami; čtení shod na MyHeritage skriptem v kart
    osoba narozená v Česku před rokem 1921, známá jen dnem narození a obcí: zkus nejdřív sčítání 1921 té obce (dá rodiče a dům), pak
    matriku (nám u jedné větve nepomohlo ani jedno) · když z věku při úmrtí dopočítáváš nejzazší datum narození (den úmrtí minus
    věk), nesmí vyjít 29. 2. v nepřestupném roce · zápis, který necituje žádná osoba, je chyba, ne varování (výjimky
-   jmenovitě s důvodem) · rejstřík se nepočítá jako nezávislý doklad úrovně 1 – je to opis téže knihy.
+   jmenovitě s důvodem) · rejstřík sám stav „doloženo“ nedá – je to výtah z knihy.
 8. **Deník a poučení.** Řádek do deníku projektu (co, kolik osob a zápisů, kolik agentů, oponentura: N nálezů / zásadních / model);
    nová chyba nebo trik do poučení projektu.
 
@@ -173,7 +179,7 @@ uživatele, ne se skripty a dávkami; čtení shod na MyHeritage skriptem v kart
    Doklad o jiné osobě zmiň v `note`; zápis navaž přes `osoby` a `r` té osoby.
 2. **Kontroly:** `python3 <SKILL_DIR>/scripts/over_osoby.py --data data` (osoby.py jsou jen data), `python3 -I tools/kontrola.py`,
    `python3 <SKILL_DIR>/scripts/kontrola_stromu.py --data data` (rc 1 = rozpor roků, pohlaví podle Kekulého čísla, odkaz `r`),
-   `python3 <SKILL_DIR>/scripts/jistota_udaju.py --data data` (pravidla úrovní), případné testy projektu.
+   `python3 <SKILL_DIR>/scripts/jistota_udaju.py --data data` (pravidla stavů jistoty a třídy pramene), případné testy projektu.
 3. **Ručně se píše** `osoby.py` (po jedné osobě – řádek další osoby neměnit; 5. 11. 2026 se tak přepsalo číslo osoby a druhá by
    tiše zmizela, chytí to `over_osoby.py`) a texty; JSON dat jen přes `zapis.py`.
 4. **Stav `lst` („doloženo listinou")** pro údaje z rodinných a úředních listin (rodné, oddací, úmrtní listy, kádrové dotazníky,
@@ -205,27 +211,66 @@ uživatele, ne se skripty a dávkami; čtení shod na MyHeritage skriptem v kart
 - U osoby přímé linie `x=dict(st=…, link=…, udaje=[…])`; `link` = jak jistá je vazba na rodiče. Text žije v `f` a `note`.
 - Kandidát nikdy nedostane zápis ani číslo osoby: web stav zápisu nerozlišuje, kandidát by vypadal jako doklad.
 
-## Jistota u každého údaje (od 5. 11. 2026)
-Vedle stavu osoby (`x.st`) nese každý údaj osoby úroveň jistoty – stupnice převzatá z jiného projektu rodokmenu, jednička
-zpřísněná a sedmička přidaná podle naší zkušenosti: **1** potvrzeno druhým zápisem jinou rukou nebo dokladem (víc čtení téhož
-zápisu nestačí; pramen jiného druhu – mapa, sčítání – se počítá) · **2** přečteno z jednoho zápisu · **3** nejisté čtení ·
-**4** odvozeno (věk → rok, ztotožnění osoby) · **5** od rodiny · **6** hypotéza · **7** zápisy si odporují.
-- Zápis: `x.udaje=[dict(u=…, t='…', z=['klíč zápisu', …])]`; pravidla a funkce pro export `scripts/jistota_udaju.py`; co zbývá:
+## Jistota u každého údaje (od 5. 11. 2026; od 12. 12. 2026 sedm pojmenovaných stavů, od 13. 12. 2026 podle zdroje)
+Vedle stavu osoby (`x.st`) nese každý údaj osoby jeden ze **sedmi stavů jistoty**. Kód se píše do dat, název do vět; číslo
+skript odmítne:
+
+| kód | název | kdy se přiděluje | co potřebuje |
+|---|---|---|---|
+| `dolozeno` | doloženo | údaj stojí v listu, rodinném dokladu, sčítání nebo na hrobě (i jediném), nebo ho shodně říkají dva nezávislé zápisy v knihách; nic silnějšího mu neodporuje | zápis třídy list / listina / doklad, nebo dva zápisy třídy kniha (skript hlídá); v textu nesmí být „(?)“ |
+| `precteno` | přečteno | stojí v jednom zápisu v matrice, gruntovní knize, knize smluv, soupisu poddaných, urbáři; nebo jen v rejstříku (pak v textu „jen rejstřík“) | aspoň jeden zápis; v textu nesmí být „(?)“ |
+| `nejiste_cteni` | nejisté čtení | v zápisu je, ale sporné je čtení právě té hodnoty, nebo má „(?)“ | zápis (zvyklost, skript nehlídá) |
+| `odvozeno` | odvozeno | věk → rok, ztotožnění osoby, úsudek z jiných údajů | v poznámce, z čeho je odvozeno |
+| `od_rodiny` | od rodiny | vyprávění, rodinný strom | kdo to řekl |
+| `hypoteza` | hypotéza | kandidát, návrh k ověření; smí jmenovat kandidáta i s datem a domem | důvod, proč je jen hypotéza |
+| `rozpor` | zápisy si odporují | zápisy si odporují (rozpor křtu a věku o 2 roky a víc je rozpor) | aspoň dva různé zápisy (skript hlídá); co rozhodne |
+
+**Převod staré stupnice 1–7** (do 11. 12. 2026 jsme psali číslo; starší texty ve `znalosti/` ho ještě nesou): 1 → `dolozeno` ·
+2 → `precteno` · 3 → `nejiste_cteni` · 4 → `odvozeno` · 5 → `od_rodiny` · 6 → `hypoteza` · 7 → `rozpor`. Bývalou jedničku po převodu
+ověř podle pravidla níž.
+**Jistota podle zdroje (pravidlo uživatele od 13. 12. 2026; mění ho jen uživatel).** Čte se shora, platí první řádek, který sedí;
+hodnota s „(?)“ je vždy nejisté čtení:
+1. Rodný, oddací, úmrtní list, výpis z matriky i opis, sken zápisu od matričního úřadu (`list`) → doloženo, nejvyšší váha, i jediný –
+   i pro rodiče, děti a prarodiče, které jmenuje (jména, vztah, data, domy). Totožnost jmenovaného s osobou ze staršího zápisu je odvozeno.
+   Matrika 20. století, kterou najdeš v archivu, zůstává `kniha`; váhu listu má jen sken nebo výpis, který vydal matriční úřad.
+2. Jiná úřední listina v rodině – pas, průkaz, vysvědčení, výuční a propouštěcí list, smlouva (`listina`) → doloženo.
+3. Dotazník, posudek, parte, sčítání, přihláška, odvodní karta, hrob, seznam ztrát, noviny (`doklad`) → doloženo, neodporuje-li listu
+   nebo zápisu v knize.
+4. Dva nezávislé zápisy v knihách (`kniha`; jiný svazek nebo odstup aspoň 5 let), které údaj **oba samy říkají** → doloženo. Nepočítá se
+   rejstřík ani druhá řada téže matriky (opis); oddací zápis opisující křestní list se počítá.
+5. Sporné čtení právě té hodnoty → nejisté čtení. 6. Jediný zápis v knize → **přečteno**. 7. Rok z věku a ztotožnění → odvozeno.
+**Rozpory:** list × dotazník, parte, sčítání → platí list, doloženo + věta „v … je jinak, pravděpodobně chyba“ · list × kniha → list jen
+pro událost, kterou sám osvědčuje, jinak zápis té události, a vždy ukázat uživateli · kniha × doklad psaný lidmi → kniha, stav podle
+počtu knih + poznámka · stejná váha → dva proti jednomu, jinak `rozpor` · křest × věk → křest, sedí-li rodiče a dům. Spor o jiné slovo
+téhož zápisu údaj nesnižuje; mlčení a různé domy v různých letech nejsou rozpor.
+**Výklady, které jsme k pravidlu přidali při převodu dat** (rozhodla je řídící konverzace bez uživatele; drž je jako návrh): sporné čtení
+se nepočítá jako druhý zápis; víc dokladů téhož pisatele je jeden hlas; den narození a den křtu jsou dva údaje a dům má vlastní stav;
+rodiče mají stav slabšího z obou; dva zápisy téže knihy jsou nezávislé až s odstupem pěti let podle celých dat; že někdo žil, protože
+u jména chybí křížek, je odvozeno.
+**Nový zápis dostane `trida_pramene` hned při založení** (`reference/sablony.md`); opis jiného zápisu v knihách (druhá řada matriky,
+opis do jiné farnosti) nese `opis_z` s klíčem originálu – opis a originál jsou jeden zápis. Na listy se pravidlo opisu nevztahuje.
+**Pravidlo nevylepšuj vlastním výkladem.** Doklad: 12. 12. 2026 řídící konverzace snížila údaje z rodných listů jako „opis“ – uživatel
+to 13. 12. zrušil (list dokládá sám, i jako opis). V noci 13. 12. pak zvedla na „doloženo“ 2 566 údajů; 2 153 z nich stálo jen na
+matrikách, z toho 1 322 na jediném zápisu. Tu část uživatel odmítl (jediná matrika je „přečteno“); zvýšení z listů a dokladů pravidlo
+potvrdilo. „Doloženo“ bylo před nocí 491 údajů, po nočním zvýšení 3 057, ráno před převodem 3 231, po převodu podle pravidla 1 375;
+„přečteno“ stouplo ze 122 na 1 934.
+**Co stroj nepozná a hlídá zapisovatel s kritikem dávky:** že zápis nese právě ten údaj, že je sporné právě to pole a že údaji
+neodporuje silnější pramen.
+- Zápis: `x.udaje=[dict(u='precteno', t='…', z=['klíč zápisu', …])]`; pravidla a funkce pro export `scripts/jistota_udaju.py`; co zbývá:
   `python3 <SKILL_DIR>/scripts/podklad_jistot.py --data data --zbyva`.
 - **Jak spolehlivě je přečten sám zápis**, nese pole `overeni` zápisu v `zaznamy.json` (`cteni` = počet čtení, `naslepo`, `kdy`,
   `kde`); k existujícímu zápisu se přidává `python3 -I tools/zapis.py zaznamy <klíč> '{"overeni": {…}}' --sloucit` (bez
   `--sloucit` zapis.py zápis nahradí celý). Čtení naslepo je povinné u zápisů před rokem 1850 (převzaté pravidlo) a u každého jména, které nese přímou linii.
-- Úrovně se přidělují podle **přepisu zápisu** (podklad: `python3 <SKILL_DIR>/scripts/podklad_jistot.py --data data <čísla osob>`),
-  ne podle poznámky. Jednička jen když oba citované zápisy nesou právě ten údaj bez „(?)“ – to stroj nepozná, hlídá kritik řádek po řádku.
-- Nový nález = šest kroků pluginu + `overeni` + úrovně u všech osob, kterých se zápis týká (i dříve zapsaných: nový zápis může
-  údaj povýšit z 2 na 1).
+- Stavy se přidělují podle **přepisu zápisu** (podklad: `python3 <SKILL_DIR>/scripts/podklad_jistot.py --data data <čísla osob>`),
+  ne podle poznámky. „Doloženo“ jen když citované zápisy nesou právě ten údaj bez „(?)“ – to stroj nepozná, hlídá kritik řádek po řádku.
+- Nový nález = šest kroků pluginu + `overeni` + `trida_pramene` + stavy u všech osob, kterých se zápis týká (i dříve zapsaných:
+  nový zápis může údaj povýšit z „přečteno“ na „doloženo“).
 - Čtení podagentem se do `overeni.naslepo` nepočítá (krok 5 postupu).
-- Hypotéza (úroveň 6) smí jmenovat kandidáta i s datem a domem; kandidát přitom dál nedostane zápis ani číslo osoby.
-- **Jednička jen z nezávislých dokladů** (od 23. 11. 2026): `jistota_udaju.py` pustí jedničku už za dva zápisy z různých svazků
-  nebo 5+ let od sebe – to je nutná podmínka, ne postačující. Opis (oddací list sestavený z rodného listu, rejstřík z knihy, úřední
-  výpis z matriky, tři čtení téhož výřezu) a kruh (zápis nalezený podle pramene A a pak pramenem A „potvrzený“) druhým dokladem nejsou;
-  ptá se na to kritik u každé jedničky (`reference/zadani-oponenta.md`, bod 4).
-- **Úroveň 5 jen pro to, co rodina skutečně řekla;** vývod z výpovědi je 4 nebo 6 (`reference/fakta-z-nahravek.md`).
+- Hypotéza smí jmenovat kandidáta i s datem a domem; kandidát přitom dál nedostane zápis ani číslo osoby.
+- **Kruh** (zápis nalezený podle pramene A a pak pramenem A „potvrzený“) druhým dokladem není; ptá se na to kritik
+  (`reference/zadani-oponenta.md`, bod 4).
+- **„Od rodiny“ jen pro to, co rodina skutečně řekla;** vývod z výpovědi je „odvozeno“ nebo hypotéza (`reference/fakta-z-nahravek.md`).
+- **Komise tří modelů** smí na výslovné rozhodnutí uživatele rozhodnout, co se píše, ale stav jistoty nezvedá (`reference/sporna-mista.md`).
 
 ## Výklad doby a štítky jistoty (od 1. 11. 2026)
 Když vykládáš povolání, stav, dobu nebo život předka, uživatel musí u každého tvrzení vidět, jak jisté je. Doklad: z „Vojín v zál.“
@@ -265,15 +310,16 @@ u nás kritik 8. 11. 2026 chytil tři úniky (adresář z roku 1929, odkazy mezi
 | čtení naslepo a nezávislé čtení GPT | `reference/validace-druhym-modelem.md`, `scripts/slepa_davka.py`, `scripts/cti-vyrez-gpt.sh` |
 | zadání kritika: váha dokladů, opory z rodinného archivu, nezávislost, nález oběma směry | `reference/zadani-oponenta.md` |
 | „není online / v prameni není“: stupně ověření 0–3, druhá cesta jiným postupem, seznam nenalezeného, skrytý negativ „jediný“, rejstřík není kniha | `reference/negativ-a-opakovani.md` |
-| sporná místa: oddělit spory rozhodnutelné z dat, názory čtenářů, síla doporučení, stránka pro uživatele, co se bez něj nedělá (přejmenování, sloučení při ztrátě předků) | `reference/sporna-mista.md` |
+| sporná místa: oddělit spory rozhodnutelné z dat, názory čtenářů, síla doporučení, stránka pro uživatele, co se bez něj nedělá (přejmenování, sloučení při ztrátě předků), komise tří modelů | `reference/sporna-mista.md` |
 | žádosti a e-maily matrikám, archivům a obcím: úřad podle místa události a vyhlášky 207/2001 Sb., jeden e-mail na adresáta, kontrola duplicit | `reference/zadosti-uradum.md` |
 | návrhy z cizích stromů na MyHeritage: fronta k ověření, čtení shod v prohlížeči, výtěžek | `znalosti/myheritage-shody.md` |
-| fakta z nahrávek rozhovorů s rodinou do stromu (kandidáti, poslech, úrovně 5 × 6, kontrola úplnosti, kritik) | `reference/fakta-z-nahravek.md` |
+| fakta z nahrávek rozhovorů s rodinou do stromu (kandidáti, poslech, od rodiny × hypotéza, kontrola úplnosti, kritik) | `reference/fakta-z-nahravek.md` |
 | čísla domů → katastr a vojenská mapování | `reference/cisla-domu-a-mapy.md` |
 | zkušenosti jiných uživatelů pluginu z hlášení 24.–28. 11. 2026 (cizí, námi neověřené: ztotožnění, rejstříky, sčítání v ARON, FamilySearch, noční smyčka, podmínky archivů, chyby nástrojů 0.11.1) | `reference/zkusenosti-jinych-uzivatelu.md` |
 | prameny mimo matriky po každé dávce | `reference/doplnkove-kolo.md` |
 | šablony: zápis do zaznamy.json, protokol běhu, řádek deníku, stavy údajů, žádost na matriku | `reference/sablony.md` |
 | autonomní běh: kontrolní seznam před startem, souběh po archivech, tempo limitu, kontrola průběhu po dávce, modely rolí, konec běhu | `reference/nocni-beh.md` |
+| pravidla stavů jistoty a třídy pramene (doloženo jen z dokladu nebo dvou nezávislých zápisů, opis, rejstřík) | `scripts/jistota_udaju.py --data data` |
 | návaznost stromu (Kekulého čísla, roky rodičů a dětí, úmrtí před narozením, odkazy `r` ↔ zápisy) | `scripts/kontrola_stromu.py --data data` |
 | osoby.py obsahuje jen data, žádné číslo dvakrát | `scripts/over_osoby.py --data data` |
 | obrázek FamilySearch ze schránky (macOS) | `scripts/schranka_png.sh` |
@@ -287,16 +333,16 @@ jsou cesty označené „(plugin rodokmen)“, ty leží ve složce skillu plugi
 | Situace | Soubor | Kdy |
 |---|---|---|
 | první čtení zápisu v projektu nebo první dávka pomocníků | `znalosti/chyby-a-pouceni.md` (oddíly 1 a 2) | povinně, jednou na začátku práce |
-| matriky končí, osoba v nich není, mrtvý bod | `znalosti/postup.md`, `znalosti/archivy-cesko-slovensko.md` | povinně před první radou, kde hledat dál, a před větou „dál to nejde“; nejdřív pořadí kroků z `reference/metodika.md` (plugin rodokmen) |
+| matriky končí, osoba v nich není, mrtvý bod, gruntovní knihy a urbáře | `znalosti/postup.md`, `znalosti/archivy-cesko-slovensko.md` | povinně před první radou, kde hledat dál, a před větou „dál to nejde“; nejdřív pořadí kroků z `reference/metodika.md` (plugin rodokmen) |
 | příbuzný odjel do Ameriky | `znalosti/usa-vystehovalci-a-lode.md` | povinně před prvním hledáním v amerických pramenech |
 | latinský, maďarský nebo řeckokatolický zápis | `znalosti/cteni-uherskych-matrik.md` | povinně, jakmile uživatel takový zápis zmíní, i dřív, než pošle snímek; krátký tahák `reference/cteni-zapisu.md` ho nenahrazuje |
 | návrhy z cizích stromů | `znalosti/myheritage-shody.md` | povinně a s varováním o podmínkách služby |
 | volba čtenáře, druhé čtení, OCR | `znalosti/cteni-a-ocr.md` | před rozhodnutím, kdo čte |
-| otázka „jak jisté to je“, spor o úroveň | `znalosti/jistota-a-kontrola.md` | podle potřeby |
+| otázka „jak jisté to je“, spor o stav jistoty, co je doloženo | `znalosti/jistota-a-kontrola.md` | podle potřeby |
 | formát dat, wiki osob, web | `znalosti/data-a-web.md` | podle potřeby |
 | fakta z rozhovorů | `znalosti/rozhovory-s-rodinou-nahravky.md`, `reference/fakta-z-nahravek.md` | před zápisem údaje z vyprávění |
 
-## Časté chyby (doložené 28. 10. – 29. 11. 2026)
+## Časté chyby (doložené 28. 10. – 13. 12. 2026)
 | Chyba | Jak se jí vyhnout |
 |---|---|
 | rejstřík zaměnil kmotry za rodiče (1815) | číst snímek, ne index |
@@ -327,17 +373,22 @@ jsou cesty označené „(plugin rodokmen)“, ty leží ve složce skillu plugi
 | výsledky pomocníků nepřevzaté do deníku: ze složky s 12 řádky převzaty 4 (28. 11. 2026); oponentura obsahu to nevidí | po každé dávce kontrola průběhu – počet řádků deníku u všech složek běhu, negativy, doplňkové kolo (`reference/nocni-beh.md`) |
 | vlastní hook přepisoval odpovědi čtení naslepo: 122 z 285 běhů vráceno k přepsání, ve 27 ubyly značky (?) (zjištěno 28. 11. 2026) | hooky nesmějí zasahovat do samostatných procesů; po změně hooků zkušební čtení (`reference/validace-druhym-modelem.md`) |
 | matriční úřad určený podle bydliště rodiny místo místa události (zásadní nález kritika nad koncepty e-mailů, 26. 11. 2026) | obvod z přílohy vyhlášky 207/2001 Sb. podle místa události (`reference/zadosti-uradum.md`) |
-| stejný pár ve dvou větvích stromu sloučen bez dokladu (ztráta předků; 29. 11. 2026 návrh pomocníka, opora jen úroveň 4) | oba výklady, otázka a sporné místo; slučuje se až po verdiktu uživatele (`reference/sporna-mista.md`) |
+| stejný pár ve dvou větvích stromu sloučen bez dokladu (ztráta předků; 29. 11. 2026 návrh pomocníka, opora jen stav „odvozeno“) | oba výklady, otázka a sporné místo; slučuje se až po verdiktu uživatele (`reference/sporna-mista.md`) |
 | PERO OCR s jazykovým modelem nebo modelem Kurrent (zkouška 28. 11. 2026) | rozložení Handwritten + Universal Transformer bez jazykového modelu; PERO jen detektor (`reference/validace-druhym-modelem.md`) |
+| „doloženo“ z matrik vlastním výkladem řídící konverzace: z 2 566 zvednutých údajů 2 153 jen z matrik, 1 322 z jediného zápisu (13. 12. 2026) – tuhle část uživatel odmítl | jediný zápis v knize je „přečteno“; „doloženo“ jen list, rodinný doklad, evidence nebo dva nezávislé zápisy (oddíl Jistota) |
+| údaje z rodinných listin snížené jako „opis“ (12. 12. 2026: rodný list dítěte opisuje rodiče z dokladů) – uživatel to 13. 12. vrátil | list dokládá sám, i jako opis, i rodiče a děti, které jmenuje; pravidlo opisu platí jen pro zápisy v knihách |
+| vlastní strop 150 snímků v plánu běhu vydaný v souhrnu za strop portálu; běh skončil kolem 14:00 místo nejpozději ve 23:10 (11. 12. 2026) | stropy počtu snímků jen se souhlasem uživatele (`reference/nocni-beh.md`, bod 3) |
+| negativ z rejstříku, který pomocník četl na straně jiného písmene (13. 12. 2026) | opsat první a poslední tři příjmení strany (`reference/negativ-a-opakovani.md`, bod 10) |
+| čtenář naslepo měl příkazový řádek, ač `--allowedTools "Read"` (zkouška 10. 12. 2026) | pouštět s `--tools "Read"` (`reference/validace-druhym-modelem.md`) |
 
 ## Co jsme od druhého rodokmenu vědomě nepřevzali (návrh kamaráda, posouzeno 23. 11. 2026)
 Ať se to příště neposuzuje znovu: kontrola `osoby.py` jako spustitelného kódu (u nás generovaný z wiki a hlídaný testem, že nese
 jen data), GEDCOM z volného textu (máme strukturované údaje osob), brána před pushem (náš repozitář nemá vzdálené úložiště), kopie
-skillu připnutá na verzi (aktualizujeme vlastním skriptem), stupnice u1–u6 (máme 1–7), hlídač Moravského zemského archivu (Moravu
+skillu připnutá na verzi (aktualizujeme vlastním skriptem), stupnice u1–u6 (máme sedm pojmenovaných stavů), hlídač Moravského zemského archivu (Moravu
 zatím neprocházíme – otevřít znovu, povede-li tam některá větev), lokální strojové čtení rukopisu (PERO zkoušíme přes web), jejich
 náhled webu, sazba a katalog, kandidáti zapsaní do dat (u nás jen deník), pomocníci a kritik na levnějším modelu (u nás kontrola nikdy
 slabší model než autor) a „shoda tří cizích stromů je silná stopa“ (u nás cizí strom nikdy opora). **Převzato 27. 11. 2026:** výtěžek
-MyHeritage mimo osoby – návrhy z cizích stromů jdou do fronty k ověření v matrikách, ne jako hypotézy úrovně 6 k osobě; do dat až
+MyHeritage mimo osoby – návrhy z cizích stromů jdou do fronty k ověření v matrikách, ne jako hypotézy k osobě; do dat až
 přečtený zápis (`znalosti/myheritage-shody.md`). Montáž výřezů do jednoho obrázku: jen nástrojem pluginu `mapa_knihy.py --vedle` a jen na hledání
 (`matriky.md` pluginu, oddíl Montáž sloupců). Převzali jsme: řetězec obec–fara–panství před hledáním, záměnu sloupců jako typickou
 chybu, negativ jen s datem uvnitř prošlého úseku, diakritiku dotazu oběma směry, toleranci věku, tři písařské pasti s čísly, kontrolu

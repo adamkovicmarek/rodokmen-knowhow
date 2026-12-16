@@ -2,7 +2,7 @@
 tema: Rodokmen s Claude Code – čtení rukopisu modely, čtení naslepo a OCR
 autor: Marek
 vytvoreno: 2026-11-05
-aktualizovano: 2026-11-29
+aktualizovano: 2026-12-16
 platnost_do: 2027-05        # modely se mění rychle; čísla platí pro verze uvedené u nich
 jistota: vyzkouseno
 tagy: [genealogie, rukopis, kurent, ocr, pero, gpt, claude, validace]
@@ -16,7 +16,7 @@ tagy: [genealogie, rukopis, kurent, ocr, pero, gpt, claude, validace]
 |---|---|---|
 | **Claude Opus** | čtení rukopisu, latinské a maďarské formuláře, kurent | Hlavní čtenář. Jako druhý čtenář naslepo (jen snímek a poloha zápisu) odhalil u pomocníka slité řádky i spletený měsíc. Sám chybuje tam, kde chybují i ostatní čtenáři téhož výřezu (oddíl 3). **Čtení naslepo nad kurentem 1790–1850 je jen detektor:** v noci 5.–6. 11. 2026 četl naslepo 48 zápisů; z 61 sporných míst rozhodlo třetí čtení 56 – 55× platilo naše původní čtení, 1× čtení naslepo. |
 | **Claude Sonnet** | hledání, listování, rejstříky | Jedním průchodem kurentu: 3 vážné chyby (takové, které by šly do dat jako špatný údaj) ve 3 zápisech – den sňatku přečtený z čísla domu, Matěj místo Václav, svědek přiřazený ke špatnému domu – a 2 ve 4 dalších (jiné příjmení, číslo domu přenesené z jiného zápisu). V jiné dávce slil dvě jména přes zlom řádku a spletl leden s únorem. Jeho čtení bereme jen jako nález a souřadnice. |
-| **GPT-6-Astra** přes Codex CLI (předplatné ChatGPT) | sloupcové formuláře; poctivě hlásí, co nevidí | U těsného kurentu 1792–1818 chyba na 5 z 9 výřezů; u tištěných latinských formulářů 1852–1864 na 4 z 5 výřezů v údaji, který jde do dat (věk 24 místo 29, jiné příjmení matky, dům 57 místo 37). Dnes jen levný detektor míst k prověření. Jeden výřez trvá 2–3 minuty. Silnější model GPT Sol s předplatným v Codexu dostupný nebyl („model_not_found", 1. a 3. 11. 2026). |
+| **GPT-6-Astra** přes Codex CLI (předplatné ChatGPT) | sloupcové formuláře; poctivě hlásí, co nevidí | U těsného kurentu 1792–1818 chyba na 5 z 9 výřezů; u tištěných latinských formulářů 1852–1864 na 4 z 5 výřezů v údaji, který jde do dat (věk 24 místo 29, jiné příjmení matky, dům 57 místo 37). Dnes jen levný detektor míst k prověření. Jeden výřez trvá 2–3 minuty. Silnější modely téhož výrobce s předplatným v Codexu 1. a 3. 11. 2026 dostupné nebyly; 13. 12. 2026 zkušební dotaz prošel. |
 | **Kritik** (čerstvý kontext, nikdy slabší model než autor dávky; do 10. 11. 2026 jsme chtěli jiný model) | závěry, ztotožnění, logika | V prvních pěti bězích pokaždé opravil závěr, nikdy samotné čtení: „nenalezen" není „nebyl", cizí strom není doklad. Až s vlastním zvětšením stran (třetí čtení) opravoval i čtení. |
 
 ### Měření čtenářů na 691 polích (6. 11. 2026)
@@ -40,6 +40,27 @@ PERO vrací neuspořádaný text; hodnoty k polím přiřazoval Claude se znalos
 - Čtení naslepo ve formě bloku JSON (pole po polích) dalo 95 %, volným textem 83 % – rozdíl ale míchá i druh písma.
 - U každého čísla jsme psali 95% interval a pod 30 polí značku „orientační"; bez toho malé vzorky vypadají jako pravda.
 - Závěr pro praxi: Opus naslepo jako detektor sporných míst, GPT a PERO jako levnější doplněk; neshodu nejdřív prověří třetí čtení tvaru písmen, a kde ani to nedá jistotu, rozhoduje uživatel.
+
+### Nové čtení naslepo celého stromu a spory u údajů (10.–12. 12. 2026)
+
+- **Zkouška čtenářů na 47 polích se známou pravdou** (10. 12. 2026): jeden silný model přečetl správně 39, druhý 37.
+  Úprava obrazu do úzkých pruhů se zvýšeným kontrastem nepřidala nic – čte se výřez bez úprav.
+- **Noc 10.–11. 12. 2026:** silný model, který náš přepis nepsal, přečetl naslepo 402 zápisů. Spor v celém stromu 455 → 550 zápisů, shoda 157 → 217.
+  Ze 66 nových sporů u blízkých předků bylo 65 první čtení naslepo vůbec, jen 1 zápis přešel ze shody na spor – spor je běžný
+  výsledek prvního čtení, ne známka zhoršení. Pravidlo běhu: jiné písmeno, které dává jiné jméno, obec nebo číslo domu, je spor.
+- **Spory naslepo u údajů (12. 12. 2026):** běh prošel 2 307 údajů ve 396 zápisech se sporem. Rozchod s naším čtením
+  potvrzuje jen dvojice silných modelů, v níž je nové čtení, a žádné nové čtení nesmí číst jako my; pak ještě třetí zvětšení.
+  Hlavní skupiny výsledku (ne úplný výčet): 45 údajů sníženo o stupeň (33 potvrzený rozchod dvou modelů, zvětšení nás nepodpořilo;
+  12 kvůli opisu rodinné listiny – to pravidlo uživatel 13. 12. zrušil a snížení jsme vraceli (deník uvádí 11 opravených poznámek o snížení);
+  list dokládá sám), 139 obstálo,
+  784 nerozhodnuto (jdou uživateli na stránku sporných míst), u 741 se spor údaje netýká (sporné je jiné pole), 377 drží jiný
+  zápis nebo dvojice bez sporu, 85 čeká na třetí zvětšení, 104 nečteno (vzdálenější předci a vedlejší osoby, zápis bez výřezu, nedoběhlé čtení).
+  Nic se nezvedalo. Co ukázali kritici: první výpočet bral i starší čtení proti novému a u 10 ze 41 polí snižoval neprávem;
+  latinský, německý a český tvar téhož jména spor není; údaj drží i zápis, který ho necituje; číslo domu má vlastní jistotu
+  a jeho spor nesmí snížit datum.
+- **Model jiného výrobce jako čtenář sporných polí:** ze 53 polí četl jako náš přepis 16 (30 %), jako nové čtení silného modelu
+  21 z 52 (40 %); třetí zvětšení mu dalo za pravdu u 7 z 21 polí (33 %). Asi 11 minut a 26 tisíc tokenů na zápis. Měřeno jen na
+  polích se sporem; jako potvrzující čtenář jsme ho nepoužili. Výhoda: nečerpá limit předplatného Claude.
 
 ## 2. Postup, který z toho vyšel
 
@@ -80,7 +101,8 @@ jsme neměřili.
 Jak to děláme teď:
 1. Skript `slepa_davka.py` (ve skillu [`rodokmen-jistota`](../../../skills/rodokmen-jistota/)) zkopíruje výřezy jako `z_01.jpg`, `z_02.jpg`…
    do složky **mimo repozitář**; klíč (který výřez je čí) zůstane mimo dávku.
-2. Čtenář běží jako **samostatný proces** v té složce: `claude -p "<zadání>" --model opus --allowedTools "Read"`.
+2. Čtenář běží jako **samostatný proces** v té složce:
+   `claude -p "<zadání>" --model opus --tools "Read" --allowedTools "Read" --strict-mcp-config` (proč `--tools`: bod 6 oddílu 4).
    Žádný pomocník spuštěný z hlavní konverzace.
 3. Na konci se čtenáře zeptáme, co zná z kontextu. Vyzkoušeno 5. 11. 2026 na jednom výřezu: 37 s, přepis po sloupcích,
    z kontextu znal jen tři jména z obecných pokynů.
@@ -93,6 +115,10 @@ Jak to děláme teď:
 5. **Na noční dávku druhého modelu nespoléhej.** GPT přes Codex vyčerpal 29. 11. 2026 ve 3:16 limit předplatného ChatGPT
    a přečetl jen 13 z 51 výřezů (obnova v 8:09); čtení naslepo samostatným procesem doběhlo 51 z 51. U každého čtenáře piš, kolik
    výřezů skutečně četl – neúplný sloupec jinak vypadá jako úplný.
+6. **Čtenáři naslepo omez nástroje parametrem `--tools "Read"`.** Samotné `--allowedTools "Read"` ho neomezí: při zkoušce
+   10. 12. 2026 si čtenáři pouštěli příkazový řádek na ořez obrázků – a s ním by mohli přečíst klíč dávky. S `--tools "Read"`
+   použil čtenář jen čtení souboru (`skills/rodokmen-jistota/reference/validace-druhym-modelem.md`). Čtení naslepo puštěná
+   podle starší verze návodu (jen `--allowedTools "Read"`) nemusela být slepá – přečti je znovu, nebo jim sundej značku „naslepo“.
 
 ## 5. Strojové čtení (OCR)
 

@@ -2,7 +2,7 @@
 tema: Rodokmen s Claude Code – postup práce
 autor: Marek
 vytvoreno: 2026-11-05
-aktualizovano: 2026-11-29
+aktualizovano: 2026-12-16
 platnost_do: 2027-05
 jistota: vyzkouseno
 tagy: [genealogie, rodokmen, postup, agenti, familysearch, aron, negativni-vysledek, skeny]
@@ -12,8 +12,8 @@ tagy: [genealogie, rodokmen, postup, agenti, familysearch, aron, negativni-vysle
 
 ## 1. Zásady, které se nám vyplatily
 
-1. **Rodokmen je důkazní řetěz.** Každý údaj má stav a odkaz na pramen (snímek, film, výřez na disku). Stavy a stupnice
-   jistoty jsou v [`jistota-a-kontrola.md`](jistota-a-kontrola.md).
+1. **Rodokmen je důkazní řetěz.** Každý údaj má stav a odkaz na pramen (snímek, film, výřez na disku). Stav osoby a zápisu
+   i stav jistoty každého údaje popisuje [`jistota-a-kontrola.md`](jistota-a-kontrola.md).
 2. **Kandidát nepatří do dat.** Zápis, u kterého je ztotožnění slabé, žije jen v deníku hledání: film, snímek, strana,
    souřadnice zápisu a plné čtení. Povýšení na zápis je pak jen stažení snímku. Na webu by kandidát vypadal jako doklad.
 3. **Hledá se od nejmladší události zpět** (úmrtí → sňatek → křest). Křest naslepo bez rejstříku nehledej.
@@ -141,6 +141,17 @@ pět zbytečných kol).
 - **Rejstřík je ukazatel, ne zápis.** Do dat jde až po otevření zápisu v knize. U každého řádku značka, jak byl čten
   (výřez v plném rozlišení × zmenšená strana, kde mohou být čísla domů o řádek vedle).
 - Výsledek zapisuj s tím, co **nepokryl** (svazky, písmena, roky) – jinak se příště začne znovu od začátku.
+- **Negativ z rejstříku podle písmene** platí jen s opsanými prvními a posledními třemi příjmeními strany: 13. 12. 2026 dva pomocníci
+  četli stranu jiného písmene a vyvodili, že křest v rejstříku chybí a rejstřík je neúplný.
+
+### Kmotři a svědci jako stopy (8. 12. 2026)
+
+Kmotři, svědci a porodní báby v už přečtených zápisech jsou levný zdroj stop: rodiny si kmotrovaly navzájem a příbuzný se v nich
+objeví dřív, než ho najdeš ve vlastním zápisu. Nápad jsme převzali z jiného rodokmenového projektu, kód je náš a vázaný na naše
+data (není součástí skillu): skript prošel přepisy 774 zápisů, vytáhl 1 674 osob ve vedlejších rolích a navrhl 58 hypotéz,
+kdo z nich je příbuzný (shoda příjmení, obce a domu s osobou ve stromu). Ruční kontrola dvou vzorků po 15: obstálo 12 a 11.
+Nejcennější výsledek byla opora k otevřené otázce, která ze dvou kandidátek je předek – dvě rodiny si kmotrovaly navzájem.
+Hypotéza o kmotrovi je stopa do deníku a otázka pro další hledání, ne údaj ve stromu; 58 hypotéz zatím nikdo neověřil v zápisech.
 
 ## 3. Pomocníci a dlouhé běhy
 
@@ -216,7 +227,7 @@ postup pro sdílení know-how ven (seznam zakázaných slov z dat a nezávislý 
 | GEDCOM z volného textu | máme strukturované údaje osob, GEDCOM se skládá z nich |
 | brána před pushem | náš repozitář nemá vzdálené úložiště |
 | kopie skillu připnutá na verzi | aktualizujeme vlastním skriptem s kontrolou rozdílů |
-| stupnice jistoty u1–u6 | máme 1–7 (sedmička = zápisy si odporují) |
+| stupnice jistoty u1–u6 | máme sedm pojmenovaných stavů (do 11. 12. 2026 čísla 1–7; navíc „zápisy si odporují“) |
 | hlídač Moravského zemského archivu | Moravu zatím neprocházíme; otevřít znovu, povede-li tam některá větev |
 | lokální strojové čtení rukopisu | zkoušeli jsme PERO přes web; jako čtenář nestačí, jen detektor |
 | jejich náhled webu, sazba a katalog | máme vlastní web a sazbu |
@@ -255,7 +266,7 @@ třídění, lint, web oddělený od šablony. Odrážky níž jsou historie do 
   formátu skillu se z nich generuje a ruční zásah do něj obnova odmítne. Před generováním běží kontrola souborů (chyby zastaví
   obnovu). Důvod: 191 osob v jednom pythonovém souboru se špatně upravovalo a dvě session si přepisovaly práci.
 - Data vedeme ve formátu skillu sarsonj (`osoby.py`, `zaznamy.json`, `svazky.json`, `prepisy.json`); osoby mají navíc
-  vlastní pole `x` s jemnějším stavem a úrovněmi jistoty. Zdroj pravdy je od začátku v datech webu, ne v tabulce v textu
+  vlastní pole `x` s jemnějším stavem a stavy jistoty u údajů. Zdroj pravdy je od začátku v datech webu, ne v tabulce v textu
   (převod po čtyřech dnech nás stál jednu noc).
 - Web šablony doplňujeme vlastními stránkami: Doba (události doby u života osoby, se zdrojem), Prameny, Sourozenci,
   Americká větev, Osa životů, Rodina kolem osoby, blok „Jak jisté jsou údaje". Od 7.–8. 11. 2026 navíc: časová osa života

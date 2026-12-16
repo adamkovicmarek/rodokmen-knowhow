@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Podklad pro přidělení úrovní jistoty: co o osobě stojí v datech a v přepisech zápisů.
+"""Podklad pro přidělení stavů jistoty: co o osobě stojí v datech a v přepisech zápisů.
 
-Úrovně se přidělují podle přepisů zápisů, ne podle poznámky u osoby (5. 11. 2026: rychlý odhad z poznámky dal špatnou
-úroveň). Skript proto vypíše k osobě fakta, poznámku a ke každému zápisu z jejího okruhu (osoba, manžel, rodiče,
+Stavy jistoty se přidělují podle přepisů zápisů, ne podle poznámky u osoby (5. 11. 2026: rychlý odhad z poznámky dal špatný
+stav). Skript proto vypíše k osobě fakta, poznámku a ke každému zápisu z jejího okruhu (osoba, manžel, rodiče,
 rodiče manžela, dítě v linii a jeho manžel, vnouče) datum, svazek, stav, ověření čtení a přepis originálu.
 
 Spouštění (bez -I; místo --data jde nastavit proměnnou RODOKMEN_DATA):
     python3 <SKILL_DIR>/scripts/podklad_jistot.py --data <projekt>/data 104 208    podklad pro osoby č. 104 a 208
-    python3 <SKILL_DIR>/scripts/podklad_jistot.py --data <projekt>/data --zbyva     čísla osob, které úrovně ještě nemají
+    python3 <SKILL_DIR>/scripts/podklad_jistot.py --data <projekt>/data --zbyva     čísla osob, které stavy jistoty ještě nemají
 """
 from __future__ import annotations
 
@@ -38,7 +38,7 @@ def podklad(k: int, osoby: dict[int, dict], zaznamy: list[dict], prepisy: dict[s
     osoba = osoby[k]
     x = osoba.get("x") or {}
     radky = [f"# č. {k} {osoba.get('n', '')} | {osoba.get('y', '')} | stav {x.get('st', osoba.get('st'))}"
-             f" | vazba na rodiče {x.get('link', '–')} | údajů s úrovní: {len(x.get('udaje', []))}", "", "## Fakta (f)"]
+             f" | vazba na rodiče {x.get('link', '–')} | údajů se stavem jistoty: {len(x.get('udaje', []))}", "", "## Fakta (f)"]
     radky += [f"- {f}" for f in osoba.get("f") or []] or ["- (žádná)"]
     radky += ["", "## Poznámka (note)", osoba.get("note") or "(žádná)", "", "## Zápisy okruhu osoby"]
     for z in zapisy_okruhu(k, osoba, zaznamy):
@@ -70,7 +70,7 @@ def main(argv: list[str]) -> int:
         return 2
     if argv == ["--zbyva"]:
         cisla = zbyva(osoby)
-        print(f"Bez úrovní jistoty zbývá {len(cisla)} ze {len(osoby)} osob: {' '.join(str(c) for c in cisla)}")
+        print(f"Bez stavů jistoty zbývá {len(cisla)} ze {len(osoby)} osob: {' '.join(str(c) for c in cisla)}")
         return 0
     zaznamy = json.loads((data / "zaznamy.json").read_text(encoding="utf-8"))
     prepisy = json.loads((data / "prepisy.json").read_text(encoding="utf-8"))

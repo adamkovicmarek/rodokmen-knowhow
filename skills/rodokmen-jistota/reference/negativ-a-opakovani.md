@@ -57,6 +57,9 @@ datem prvního a posledního zápisu prošlého úseku, měsíce čtené ze záp
 9. **Rejstřík není kniha:** rejstřík může nést chybné datum nebo jiného člověka (28. 11. 2026: v rejstříku křest k 14. lednu 1789,
    v sedmi oddílech knihy k tomu dni zápis není; křest téhož jména byl 17. 6. jiným rodičům). Nález i negativ z rejstříku
    se potvrzuje v knize.
+10. **Negativ z rejstříku podle písmene** platí jen s opsanými prvními a posledními třemi příjmeními strany; nezačínají-li hledaným
+    písmenem, není to negativ. Doklad: 13. 12. 2026 dva pomocníci četli v rejstříku stranu jiného písmene (R místo P) a vyvodili
+    „křest v rejstříku chybí“ a „rejstřík je neúplný“; odhalil to až zapisovatel.
 
 ## Jak velký to byl problém u nás (inventura 23. 11. 2026)
 Pomocník prošel celý deník hledání (491 řádků), žádosti na úřady a frontu; čísla sečetl jeho skript, stupně jsou jeho úsudek se

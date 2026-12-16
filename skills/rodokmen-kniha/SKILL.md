@@ -140,8 +140,18 @@ nemocnici ani propuštění zápis neuvádí.“ Sousedé u téhož pluku jsou d
   v podobě prvního zápisu, pravopis podle doby (Adamkovits → Adamkovics → Adamkovič), v rejstříku všechny podoby. Česká příjmení
   na -ová se skloňují („s Alžbětou Nálevkovou“).
 - **Text tvrdí prostě; nejistota a pramen jdou do písmenné poznámky pod čarou** (a, b, c… od začátku v každé kapitole, 1–2 věty).
-  V textu nikdy „pravděpodobně“, „(?)“ ani „ztotožnění stojí na…“. Bez citů, které doklad nenese („s těžkým srdcem“ ne,
-  „podruhé ovdověla ve 28 letech“ ano).
+  V textu nikdy „(?)“ ani „ztotožnění stojí na…“; „pravděpodobně“ jen u stavů jistoty v tabulce níž. Bez citů, které doklad
+  nenese („s těžkým srdcem“ ne, „podruhé ovdověla ve 28 letech“ ano).
+- **Stav jistoty údaje a jak ho kniha tiskne** (sedm stavů skillu `rodokmen-jistota`; měkké slovo „pravděpodobně“ je věc sazby, ne dat):
+
+  | stav | v knize |
+  |---|---|
+  | doloženo, přečteno | věta bez poznámky o jistotě (pramen v poznámce jako jindy) |
+  | nejisté čtení | „pravděpodobně“ a poznámka o čtení (co je nečitelné, co stojí v zápisu) |
+  | odvozeno | „pravděpodobně“ a poznámka, z čeho je odvozeno (věk → rok, ztotožnění) |
+  | od rodiny | řečeno ve větě („podle vyprávění rodiny“, kdo to řekl) |
+  | hypotéza | netiskne se jako fakt; jen v příloze „Co hledáme“ nebo jako řečená domněnka s označením |
+  | zápisy si odporují | obě hodnoty a co rozhodne (zápisy, které si odporují) |
 - **Obrázek čitelný, nebo žádný:** přes 170 mm, půl strany nebo celou stranu, s popiskem, co na něm je a kde na něm najít hledané
   jméno. Postranní sloupec nese jen text – miniatury map a zápisů v něm nikdo nepřečte. Na šířku 170 mm je potřeba aspoň
   2 000 px (300 dpi). **Popisek a glosa tvrdí jen to, co je na obrázku nebo v dokladu vidět:** název úřadu na razítku není osoba,
