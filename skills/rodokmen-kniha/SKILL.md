@@ -7,7 +7,7 @@ description: Use when se z rodokmenu plánuje, píše, kontroluje nebo sází ti
 
 Kniha se skládá z dat rodokmenu, nikdy naopak: jména, data, čísla osob a jistoty se berou z dat projektu, kapitola si nic
 nedomýšlí. Pravidla vznikla z korektury tří zkušebních sazeb (poslední 33 stran A4 se dvěma kapitolami) a z ukázky podoby
-knihy; celá kniha podle nich zatím vytištěná není. Zkušenosti, čísla a srovnání cest sazby:
+knihy; naše kniha podle nich zatím vytištěná není, první celou zkušební sestavil jiný uživatel (6. 12. 2026). Zkušenosti, čísla a srovnání cest sazby:
 [znalosti/kniha-rodu.md](znalosti/kniha-rodu.md).
 
 `<SKILL_DIR>` níže = složka, ze které je tento skill načtený. Pravidla češtiny pro každý text knihy:
@@ -26,8 +26,8 @@ který píše jednu kapitolu, a kontrolní seznam kritika: [reference/zadani-pis
 - **Sazba:** Typst 0.15 nebo novější (příkazová řádka), Python 3.9+, `pdftotext`, `pdftocairo`, `pdffonts` (balík poppler);
   písma Iowan Old Style, Hoefler Text a Apple Symbols (macOS), jinak volně šiřitelné Libertinus Serif, které má Typst vestavěné. Doporučený cizí skill pro jazyk Typstu:
   [lucifer1004/claude-skill-typst](https://github.com/lucifer1004/claude-skill-typst) – jen odkaz, s tímto skillem ho nepřibalujeme.
-- Kontrola, že sazba na tvém stroji běží: `bash <SKILL_DIR>/scripts/selftest.sh` (poslední řádek `SELFTEST PROŠEL (8 kontrol)`;
-  bez Typstu, `pdftotext` nebo `pdftocairo` sazbu přeskočí a vypíše méně kontrol – bez Typstu 6).
+- Kontrola, že sazba na tvém stroji běží: `bash <SKILL_DIR>/scripts/selftest.sh` (poslední řádek `SELFTEST PROŠEL (12 kontrol)`;
+  bez Typstu, `pdftotext` nebo `pdftocairo` sazbu přeskočí a vypíše méně kontrol – bez Typstu 9).
 
 ## 🔒 Vyhrazené informace — povinný krok
 Kniha rodu obvykle nese žijící osoby, příčiny smrti a další citlivé údaje. Před psaním se zeptej uživatele, co z toho do knihy
@@ -49,15 +49,22 @@ Cesty v tabulce jsou relativní ke složce tohoto skillu (`<SKILL_DIR>`), ne ke 
 
 ## Postup v sedmi krocích
 1. **Dohoda s uživatelem:** rozsah (jedna kniha pro všechny čtenáře, nebo víc), řazení (po epochách, uvnitř po místech; čistě
-   po rodech by se kontext doby psal opakovaně), formát (A4), počet kusů a vazba, soukromí podle oddílu výš. Zapiš to.
+   po rodech by se kontext doby psal opakovaně), formát (A4, nebo fotokniha 21 × 28 cm), počet kusů a vazba (kolik listů unese:
+   `znalosti/kniha-rodu.md`, oddíl Tisk), kam půjdou otázky bez odpovědi (příloha, nebo rámeček u odstavce), soukromí podle oddílu výš. Zapiš to.
 2. **Podklady kapitoly:** osoby kapitoly, jejich zápisy s celým přepisem, zajímavosti, vojáci, povolání, domy, obrázky a karty doby.
    Podklad dej dohromady skriptem nad daty projektu (u nás to dělá skript, který vypíše balíček kapitoly), ne ručním výběrem –
    ruční výběr vynechává.
 3. **Třídění zajímavostí** do čtyř míst (oddíl níže); každá zajímavost má místo, žádná nechybí.
 4. **Psaní kapitoly:** pisatel dostane podklady, seznam zajímavostí, pravidla stylu a češtiny a vrátí rukopis v Markdownu
    se značkami (zadání v [reference/zadani-pisatele-kapitoly.md](reference/zadani-pisatele-kapitoly.md)).
+   Přísnější a u nás dnes výchozí cesta je **list faktů**: pisatel vidí jen očíslované věty s jistotou, tón a pár obecných pravidel
+   (`znalosti/kniha-rodu.md`, oddíl Psaní z listu faktů).
 5. **Kontrola kritikem** s čerstvým kontextem proti datům a kartám: každé tvrzení, každá zajímavost, osnova vojáka, povolání,
    vztahy a jména; po opravě druhé kolo.
+   Psal-li pisatel z listu faktů, pusť před kritikem `python3 <SKILL_DIR>/scripts/kontrola_faktu.py --fakta list.txt --text kapitola.txt`:
+   vypíše každé číslo, datum, jméno, místo a citaci, které v listu nejsou (rc 1 = nález, rc 2 = chyba vstupu). Čte holý text bez značek
+   sazby; běžná slova z tvých starších textů mu dá `--slovnik <složka>`. Nevidí číslo přiřazené k jiné osobě, domyšlenou příčinu,
+   den vypsaný slovem ani zlomek (úplný seznam v hlavičce skriptu) – to je na kritikovi.
 6. **Sazba:** složku `<SKILL_DIR>/sazba/` zkopíruj do projektu knihy, v kopii nahraď `ukazka.md` vlastní kapitolou a tam spusť
    `bash sestav.sh`. Ve složce skillu se sazba nikdy nespouští – `sestav.sh` má natvrdo `ukazka.md` → `ukazka.pdf` a zapisuje vedle
    sebe `ukazka-kapitola.typ` a `ukazka.pdf`, takže by přepsal ukázku v instalaci skillu.
@@ -69,7 +76,10 @@ Cesty v tabulce jsou relativní ke složce tohoto skillu (`<SKILL_DIR>`), ne ke 
    ```
 7. **Měření hotového PDF a příprava tisku:** poslední řádek sazby „Nic nepřetéká; hlavní text 10.6 b. (…)“, jinak oprava.
    Pak věcná kontrola stran (znaky, mapy a fakta doby – oddíl Časté chyby), korektura autora a před tiskem otázka na soukromí.
-   Export pro tiskárnu (PDF/X, CMYK, spadávka, hřbet) jsme nezkoušeli.
+   **Ladění stran až po uzávěrce obsahu:** fotky a podrobnosti se přidávají průběžně, zalomení a umístění obrázků se dolaďuje až
+   naposled; uzávěrku odvoď od dodací lhůty tiskárny. Celou knihu pak projde kritik po stranách hotového PDF podle kontrolního seznamu
+   celé knihy v [reference/zadani-pisatele-kapitoly.md](reference/zadani-pisatele-kapitoly.md).
+   Export PDF/X a CMYK ani hřbet obálky jsme nezkoušeli.
 
 ## Co je zajímavost
 Zajímavost je **doložený nebo pravděpodobný konkrétní údaj o jedné osobě, domě nebo události, který čtenář bez zájmu o genealogii
@@ -80,15 +90,17 @@ nebo změní osud rodiny (z podruha sedlákem, odchod do Ameriky). Číslo samo 
 |---|---|---|
 | `příběh` – hlavní text | osud nebo životní událost (sňatek, ovdovění, smrt a příčina, stěhování, koupě domu, sirotek), vše vojenské a válečné i u sourozenců a bočních příbuzných, dům jako kotva rodu, první doklad rodu, Amerika | jako důvod, proč odstavec vzniká, ne jako rámeček „zajímavost“; nejistota v poznámce pod čarou |
 | `okraj` – postranní sloupec | drobnost dokladu nebo zvyku: tři křížky místo podpisu, pravopis jména v čase, přízvisko, přečíslování domu, farář, který zapsal půl rodu; glosy k pojmům | 1–3 věty drobným písmem vedle odstavce, ke kterému patří; pramen v závorce |
-| `příloha` – Co hledáme | badatelská otázka bez odpovědi (dvě kandidátky křtu, neznámé úmrtí) | v textu nejvýš jedna věta („úmrtí nemáme“), otázka a stav hledání v příloze |
+| `příloha` – Co hledáme, nebo rámeček na místě | badatelská otázka bez odpovědi (dvě kandidátky křtu, neznámé úmrtí) | dvě možnosti, vyber jednu pro celou knihu: (a) v textu nejvýš jedna věta („úmrtí nemáme“), otázka a stav hledání v příloze; (b) `::: ramecek Co hledáme` přímo u odstavce a hlavní text o mezeře mlčí |
 | `vynechat` | bez výpovědi (malý rozdíl věku) nebo zakázané rozhodnutím rodiny | nepíše se |
 
 **Třídění v pěti otázkách:** (1) Má zdrojový zápis nebo listinu? Ne → do knihy nejde. (2) Je to osud, událost, dům, voják,
-Amerika? → `příběh`. (3) Je to drobnost dokladu, jazyka nebo čísla? → `okraj`. (4) Je to otázka bez odpovědi? → `příloha`.
+Amerika? → `příběh`. (3) Je to drobnost dokladu, jazyka nebo čísla? → `okraj`. (4) Je to otázka bez odpovědi? → `příloha` (podle zvolené varianty příloha, nebo rámeček).
 (5) Nic z toho → `vynechat`. Umístění veď v jednom souboru (JSON nebo tabulka) s kapitolou a důvodem a skriptem hlídej, že žádná
 zajímavost nezůstala bez místa. Pisatel musí každou položku `příběh` vpravit do vyprávění a každou `okraj` dát jako glosu;
 kritik kontroluje seznam „zajímavost → odstavec nebo glosa“ a hlásí, co vypadlo. Zkouška definice na 51 zajímavostech dala
 30 do hlavního textu, 14 na okraj, 3 do přílohy a 4 vynechat.
+Variantu (b) přinesla první celá zkušební kniha (Michal, `krutis`, 6. 12. 2026): příloha otázek na konci čtenáře nezajímala a text kvůli ní nesl
+záporné věty. Rámeček má jeden až čtyři body, na straně smí být jen jeden a rodinný list se počítá. My jsme ji v sazbě nezkoušeli.
 
 ## Vojáci
 Každý voják v datech jde do hlavního textu, i sourozenec nebo boční příbuzný. Seznam vojáků vypiš z dat před každým psaním znovu
@@ -106,7 +118,8 @@ příbuzného bez slova „voják“. Ke každému vojákovi kapitola dodá vše
 9. **doklady a obrazy pro tisk:** řádek seznamu ztrát, propouštěcí list, úmrtní zápis nemocnice, novinový výstřižek, fotografie
    vojáka nebo útvaru – přes 170 mm nebo celou stranu.
 
-**Co z osnovy nemáme, text řekne jednou větou** („setninu seznam ztrát neuvádí“) a otázka jde do přílohy Co hledáme. Vzor
+**Co z osnovy nemáme:** ve variantě (a) to text řekne jednou větou („setninu seznam ztrát neuvádí“) a otázka jde do přílohy; ve variantě (b)
+stojí jen v rámečku Co hledáme u vojákova odstavce. Vzor
 v dřívějším ukázkovém rukopisu `sazba/test_data/ukazka-1-12-2026.md`: o vojákovi z roku 1817 věta „Pluk, hodnost, délku služby, co jeho útvar dělal, zranění,
 nemocnici ani propuštění zápis neuvádí.“ Sousedé u téhož pluku jsou dobový kontext („muži ze vsi u téhož pluku…“), nikdy rodina.
 
@@ -136,6 +149,10 @@ nemocnici ani propuštění zápis neuvádí.“ Sousedé u téhož pluku jsou d
   | 32–63 | praprapra- |
   | 64 a výš | „předek v N. generaci“ |
 
+  Spočítá ho `vztah.py` skillu `rodokmen-jistota` (`vztah.py 31` → praprababička; `--text kapitola.md` najde slova, která s číslem nesedí).
+  Generace se číslují jednou řadou v celé knize: osoba č. 1 je první, rodiče druhá, č. 64 je „předek v 7. generaci“.
+- **Slovo „autor“ do tištěné knihy nepatří.** Osobu č. 1 zná čtenář jménem: „Janův prapraděd“, „Cesta k Janovi“ (řádek `nadpis:` v bloku
+  `::: cesta`), ne „Cesta k autorovi“. Kniha je pro někoho, ne od někoho.
 - **Jména podle zápisu:** cizí příjmení bez umělého přechýlení a bez skloňování (Catharina Figura, „s Annou Rosztás“), křestní jméno
   v podobě prvního zápisu, pravopis podle doby (Adamkovits → Adamkovics → Adamkovič), v rejstříku všechny podoby. Česká příjmení
   na -ová se skloňují („s Alžbětou Nálevkovou“).
@@ -150,8 +167,14 @@ nemocnici ani propuštění zápis neuvádí.“ Sousedé u téhož pluku jsou d
   | nejisté čtení | „pravděpodobně“ a poznámka o čtení (co je nečitelné, co stojí v zápisu) |
   | odvozeno | „pravděpodobně“ a poznámka, z čeho je odvozeno (věk → rok, ztotožnění) |
   | od rodiny | řečeno ve větě („podle vyprávění rodiny“, kdo to řekl) |
-  | hypotéza | netiskne se jako fakt; jen v příloze „Co hledáme“ nebo jako řečená domněnka s označením |
+  | hypotéza | netiskne se jako fakt; jen v příloze nebo rámečku „Co hledáme“, nebo jako řečená domněnka s označením |
   | zápisy si odporují | obě hodnoty a co rozhodne (zápisy, které si odporují) |
+- **Kniha doklady ukazuje, ne jen popisuje:** výřezy matrik, kronik, listin a map stojí u textu, který se o ně opírá. Chybějící snímek jde
+  na seznam ke stažení před sazbou kapitoly. Vějíř ukazuje všechny předky, které data mají (nejistého čárkovaně), a rodinné listy stojí
+  uvnitř kapitol, plné.
+- **Nejmenší velikost podle druhu obrazu:** portrét 56 mm, skupina 120 mm, pohled na obec 70 mm ve dvojici přes 170 mm, jinak 120 mm, celá mapa
+  170 mm; malý smí být jen znak nebo značka. Nevejde-li se obraz: méně obrazů a větší, další strana, nebo vynechat – nikdy zmenšit
+  pod mez ani kvůli němu potichu krátit text. Tabulka: `znalosti/kniha-rodu.md`, oddíl Velikost obrazů.
 - **Obrázek čitelný, nebo žádný:** přes 170 mm, půl strany nebo celou stranu, s popiskem, co na něm je a kde na něm najít hledané
   jméno. Postranní sloupec nese jen text – miniatury map a zápisů v něm nikdo nepřečte. Na šířku 170 mm je potřeba aspoň
   2 000 px (300 dpi). **Popisek a glosa tvrdí jen to, co je na obrázku nebo v dokladu vidět:** název úřadu na razítku není osoba,
@@ -192,7 +215,7 @@ strany, strana jako blok pevné výšky) a výklad: `znalosti/kniha-rodu.md`, od
 v prohlížeči a nech ho vybrat); osm z nich kreslí skripty `sazba/stromky/stromek_jednoduchy.py` a `sazba/stromky/stromek_kartuse.py` jako SVG
 v milimetrech, šest je předloh od jiných modelů. Postup výběru a meze (čitelnost na 80 mm, kolik ozdoby strana unese):
 `sazba/stromky/README.md`.
-- **Rozvržení (`sablona.typ`):** A4, sazební obrazec 170 mm (vnitřní okraj 24 mm, vnější 16 mm, nahoře 17 mm, dole 16 mm);
+- **Rozvržení (`sablona.typ`):** A4 (výchozí) nebo fotokniha se spadávkou (odrážka Formát níž), sazební obrazec 170 mm (vnitřní okraj 24 mm, vnější 16 mm, nahoře 17 mm, dole 16 mm);
   hlavní sloupec 120 mm, 10,6 b. s řádkem 15,9 b. (1,5), do bloku, dělení slov česky; postranní sloupec 42 mm vpravo (glosy 8,8–9,4 b., rámeček a stromek na okraji)
   nebo celá šíře; poznámky písmeny hned pod textem strany. **Strana je blok pevné výšky** – co stojí na které straně, říká rukopis
   (`---` = další strana kapitoly); nic nepřeteče na další stranu, přetečení hlásí `mereni.py`.
@@ -206,15 +229,23 @@ v milimetrech, šest je předloh od jiných modelů. Postup výběru a meze (či
   číslo, např. po vložené příloze), `okraj: ne`, `okraj-nahore:`, `iniciala: ne`, `obdobi:`. Obrázek `![popisek](cesta){sirka=170mm vyska=68mm vyrez=56}`
   (bez `sirka=170mm` v hlavním sloupci; `vyrez` = poloha výřezu v % výšky). Svislé mezery jsou jako okraje CSS ukázky a sousední
   se slévají; atributy `{nahore=3mm dole=0mm}` za obrázkem, `## Oddíl` nebo řádkem `::: …` je mění. Poznámka `[^a]` nese písmeno,
-  které se vytiskne. Chyba rukopisu (neznámá značka nebo atribut, neuzavřený blok, poznámka bez definice či bez odkazu, rod mimo
-  `BARVY_RODU`) převod zastaví s číslem řádku.
+  které se vytiskne. Chyba rukopisu (neznámá značka nebo atribut, neuzavřený blok, poznámka bez definice či bez odkazu, obrázek
+  s mezerou v cestě, rod mimo `BARVY_RODU`) převod zastaví s číslem řádku.
+  **Hvězdička přímo před číslicí** na začátku, po mezeře nebo po závorce je značka narození (`*1801`), ne kurzíva; kurzívou
+  je jen tehdy, když ji nejbližší další hvězdička zavírá hned za slovem (`*1848*`). **Text za názvem bloku** smí stát jen u `cast`, `glosa`, `ramecek`, `ramecek-okraj`, `mapa`, `znak`
+  a `vineta`; u ostatních bloků patří nadpis nad blok jako `## Nadpis`.
 - **`mereni.py`** změří hotové PDF: písmo (`pdffonts`), velikost hlavního textu 10,6 b. (výška slova z `pdftotext -bbox` je
-  u Iowan Old Style 1,365 × velikost, u Libertinus 1,14 ×), slova mimo sazební obrazec, číslo každé strany; na druhé sazbě bez
+  u Iowan Old Style 1,365 × velikost, u Libertinus 1,14 ×), slova i obrázky mimo sazební obrazec (přesah obrázku do zhruba 0,8 mm nemusí zachytit), číslo každé strany; na druhé sazbě bez
   obrázků (`--input bez-obrazku=1`, `pdftocairo -svg`) nejvýš jeden rámeček na straně (0,25 mm), žádné podbarvení, linky jen
   0,2 / 0,25 / 0,3 / 0,4 / 0,45 mm, barvy jen z palety šablony. Velikost tvrď jen z hotového PDF. Okraje stran s `okraje:`
-  zná z převedeného rukopisu (`--kapitola`, `sestav.sh` ho předá).
+  zná z převedeného rukopisu (`--kapitola`, `sestav.sh` ho předá; při ručním spuštění ho předej vždy). Linky a obrysy rámečků, které by
+  přesáhly dolní okraj bez textu, měření nehlídá.
 - **`sestav.sh`** udělá vše jedním příkazem (volba písma, převod, obě sazby, měření). Typst mimo `PATH`: `TYPST=/cesta/k/typst bash sestav.sh`.
   Testy: `python3 sazba/test_sazba.py`.
+- **Formát:** `FORMAT=fotokniha bash sestav.sh` sází fotoknihu na výšku (ořez 210 × 280 mm, spadávka 3 mm na každé straně, strana PDF
+  216 × 286 mm); bez proměnné vyjde A4 bez spadávky. Ručně `typst compile --input format=fotokniha …` a `mereni.py` se stejnou
+  proměnnou `FORMAT`. Fotokniha je o 17 mm nižší než A4, takže strany zalomené pro A4 přetečou a měření to hlásí – strany rozvrhuj až pro
+  zvolený formát. Rozměr ořezu a spadávky odečti v programu tiskárny a změň ho v `sablona.typ` (`FORMATY`, jediné místo; šířka musí zůstat 210 mm).
 - **Bílý papír a tisk:** šablona sází na bílou i na obrazovce, mapa státu nemá podklad ani rámeček. Tónovaná čára nejméně
   0,5 b., písmo v mapě a popiscích nejméně 6 b. a tmavé, kontrast měřený číslem proti bílé; před objednávkou tisku zkušební
   výtisk několika stran doma ve skutečné velikosti. Meze, naše hodnoty a zdroje: `znalosti/kniha-rodu.md`, oddíly Mapy a Tisk.
@@ -228,13 +259,16 @@ v milimetrech, šest je předloh od jiných modelů. Postup výběru a meze (či
   |---|---|---|
   | `# Název`, `*podtitul*`, hlavička | `nadpis_kapitoly`, `podtitul`, `zahlavi`; `iniciala` u prvního odstavce (`**slova**` kapitálkami) | každá kapitola; barva rodu z `BARVY_RODU` |
   | `::: cast Název` (`poradi:`, `leta:`, `rod:`, `mapa:`, `popisek:`, `znak:`, `fakt: Heslo \| text` nejvýš 3×) | `titul`, `titulni_mapa`, `znaky_casti`, `fakta` | strana začátku části: mapa státu, znaky a tři údaje o době |
-  | `::: cesta` (jméno na řádek, `⚭ Jméno`) | `cesta` | pod nadpisem kapitoly rodu, od předka k autorovi |
+  | `::: cesta` (jméno na řádek, `⚭ Jméno`; nepovinně `nadpis: Cesta k Janovi`) | `cesta` | pod nadpisem kapitoly rodu, od předka k osobě č. 1; bez `nadpis:` se vytiskne „Cesta k autorovi knihy:“ jako v ukázce |
   | `::: znak soubor \| popisek s roky` hned pod hlavičkou | `nadpis_se_znakem` | znak obce nebo župy vedle nadpisu; jen znak z evidence |
   | `::: glosa Heslo` (`znak:` řádky) · `::: vypravi` (`kdo:`) | `glosa`, `vypravi` | na postranním sloupci strany |
   | `::: citat` (`orig:`, `cs:`, `pramen:`) | `citat` | jediná podoba citace z listiny |
   | `::: ramecek Nadpis` / `::: ramecek-okraj Nadpis` (`a \| b` = řádek tabulky) | `ramecek` | tabulka nebo přehled, v hlavním sloupci nebo na okraji |
   | `::: rodinny-list` (`vpravo:`, `muz:`, `zena:` = `jméno \| údaj \| údaj`, `snatek:`) | `rodinny_list` | karta manželů; počítá se jako rámeček |
   | `::: osa` (`pozn:`, `1848 \| text`, `rodina 1850 \| text`) | `osa` | seznam let; události rodiny kurzívou |
+  | `::: letopis` (první řádek `hlava: Rok \| V obci \| V rodině`, dál `1790 \| text obce ~~ pramen \| text rodiny ~~ pramen`; nepovinně `{sirka=170mm}`) | `letopis` | co se dělo ve vsi nebo ve světě a v rodině vedle sebe; prázdná část = nic, obě svislice zůstávají |
+  | `::: fotky` (řádky `![popisek](cesta)`, řady dělí `--`, nepovinně `strop: 80mm` a `{sirka=170mm}`) | `fotky_rada` | řady fotografií stejné výšky zarovnané do šířky |
+  | `![popisek](cesta){strana=zbytek}` · `{strana=nalezato}` | `obraz_zbytek`, `obraz_nalezato` | obraz přes zbytek strany (s `vyrez=50` oříznutý) · ležatá mapa otočená o čtvrt kruhu i s popiskem |
   | `::: strom-okraj` (`? jméno \| pozn.` = nejistý předek) · `::: strom` (`\|\|` mezi osobami, `⚭ 1879`) | `strom` | stromek větve na okraji nebo v textu |
   | `::: mapa soubor` (`bod: x y číslo`, `znak:`, `popisek:` s `{{1}}`) | `mapa` | mapa nebo skica s očíslovanými špendlíky |
   | `::: tabulka` (`sirky: 44% 1fr auto`, záhlaví, řádky) · `::: legenda` · `::: barvy` · `::: galerie` · `::: dvojice` · `::: poznamka` | `tabulka`, `legenda`, `barvy`, `galerie` … | úvodní strany (značky, barvy rodů, znaky, míry) a dvojice fotografií |
@@ -251,14 +285,14 @@ v milimetrech, šest je předloh od jiných modelů. Postup výběru a meze (či
   žádný podbarvený rámeček se silnější linkou zleva, žádné podbarvení, stíny ani zaoblené rohy; rámeček jen jeden druh a na straně
   nejvýš jeden (rodinný list se počítá); předěl uvnitř kapitoly je prázdný řádek, jediná ozdoba je koncová viněta.
 - **V šabloně zatím není:** automatický tok dlouhé kapitoly přes strany – rozdělení na strany (`---`) dělá pisatel nebo řídící
-  podle měření (přetečení hlásí `mereni.py`); rejstřík; export pro tiskárnu (PDF/X, CMYK, spadávka). Prvky ukázky podoby (stromek,
+  podle měření (přetečení hlásí `mereni.py`); rejstřík; obraz přes dvoustranu a na spad; export pro tiskárnu (PDF/X, CMYK). Prvky ukázky podoby (stromek,
   znaky na straně části, galerie znaků, strana „Jak knihu číst“, zapuštěná iniciála, záhlaví s rodem na každé straně) šablona
   od 1. 12. 2026 sází.
 
 ## Hotovo je, když
 Každé tvrzení kapitoly je buď v datech, nebo v kartě doby, nebo v poznámce jako otázka; všechny zajímavosti kapitoly jsou
-vpravené nebo vypsané jako vynechané s důvodem; každý voják má vyplněnou devítibodovou osnovu nebo u chybějících bodů větu
-a otázku do přílohy; každé povolání má původní tvar, překlad a výklad z karty; vztahy a jména prošly kontrolou proti číslům osob;
+vpravené nebo vypsané jako vynechané s důvodem; každý voják má vyplněnou devítibodovou osnovu nebo chybějící body
+vyřešené podle zvolené varianty (věta a příloha, nebo rámeček); každé povolání má původní tvar, překlad a výklad z karty; vztahy a jména prošly kontrolou proti číslům osob;
 sazba skončila řádkem „Nic nepřetéká“; `sazba/kontrola_znaku.py` nad rukopisem skončila rc 0; znaky, mapy a fakta doby na stranách prošly věcnou kontrolou; uživatel před tiskem odpověděl
 na otázku o soukromí.
 
@@ -274,6 +308,9 @@ na otázku o soukromí.
 | Velikost písma tvrzená ze zdroje | tiskový export prohlížeče zmenšil celý dokument na 66 % a „písmo zvětšeno“ zaznělo třikrát | měřit hotové PDF (`mereni.py`) |
 | Jazyková úprava změní fakt | z „rejstříku narozených“ se stal „křestní zápis“, z nájmu v cizím domě „u sedláka“ | po úpravě porovnat verze po větách a každé změněné jméno, číslo a pramen ověřit ve zdroji |
 | Prázdné půlstrany nebo přetečení | široký obrázek, který se nevešel, nechal půl strany prázdnou | rozvrhnout stranu v rukopisu (`---`, menší `vyska=`) a změřit `mereni.py` |
+| Text krácený potichu, aby se vešel na stranu | ze stránky letopisu vypadlo 38 z 62 řádků, jinde výhrady k jistotě (6. 12. 2026) | škrty vypsat uživateli; zajímavost a výhradu k jistotě neškrtat, raději další strana |
+| Převod rukopisu nikdy neskončil | obrázek s mezerou v názvu souboru (šablona do verze 1.4.0) | od 1.5.0 skončí chybou s číslem řádku; soubor přejmenuj bez mezer |
+| Chyba šablony opravená jen u sebe | zdvojené uvozovky ve vzpomínce jsme ve vlastní kopii opravili 6. 12. 2026, sdílená šablona je nesla dál, dokud je nenahlásil jiný uživatel | opravu šablony hned přenést do společné verze |
 
 Sazbu nespouštěj ve složce skillu: `sestav.sh` by přepsal `ukazka.pdf` a vedle něj zapsal generované soubory – jen v kopii složky
 `sazba/` (krok 6).

@@ -2,7 +2,7 @@
 tema: Rodokmen s Claude Code – kniha rodu (styl psaní, zajímavosti, vojáci, povolání, sazba)
 autor: Marek
 vytvoreno: 2026-11-08
-aktualizovano: 2026-12-16
+aktualizovano: 2026-12-31
 platnost_do: 2027-11
 jistota: vyzkouseno         # pravidla vznikla z korektury tří zkušebních sazeb (poslední 33 stran A4); celá kniha ještě vytištěná není
 tagy: [genealogie, kniha, typst, sazba, styl, vojaci, povolani]
@@ -20,6 +20,9 @@ model napsat tutéž látku ve třech stylech a vybrat, a pak každou korekturu 
 Celá kniha zatím napsaná ani vytištěná není – co platí pro tisk, je odhad, ne zkušenost. Do 26. 11. 2026 přibyly třetí zkušební
 sazba (33 stran A4 se dvěma kapitolami, převod rukopisu a kontrola PDF skriptem), ukázka podoby knihy na 15 stranách a průzkum
 cen tisku; šablonu a skripty sdílíme ve skillu [`rodokmen-kniha`](../../../skills/rodokmen-kniha/), složka `sazba/`. Od 19. 11. psaní a sazba stojí, dokud nejsou hotové podklady.
+Podle šablony mezitím vznikla první celá zkušební kniha – sestavil ji jiný uživatel, Michal (na GitHubu `krutis`), a poslal zpět
+opravy a pravidla z její korektury (6. 12. 2026). Co je v tomhle textu od něj, je u toho napsané. Naše kniha má k 31. 12. 2026
+podklady pro 179 kusů textu a návrh rozsahu 272 stran; kapitoly psané nejsou.
 
 ## K čemu je
 
@@ -53,6 +56,10 @@ z dat webu tak, aby kniha a web říkaly totéž a aby text netvrdil nic, co dok
 3. **Karty doby** dopředu (oddíl Karty doby): levnější model sbírá, silnější syntetizuje, kritik kontroluje. Kronikář pak nehledá.
 4. **Rozhovor s rodinou a fotky** (oddíl Rozhovor) – jediné, co archiv nenahradí. Dejte si termín před začátkem sazby.
 5. Psaní po kapitolách: kronikář (Opus) → kritik → oprava → sazba (Typst) → korektura autora.
+6. **Pořadí: text, průběžně obrázky, stránky až nakonec** (z Michalovy knihy, 6. 12. 2026). Text kapitoly se píše, jakmile je výzkum
+   její větve hotový. Fotky a nové podrobnosti se přidávají průběžně, Typst sestaví PDF znovu za pár vteřin. **Uzávěrka obsahu** se
+   odvodí zpětně od dodací lhůty tiskárny; teprve po ní se ladí stránky (zalomení, sirotci, umístění fotek). Ruční doladění stran
+   před uzávěrkou rozbije každá nová fotka.
 
 ## Struktura knihy (náš návrh)
 
@@ -63,8 +70,19 @@ z dat webu tak, aby kniha a web říkaly totéž a aby text netvrdil nic, co dok
   Válka a republika (1914–1945) · Rozdělení a setkání (1945–1988) · Dnes. Uvnitř epochy po místech („Na Slovensku", „V Podkrkonoší").
 - Vložené kapitoly tam, kam patří časem: **Amerika** (vystěhovalci, lodě – výslovně jako stopy, ne doložené osudy), **Vojáci v rodině**.
 - Přílohy: seznam předků s jistotou údajů, prameny (archiv, kniha, snímek ke každému zápisu), slovníček povolání a pojmů, rejstřík
-  jmen a míst, obrazová příloha zápisů s přepisem, **Co hledáme dál** (pozvánka ke 2. vydání).
+  jmen a míst, obrazová příloha zápisů s přepisem, **Co hledáme dál** (pozvánka ke 2. vydání; druhá možnost jsou rámečky u odstavců, oddíl Zajímavosti).
 - Odhad rozsahu: 150–190 stran A4. Je to odhad z množství látky, ne měření.
+  Po rozepsání na kusy (25. 12. 2026) vyšlo 272 stran; předkové 9. a starších generací jsou v tabulce a jen osm příběhů z nich má vlastní stranu.
+
+**Z korektury první celé zkušební knihy (Michal, 6. 12. 2026).** Její čtenář ji nazval „dobrý základ, ale hodně nedotažené“; nejvíc chybělo:
+
+- **Doklady v obraze, ne jen v popisu.** Výřezy matrik, kronik, listin a map u textu, který se o ně opírá, čitelně a s popiskem,
+  kde je hledané jméno. Chybí-li snímek zápisu, o který se text opírá, jde na seznam ke stažení dřív, než se kapitola sází.
+- **Vějíř předků ukazuje, co data mají.** Prázdnější vějíř, než je strom v datech, čte čtenář jako chybu. Počet osob ve vějíři porovnej
+  skriptem s daty; nejistý předek zůstane a odliší se stylem (čárkovaně, šedě).
+- **Rodinné listy uvnitř kapitol** u generace, o které se vypráví, a plné (děti s daty a místy, sňatky, domy, povolání). List s jedním
+  dvěma údaji na celé straně do knihy nepatří; údaje jdou do textu nebo do stromku.
+- **Jedna číselná řada generací** ve vějíři, listech, nadpisech i rejstříku, počítaná skriptem z čísla osoby.
 
 ## Styl psaní
 
@@ -85,7 +103,8 @@ Nechali jsme model napsat tentýž sňatek (1833, podruh a dcera sedláka, smí�
 4. **Lidé jednají** (vedl k oltáři, koupil, odešel); věk, dům a povolání jsou kostra každé životní zastávky.
 5. **Bez citů, které doklad nenese.** Smí být „podruhé ovdověla ve 28 letech", nesmí „s těžkým srdcem".
 6. **Jedna generace = jeden souvislý oddíl** (3–8 odstavců): svatba → děti → práce a dům → smrt.
-7. Věty střídavě 12–28 slov (odstavec smí mít nejvýš jednu kratší větu, když nese pointu), odstavce 4–8 vět, žádné odrážky v příběhových kapitolách.
+7. Žádné odrážky v příběhových kapitolách, odstavce 4–8 vět. Do verze 1.4.0 tu stálo i předepsané rozpětí délky vět (12–28 slov);
+   dnes modelu dáváme tón, obecná pravidla a list faktů, ne počty slov (oddíl Psaní z listu faktů).
 8. **Jména podle zápisu.** Bez umělého přechylování (Catharina Figura, „s Annou Rosztás"); pravopis podle doby (Adamkovits →
    Adamkovics → Adamkovič), v rejstříku všechny podoby.
 9. **Vztah ke čtenáři jen z čísla osoby** (viz výše).
@@ -98,6 +117,25 @@ Nechali jsme model napsat tentýž sňatek (1833, podruh a dcera sedláka, smí�
 13. **Z rodinných dokladů se cituje doslova** tam, kde to zní dobově, s poznámkou, odkud citace je.
 14. **Vojáci s úplnými podrobnostmi** (oddíl níže).
 15. **Povolání v původním tvaru, překlad a výklad** (oddíl níže).
+16. **Bez slova „autor“ v tištěném textu.** Osoba č. 1 je „autor“ jen v datech; čtenář ji zná jménem: „Cesta k Janovi“, „Janův prapraděd“,
+    ne „Cesta k autorovi“. K témuž jsme došli nezávisle s Michalem (6. a 17. 12. 2026): kniha je pro někoho, ne od někoho.
+
+### Psaní z listu faktů (od 24. 12. 2026)
+
+Model, který dostane k psaní celé podklady, si vybírá sám a občas spojí dvě osoby nebo přidá příčinu. Proto dnes každý kus textu (pár
+předků, vesnice, téma doby; u nás 179 kusů) dostane **list faktů** a pisatel nevidí nic jiného:
+
+- řádek `F1 [jistota] věta` na každý fakt, pod nimi nepovinně `NOSNÉ:` (co má text nést), `NEVÍME:` a `POZOR:` (snadná záměna);
+- za řádkem `=== ZDROJE ===` ke každému faktu klíč zápisu – vidí ho kontrola, ne pisatel;
+- zadání pisateli = tón, pár obecných pravidel a list; délku a stavbu vět nepředepisujeme.
+
+**Kontrola má tři vrstvy:** (1) skript `scripts/kontrola_faktu.py` ve skillu `rodokmen-kniha` vypíše každé číslo, datum, jméno, místo
+a citaci, které v listu nejsou; (2) druhý model čte, co skript nevidí – číslo u jiné osoby, domyšlenou příčinu a pocit, zesílenou jistotu;
+(3) opravuje se jen vadná věta, ne celý text. Proč to má smysl: ve dvou zkouškách po 21 textech tří modelů našla věcná kontrola nejdřív
+5 chyb, a když jsme povolili volnější pravidla a delší strany, 14 (17. a 18. 12. 2026). Volnější tón tedy ano, ale s kontrolou proti listu.
+**List stárne s daty:** po jedné noci hledání jsme ze 178 listů museli změnit 35 a čtyři tvrzení v nich neplatila.
+**Styl vybírá čtenář z ukázek:** tatáž osoba a tatáž fakta v několika podobách vedle sebe, pod stejným písmenem vždy stejný model,
+u každé volby doporučení a důvod.
 
 ## Zajímavosti
 
@@ -112,16 +150,21 @@ Každá zajímavost má v knize jedno ze čtyř míst (vedeme to v JSON, skript 
 |---|---|
 | hlavní text | osud, životní událost, vše vojenské, dům jako kotva rodu, Amerika – jako důvod, proč odstavec vzniká |
 | postranní sloupec | drobnost dokladu nebo zvyku: křížky místo podpisu, pravopis jména v čase, přečíslování domu, farář, který zapsal půl rodu |
-| příloha Co hledáme | otázka bez odpovědi (dvě kandidátky křtu, neznámé úmrtí) |
+| příloha Co hledáme, nebo rámeček na místě | otázka bez odpovědi (dvě kandidátky křtu, neznámé úmrtí) |
 | vynechat | bez výpovědi, nebo zakázané rozhodnutím rodiny |
 
 Test definice na 51 zajímavostech: hlavní text 30, postranní sloupec 14, příloha 3, vynechat 4. Kritik pak kontroluje seznam
 „zajímavost → odstavec nebo glosa" a hlásí, co vypadlo.
 
+**Kam s otázkami bez odpovědi – dvě možnosti, vyber jednu pro celou knihu.** Náš návrh má přílohu Co hledáme a v textu nejvýš jednu
+větu („úmrtí nemáme“). V Michalově zkušební knize se příloha neosvědčila (6. 12. 2026): otázky na konci čtenáře nezajímaly a hlavní text kvůli
+nim nesl záporné věty. Dává proto **rámeček Co hledáme přímo k odstavci**, kterého se otázka týká (jeden až čtyři body: co chybí a kde by
+to mohlo být), a hlavní text o mezeře mlčí. Na straně smí být jen jeden rámeček a rodinný list se počítá. My jsme rámeček v sazbě nezkoušeli.
+
 ## Vojáci v rodině
 
 Každý voják jde do hlavního textu, i sourozenec nebo boční příbuzný. Ke každému kapitola vyplní **devítibodovou osnovu**
-a co chybí, řekne jednou větou („setninu seznam ztrát neuvádí") a otázku dá do přílohy:
+a co chybí, řekne jednou větou („setninu seznam ztrát neuvádí") a otázku dá do přílohy, nebo to nechá jen na rámečku Co hledáme (podle zvolené varianty):
 
 1. útvar v celé hierarchii (pluk, prapor, setnina / eskadrona / baterie, u 20. století divize a sbor, posádka, doplňovací okres);
 2. hodnost a funkce – jen doložená (pluk měl i kováře, písaře, kulometčíky; „vojín v záloze u jezdeckého pluku" neznamená „jezdec");
@@ -155,6 +198,13 @@ Rozdělení práce: sběr Sonnet (do vlastní složky, nic do dat); karty povol�
 mimo jiné proto, že nástroj na čtení webu nečte PDF – hlavní session pak železnici dohledala sama v primárních pramenech
 (dobová encyklopedie drah 1912, diplomová práce o sociálních dějinách drah, vládní nařízení 1927; odkazy v [`zdroje.md`](zdroje.md)).
 U zedníka, krejčího, čeledi a dělostřelce kolem 1848 zůstalo hodně „nevíme" – a karta to tak říká.
+
+**Kontext doby u každého období, i ve 20. století** (z Michalovy knihy, 6. 12. 2026). Jedna časová osa na začátku nestačí. Každé
+období, ve kterém předkové žili, dostane kontext ve třech úrovních – země, Evropa, svět – a u každé události větu, jak dopadla na lidi
+v té obci a v tom povolání, jen z karty doby. Osu rodiny a doby vedle sebe sází od verze 1.5.0 prvek `::: letopis` (rok, obec nebo doba, rodina).
+
+**Jedna databáze doby pro víc knih téže rodiny** (tentýž návrh): karta = jedno téma, ne kapitola jedné knihy; nese roky, místa, prameny
+s citací, štítek jistoty a seznam knih a kapitol, které ji používají; index karet čte pisatel dřív, než napíše novou; zapisuje jeden správce.
 
 ## Rozhovor s rodinou
 
@@ -303,7 +353,7 @@ a rámečky „use sparingly“ (šetrně) a nejdřív zkusit víc místa, žád
     seznam let; události rodiny jsou v ní kurzívou, bez podbarvení.
 11. **Nejistý údaj se značí jen v poznámce pod čarou** (rozhodnuto 29. 11. 2026): text tvrdí prostě, nejistota a pramen jdou do poznámky.
 12. **Začátek části knihy:** mapa tehdejšího státu s tečkami míst rodiny a tři údaje o době (stát, panovník, peníze a úřední řeč);
-    **cesta k autorovi** (řádek jmen od předka k autorovi knihy) pod nadpisem kapitoly rodu.
+    **cesta k osobě č. 1** (řádek jmen od předka k tomu, pro koho kniha vzniká; v knize nadepsaná jeho jménem) pod nadpisem kapitoly rodu.
 13. **Papír je bílý i na obrazovce a v PDF** (1. 12. 2026). Kniha se tiskne na bílý papír a náhled má ukazovat výsledek tisku.
     Do 30. 11. měla ukázka nažloutlý tón (#fbf8f1) a mapy i šedé písmo na něm vypadaly jinak než na bílé. Nažloutlé pozadí
     patří jen do obrázků, kterými se kniha ukazuje na webu.
@@ -361,6 +411,31 @@ skillu `rodokmen-kniha`, oddíl Sazba, odrážka „V šabloně zatím není“.
 - Obrázek širší než sloupec vybíhá do postranního sloupce na vnější straně; glosy se mu vyhnou samy.
 - Ke každému zápisu z matriky ukládáme vedle výřezu i celou stranu knihy s původem (archiv, signatura, snímek, odkaz) – do knihy jde
   strana s vyznačeným zápisem, nebo výřez.
+- **Fotka s popiskem vepsaným do obrázku není pro tisk** (Michal, 6. 12. 2026): od rodiny si vyžádej čistý sken, popisek jde pod fotku
+  textem, kde ho jde opravit a kde má písmo knihy.
+
+### Velikost obrazů (rozhodnuto 7. a 14. 12. 2026)
+
+Po ukázce s malými portréty a mapkami přišel verdikt: „takto malé obrázky se do knížek a kronik nedávají“. Malý smí být jen znak, značka
+nebo panovník v roli „kdo vládl“. Obraz má proto vždy jednu z pevných šířek a každý druh svou nejmenší velikost:
+
+| Druh obrazu | Nejmenší | Běžná |
+|---|---|---|
+| znak, pečeť, viněta | 21 mm | 21–42 mm |
+| portrét jedné osoby | 56 mm | 81–120 mm |
+| skupinová fotografie | 120 mm | 170 mm |
+| pohled na obec, dům, krajinu | 70 mm ve dvojici přes 170 mm, jinak 120 mm | 120–170 mm |
+| mapa a plán | 120 mm jako přiznaný výřez, celá mapa 170 mm | 170 mm nebo strana |
+| doklad, který má čtenář číst | malá písmena po vytištění aspoň 1,4 mm | 170 mm nebo strana |
+
+Čísla v mřížce 120 + 8 + 42 mm jsou náš návrh potvrzený nad vzorníkem, z literatury je jen mez čitelnosti písma (Legge a Bigelow 2011)
+a 300 bodů na palec. **Když se obraz nevejde:** (1) méně obrazů a větší; (2) další strana, třeba obrazová proti textové; (3) obraz, který je
+jen ozdobou, vynechat. Zmenšit ho pod mez nebo kvůli němu potichu zkrátit text mezi možnosti nepatří. Ležatá mapa se dá otočit přes celou
+stranu (`{strana=nalezato}`), obraz na výšku vyplní zbytek strany (`{strana=zbytek}`), víc fotek srovná do řady `::: fotky`.
+
+**Krácení textu na stranu.** 6. 12. 2026 napsali pisatelé víc, než se na strany vešlo, a řídící konverzace text krátila podle měření
+přetečení. Vypadla tak i zajímavá místa a výhrady k jistotě. Od té doby: co se škrtá, se vypíše uživateli; zajímavost ani výhrada
+k jistotě se neškrtá a místo škrtu se raději přidá strana.
 
 ### Místní dějiny, obrazy doby a mosty v čase (2.–6. 12. 2026)
 
@@ -379,7 +454,8 @@ skillu `rodokmen-kniha`, oddíl Sazba, odrážka „V šabloně zatím není“.
 - **Kontext doby smí knihu rozšířit** („rodokmen a zároveň dějepis“): panovník, doprava před železnicí a po ní, plat povolání
   a co znamenal. Karty povolání stavíme na Slovníku spisovného jazyka českého a Ottově slovníku naučném (28 karet), karty vojenských útvarů na
   schematismech z let 1897, 1907 a 1914; 308 tvrzení převzatých z druhé ruky jsme prošli a označili doloženo / opraveno / jen sekundární.
-- **Vztah k autorovi u prvního představení předka v kapitole** („prapraděd autora“); čtenáři z rodiny si vztah k sobě odvodí.
+- **Vztah k osobě č. 1 u prvního představení předka v kapitole**, jejím jménem („Janův prapraděd“, pravidlo stylu 16) a vždy spočítaný
+  z čísla (`scripts/vztah.py` skillu `rodokmen-jistota`); čtenáři z rodiny si vztah k sobě odvodí.
 - **Stromek příbuzenství:** podobu jsme vybírali ve třech kolech obrázků; čtrnáct podob na vymyšlené rodině je ve skillu
   `rodokmen-kniha` (`sazba/stromky/`), osm z nich kreslí přiložené skripty. Kartuši čekáme jen na slavnostních stranách, ne
   u každého příběhu – v sazbě ani v tisku zatím nevyzkoušeno.
@@ -397,6 +473,24 @@ Zadání: A4, asi 200 stran barevně, pevná vazba, 4 kusy, Česko. Ceny s DPH z
 Fotokniha podle průzkumu nebere hotové PDF knihy: stránky se do editoru vkládají jako obrázky, u 200 stran pracně (v editoru jsme to nezkoušeli).
 Zkušenost někoho s podobnou zakázkou (150–250 stran, barevně, do 10 kusů) jsme na fórech nenašli. Neověřené zůstává: export
 pro tiskárnu (PDF/X, CMYK, spadávka 3–5 mm), výpočet hřbetu obálky a lhůty konkrétní tiskárny.
+
+**Kolik listů vazba unese (weby knihařů, čteno 25. 12. 2026).** Pevné desky z diplomových prací končí podle dílny na 120 až 150 listech,
+jiné vážou 270 až 340 listů kancelářského papíru 80 g; u šité vazby V8 uvádí jedna knihárna blok 3–50 mm. Přepočet na silnější papír: limit
+v listech × 0,10 mm, děleno tloušťkou zvoleného listu. Matná křída 115 g má také 0,10 mm, takže limit platí beze změny; přírodní papír
+120 g má 0,14 mm a ze 150 listů zbude 107. Pro nás z toho vyšlo 272 stran (136 listů, hřbet asi 13,6 mm) na matné křídě 115 g; 272 je
+násobek 16, takže se dá složit i do šitých složek. U dílny s limitem 120 listů by neprošla a do fotoknihy s nejvýš 202 stranami se nevejde – limit
+ověř dřív, než se rozvrhnou strany. Nic z toho jsme zatím nevytiskli.
+
+**Fotokniha, nebo hotové PDF (průzkum Michala z 6. 12. 2026; rozměr a strop stran jsme ověřili 31. 12. 2026 na cewe.cz).**
+
+- **Česká CEWE hotové PDF knihy podle něj nebere.** Služba „PDF to Book“ běží u zahraničních poboček (Velká Británie, Maďarsko); u nás
+  jde kniha do programu CEWE fotosvět po stranách jako obrázky 300 dpi (`pdftoppm -r 300 -png kniha.pdf strana`), vložené přes celou stranu
+  i se spadávkou. Text se tím stane obrázkem; ostrost ověř na zkušební straně.
+- **Formát „Velká A4“ má přibližně 21 × 28 cm, nejvýš 202 stran** (cewe.cz, 31. 12. 2026). Není to A4: sazba se přepne na
+  `FORMAT=fotokniha` (ořez 210 × 280 mm, spadávka 3 mm) a strany se zalomí znovu. Přesný rozměr odečti v programu po založení knihy.
+- **Podle Michala** nejméně 26 stran a přidává se po čtyřech, první strana leží vpravo a poslední vlevo, obálka a hřbet se dělají v editoru.
+- **Copy centra s pevnými deskami** berou hotové PDF A4. Bezpečné PDF pro ně: přesně A4 bez spadávky a ořezových značek, fotky, mapy
+  a barevné plochy nejméně 10 mm od kraje, obrázky 300 dpi ve výsledné velikosti, sRGB, sudý počet stran.
 
 ### Kontrast, tenké čáry a drobné písmo v tisku (1. 12. 2026)
 
@@ -436,13 +530,13 @@ nese střípek jen jako odkaz, ne jako kopii – jinak by vznikl druhý zdroj pr
 |---|---|
 | ladění stylu, koncept, šablona sazby | hlavní session s autorem (silný model, jen tahle fáze) |
 | sběr kontextu doby | Sonnet, výstup do vlastní složky, stránkovat do konce, „hotovo" až s výčtem, co se nenašlo |
-| karty doby, psaní kapitol (plán) | Opus (vlastní agent „kronikář" se zadáním: každé tvrzení buď v datech, nebo v kartě doby, nebo v poznámce jako otázka) |
+| karty doby, psaní kapitol (plán) | silný model, kterého styl si čtenář vybral z ukázek (u nás ve výběru Opus a GPT-6-Astra); dostane tón, obecná pravidla a list faktů |
 | faktická kontrola kapitoly | kritik s čerstvým kontextem, nikdy slabší model než autor, proti datům webu a kartám; u zkušebních kapitol dvě kola |
 | stylistická revize | druhý model (GPT) jen u kapitol bez žijících osob |
 | sazba podle hotové šablony | Sonnet |
 
 ## Otevřené otázky
 
-- Kolik práce dá celá kniha (máme 33 stran zkušební sazby se dvěma kapitolami; odhad 10–12 kapitol × kronikář + kritik + oprava).
+- Kolik práce dá celá naše kniha (máme 33 stran zkušební sazby se dvěma kapitolami a podklady pro 179 kusů textu; Michalova zkušební kniha hotová je, čas jejího vzniku neznáme).
 - Jak dopadne tisk: export pro tiskárnu (PDF/X, CMYK, spadávka 3–5 mm, hřbet podle počtu stran) jsme zatím nezkoušeli.
 - Zda Sonnet zvládne souvislý text kapitoly stejně jako Opus – nemáme měření.

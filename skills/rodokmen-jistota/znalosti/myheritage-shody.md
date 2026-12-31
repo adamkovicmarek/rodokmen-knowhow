@@ -55,6 +55,17 @@ sourozenci stejného jména (starší dítě zpravidla zemřelo) a různé tvary
 - po nahrání si v službě otevřete její vlastní kontrolu konzistence a položky projděte: co je chyba exportu, opravte v exportu
   a nahrajte znovu – ruční oprava na webu služby se při dalším nahrání ztratí.
 
+**Soubor, který projde kontrolou konzistence, může být pořád vadný (25.–30. 12. 2026).** Kontrola hledá rozpory v letech; chybu
+v obsahu nevidí. Srovnání hotového souboru s daty osobu po osobě našlo jednu obec zaměněnou za jinou, „ml.“ jako příjmení, 12 míst
+sňatku a úmrtí převzatých ze zápisu někoho jiného, hypotézy v povolání a bydlišti jako fakt, 126 dávno mrtvých bez úmrtí a jednu možná
+žijící osobu vedenou jako mrtvou. Co jsme z toho zavedli:
+
+- místo jen z vlastního zápisu osoby; hypotézy do souboru nejdou; kdo může žít, má jen jméno, narození a sňatek;
+- interní slova (čísla řádků deníku, klíče zápisů, čísla karet) hlídá vlastní seznam – v `kontrola_gedcom.py` přepínač
+  `--zakazana-slova <soubor>`;
+- čištění textu nesmí nic zahodit potichu: export porovná text před a po a bez zapsaného důvodu ztráty soubor nezapíše;
+- upozornění, která jsou po ověření v pořádku, mají seznam s důvodem (`--overena <soubor>`); když se údaj změní, kontrola to ohlásí.
+
 **Místa pište do souboru plným názvem: obec, případně část obce, okres, stát** (zkušenost z 29.–30. 11. 2026). MyHeritage žádný
 krok pro určení míst nemá, holý název vsi tam zůstane bez okresu. Rodokmeny Online holé názvy určují samy a dvě naše vsi přiřadily
 ke stejnojmenným obcím v jiném kraji. Pomohla převodní tabulka z holého názvu na plný, kterou export použije u každého místa,

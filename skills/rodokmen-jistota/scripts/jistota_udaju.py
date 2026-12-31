@@ -33,7 +33,6 @@ Z příkazové řádky (bez -I; místo --data jde nastavit proměnnou RODOKMEN_D
 """
 from __future__ import annotations
 
-import json
 import re
 import sys
 
@@ -254,15 +253,14 @@ def export_jistot(osoby: dict[int, dict], zaznamy_seznam: list[dict]) -> dict[st
 
 
 def main(argv: list[str]) -> int:
-    from spolecne import ChybaDat, nacti_py, slozka_dat
+    from spolecne import ChybaDat, nacti_osoby, nacti_zaznamy, slozka_dat
 
     try:
         data, _ = slozka_dat(argv)
-        osoby = nacti_py(data / "osoby.py")["P"]
+        osoby, zaznamy = nacti_osoby(data), nacti_zaznamy(data)
     except ChybaDat as chyba:
         print(f"CHYBA: {chyba}", file=sys.stderr)
         return 2
-    zaznamy = json.loads((data / "zaznamy.json").read_text(encoding="utf-8"))
     try:
         vystup = export_jistot(osoby, zaznamy)
     except ChybaJistoty as chyba:

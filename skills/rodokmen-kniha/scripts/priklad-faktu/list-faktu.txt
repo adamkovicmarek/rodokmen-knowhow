@@ -1,0 +1,16 @@
+# Vzor listu faktů pro kontrola_faktu.py. Rodina Novákových je vymyšlená.
+F1 [jisté] Václav Novák se narodil 3. 3. 1801 ve Lhotě v domě č. 12. Otec Matěj byl chalupník.
+F2 [jisté] Dne 14. 5. 1828 se oženil s Annou Dvořákovou z Kolína. Bylo mu 27 let, jí 22.
+F3 [pravděpodobné] Chalupu č. 12 převzal po otci nejspíš v roce 1830.
+F4 [jisté] Kronika obce píše o požáru mlýna v červenci 1836: „vyhořel mlýn i se stodolou“.
+F5 [od rodiny] Novákovi si vyprávěli, že při hašení pomáhala celá ves.
+F6 [jisté] Václav zemřel 21. 11. 1862, bylo mu 61 let.
+NEVÍME: Jak se Václav s Annou poznali. Kolik měli dětí.
+POZOR: Převzetí chalupy je jen pravděpodobné, psát „nejspíš“.
+=== ZDROJE ===
+F1: matrika narozených Lhota 1784–1810, snímek 57
+F2: matrika oddaných Kolín 1820–1835, snímek 112
+F3: odvozeno z gruntovní knihy, folio 48
+F4: kronika obce Lhota, strana 31
+F5: nahrávka rozhovoru z roku 1990
+F6: matrika zemřelých Lhota 1850–1870, snímek 88

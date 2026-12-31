@@ -135,6 +135,20 @@ Jak to děláme teď:
   a zkráceného kmene s hvězdičkou.
 - **Tištěné PDF s textovou vrstvou** (soupis 1651) mívá pokažené kódování; převod cp1252 → cp1250.
 
+### Zesílení vybledlého písma nepomohlo (změřeno 19. 12. 2026)
+
+Na 30 nejvybledlejších zápisech měřicí sady (223 polí, každou úpravu četl Opus naslepo třikrát) bylo správně 75,6 % polí z originálu,
+75,0 % po zvýšení kontrastu a 74,6 % po odečtení pozadí. Rozdíly jsou stejně velké jako kolísání mezi třemi čteními téhož obrázku.
+Přínos větší než asi 2 body vzorek vylučuje. **Výřez dávej čtenáři bez úprav.** Úprava mění, která pole se přečtou, ne kolik jich je;
+jestli se dá zesílení použít jako druhý pohled na sporné místo, jsme neměřili.
+
+### Kde v knize hledat: vlastní zápisy jako mapa (změřeno 20. 12. 2026)
+
+Snímek hledaného roku jde odhadnout z už přečtených zápisů téže knihy (nejbližší známý bod před a po). Prostý odhad se u nás o víc než
+pět snímků mýlil u 21 % zápisů; když u knih řazených po vsích bral jen body téže vsi, kleslo to na 9 %. Přesná trefa (do dvou snímků)
+zůstala na 25 %, takže odhad šetří listování, ale nenahrazuje ho. Podobnou mapu knihy umí ukládat plugin rodokmen od verze 0.13.0
+(`tools/knihy.py`); náš vlastní skript proto nesdílíme. Pravidlo pro knihy po vsích platí i tam.
+
 ## 6. Písařské pasti, které nás stály čas
 
 | Past | Případ | Obrana |

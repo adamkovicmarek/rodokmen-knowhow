@@ -42,7 +42,31 @@ datem prvního a posledního zápisu prošlého úseku, měsíce čtené ze záp
    - **Diakritika oběma směry:** některé portály diakritiku ignorují (Kramerius – příjmení shodné s obecným slovem vrátí každý výskyt),
      jiné hledají doslova – 23. 11. 2026 dotaz bez háčku v policejních přihláškách Národního archivu nepokryl tvar příjmení s háčkem.
      Dotaz vždy s diakritikou i bez ní a ve všech pravopisech.
+   - **FamilySearch má čtyři hledací plochy s různým pokrytím** a negativ platí jen pro tu, kterou jsi prošel: (1) jmenný rejstřík
+     (Records), (2) plnotext ve strojově přečteném rukopisu (Full-Text Search, jen u části sbírek), (3) katalog podle místa, autora
+     nebo čísla filmu (číslo piš celé i s nulami na začátku), (4) procházení snímků podle místa (Explore Historical Images) – bývají
+     tam i nově naskenované knihy, které ještě nemají kartu v katalogu farnosti ani rejstřík. „Image Index: No indexes are available“
+     u jednoho snímku neříká nic o celém filmu; „Full-Text Search unavailable“ neznamená, že chybí jmenný rejstřík. (Převzato ze skillu
+     `sliday/genealogy-research`; jak plnotext pokrývá české knihy, jsme neměřili.)
+   - **Kramerius – zkomoleniny ze strojového čtení:** server hledá slovo doslova, diakritiku ignoruje a neskloňuje; strojové čtení
+     fraktury plete písmena (B→V/N, f→s, n→u, e→c). U slov od 7 písmen v tisku před rokem 1945 přidej dotaz
+     `text_ocr:Slovo~1 AND NOT text_ocr:Slovo` (jedno písmeno jinak; `~1` v uvozovkách nefunguje, piš `text_ocr:(Johann AND Krombholz~1)`;
+     u krátkých slov vrací jiná slova). Česky i tvar `Slovo*`. (Převzato ze skillu `vzoha/dejiny-domu-skill`.)
+   - **Kramerius – nula zásahů neznamená, že ročník nemá přečtený text.** Fulltextový index nemusí znát celé ročníky, i když text
+     stran existuje. Podezřelá je nula u běžného slova nebo v letech, kdy titul jinak nálezy má: otevři jednu stranu ročníku
+     a ověř, že text má. Bez indexu se hledá jen čtením stran vybraného období. (Tentýž skill.)
    - Vždy: soupis nebo inventář na webu instituce; když nic, dotaz archivu e-mailem (posílá uživatel) – to je stupeň 3.
+4a. **Kontrolní dotaz před každým negativem (od 19. 12. 2026).** Než zapíšeš „dotazem nenalezeno“, polož stejný dotaz stejnou cestou
+   (stejná adresa, filtr, nástroj) na pramen nebo osobu, o kterých víš, že v portálu jsou. Nevrátí-li je, neplatí metoda – zapiš
+   „nevyřešeno (kontrolní dotaz selhal)“, ne negativ. Projde-li, platí jen způsob dotazu, ne úplnost sbírky. Čtyři pasti, které dávají falešnou nulu:
+   - **nedonačtená stránka:** záhlaví tabulky bez řádků nebo počítadlo `0` před vykreslením výsledků – počkej na počet výsledků nebo
+     na výslovné „nic nenalezeno“;
+   - **filtr z adresy se nepoužil:** portál parametr (rok, místo) nemusí převzít, mezera `%20` a `+` mění výsledek – porovnej filtry
+     viditelné ve formuláři s vrácenými řádky;
+   - **stránkování:** seznam se může otevřít na poslední straně – ověř první a poslední stranu a počet položek, než napíšeš „prošel jsem vše“;
+   - **jednotka shody:** plnotext najde slovo kdekoli na stránce inventáře nebo novin, ne v jednom zápisu – jméno a obec na téže
+     stránce často patří ke dvěma různým věcem.
+   Opravíš-li jméno, roli, datum nebo místo, projdi, které dřívější dotazy stály na chybné hodnotě, a zopakuj je.
 5. **Zadání pomocníka** obsahuje větu: „Když pramen nenajdeš, napiš přesně, jakými dotazy a cestami jsi hledal, a navrhni dvě další
    cesty. Nepiš, že pramen není – piš, že jsi ho těmito dotazy nenašel.“
 6. **Kritik** dostává jako kritérium: každé „není“ v dávce má uvedený stupeň ověření; stupeň 0 a 1 vydaný za „není“ je zásadní nález.

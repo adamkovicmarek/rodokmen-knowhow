@@ -7,7 +7,7 @@ příbuzní. Bral bych informace na parte s velkou vahou.“ Ze zhruba 790 nále
 běhu) – co navrhne snížit, se sníží. Proto musí zadání chtít oba směry.
 
 Definice agenta-kritika je obecná (výchozí postoj „závěr neplatí, dokud se neukáže opak“) a neměníme ji – slouží i jiným projektům.
-Váhu dokladů mu proto musí dát **zadání**. Každé zadání kritika nad daty rodokmenu obsahuje těchto osm bodů.
+Váhu dokladů mu proto musí dát **zadání**. Každé zadání kritika nad daty rodokmenu obsahuje těchto osm bodů a oddíl Odporující si zápisy na konci.
 
 ## 1. Nález má dva směry
 Do zadání napiš: „Nálezem je i **podceněná nebo vyřazená opora** – údaj vedený níž, než pravidla dovolují, opora vynechaná z výčtu,
@@ -71,3 +71,7 @@ nenalezeného.
   (20. 11. 2026: tři ze šesti druhých kol našla chybu, kterou vnesla oprava navržená kritikem v kole 1).
 - Do deníku práce vedle počtu nálezů a zásadních nálezů píše i „zvýšeno N“ – když je to dlouhodobě nula, zadání je zase jednostranné.
 - Spor o váhu opory, kterou zná jen rodina (kdo co schovává, kdo komu říkal strýc), je otázka pro uživatele, ne pro kritika.
+
+## Odporující si zápisy (od 22. 12. 2026)
+Jeden nesedící údaj (věk, jméno, dům) není sám důvod vazbu zrušit: chybný může být právě ten zápis, který nesedí. Nálezem je i vazba
+odmítnutá kvůli jedinému rozporu, když ji drží dva a víc nezávislých zápisů. Plné znění: `SKILL.md`, oddíl Jistota u každého údaje.

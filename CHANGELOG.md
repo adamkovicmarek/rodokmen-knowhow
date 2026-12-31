@@ -1,5 +1,66 @@
 # Změny
 
+## 1.5.0 – 31. 12. 2026
+
+**Opravy šablony knihy, oprava návodu ke starým mapám, návod pro hledání v USA a nové kontrolní skripty.** Část změn navrhl
+Michal ([krutis](https://github.com/krutis)), který podle šablony sestavil první celou zkušební knihu
+([návrh č. 1](https://github.com/adamkovicmarek/rodokmen-knowhow/pull/1)).
+
+**Opravy – týkají se i toho, co už máte hotové**
+
+- **Ztracená poznámka na okraji** (`sazba/md_na_typst.py`): glosa, vzpomínka, rámeček nebo stromek na okraji, které v rukopisu stály až za
+  obrázkem nebo mapou přes celou šířku, z knihy bez hlášky zmizely. Teď stojí vedle textu pod nimi. **Kdo sázel verzí 1.4.0 a starší, ať knihu znovu
+  vysází a zkontroluje, že mu na stranách nic nechybí** – strana, na kterou se text vrátil, může být plnější.
+- **Hvězdička narození** (`sazba/md_na_typst.py`): „Jan (*1801) a Anna (*1805)“ se vysázelo bez hvězdiček a zčásti kurzívou. Teď hvězdičky zůstávají
+  a `*1848*` je dál kurzíva.
+- **Iniciála u krátkého začátku kapitoly** (`sazba/sablona.typ`): má-li první odstavec jediný řádek, velké písmeno už nezasahuje do obrázku pod ním.
+  Text pod ním se posune asi o 6 mm, takže plná strana může přetéct; měření to ohlásí.
+- **Text za názvem bloku** (`sazba/md_na_typst.py`): nadpis napsaný například za `::: osa` se do knihy nedostal a převod nic nehlásil. Teď převod
+  skončí chybou s číslem řádku; nadpis patří nad blok jako `## Nadpis`.
+- **Měření hotového PDF** (`sazba/mereni.py`) hlídá i obrázky přesahující sazební obrazec, dřív jen slova. Kniha, která měřením dřív prošla,
+  proto teď může mít nález.
+- **Zdvojené uvozovky** v bloku „Vypráví rodina“ (`sazba/sablona.typ`): citát vycházel jako „„…““. Našel a opravil Michal. Kdo blok
+  použil, ať knihu znovu vysází.
+- **Zacyklení převodu rukopisu** (`sazba/md_na_typst.py`): obrázek s mezerou v cestě nebo poznámka bez dvojtečky převod nikdy
+  nedokončily. Teď skončí chybou s číslem řádku. Našel a opravil Michal.
+- **Staré mapy** (`rodokmen-jistota`): návod tvrdil, že čísla domů nesou i císařské otisky. Nesou jen čísla parcel; čísla domů jsou na
+  indikačních skicách a každý kraj je zapisoval jinak. Kdo podle otisku určoval dům, ať to ověří na skice.
+- **`kontrola_gedcom.py`:** soubor, ze kterého se nepřečetla žádná osoba, prošel jako bez nálezu. Teď je to chyba a výpis vždy začíná počtem osob
+  a rodin. Skript nově čte i děti zapsané jen ve vlastním záznamu a křest se značkou BAPM.
+- **`kontrola_stromu.py`:** „ml.“ a „st.“ už nejsou příjmení, sňatek s jiným partnerem není sňatek rodičů, léta se spojovníkem se čtou jako s pomlčkou
+  a rozpětí narození („* 1810–1812“) se už nečte jako rok úmrtí.
+
+**`rodokmen-kniha`**
+
+- Formát `FORMAT=fotokniha` (ořez 210 × 280 mm, spadávka 3 mm) vedle A4; výchozí A4 se nemění (Michal).
+- Nové nepovinné prvky šablony: `::: letopis` (rok, obec a rodina vedle sebe), `::: fotky` (řady fotografií stejné výšky) a obraz přes
+  zbytek strany nebo naležato (`{strana=zbytek}`, `{strana=nalezato}`). Rukopis bez nových prvků se sází jako dřív, až na opravy výš; některé dřív tiché
+  chyby rukopisu (prázdná `ikona:`, výřez nad 100, prázdný blok `::: cesta`) teď převod zastaví.
+- Nový skript `scripts/kontrola_faktu.py` a postup psaní z listu faktů: vypíše každé číslo, datum, jméno, místo a citaci v textu,
+  které v podkladech nejsou.
+- Kontrolní seznam celé knihy nad hotovým PDF, pravidlo „bez slova autor v tištěném textu“, vějíř a rodinné listy, kontext doby ve
+  20. století a průzkum tisku fotoknihy (Michal). Otevřené otázky smějí stát v příloze, nebo v rámečku přímo u odstavce.
+- Rozpětí 12–28 slov na větu už nepředepisujeme; délka vět se jen střídá.
+- Nejmenší velikosti obrazů podle druhu, co dělat, když se obraz nevejde, a kolik listů unese která vazba.
+
+**`rodokmen-jistota`**
+
+- Nový návod `reference/usa.md`: kde začít, čísla sbírek, sčítání, občanství, úmrtí, fary, nekrology a pasti.
+- Odporující si zápisy: chybný může být kterýkoli, jeden nesedící údaj vazbu neruší.
+- „Není“ až po kontrolním dotazu na záznam, který v portálu určitě je; čtyři pasti falešné nuly; FamilySearch a Kramerius podrobněji.
+- `scripts/kontrola_gedcom.py` hlídá i chyby, které hlásí Rodokmeny Online a MyHeritage; přepínače `--overena` a `--zakazana-slova`. Je přísnější,
+  takže soubor, který dřív prošel, teď může mít nálezy, hlavně v poznámkách.
+- Nový skript `scripts/vztah.py`: příbuzenský vztah z čísla předka a kontrola slov „babička / pra-“ v textu.
+- Mapa matrik a Index matrik jako nápověda, tempo a úklid nočního běhu, dopisy cizím institucím, měření zesílení vybledlého písma.
+- Plugin rodokmen 0.13.1: co z něj používáme.
+
+**`rodokmen-rozhovory`** beze změny.
+
+**Aktualizace z 1.4.0:** v Claude Code `/plugin marketplace update rodokmen-knowhow`, pak v terminálu
+`claude plugin update rodokmen-knowhow@rodokmen-knowhow` a Claude Code restartujte; kdo skilly kopíroval ručně, smaže staré tři složky a zkopíruje nové
+ze `skills/`. Nic se nepřejmenovalo ani neodebralo. Máte-li vlastní kopii složky `sazba/`, vyměňte ji celou, ne jen jednotlivé skripty. **Předtím
+si z ní odložte svůj rukopis, obrázky a ze `sablona.typ` slovník `BARVY_RODU`** (barvy rodů) i další vlastní úpravy a po výměně je vraťte, jinak dostanete barvy ukázky.
+
 ## 1.4.0 – 16. 12. 2026
 
 - **Jistota podle zdroje místo stupnice 1–7** (`rodokmen-jistota`, `SKILL.md` a `znalosti/jistota-a-kontrola.md`): sedm

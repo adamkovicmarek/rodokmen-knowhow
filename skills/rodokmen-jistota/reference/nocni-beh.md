@@ -30,6 +30,9 @@ běhu (Mac nesmí usnout, strop spotřeby, závěrečné upozornění) si řeš 
    oponentura je součást zápisu, ne volitelný krok na konci.
 6. Založ plán běhu (zadání, kritérium hotovosti, strop spotřeby, vlny, průběh) a aktuální pravidla pomocníků pro tento běh
    (nový běh = kopie posledních pravidel) – stará verze z 1. 11. dovolovala paralelní stahování `xargs -P 5` (bod Souběh níže).
+   Pravidla vyjmenují **tempo pro každý web v prohlížeči, i pro vyhledávací databáze**, a zákaz smyčky dotazů ze stránky: jeden dotaz
+   najednou, 5 s při hledání a 10 s při listování, po každých 15 minutách práce 3 minuty pauza. Doklad: 21. 12. 2026 je pravidla
+   neuváděla a pomocník poslal do jedné databáze asi 2 000 dotazů po 0,3 s.
 7. **Plán, který mění data podle nového čtení:** nejdřív si v pravidlech najdi „shoda čtení jednoho výřezu není doklad“
    (`validace-druhym-modelem.md`, bod 4) a zkušební sadu se „známou pravdou“ ověř po polích (na tom poli opravdu doložená hodnota),
    ne po zápisech. Doklad: 10. 12. 2026 první verze plánu dovolovala sundat značku nejistoty po shodě nového čtení s naším a brala
@@ -69,7 +72,7 @@ běhu (Mac nesmí usnout, strop spotřeby, závěrečné upozornění) si řeš 
   proces, úplnost, zápis, nic nepřeskočeno). Je to druhý kritik vedle oponentury obsahu a ptá se na jiné věci: (1) jsou převzaté
   všechny složky pomocníků – počet řádků deníku ve složce proti deníku **u všech složek běhu**, ne jen u těch, které vypadají
   nepřevzaté; (2) má každý negativ položku seznamu nenalezeného a stupeň; (3) proběhlo doplňkové kolo; (4) jsou opravy z oponentury
-  opravdu v datech; (5) držel se souběh. Běží po opravách dávky a před koncem běhu. Výtěžek čtyř kontrol 28.–29. 11. 2026: první
+  opravdu v datech; (5) držel se souběh a tempo v prohlížeči (tempo poprvé už na prvním milníku pomocníka). Běží po opravách dávky a před koncem běhu. Výtěžek čtyř kontrol 28.–29. 11. 2026: první
   0 zásadních a 4 vážné nálezy (u jedné složky převzaty 4 z 12 řádků deníku, chybělo doplňkové kolo), druhá 4 vážné (ze 13 oprav
   po oponentuře bylo v souborech 10 celých a 3 jen zčásti), třetí 4 vážné (10 nepřevzatých složek), čtvrtá 15 nálezů a 1 zásadní
   („jediný“ na stupni 0 – ten našla i oponentura obsahu). Nepřevzaté složky, chybějící doplňkové kolo a nedotažené opravy oponentura
@@ -113,3 +116,13 @@ běhu (Mac nesmí usnout, strop spotřeby, závěrečné upozornění) si řeš 
 ## Na konci
 `kontrola_stromu.py` (rc 0), `tools/kontrola.py`, testy projektu; řádek do deníku (osoby/zápisy před × po, agenti podle modelů,
 oponentura N nálezů / zásadních / model); `STAV.md` = nová fronta (včetně „neoponováno“); commit; poučení do projektu a sem.
+
+**Úklid po běhu (od 25. 12. 2026).** Po testech a skriptech nesmí zůstat gigabajty. U nás za tři dny zbylo přes 450 záložních složek
+a 5 GB, po jiné noci 36 kopií projektu a 15 GB mezipaměti; velký úklid 25. 12. 2026 zvedl volné místo z 11 na 166 GB.
+- Skript, který si před zápisem dělá zálohu do dočasné složky, ji po úspěchu smaže; test bere dočasnou složku jen z testovacího
+  nástroje (`tmp_path`), ne vlastní.
+- Celá sada testů běží v kopii, kterou nástroj po úspěchu, chybě i přerušení smaže; kopie projektu ručně nezakládat.
+- Skripty, které potřebuje další běh, ulož před závěrečným commitem do složky běhu v projektu – dočasná složka restart nepřežije.
+- Snímek strany, který už na disku je, nestahuj ani nekopíruj znovu.
+- Do závěru napiš volné místo na začátku a na konci a jeden příkaz na úklid; mazání pouští uživatel. Neuvolní-li se na Macu místo ani
+  po smazání, drží ho místní snímky Time Machine (`tmutil listlocalsnapshots /`).

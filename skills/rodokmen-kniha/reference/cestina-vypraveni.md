@@ -75,8 +75,8 @@ jako druhé čtení: našel jiné chyby než kritik téhož modelu, který text 
     dva lidé: ✗ „v knize její farnosti, jeho křest…“ ✓ „v knize nevěstiny farnosti, Andrásův křest…“.
 14. **První věta odstavce řekne, o kom a kdy je řeč. Poslední věta nese pointu:** obraz z dokladu (křížek před jménem, tři
     křížky místo podpisu, koza ve výměnku) nebo důsledek. Shrnutí ani ponaučení na konec nepatří.
-15. **Rytmus:** délka vět se střídá – po delší větě kratší. V hlavním textu knihy platí rozpětí 12–28 slov (pravidlo stylu 7);
-    odstavec smí mít nejvýš jednu kratší větu, když nese pointu. Na odstavec nejvýš jeden středník, jedna pomlčková vsuvka a jedna dvojtečka (před výčtem
+15. **Rytmus:** délka vět se střídá – po delší větě kratší. Počet slov nepředepisujeme (do verze 1.4.0 tu stálo
+    rozpětí 12–28 slov); krátká věta patří tam, kde nese pointu. Na odstavec nejvýš jeden středník, jedna pomlčková vsuvka a jedna dvojtečka (před výčtem
     nebo vysvětlením). Dvě věty po sobě nezačínají stejným slovem ani stejným větným členem.
 16. **Žádná věta o textu samém** („O Bacsóových víme málo, ale to málo stojí za přečtení“, „jak uvidíme“, „stojí za zmínku“,
     „je třeba říci“). Co nevíme, řekne jedna věcná věta: „Kdy a kde se vzali, nevíme.“
@@ -149,7 +149,7 @@ Josef, náhradní záložník 2. setniny, odešel s plukem v srpnu 1914 na srbsk
 srbská divize Sávu ve chvíli, kdy byl pluk na polní mši. Pluk čáru v kukuřičných polích udržel; celá divize ztratila 146 mrtvých
 a 933 raněných.“
 
-Po (znění po oponentuře a po posudku GPT, 29. 11. 2026, krátké věty spojené podle pravidla stylu 7 – ukázka knihy má ještě věty
+Po (znění po oponentuře a po posudku GPT, 29. 11. 2026, krátké věty spojené podle tehdejšího rozpětí 12–28 slov – ukázka knihy má ještě věty
 o pěti až deseti slovech): „Z domu č. 37 v Brtvi narukovali za války dva bratři Hátlové, oba k jičínskému pluku 74, a domů
 se nevrátil ani jeden.ᵃ V srpnu 1914 odešel pluk s 29. divizí na srbskou frontu do Sremu. U sremské vsi Šašinci stál
 pluk ráno 6. září na polní mši, když srbská divize překročila Sávu; pluk pak v kukuřičných polích udržel čáru. Divizi,

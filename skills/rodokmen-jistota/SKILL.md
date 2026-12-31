@@ -45,6 +45,12 @@ domu. Číslo domu je kotva identity (pozor na přečíslování). Nic se nedom�
   (`reference/matriky.md` pluginu, 0.12.2: nejdřív zjistit příčinu – rozlišení, kontrast, písmo, kontext). Rada pluginu číst husté
   písmo z úzkých pruhů se zvýšeným kontrastem nám nepomohla: na 47 polích se známou pravdou čtenáři s pruhy nepřečetli nic navíc,
   čteme výřez bez úprav (10. 12. 2026). Web beze změny.
+- **Plugin 0.13.1** převzat 28. 12. 2026: společný přehled far a knih mimo projekt (`tools/fary.py`, `tools/knihy.py`, složka
+  `.rodokmen_sdilene` v domovské složce) – do které fary ves patřila, na kterém snímku začíná který rok, kde je rejstřík. Naplnili jsme ho ze svých
+  dat (114 obcí, 341 knih) a před otevřením knihy se díváme nejdřív tam. Podle výpisu `aron_img.py odkazy` jsme opravili odkazy ARON ve svých datech.
+  Návod ke sčítání 1857–1921 (`reference/scitani.md` pluginu) a nástroje na židovské matriky a hroby na Slovensku (`zayt.py`,
+  `cintoriny.py`) jsme zatím v práci nezkoušeli. Od 0.13.1 jde plugin podle svého přehledu změn zkušebně pustit i v Codexu; naše
+  skilly jsme tam nezkoušeli.
 - **Plugin 0.11.x (poslední verze 0.11.1 převzata 25. 11. 2026; nástroje níž jsme zatím v práci nevyzkoušeli, popis je z přehledu změn a kódu pluginu) – co přebíráme:** `tools/folio.py` (ze 2–3 známých dvojic snímek=folio
   dopočítá snímek hledaného folia nebo strany, `--pagina`; místo listování naslepo, když rejstřík nebo jiný zápis uvádí folio),
   `mista.py pridej "Název" --souradnice <šířka>,<délka>` pro osadu, kterou OpenStreetMap nenajde, pojistku `vyrez.py` (odmítne
@@ -243,6 +249,13 @@ hodnota s „(?)“ je vždy nejisté čtení:
 pro událost, kterou sám osvědčuje, jinak zápis té události, a vždy ukázat uživateli · kniha × doklad psaný lidmi → kniha, stav podle
 počtu knih + poznámka · stejná váha → dva proti jednomu, jinak `rozpor` · křest × věk → křest, sedí-li rodiče a dům. Spor o jiné slovo
 téhož zápisu údaj nesnižuje; mlčení a různé domy v různých letech nejsou rozpor.
+**Omyl může být v kterémkoli z odporujících si zápisů (pravidlo uživatele od 22. 12. 2026).** Písař, farář i sčítací komisař se pletli,
+nebo jim to někdo špatně nahlásil. Jeden nesedící údaj proto vazbu sám nevyvrací. Postup: (1) vypsat, co který zápis říká a kdo to
+hlásil; (2) u každého se ptát „co když je chybný právě tento“; (3) hledat souvislosti v dalších zápisech (dům, kmotři, řemeslo,
+sourozenci, vdova, jiná kniha); (4) přiklonit se k výkladu, který drží nejvíc nezávislých zápisů, a nesedící údaj zapsat vedle jako
+pravděpodobný omyl i s důvodem. Dva zápisy pro a jeden proti = vazba drží, ne „nejde rozhodnout“. Meze: opis téhož zdroje není druhý
+hlas; jiný otec, jiný manžel nebo událost po smrti není drobná odchylka, tam prověř, jestli nejde o dva lidi; stav jistoty se tím
+nezvedá. Platí pro hledače, kritika i karty komise.
 **Výklady, které jsme k pravidlu přidali při převodu dat** (rozhodla je řídící konverzace bez uživatele; drž je jako návrh): sporné čtení
 se nepočítá jako druhý zápis; víc dokladů téhož pisatele je jeden hlas; den narození a den křtu jsou dva údaje a dům má vlastní stav;
 rodiče mají stav slabšího z obou; dva zápisy téže knihy jsou nezávislé až s odstupem pěti let podle celých dat; že někdo žil, protože
@@ -309,9 +322,10 @@ u nás kritik 8. 11. 2026 chytil tři úniky (adresář z roku 1929, odkazy mezi
 | zadání pro agenta listujícího filmem + pojistky pomocníků čtoucích obrázky (dávka asi 20 výřezů, konec po dvou nezobrazených, kontrolní zápis, rejstřík po sloupcích, ztotožnění) | `reference/brief-agent-snimky.md` |
 | čtení naslepo a nezávislé čtení GPT | `reference/validace-druhym-modelem.md`, `scripts/slepa_davka.py`, `scripts/cti-vyrez-gpt.sh` |
 | zadání kritika: váha dokladů, opory z rodinného archivu, nezávislost, nález oběma směry | `reference/zadani-oponenta.md` |
-| „není online / v prameni není“: stupně ověření 0–3, druhá cesta jiným postupem, seznam nenalezeného, skrytý negativ „jediný“, rejstřík není kniha | `reference/negativ-a-opakovani.md` |
+| „není online / v prameni není“: stupně ověření 0–3, kontrolní dotaz, pasti portálů, druhá cesta jiným postupem, seznam nenalezeného, skrytý negativ „jediný“, rejstřík není kniha | `reference/negativ-a-opakovani.md` |
 | sporná místa: oddělit spory rozhodnutelné z dat, názory čtenářů, síla doporučení, stránka pro uživatele, co se bez něj nedělá (přejmenování, sloučení při ztrátě předků), komise tří modelů | `reference/sporna-mista.md` |
-| žádosti a e-maily matrikám, archivům a obcím: úřad podle místa události a vyhlášky 207/2001 Sb., jeden e-mail na adresáta, kontrola duplicit | `reference/zadosti-uradum.md` |
+| vystěhovalec do Ameriky: kde začít, čísla sbírek, sčítání, vojáci, fary, úmrtí, databáze, mapy, jména | `reference/usa.md` |
+| žádosti a e-maily matrikám, archivům, obcím a cizím institucím: úřad podle místa události a vyhlášky 207/2001 Sb., jeden e-mail na adresáta, kontrola duplicit | `reference/zadosti-uradum.md` |
 | návrhy z cizích stromů na MyHeritage: fronta k ověření, čtení shod v prohlížeči, výtěžek | `znalosti/myheritage-shody.md` |
 | fakta z nahrávek rozhovorů s rodinou do stromu (kandidáti, poslech, od rodiny × hypotéza, kontrola úplnosti, kritik) | `reference/fakta-z-nahravek.md` |
 | čísla domů → katastr a vojenská mapování | `reference/cisla-domu-a-mapy.md` |
@@ -322,6 +336,8 @@ u nás kritik 8. 11. 2026 chytil tři úniky (adresář z roku 1929, odkazy mezi
 | pravidla stavů jistoty a třídy pramene (doloženo jen z dokladu nebo dvou nezávislých zápisů, opis, rejstřík) | `scripts/jistota_udaju.py --data data` |
 | návaznost stromu (Kekulého čísla, roky rodičů a dětí, úmrtí před narozením, odkazy `r` ↔ zápisy) | `scripts/kontrola_stromu.py --data data` |
 | osoby.py obsahuje jen data, žádné číslo dvakrát | `scripts/over_osoby.py --data data` |
+| příbuzenský vztah z čísla předka (č. 31 = praprababička) a kontrola slov „babička/pra-“ s číslem v závorce v textu | `scripts/vztah.py` |
+| kontrola hotového souboru stromu (GEDCOM) před nahráním na MyHeritage nebo Rodokmeny Online | `scripts/kontrola_gedcom.py <soubor.ged>` |
 | obrázek FamilySearch ze schránky (macOS) | `scripts/schranka_png.sh` |
 
 ## Zkušenosti a know-how – čti, až je potřebuješ
@@ -334,7 +350,7 @@ jsou cesty označené „(plugin rodokmen)“, ty leží ve složce skillu plugi
 |---|---|---|
 | první čtení zápisu v projektu nebo první dávka pomocníků | `znalosti/chyby-a-pouceni.md` (oddíly 1 a 2) | povinně, jednou na začátku práce |
 | matriky končí, osoba v nich není, mrtvý bod, gruntovní knihy a urbáře | `znalosti/postup.md`, `znalosti/archivy-cesko-slovensko.md` | povinně před první radou, kde hledat dál, a před větou „dál to nejde“; nejdřív pořadí kroků z `reference/metodika.md` (plugin rodokmen) |
-| příbuzný odjel do Ameriky | `znalosti/usa-vystehovalci-a-lode.md` | povinně před prvním hledáním v amerických pramenech |
+| příbuzný odjel do Ameriky | `reference/usa.md` (kde začít a tabulka pramenů), `znalosti/usa-vystehovalci-a-lode.md` (jak jsme to dělali my) | povinně před prvním hledáním v amerických pramenech a před první radou, kde začít |
 | latinský, maďarský nebo řeckokatolický zápis | `znalosti/cteni-uherskych-matrik.md` | povinně, jakmile uživatel takový zápis zmíní, i dřív, než pošle snímek; krátký tahák `reference/cteni-zapisu.md` ho nenahrazuje |
 | návrhy z cizích stromů | `znalosti/myheritage-shody.md` | povinně a s varováním o podmínkách služby |
 | volba čtenáře, druhé čtení, OCR | `znalosti/cteni-a-ocr.md` | před rozhodnutím, kdo čte |
@@ -342,7 +358,7 @@ jsou cesty označené „(plugin rodokmen)“, ty leží ve složce skillu plugi
 | formát dat, wiki osob, web | `znalosti/data-a-web.md` | podle potřeby |
 | fakta z rozhovorů | `znalosti/rozhovory-s-rodinou-nahravky.md`, `reference/fakta-z-nahravek.md` | před zápisem údaje z vyprávění |
 
-## Časté chyby (doložené 28. 10. – 13. 12. 2026)
+## Časté chyby (doložené 28. 10. – 30. 12. 2026)
 | Chyba | Jak se jí vyhnout |
 |---|---|
 | rejstřík zaměnil kmotry za rodiče (1815) | číst snímek, ne index |
@@ -380,6 +396,12 @@ jsou cesty označené „(plugin rodokmen)“, ty leží ve složce skillu plugi
 | vlastní strop 150 snímků v plánu běhu vydaný v souhrnu za strop portálu; běh skončil kolem 14:00 místo nejpozději ve 23:10 (11. 12. 2026) | stropy počtu snímků jen se souhlasem uživatele (`reference/nocni-beh.md`, bod 3) |
 | negativ z rejstříku, který pomocník četl na straně jiného písmene (13. 12. 2026) | opsat první a poslední tři příjmení strany (`reference/negativ-a-opakovani.md`, bod 10) |
 | čtenář naslepo měl příkazový řádek, ač `--allowedTools "Read"` (zkouška 10. 12. 2026) | pouštět s `--tools "Read"` (`reference/validace-druhym-modelem.md`) |
+| číslo z císařského otisku čtené jako číslo domu (náš návod to do 19. 12. 2026 sám tvrdil) | otisk a originální mapa nesou jen parcely; číslo popisné je na indikační skice a které to je, určí srovnání s otiskem (`reference/cisla-domu-a-mapy.md`) |
+| vazba na rodiče zrušená kvůli jedinému nesedícímu údaji (22. 12. 2026) | dva nezávislé zápisy pro a jeden proti vazbu drží; omyl může být v kterémkoli (oddíl Jistota) |
+| nula z nedonačtené stránky nebo z filtru, který portál nepřevzal | kontrolní dotaz na záznam, který tam určitě je (`reference/negativ-a-opakovani.md`, bod 4a) |
+| pomocník poslal do databáze asi 2 000 dotazů po 0,3 s smyčkou ze stránky (21. 12. 2026) | tempo pro každý web i databázi patří do pravidel běhu (`reference/nocni-beh.md`) |
+| soubor stromu prošel kontrolou, a přesto nesl místa z cizích zápisů, hypotézy jako fakt a interní poznámky (25. a 30. 12. 2026) | hotový soubor porovnat s daty osobu po osobě; interní slova hlídat vlastním seznamem (`znalosti/myheritage-shody.md`) |
+| prapředek v textu o generaci blíž („prababička“ místo „praprababička“, opakovaně do 20. 12. 2026) | vztah jen z čísla: `scripts/vztah.py` |
 
 ## Co jsme od druhého rodokmenu vědomě nepřevzali (návrh kamaráda, posouzeno 23. 11. 2026)
 Ať se to příště neposuzuje znovu: kontrola `osoby.py` jako spustitelného kódu (u nás generovaný z wiki a hlídaný testem, že nese

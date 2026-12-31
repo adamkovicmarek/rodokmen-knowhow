@@ -2,7 +2,7 @@
 tema: Rodokmen s Claude Code (Česko, Slovensko a Uhry, USA)
 autor: Marek
 vytvoreno: 2026-11-05
-aktualizovano: 2026-12-16
+aktualizovano: 2026-12-31
 platnost_do: 2027-05        # portály, ceny a modely se mění; postup a pasti čtení vydrží déle
 jistota: vyzkouseno
 tagy: [genealogie, rodokmen, matriky, familysearch, aron, ocr, claude-code, kniha, typst, wiki, astro, nahravky, plaud, oponentura]
@@ -14,7 +14,7 @@ tagy: [genealogie, rodokmen, matriky, familysearch, aron, ocr, claude-code, knih
 
 Za devět dní (28. 10. – 5. 11. 2026) jsme s Claude Code postavili rodokmen o 100 osobách přímé linie a 136 zápisech
 z matrik, každý s výřezem snímku, přepisem a odkazem na pramen. Základem je veřejný skill
-[sarsonj/rodokmen-skill](https://github.com/sarsonj/rodokmen-skill) (začínali jsme na verzi 0.7.0, dnes 0.11.1), ke kterému jsme dopsali doplněk
+[sarsonj/rodokmen-skill](https://github.com/sarsonj/rodokmen-skill) (začínali jsme na verzi 0.7.0, dnes 0.13.1), ke kterému jsme dopsali doplněk
 pro Slovensko, bývalé Uhry, USA a FamilySearch ([`skills/rodokmen-jistota`](../../../skills/rodokmen-jistota/)), skill na psaní
 a sazbu knihy rodu ([`skills/rodokmen-kniha`](../../../skills/rodokmen-kniha/)) a skill na přepis rozhovorů s rodinou se jmény
 mluvčích ([`skills/rodokmen-rozhovory`](../../../skills/rodokmen-rozhovory/)).
@@ -36,6 +36,11 @@ postupu: **návrhy z cizích stromů na MyHeritage jdou do fronty k ověření v
 a 191 vyvráceno – [`myheritage-shody.md`](myheritage-shody.md)), **po každé dávce běží vedle oponentury obsahu kontrola průběhu**
 jiným modelem (našla nepřevzaté výsledky pomocníků, které oponentura obsahu nevidí – [`postup.md`](postup.md), oddíl 3)
 a **věta „jediný / žádný jiný“ je skrytý negativ** se stejnými pravidly jako „není“ ([`chyby-a-pouceni.md`](chyby-a-pouceni.md)).
+**Stav 31. 12. 2026: 880 osob přímé linie a 2 358 zápisů.** Předci přibývali hlavně o generace dál, a jsou proto většinou jen „odvozeno“:
+zápis máme, ale že jde o našeho předka, plyne z více údajů. Změny postupu od 16. 12.: **odporující si zápisy** (chybný může být
+kterýkoli, jeden nesedící údaj vazbu neruší), **kontrolní dotaz před každým „není“**, **návod pro hledání v USA**
+([`reference/usa.md`](../../../skills/rodokmen-jistota/reference/usa.md)), oprava návodu ke starým mapám a **psaní knihy z listů faktů**
+([`kniha-rodu.md`](kniha-rodu.md)).
 Podrobnosti jsou v dalších souborech tématu – [rozcestník](#rozcestník) a stav našeho stromu jsou na konci této stránky.
 
 ## K čemu je
@@ -146,7 +151,7 @@ slovenská o generaci výš (rodiče předků narozených 1837–1838); dva nov�
 | [`postup.md`](postup.md) | jak pracujeme: zásady, procházení knih, „není“ až po druhé cestě, rejstříky po sloupcích, skeny od rodiny, co uložit k nálezu, pomocníci a dlouhé běhy, šetrnost k serverům archivů |
 | [`rozhovory-s-rodinou-nahravky.md`](rozhovory-s-rodinou-nahravky.md) | **nové 23. 11.**: nahrávání rozhovorů s rodinou, Plaud × lokální Whisper (měřeno), mluvčí podle otisku hlasu, kontrola na stránce v prohlížeči, slovníček zkomolenin, pasti, fakta do stromu; postup a kód jako skill [`rodokmen-rozhovory`](../../../skills/rodokmen-rozhovory/) (i pro nahrávku z telefonu) |
 | [`archivy-cesko-slovensko.md`](archivy-cesko-slovensko.md) | zdroje pro Česko, Slovensko a Uhry: co dávají, co stojí, co nefunguje; mapy, pohlednice, erby |
-| [`usa-vystehovalci-a-lode.md`](usa-vystehovalci-a-lode.md) | jak jsme našli vystěhovalce, lodní seznamy, Brémy a Ellis Island, americké prameny |
+| [`usa-vystehovalci-a-lode.md`](usa-vystehovalci-a-lode.md) | jak jsme našli vystěhovalce, lodní seznamy, Brémy a Ellis Island, americké prameny; kde začít a čísla sbírek: [`reference/usa.md`](../../../skills/rodokmen-jistota/reference/usa.md) |
 | [`cteni-a-ocr.md`](cteni-a-ocr.md) | čtení rukopisu modely: co jsme změřili, čtení naslepo, třetí čtení, písařské pasti, strojové čtení (PERO) |
 | [`myheritage-shody.md`](myheritage-shody.md) | **nové 29. 11.**: shody s cizími stromy na MyHeritage jako fronta k ověření v matrikách, čtení shod v prohlížeči, třídění, změřený výtěžek, nahrání stromu jako nového |
 | [`jistota-a-kontrola.md`](jistota-a-kontrola.md) | stavy údajů, sedm stavů jistoty podle zdroje (doloženo jen doklad nebo dva nezávislé zápisy, pravidlo opisu, komise tří modelů), kandidát mimo data, kontrola stromu, kritik a jeho zadání oběma směry (parte v rodině, nezávislost dokladů, kdo rozhoduje spory čtení), výklad doby se štítky |

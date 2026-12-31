@@ -2,7 +2,7 @@
 tema: Rodokmen s Claude Code – stavy údajů, stavy jistoty a kontrola
 autor: Marek
 vytvoreno: 2026-11-05
-aktualizovano: 2026-12-16
+aktualizovano: 2026-12-31
 platnost_do: 2027-11
 jistota: vyzkouseno         # stupnice 1–7 na celém stromu od 6. 11. 2026, sedm pojmenovaných stavů podle zdroje od 13. 12. 2026
 tagy: [genealogie, jistota, dukazy, kontrola, oponentura]
@@ -148,8 +148,9 @@ stromu. Postup, čtení shod v prohlížeči a změřený výtěžek: [`myherita
    ve třech vrstvách: **chyby, které soubor nepustí ven** (jméno osoby zapsané v poli místa, pohlaví proti tvaru příjmení),
    **upozornění, která se jen čtou** (sňatek před 18. rokem, stejnojmenní sourozenci, dítě před sňatkem rodičů) a **testy exportu**
    (místo nese stát, sňatek neztratí partnera). Upozornění vyšlo 25; u stejnojmenných sourozenců z nich vzniklo pravidlo ve skillu
-   (`reference/cteni-zapisu.md`, Stejnojmenný sourozenec). Rozšíření je zatím jen v našem projektu – skript `kontrola_gedcom.py`
-   ve sdíleném skillu je verze z 29. 11. 2026 a tyhle kontroly nedělá.
+   (`reference/cteni-zapisu.md`, Stejnojmenný sourozenec). Od verze 1.5.0 (31. 12. 2026) je dělá i skript
+   `kontrola_gedcom.py` ve skillu, jen jméno v místě a pohlaví proti příjmení jsou v něm upozornění (cizí strom mívá jiná pravidla
+   zápisu než náš); testy exportu jsou svázané s naší strukturou dat a sdílené nejsou.
 3. **Test, že osoby nikdo nepřepsal:** při ruční úpravě `osoby.py` se přepsalo číslo následující osoby (426 → 423)
    a osoba by tiše zmizela. Chytil to test rozsahu; dnes skript hlídá opakovaná čísla před každou obnovou webu.
 4. **Oponentura agentem s čerstvým kontextem** (do 10. 11. 2026 jsme chtěli jiný model než autor dávky; zrušeno – rozhoduje

@@ -47,6 +47,12 @@ kontextu podagenta, že automaticky dostává posledních pět zpráv uložení 
    (pravopisné podoby cz/tz, w/v, ſ/s se nepočítají).
 5. Do `overeni` zápisu (`zaznamy.json`) se čtení naslepo počítá jen tehdy, když běželo takhle; čtení podagentem ne.
 
+## Cizí čtení téhož zápisu (sdílený index, cizí strom; od 19. 12. 2026)
+Cizí čtení téhož snímku, ať ho dělal člověk, nebo model, je **další čtení téhož zápisu, ne druhý zápis**, a stav jistoty nezvedá.
+Veřejný Index matrik čte z 92,5 % týž model, kterým čteme my, takže umí zopakovat i tutéž chybu. Čtenáři naslepo se cizí čtení neukazuje;
+porovnává se až po vlastním čtení a rozdíl je jen upozornění na spor. Cizí zápis, který v datech chybí, je kandidát k ověření na
+snímku, ne údaj.
+
 ## GPT přes Codex CLI – předpoklady
 - Codex CLI přihlášený předplatným ChatGPT (`codex login status` → „Logged in using ChatGPT"). Žádné placené API.
 - Model s podporou obrázků: slug podle nabídky Codexu (29. 10. 2026: `gpt-6-astra`; výchozí model z konfigurace Codexu nemusí být

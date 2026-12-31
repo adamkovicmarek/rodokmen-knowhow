@@ -5,35 +5,41 @@ Doplňuje šablonovou `tools/kontrola.py` o genealogickou logiku, kterou šablon
 - Kekulého čísla: sudé číslo (≥ 2) je muž, liché (≥ 3) žena; rodič bez dítěte ve stromu (osiřelé číslo);
 - roky: rodič mladší než 15 nebo starší než 60 (matka) / 75 (otec) při narození dítěte; rodič zemřelý před narozením dítěte
   (otec víc než rok před ním); dítě narozené před sňatkem rodičů (jen upozornění – legitimace); manželé s rozdílem věku přes 30 let;
+  má-li rodič víc sňatků, platí ten, jehož fakt „×“ jmenuje druhého rodiče („× 1835 Lhota, Anna Malá“); nejmenuje-li ho žádný,
+  bere se první rok sňatku jako dřív;
+- příjmení syna a otce; přídomek za jménem („Jan Novák st.“, „Jan Novák mladší“) není příjmení;
 - odkazy: klíče v `r` existují v zaznamy.json; `osoby` zápisů ukazují na existující čísla; zápis druhu N/O v `r` osoby, která
   v jeho `osoby` není (jen u zápisů s polem `osoby` – rozšíření skillu; zápisy bez něj jeden souhrnný řádek);
 - texty: „doloženo“ v `f`/`note` u osoby se stavem `prob`/`ded`/`cizi`/`fam`/`spor`/`mh`/`unk`, pokud nejde o „doloženo listinou“
   ani o zápor („nedoloženo“, „není doloženo“).
 
 Spouštění: `python3 <SKILL_DIR>/scripts/kontrola_stromu.py --data <projekt>/data` (bez -I; místo --data jde nastavit
-proměnnou RODOKMEN_DATA). Návratový kód 1 při chybě (ne při upozornění), 2 když chybí složka dat nebo osoby.py není čistý.
-Roky se berou z pole `y` („* 1795“, „1810–1870“, „asi 1751–1813“) a z faktů `f` („* 14. 2. 1810“, „× 3. 5. 1835“, „† 1. 3. 1870“);
+proměnnou RODOKMEN_DATA). Návratový kód 1 při chybě (ne při upozornění), 2 když chybí složka dat nebo osoby.py či zaznamy.json
+nejde přečíst (prázdný, jiné kódování, chyba zápisu) nebo osoby.py není čistý.
+Roky se berou z pole `y` („* 1795“, „1810–1870“, i se spojovníkem „1810-1870“, „asi 1751–1813“) a z faktů `f` („* 14. 2. 1810“, „× 3. 5. 1835“, „† 1. 3. 1870“);
 odhad („asi“, „~“) se bere s tolerancí ±3 roky. „† po 1850“ je jen dolní mez, ne rok úmrtí – kontrola ho nebere (od 18. 11. 2026;
 dřív by z něj vyšlo „rodič zemřel před narozením dítěte“ u dítěte narozeného po roce 1850). Pohlaví z pole `sex` („M“/„F“), chybí-li, kontrola pohlaví se přeskočí.
 """
 from __future__ import annotations
 
-import json
 import re
 import sys
 
-from spolecne import ChybaDat, nacti_py, slozka_dat
+from spolecne import ChybaDat, nacti_osoby, nacti_zaznamy, slozka_dat, stejne_jmeno
 
 ROK = re.compile(r"(?<!\d)(1[5-9]\d\d|20[0-4]\d)(?!\d)")
 NAR = re.compile(r"(?:^|[\s(;,])\*\s*(?:asi\s*|~\s*)?(?:\d{1,2}\.\s*\d{1,2}\.\s*)?(1[5-9]\d\d|20[0-4]\d)")
 SNATEK = re.compile(r"(?:×|⚭)\s*(?:asi\s*|~\s*)?(?:\d{1,2}\.\s*\d{1,2}\.\s*)?(1[5-9]\d\d|20[0-4]\d)")
 UMRTI = re.compile(r"†\s*(?:asi\s*|~\s*|před\s*)?(?:\d{1,2}\.\s*\d{1,2}\.\s*)?(1[5-9]\d\d|20[0-4]\d)")
 KREST = re.compile(r"k[řr]est\s*(?:\d{1,2}\.\s*\d{1,2}\.\s*)?(1[5-9]\d\d)")
+LETA_SE_SPOJOVNIKEM = re.compile(r"\d\s*-\s*(?:asi\s*|~\s*|před\s*)?\d")   # „1920-1940“ místo „1920–1940“
 DOLOZENO = re.compile(r"(?<![a-zá-ž])doložen[oaý]", re.IGNORECASE)
 NEDOLOZENE = ("prob", "ded", "cizi", "fam", "spor", "mh", "unk")   # mh, unk = stavy šablony pluginu
 ZAPOR = re.compile(r"(nedoložen|není doložen|nejsou doložen|bez doložen|doloženo listinou|doložen listinou|doložena listinou|doloženo jen|doloženo pouze|ne doložen"
                    # název stavu jistoty údaje (sedm stavů od 12. 12. 2026), ne tvrzení, že osoba je doložena
                    r"|stav doložen|stavu doložen|stavem doložen|→ doložen|„doloženo“)", re.IGNORECASE)
+
+PRIDOMKY = ("st.", "ml.", "nejst.", "nejml.", "starší", "mladší")   # stojí za příjmením, nejsou příjmení
 
 
 class Osoba:
@@ -43,7 +49,7 @@ class Osoba:
         self.sex = d.get("sex")
         self.st = d.get("st")
         self.xst = (d.get("x") or {}).get("st")
-        self.y = d.get("y") or ""
+        self.y = str(d.get("y") or "")
         self.f = list(d.get("f") or [])
         self.note = d.get("note") or ""
         self.r = list(d.get("r") or [])
@@ -63,6 +69,9 @@ class Osoba:
         m = SNATEK.search(text)
         if m:
             self.snatek = int(m.group(1))
+        # každý sňatek zvlášť: (rok nebo None, znění faktu)
+        self.snatky = [(int(s.group(1)) if (s := SNATEK.search(fakt)) else None, fakt)
+                       for fakt in re.split(r"(?=[×⚭])", text) if fakt[:1] in ("×", "⚭")]
 
     def _roky_z_y(self):
         y = self.y
@@ -72,26 +81,47 @@ class Osoba:
             r = ROK.search(y)
             return None, (int(r.group(1)) if r else None)
         roky = [int(x) for x in ROK.findall(y)]
-        if "–" in y and len(roky) == 2:
+        if len(roky) == 2 and y.startswith("*") and "†" not in y and 0 <= roky[1] - roky[0] < 15:
+            return roky[0], None  # „* 1810–1812“ = nejisté narození, ne úmrtí
+        if len(roky) == 2 and ("–" in y or LETA_SE_SPOJOVNIKEM.search(y)):
             return roky[0], roky[1]
         if roky:
             return roky[0], None
         return None, None
 
+    def _casti_jmena(self) -> list[str]:
+        return [c for c in self.n.replace("(?)", "").split() if c.lower() not in PRIDOMKY]
+
     def prijmeni(self) -> str:
-        casti = self.n.replace("(?)", "").split()
+        """Poslední slovo jména bez přídomku („Jan Novák st.“ → Novák)."""
+        casti = self._casti_jmena()
         return casti[-1] if casti else ""
+
+    def je_v(self, fakt: str) -> bool:
+        """Jmenuje fakt tuhle osobu, tedy křestní jméno a do tří slov za ním příjmení? Samotné příjmení nestačí (Holý × Holice)."""
+        casti, slova = self._casti_jmena(), re.findall(r"[^\W\d_]+", fakt)
+        return len(casti) > 1 and any(stejne_jmeno(slovo, casti[0]) and any(stejne_jmeno(dalsi, casti[-1]) for dalsi in slova[i + 1:i + 4])
+                                      for i, slovo in enumerate(slova))
+
+
+def snatek_rodicu(otec: Osoba | None, matka: Osoba | None) -> int | None:
+    """Rok společného sňatku rodičů. Jmenuje-li fakt „×“ jednoho z nich druhého, platí jen ten (bez roku = None) – sňatek
+    s jiným partnerem není sňatek rodičů. Bez takového faktu první známý rok sňatku."""
+    if otec and matka:
+        spolecne = [rok for o, druhy in ((otec, matka), (matka, otec)) for rok, fakt in o.snatky if druhy.je_v(fakt)]
+        if spolecne:
+            return next((rok for rok in spolecne if rok is not None), None)
+    return (otec.snatek if otec else None) or (matka.snatek if matka else None)
 
 
 def main(argv: list[str]) -> int:
     try:
         data, _ = slozka_dat(argv)
-        ns = nacti_py(data / "osoby.py")
+        P = {k: Osoba(k, v) for k, v in nacti_osoby(data).items()}
+        zaznamy = nacti_zaznamy(data)
     except ChybaDat as chyba:
         print(f"CHYBA: {chyba}", file=sys.stderr)
         return 2
-    P = {int(k): Osoba(int(k), v) for k, v in ns["P"].items()}
-    zaznamy = json.loads((data / "zaznamy.json").read_text(encoding="utf-8"))
     klice = {z["klic"]: z for z in zaznamy}
     chyby: list[str] = []
     upozorneni: list[str] = []
@@ -126,7 +156,7 @@ def main(argv: list[str]) -> int:
                     chyby.append(f"č. {k} {o.n} * {o.nar}: {role} č. {rodic_k} {r.n} † {r.umr} před narozením")
         # 4. sňatek rodičů vs. narození dítěte
         otec, matka = P.get(2 * k), P.get(2 * k + 1)
-        sn = (otec.snatek if otec else None) or (matka.snatek if matka else None)
+        sn = snatek_rodicu(otec, matka)
         if sn and o.nar is not None and o.nar < sn - tol(o):
             upozorneni.append(f"č. {k} {o.n} * {o.nar} před sňatkem rodičů {sn} (legitimace? druhé manželství?)")
         # 5. manželé – rozdíl věku
@@ -164,7 +194,7 @@ def main(argv: list[str]) -> int:
             if int(n) not in P:
                 chyby.append(f"zápis {z['klic']}: osoba č. {n} ve stromu není")
 
-    print(f"Osob {len(P)}, zápisů {len(zaznamy)}.")
+    print(f"Osob {len(P)}, zápisů {len(zaznamy)}." + ("" if P else " Ve slovníku P zatím nikdo není – nebylo co kontrolovat."))
     print(f"\nCHYBY ({len(chyby)}):")
     for c in chyby:
         print(" -", c)

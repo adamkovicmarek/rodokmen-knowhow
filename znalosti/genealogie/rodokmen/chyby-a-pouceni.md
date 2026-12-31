@@ -2,7 +2,7 @@
 tema: Rodokmen s Claude Code – časté chyby a poučení
 autor: Marek
 vytvoreno: 2026-11-05
-aktualizovano: 2026-12-16
+aktualizovano: 2026-12-31
 platnost_do: 2027-11
 jistota: vyzkouseno         # každá chyba se nám skutečně stala, s datem
 tagy: [genealogie, chyby, pouceni, validace]
@@ -120,6 +120,13 @@ v [`rozhovory-s-rodinou-nahravky.md`](rozhovory-s-rodinou-nahravky.md), oddíl P
 | Limit nejsilnějšího modelu došel uprostřed běhu | samostatný týdenní limit jednoho modelu došel ve 23:50 a zastavil poslední třetí zvětšení 39 polí (12. 12. 2026) | před během zjistit limit každého modelu, na kterém plán stojí, a v plánu napsat, co se při jeho vyčerpání odloží |
 | Oponentura souhrnu před hotovými výstupy | kritik souhrnu běhu nenašel stránku sporných míst a výsledek testů – v době kontroly ještě nebyly (zásadní nález, 11. 12. 2026) | souhrn dát kritikovi až po vzniku všech výstupů, na které odkazuje |
 | „Vymyšlená“ rodina se skutečnými daty | vzorová rodina pro obrázkový i jazykový model mimo počítač měla jiná jména, ale data narození a úmrtí odvozená od skutečných příbuzných (5. 12. 2026); přišlo se na to až při kontrole před sdílením | vzor pro model mimo počítač vymyslet celý, i data; před sdílením porovnat každé datum vzoru – den, měsíc i rok zvlášť – s daty v projektu |
+| Soubor stromu prošel kontrolou, a přesto byl vadný | kontrola konzistence hledala rozpory v letech; ručním srovnáním s daty se našla obec zaměněná za jinou, přídomek „ml.“ jako příjmení, místa sňatku a úmrtí ze zápisu někoho jiného, hypotézy podané jako fakt a interní poznámky (25. 12. 2026) | hotový soubor porovnat s daty osobu po osobě, po každé změně čištění textu znovu – první oprava zahodila věty 34 lidem |
+| Čištění textu tiše mazalo skutečné údaje | filtr interních odkazů nechal u 16 poznámek čísla řádků deníku a na 9 místech smazal skutečné roky (30. 12. 2026) | export hlídá obojí: interní slovo ven nejde a každá ztráta slova musí mít zapsaný důvod, jinak se soubor nezapíše |
+| Smyčka dotazů do databáze | pomocník poslal asi 2 000 dotazů po 0,3 s; pravidla běhu tempo pro databáze s vyhledávacím polem neuváděla (21. 12. 2026) | v pravidlech pomocníků tempo pro každý web zvlášť, zákaz smyčky ze stránky, první kontrola tempa už na prvním milníku |
+| Kopie projektu a zálohy po testech | po jedné noci 36 kopií projektu a 15 GB mezipaměti, za tři dny přes 450 záložních složek (22.–29. 12. 2026) | nástroj, který kopii po úspěchu, chybě i přerušení smaže; úklid jako poslední krok běhu |
+| Dopis za uživatele s vymyšleným údajem | místo úmrtí předka vydané za bydliště pisatele; jiný dopis nabízel doklady, které projekt nemá jako předatelné (23. 12. 2026, obojí našel uživatel před odesláním) | údaj o pisateli jen z toho, co o sobě řekl; u každého nabízeného dokladu ověřit, že soubor existuje a smí ven |
+| Vlastní návod se dvěma opačnými větami | jeden oddíl návodu k mapám říkal, že otisky nesou jen parcely, druhý že nesou čísla domů; chyba v něm byla od začátku a našlo ji až čtení cizího skillu (18. 12. 2026) | rozpor ověřit na vlastní mapě; po opravě pravidla projít návod celý a starou větu smazat |
+| Obecný dotaz odepsaný jako „hledání k ničemu“ | dotaz jen na jméno dal 63 milionů výsledků; formulář s rokem, místem a rodiči našel rodinu hned (23. 12. 2026) | než se hledání odepíše, vyplnit rok, místo, rodiče a druh události |
 
 ## 4. Co bychom příště udělali jinak
 
@@ -142,6 +149,10 @@ v [`rozhovory-s-rodinou-nahravky.md`](rozhovory-s-rodinou-nahravky.md), oddíl P
 14. Rozhovory s rodinou nahrávat a přepisovat s mluvčími hned; fakta brát jen z doslovného přepisu po poslechu.
 15. Pravidlo, co je „doloženo“ (podle druhu pramene, ne podle počtu čtení), sepsat a nechat schválit dřív, než dostane stav první
     údaj – převod 2 954 údajů podle nového pravidla byl u nás samostatný běh se čtyřmi oponenturami a 19 zásadními nálezy.
+16. U každé otevřené otázky hned napsat, **který pramen ji rozhodne**. Otázka bez toho se vrací k dalšímu hlasování nad týmiž doklady;
+    s ním je z ní úkol pro příští hledání.
+17. Orientaci v knize („snímek 224 = ves X, roky 1821–1832“) ukládat jako data u knihy, ne do vět deníku. U nás jsme 53 knih zmínili
+    v deseti a více řádcích deníku; dnes na to má plugin společný přehled `knihy.py`.
 
 ## 5. Kde jsme byli nejúspěšnější a kde ne
 

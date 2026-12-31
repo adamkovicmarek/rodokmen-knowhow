@@ -9,7 +9,7 @@ tagy: [genealogie, kontext-doby, povolani, usa, doly]
 ---
 
 # Horník – v antracitových dolech Pensylvánie (Jeddo)
-Klíč hesla: `hornik` · Souvisí: vystěhovalci ze Zdoby s cílem Jeddo (Pensylvánie) 1899–1900 – žádný z nich není v datech doložen jako horník; kandidát „Andrew Adams“, horník ve Freelandu, je slabý · Kapitoly: Amerika
+Klíč hesla: `hornik` · Souvisí: vystěhovalci ze Zdoby s cílem Jeddo (Pensylvánie) 1899–1900 – žádný z nich není v datech doložen jako horník; jeden kandidát, horník ve Freelandu, je slabý · Kapitoly: Amerika
 Založeno: 7. 11. 2026 · Prameny prošly kontrolou: 20. 11. 2026 – ověřeno v surovém textu pramenů a ve dvou kolech oponentury: kolo 1 bez zabijáka, čtyři vážné výhrady, vše opraveno; kolo 2 jedna drobnost, opravena doslova podle znění oponenta
 
 ## Dobové podoby názvu
@@ -48,7 +48,7 @@ Osobu doloženou jako horník karta neuvádí.
 
 ### Souvisí, ale horníkem doložen není
 - **Vystěhovalci ze Zdoby s cílem Jeddo:** Erzsi Adamkovics, 19 let, jela 1899 do Jedda „k bratrovi Andrásovi“; Mihal Adamkovics, 25 let, připlul 1900 jako švec s cílem Jeddo „k bratrovi“ a 19. 8. 1903 dostal oddací povolení ve Freelandu, kde podle komise bydlela část dělníků firmy Markle [pravděpodobné, P10 – ztotožnění s osobami stromu pravděpodobné]. Jako horníka žádného z nich data nevedou [nevíme].
-- **Kandidát „Andrew Adams“**, horník ve Freelandu, † 1908, je pro Andrease * 1869 slabý kandidát [domněnka, P10].
+- **Kandidát, horník ve Freelandu,** † 1908, je pro Andrease * 1869 slabý kandidát [domněnka, P10].
 
 ## Pro knihu
 - **Glosa do postranního sloupce:** „V pensylvánském antracitu kolem roku 1900 kontraktní horník těžil za vůz nebo tunu uhlí a svého pomocníka si platil sám; v roce 1901 si vydělal asi 560 dolarů, sběrač kamene v drtírně (chlapec nebo starý muž) u jedné velké firmy asi 210 dolarů. Firma v Jeddu, kam ze Zdoby mířili vystěhovalci, vlastnila domy i obchod. Ze zaměstnanců antracitových dolů ročně umírali asi tři až čtyři z tisíce (ve stávkovém roce 1902 dva).“
@@ -62,7 +62,7 @@ Osobu doloženou jako horník karta neuvádí.
 | P5 | en.wikipedia: Lattimer massacre | https://en.wikipedia.org/wiki/Lattimer_massacre | 20. 11. 2026 (wikitext, ř. 29, 72) | jen Wikipedia | nejméně 19 zabitých neozbrojených stávkujících, převážně Poláci, Slováci, Litevci a Němci |
 | P6 | en.wikipedia: Anthracite coal strike of 1902 | https://en.wikipedia.org/wiki/Anthracite_coal_strike_of_1902 | 20. 11. 2026 (wikitext hesla 1902 anthracite coal strike, ř. 46, 96) | jen Wikipedia | stávka 1900 od 17. 9. 1900; požadavek 20 % a osmihodinového dne 1902 |
 | P7 | Report to the President on the Anthracite Coal Strike of May–October, 1902 (1903) | https://archive.org/details/cu31924032445029 | 20. 11. 2026 (pdftotext skenu, ř. 2099–2102, 2298–2302, 2515–2520, 3522–3533, 3550, 3564–3612, 6704–6716, 6776–6794, 6898–6923, 6975–6978, 9207–9234) | doloženo (primární pramen – zpráva prezidentské komise; vyjádření firmy Markle je stanovisko strany sporu) | 560 $ ročně, 196 a 258 dní (1901), placení a pomocník, mzdy u firmy Reading 1901, rozsudek 1902, vyjádření firmy Markle (Jeddo) a požadavky dělníků z Jedda 13. 9. 1897 |
-| P10 | Soubory osob vystěhovalců ze Zdoby | interní (neveřejné) | 20. 11. 2026 z dat | z dat (lodní seznamy a kandidáti; ztotožnění pravděpodobné, u Andrease slabé) | Erzsi 1899 cíl Jeddo k bratrovi Andrásovi; Mihal 1900 švec, cíl Jeddo, 1903 oddací povolení ve Freelandu; kandidát „Andrew Adams“, horník, Freeland † 1908 |
+| P10 | Soubory osob vystěhovalců ze Zdoby | interní (neveřejné) | 20. 11. 2026 z dat | z dat (lodní seznamy a kandidáti; ztotožnění pravděpodobné, u Andrease slabé) | Erzsi 1899 cíl Jeddo k bratrovi Andrásovi; Mihal 1900 švec, cíl Jeddo, 1903 oddací povolení ve Freelandu; kandidát, horník, Freeland † 1908 |
 
 Mezery v číslování (P4, P8, P9) jsou podklady, které sdílená karta nepřebírá.
 

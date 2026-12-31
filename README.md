@@ -13,7 +13,7 @@ vyprávění rodiny a jak z toho vysázet knihu. Jednou z částí jsou i Sloven
 **Bez pluginu rodokmen skill `rodokmen-jistota` nedává smysl. Začněte jím.** Skilly `rodokmen-kniha` a `rodokmen-rozhovory`
 fungují i samostatně.
 
-**Autor:** Marek Adamkovič · **Stav:** verze 1.4.0, 16. 12. 2026 · návody ověřené s pluginem rodokmen 0.7.0–0.10.2, běžíme na 0.12.3
+**Autor:** Marek Adamkovič · **Stav:** verze 1.5.0, 31. 12. 2026 · návody ověřené s pluginem rodokmen 0.7.0–0.10.2, běžíme na 0.13.1
 
 > **Než začnete**
 >
@@ -53,8 +53,8 @@ do Ameriky. Skilly se spouštějí podle toho, co napíšete (oddíl „Jak se s
 
 | Skill | Co umí | Co potřebuje | Kde začít |
 |---|---|---|---|
-| `rodokmen-jistota` | stav jistoty u každého údaje podle druhu pramene (sedm pojmenovaných stavů; „doloženo“ jen úřední nebo rodinný doklad, nebo dva nezávislé zápisy), čtení naslepo, zadání kritika, kontrola návaznosti stromu, noční běh, „není“ až po druhé cestě, žádosti úřadům, uherské a slovenské matriky | plugin rodokmen, Python 3.9+, bash | [`skills/rodokmen-jistota/README.md`](<skills/rodokmen-jistota/README.md>) |
-| `rodokmen-kniha` | pravidla psaní knihy rodu (zajímavosti, vojáci, povolání, vztahy, kotvy), zadání pro pisatele kapitoly a kontrolní seznam kritika, sazba A4 v Typstu s měřením PDF | na sazbu Typst 0.15+, Python 3.9+ a `pdftotext`; plugin rodokmen není nutný | [`skills/rodokmen-kniha/README.md`](<skills/rodokmen-kniha/README.md>) |
+| `rodokmen-jistota` | stav jistoty u každého údaje podle druhu pramene (sedm pojmenovaných stavů; „doloženo“ jen úřední nebo rodinný doklad, nebo dva nezávislé zápisy), čtení naslepo, zadání kritika, kontrola návaznosti stromu, noční běh, „není“ až po druhé cestě, kontrola souboru stromu před nahráním na MyHeritage, žádosti úřadům, uherské a slovenské matriky, návod pro hledání v USA | plugin rodokmen, Python 3.9+, bash | [`skills/rodokmen-jistota/README.md`](<skills/rodokmen-jistota/README.md>) |
+| `rodokmen-kniha` | pravidla psaní knihy rodu (zajímavosti, vojáci, povolání, vztahy, kotvy), zadání pro pisatele kapitoly, kontrola textu proti listu faktů, kontrolní seznam kritika pro kapitolu i celou knihu, sazba v Typstu na A4 nebo fotoknihu 21 × 28 cm s měřením PDF | na sazbu Typst 0.15+, Python 3.9+ a `pdftotext`; plugin rodokmen není nutný | [`skills/rodokmen-kniha/README.md`](<skills/rodokmen-kniha/README.md>) |
 | `rodokmen-rozhovory` | přepis nahrávky rozhovoru s rodinou se jmény mluvčích podle otisku hlasu, banka hlasů, opravy jmen, jedna stránka ke kontrole | Mac s Apple Silicon na lokální přepis, `ffmpeg`, Python 3.10+ ve dvou prostředích, účet na Hugging Face pro model rozdělení mluvčích | [`skills/rodokmen-rozhovory/README.md`](<skills/rodokmen-rozhovory/README.md>) |
 
 Shody s cizími stromy na MyHeritage vlastní skill nemají. Postup je popsaný v textu s varováním o podmínkách služby
@@ -73,12 +73,13 @@ rozhoduje uživatel na vlastní riziko ([`scripts/myheritage/README.md`](<skills
 | tvrzení „v archivu to není“ | [negativ platí až po druhé cestě](<skills/rodokmen-jistota/reference/negativ-a-opakovani.md>) |
 | vyprávění babičky nahrané na telefon nebo diktafon | skill [`rodokmen-rozhovory`](<skills/rodokmen-rozhovory/README.md>) na přepis se jmény mluvčích, [rozhovory s rodinou a nahrávky](<znalosti/genealogie/rodokmen/rozhovory-s-rodinou-nahravky.md>), [fakta z nahrávek do stromu](<skills/rodokmen-jistota/reference/fakta-z-nahravek.md>) |
 | návrhy shod z cizích stromů | [shody na MyHeritage](<znalosti/genealogie/rodokmen/myheritage-shody.md>) |
-| knihu rodu pro rodinu | skill [`rodokmen-kniha`](<skills/rodokmen-kniha/README.md>), [psaní knihy](<znalosti/genealogie/rodokmen/kniha-rodu.md>), [šablona sazby](<skills/rodokmen-kniha/sazba/>), [čeština vyprávění](<skills/rodokmen-kniha/reference/cestina-vypraveni.md>) |
+| knihu rodu pro rodinu | skill [`rodokmen-kniha`](<skills/rodokmen-kniha/README.md>), [psaní knihy](<znalosti/genealogie/rodokmen/kniha-rodu.md>), [šablona sazby](<skills/rodokmen-kniha/sazba/>), [čeština vyprávění](<skills/rodokmen-kniha/reference/cestina-vypraveni.md>), [kontrola kapitoly a celé knihy](<skills/rodokmen-kniha/reference/zadani-pisatele-kapitoly.md>) |
 | žádost na matriční úřad o mladší zápis | [žádosti úřadům](<skills/rodokmen-jistota/reference/zadosti-uradum.md>) |
 | dobu, ve které předci žili | [doba, povolání a vojáci](<znalosti/genealogie/rodokmen/kontext-doby-a-vojaci.md>) |
 | předky na Slovensku nebo v bývalých Uhrách | [čtení uherských matrik](<znalosti/genealogie/rodokmen/cteni-uherskych-matrik.md>): latinské, maďarské a řeckokatolické zápisy |
 | předky před začátkem matrik nebo jejich dům a grunt | [gruntovní knihy, urbáře a soupisy](<znalosti/genealogie/rodokmen/archivy-cesko-slovensko.md>) (oddíl z prosince 2026): co z nich jde do stromu a s jakou jistotou |
-| příbuzné, kteří odjeli do Ameriky | [vystěhovalci a lodní seznamy](<znalosti/genealogie/rodokmen/usa-vystehovalci-a-lode.md>) |
+| dům předků na staré mapě | [od čísla domu k mapě](<skills/rodokmen-jistota/reference/cisla-domu-a-mapy.md>): která mapa nese čísla domů a která jen parcely |
+| příbuzné, kteří odjeli do Ameriky | [jak hledat v USA](<skills/rodokmen-jistota/reference/usa.md>): kde začít, čísla sbírek, pasti; [jak jsme své vystěhovalce našli my](<znalosti/genealogie/rodokmen/usa-vystehovalci-a-lode.md>) |
 | chuť poučit se z cizích chyb | [chyby a poučení](<znalosti/genealogie/rodokmen/chyby-a-pouceni.md>) |
 
 ## Instalace
@@ -117,8 +118,8 @@ v [jeho README](<skills/rodokmen-rozhovory/README.md>)). Poslední řádek kontr
 
 | Skill | Poslední řádek kontroly |
 |---|---|
-| `rodokmen-jistota` | `SELFTEST PROŠEL (22 kontrol)`; bez `zsh` kontrola přeskočí syntaxi skriptu pro schránku macOS a počet je o jednu menší |
-| `rodokmen-kniha` | `SELFTEST PROŠEL (8 kontrol)`; bez Typstu, `pdftotext` nebo `pdftocairo` kontrola sazbu přeskočí a počet je nižší (bez Typstu 6) |
+| `rodokmen-jistota` | `SELFTEST PROŠEL (45 kontrol)`; bez `zsh` kontrola přeskočí syntaxi skriptu pro schránku macOS a počet je o jednu menší |
+| `rodokmen-kniha` | `SELFTEST PROŠEL (12 kontrol)`; bez Typstu, `pdftotext` nebo `pdftocairo` kontrola sazbu přeskočí a počet je nižší (bez Typstu 9) |
 | `rodokmen-rozhovory` | `SELFTEST PROŠEL (262 testů)` (v této verzi) |
 
 Pak Claude Code restartujte. Při opakované instalaci starou složku skillu v `~/.claude/skills/` nejdřív smažte: `cp -R` přepíše
@@ -180,7 +181,6 @@ Když se skill nespustí, jmenujte ho: u pluginu `/rodokmen-knowhow:rodokmen-jis
 </p>
 
 *Obrázky jsou ilustrační: strany z knihy rodu autora, zveřejněné s jeho souhlasem.*
-</p>
 
 Patnáct stran ukázky je ve složce [`ukazka-podoby`](<znalosti/genealogie/rodokmen/kniha-sazba/ukazka-podoby/>)
 ([PDF](<znalosti/genealogie/rodokmen/kniha-sazba/ukazka-podoby/ukazka-podoby.pdf>)). Šablona sazby pro Typst se skripty je ve skillu
@@ -199,14 +199,16 @@ mapa a znaky států s roky platnosti), jsou v [psaní knihy](<znalosti/genealog
 ## Co umí a co ne
 
 - **Umí:** vést u každého údaje stav jistoty podle druhu pramene, pustit druhé čtení naslepo, zadat kritika, hlídat návaznost
-  stromu skriptem, vytěžit nahrávku rozhovoru, připravit žádost na matriční úřad a číst uherské a slovenské matriky
-  (`rodokmen-jistota`); napsat a vysázet kapitolu knihy rodu a změřit hotové PDF (`rodokmen-kniha`); přepsat rozhovor s rodinou
+  stromu i hotový soubor pro MyHeritage skriptem, vytěžit nahrávku rozhovoru, připravit žádost na matriční úřad, číst uherské a slovenské
+  matriky a hledat vystěhovalce v USA (`rodokmen-jistota`); napsat a vysázet kapitolu knihy rodu, porovnat její text s listem
+  faktů a změřit hotové PDF (`rodokmen-kniha`); přepsat rozhovor s rodinou
   se jmény mluvčích v počítači uživatele, bez odesílání zvuku (`rodokmen-rozhovory`).
 - **Neumí:** `rodokmen-jistota` nic bez pluginu rodokmen. Nenahradí genealoga. Nepřečte knihy, které archiv nemá online.
 - **Kniha:** šablona Typst sází podobu ukázky podoby – 15 stran jsme srovnali strana po straně; rozdíly jsou v zalomení
   řádků a z nich svislé posuny obsahu o několik milimetrů, popisek jednoho znaku má navíc rok platnosti. Na Macu sází písmy ukázky, jinde volně šiřitelnou náhradou. Strany se rozvrhují v rukopisu, automatický tok přes
   strany a rejstřík šablona nemá ([README skillu](<skills/rodokmen-kniha/README.md>), oddíl Co neumí). Tisk jsme jen zkoumali, export pro
-  tiskárnu jsme nezkoušeli a celá kniha podle těchto pravidel zatím napsaná ani vytištěná není.
+  tiskárnu jsme nezkoušeli a naše kniha zatím napsaná ani vytištěná není. První celou zkušební knihu podle šablony sestavil
+  Michal ([krutis](https://github.com/krutis)) a poslal zpět opravy, které jsou ve verzi 1.5.0.
 - **Rozhovory:** lokální přepis běží jen na počítači Apple Silicon (jinde jde dodat soubor slov z jiného přepisovače). Cesta
   z telefonu je vyzkoušená na pětiminutovém výřezu jedné nahrávky, ne změřená; přesnost textu ani mluvčích jsme na ní neměřili.
 - **Počítejte s časem.** U nás to jsou od října 2026 večery a noci a nejvíc času spolklo ověřování, ne hledání.
@@ -268,5 +270,8 @@ původ a licenci podle [`PUVOD-OBRAZKU.md`](<znalosti/genealogie/rodokmen/kniha-
 ## Zpětná vazba
 
 Opravy a vlastní zkušenosti vítám – založte hlášení (issue) nebo návrh změny.
+
+**Děkuju:** Michalovi ([krutis](https://github.com/krutis)) za opravu dvou chyb šablony, formát fotoknihy, kontrolní seznam celé knihy
+a průzkum tisku ([návrh č. 1](https://github.com/adamkovicmarek/rodokmen-knowhow/pull/1)).
 
 Marek Adamkovič

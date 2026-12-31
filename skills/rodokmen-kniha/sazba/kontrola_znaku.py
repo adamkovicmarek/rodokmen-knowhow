@@ -30,7 +30,9 @@ import re
 import sys
 from pathlib import Path
 
-RE_ZNAK = re.compile(r"^:::\s*znak\s+([^|]+?)\s*\|\s*(.+?)\s*$")
+from md_na_typst import nacti_text
+
+RE_ZNAK= re.compile(r"^:::\s*znak\s+([^|]+?)\s*\|\s*(.+?)\s*$")
 RE_KAPITOLA = re.compile(r"^#\s+(.+?)\s*$")
 RE_CAST = re.compile(r"^:::\s*cast\s+(.+?)\s*$")
 RE_OBDOBI = re.compile(r"^obdobi:\s*(\d{4})\s*[–-]\s*(\d{4})\s*$")
@@ -156,13 +158,17 @@ def main(argv: list) -> int:
         print("Použití: python3 kontrola_znaku.py <evidence.json> <rukopis.md> [<rukopis.md> …]", file=sys.stderr)
         return 2
     try:
-        evidence = nacti_evidenci(Path(argv[1]).read_text(encoding="utf-8"))
+        evidence = nacti_evidenci(nacti_text(argv[1]))
     except (OSError, ValueError) as e:
         print(f"CHYBA evidence {argv[1]}: {e}", file=sys.stderr)
         return 2
     chyb = znaku = 0
     for cesta in argv[2:]:
-        md = Path(cesta).read_text(encoding="utf-8")
+        try:
+            md = nacti_text(cesta)
+        except ValueError as e:
+            print(f"CHYBA rukopisu: {e}", file=sys.stderr)
+            return 2
         for ch in zkontroluj(md, evidence):
             print(f"CHYBA {Path(cesta).name}, {ch}")
             chyb += 1

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Selftest skillu rodokmen-kniha: skripty sazby, převod ukázkového rukopisu, sazba ukázky s měřením PDF, testy sazby, znaky ukázky, písmo
-# a odkazy v SKILL.md a README.md. Do složky skillu nic nezapisuje – sazba běží v kopii v dočasné složce.
+# Selftest skillu rodokmen-kniha: skripty sazby, převod ukázkového rukopisu, sazba ukázky a prvků přes stranu s měřením PDF,
+# testy sazby, znaky ukázky, kontrola faktů, písmo a odkazy v SKILL.md a README.md. Do složky skillu nic nezapisuje – sazba
+# běží v kopii v dočasné složce.
 # Použití: bash <SKILL_DIR>/scripts/selftest.sh       rc 0 = vše prošlo
 set -euo pipefail
 SKILL="$(cd "$(dirname "$0")/.." && pwd)"
@@ -11,6 +12,7 @@ PY="${PYTHON:-python3}"
 TYPST="${TYPST:-typst}"
 export PYTHONPYCACHEPREFIX="$TMP/pycache"
 export PYTHONDONTWRITEBYTECODE=1
+unset FORMAT   # formát strany si kontroly volí samy
 PROSLO=0
 
 ok()   { PROSLO=$((PROSLO + 1)); echo "OK   $1"; }
@@ -28,15 +30,24 @@ command -v "$PY" > /dev/null 2>&1 || fail "chybí $PY – potřeba Python 3.9+"
 [ -d "$SAZBA" ] || fail "chybí složka sazba/ ve skillu ($SAZBA)"
 [ -f "$SKILL/SKILL.md" ] || fail "chybí SKILL.md ve skillu ($SKILL)"
 
-# --- 1. skripty sazby jdou přeložit (bajtkód jde do dočasné složky, ne do skillu)
-spust "py_compile skriptů sazby" "$PY" -m py_compile "$SAZBA/md_na_typst.py" "$SAZBA/mereni.py" "$SAZBA/kontrola_znaku.py" \
-  "$SAZBA/test_sazba.py"
-ok "md_na_typst.py, mereni.py, kontrola_znaku.py a test_sazba.py: syntaxe v pořádku"
+# --- 1. skripty jdou přeložit (bajtkód jde do dočasné složky, ne do skillu)
+spust "py_compile skriptů" "$PY" -m py_compile "$SAZBA/md_na_typst.py" "$SAZBA/mereni.py" "$SAZBA/kontrola_znaku.py" \
+  "$SAZBA/test_sazba.py" "$SKILL/scripts/kontrola_faktu.py" "$SKILL/scripts/test_kontrola_faktu.py"
+ok "md_na_typst.py, mereni.py, kontrola_znaku.py, kontrola_faktu.py a testy: syntaxe v pořádku"
 
 # --- 2. převod ukázkového rukopisu do dočasné složky
 spust "převod ukazka.md" "$PY" "$SAZBA/md_na_typst.py" "$SAZBA/ukazka.md" "$TMP/kapitola.typ"
 [ -s "$TMP/kapitola.typ" ] || fail "převod ukazka.md: výstup chybí nebo je prázdný"
 ok "md_na_typst.py: ukázkový rukopis převeden na Typst"
+
+# --- 2b. nečitelný obrázek (mezera v názvu souboru) převod zastaví s číslem řádku a nezacyklí se (nejvýš 30 s)
+printf '# Kapitola\n\nText.\n\n![Dům](stary dum.png)\n' > "$TMP/chybny.md"
+spust "chybný řádek obrázku" "$PY" -c '
+import subprocess, sys
+v = subprocess.run([sys.executable] + sys.argv[1:], capture_output=True, text=True, timeout=30)
+print(v.stdout + v.stderr)
+sys.exit(0 if v.returncode == 1 and "Řádek 5: obrázek" in v.stderr else 1)' "$SAZBA/md_na_typst.py" "$TMP/chybny.md" "$TMP/chybny.typ"
+ok "md_na_typst.py: nečitelný obrázek skončí chybou s číslem řádku"
 
 # --- 3. sazba ukázky a měření hotového PDF v kopii složky sazba/
 if command -v "$TYPST" > /dev/null 2>&1 && command -v pdftotext > /dev/null 2>&1 && command -v pdftocairo > /dev/null 2>&1; then
@@ -44,6 +55,41 @@ if command -v "$TYPST" > /dev/null 2>&1 && command -v pdftotext > /dev/null 2>&1
   spust "sazba ukázky (sestav.sh v kopii)" env TYPST="$TYPST" bash "$TMP/sazba/sestav.sh"
   grep -q "Nic nepřetéká" "$TMP/vystup" || fail "sazba ukázky: ve výstupu měření chybí „Nic nepřetéká“"
   ok "sazba ukázky: $(grep "Nic nepřetéká" "$TMP/vystup" | tail -n 1)"
+
+  # --- 3a. letopis, řady fotografií, obraz přes zbytek strany a naležato v obou formátech strany
+  cat > "$TMP/sazba/ukazka.md" <<'EOF'
+# Novákovi ze Lhoty
+
+Václav Novák se narodil ve Lhotě v domě č. 12 jako třetí syn chalupníka.
+
+::: letopis {sirka=170mm}
+hlava: Rok | V obci | V rodině
+1790 | Ve Lhotě vyhořel mlýn. ~~ Kronika obce, s. 12 |
+1801–1803 | | **3. března** se narodil Václav Novák. ~~ matrika narozených
+:::
+
+::: fotky {sirka=170mm}
+strop: 40mm
+![Dvůr.](zastupny-obrazek.png)
+![Pole.](zastupny-obrazek.png)
+:::
+
+---
+
+Obraz pod tímto odstavcem vyplní zbytek strany.
+
+![**Dům č. 12.** Zástupný obrázek.](zastupny-obrazek.png){strana=zbytek}
+
+---
+
+![**Mapa Lhoty.** Zástupný obrázek naležato.](zastupny-obrazek.png){strana=nalezato}
+EOF
+  for f in a4 fotokniha; do
+    spust "sazba prvků přes stranu, formát $f" env TYPST="$TYPST" FORMAT="$f" bash "$TMP/sazba/sestav.sh"
+    grep -q "^Strany: 3 ($f)" "$TMP/vystup" || fail "sazba prvků přes stranu: výstup měření neuvádí 3 strany formátu $f"
+    grep -q "Nic nepřetéká" "$TMP/vystup" || fail "sazba prvků přes stranu, formát $f: ve výstupu měření chybí „Nic nepřetéká“"
+  done
+  ok "letopis, řady fotografií, obraz přes zbytek strany a naležato: sazba i měření v pořádku ve formátu a4 i fotokniha"
 else
   echo "PŘESKOČENO sazba – chybí typst, pdftotext nebo pdftocairo (návod: README, oddíl Požadavky)"
 fi
@@ -55,6 +101,17 @@ ok "testy sazby: $(grep -E '^Ran [0-9]+ test' "$TMP/vystup"), $(tail -n 1 "$TMP/
 # --- 3c. znaky v ukázkovém rukopisu proti vzoru evidence znaků
 spust "kontrola znaků ukázky (kontrola_znaku.py)" "$PY" "$SAZBA/kontrola_znaku.py" "$SAZBA/znaky-vzor.json" "$SAZBA/ukazka.md"
 ok "kontrola znaků ukázky: $(tail -n 1 "$TMP/vystup")"
+
+# --- 3d. kontrola faktů: testy a přiložený vzor, ve kterém je právě jedna úmyslná chyba (věk 28 místo 27)
+spust "testy kontroly faktů (test_kontrola_faktu.py)" "$PY" "$SKILL/scripts/test_kontrola_faktu.py"
+ok "testy kontroly faktů: $(grep -E '^Ran [0-9]+ test' "$TMP/vystup"), $(tail -n 1 "$TMP/vystup")"
+RC=0
+"$PY" "$SKILL/scripts/kontrola_faktu.py" --fakta "$SKILL/scripts/priklad-faktu/list-faktu.txt" \
+  --text "$SKILL/scripts/priklad-faktu/text-kapitoly.txt" > "$TMP/vystup" 2>&1 || RC=$?
+[ "$RC" -eq 1 ] || fail "kontrola faktů na vzoru: návratový kód $RC, má být 1 (vzor nese jednu úmyslnou chybu)"
+grep -q "číslo · „osmadvacet“" "$TMP/vystup" || fail "kontrola faktů na vzoru: úmyslnou chybu „osmadvacet“ nenašla"
+grep -q "^Míst k ověření: 1$" "$TMP/vystup" || fail "kontrola faktů na vzoru: má hlásit právě jedno místo"
+ok "kontrola faktů: ve vzoru našla jedinou úmyslnou chybu"
 
 # --- 4. písmo hlavního textu
 if command -v "$TYPST" > /dev/null 2>&1; then

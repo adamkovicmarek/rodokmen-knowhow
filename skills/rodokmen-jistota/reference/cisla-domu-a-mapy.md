@@ -4,8 +4,10 @@ Postup z rešerše 29. 10. 2026 (východní Slovensko, obec Zdoba u Košic). Hot
 parcelu na historické mapě přenesenou na dnešní mapu, nebo je zapsáno, který krok selhal a proč.
 
 ## Co platí
-- **Katastrální mapy nesou čísla parcel, ne domů; vojenská mapování jen obrysy domů.** Dům se podle čísla na mapě přímo nenajde – spojku
-  číslo domu ↔ parcela dává pozemková kniha (telekkönyv) nebo písemný operát katastru (parcelní protokol, seznam majitelů domů).
+- **Uherské katastrální mapy nesou zpravidla čísla parcel; číslo domu na mapě bývá výjimkou (města, např. Kolozsvár 1896: červeně
+  čísla domů, černě parcely). Vojenská mapování mají jen obrysy domů.** Číslo domu v obrysu hledej, ale počítej s tím, že tam nebude;
+  spojku číslo domu ↔ parcela dává pozemková kniha (telekkönyv) nebo písemný operát katastru (parcelní protokol, seznam majitelů
+  domů). Čechy mají jiná pravidla, viz oddíl Čechy.
 - **Čísla domů se přečíslovávala** (konskripce 18. století, katastr 1850–60, sčítání, po 1918, po 1950). Příklad Zdoba: 1860–1908
   stálé (jedna rodina 48 let v č. 2), mezi 1908 a 1930 asi změna (všech 8 porovnatelných čísel má 1930 jiný rod), po 1953 jistě
   (dnešní č. 1–13 leží mimo tehdejší zástavbu; kostel 1930 č. 75, dnes 216). Čísla z různých dob se neztotožňují bez dokladu.
@@ -36,8 +38,22 @@ parcelu na historické mapě přenesenou na dnešní mapu, nebo je zapsáno, kte
 11. **Zápis**: „dům č. X (rok) = parcela Y na mapě Z (rok) = dnes súpisné č. W" s důkazním stavem u každé rovnosti; přečíslování jako vlastní řádek.
 
 ## Čechy (stručně)
-Císařské otisky stabilního katastru 1826–1843 a indikační skici (Archiv ČÚZK, viz `doplnkove-kolo.md` – adresa se 2026 měnila) nesou
-čísla popisná v obrysech domů; 1.–3. vojenské mapování (`oldmaps.geolab.cz`); dnešní čísla v Nahlížení do KN (`nahlizenidokn.cuzk.cz`).
+Mapy stabilního katastru 1826–1843 jsou zdarma v aplikaci Archiv ÚAZK (`ags.cuzk.gov.cz/archiv`). **Oprava 19. 12. 2026:** starší
+verze tohoto návodu tvrdila, že čísla popisná nesou i císařské otisky. Nenesou – ověřeno na mapách tří vsí ve dvou krajích:
+- **Originální mapa a císařský otisk nesou jen čísla parcel:** stavební černě v budově, pozemkové červeně. Kdo číslo z otisku čte
+  jako číslo domu, najde cizí dům (v jedné vsi stálo na otisku 55 v domě, který je podle skici čp. 37). Na originální mapě po
+  opravě (1869–1881) dostaly nové domy nová čísla stavebních parcel (šrafované budovy, červené zlomky) – psát „dokresleno při
+  opravě“, ne „stál už při mapování“.
+- **Číslo popisné nese indikační skica, ale zápis se liší podle kraje:** na skicách Bydžovského kraje 1841–1842 červeně v budově,
+  často s tečkou („26.“), a stavební parcela černě vedle; na skice Klatovského kraje z roku 1837 černě v kroužku a stavební
+  parcela malou černou číslicí vedle. Číslo domu držitele stojí na polích a zahradách („N° 26“, „C° 20“).
+- **Na každé skice urči, které číslo je které:** číslo, které se shoduje se stavební parcelou na otisku téže obce, je parcela;
+  druhé číslo v budově je číslo popisné. Neber barvu ani kroužek z jiné obce.
+- **Čísla popisná mohla být do skici doplněna až při opravě 1869–1881** – nevyloučeno, na našich mapách nerozhodnuto. U sporného
+  čísla domu piš „číslo podle skici (rok mapování; doplnění při opravě nevyloučeno)“.
+- Dům na staré mapě ztotožni přes stavební parcelu, ne podle stejného čísla.
+
+1.–3. vojenské mapování (`oldmaps.geolab.cz`) má jen obrysy; dnešní čísla jsou v Nahlížení do KN (`nahlizenidokn.cuzk.cz`).
 Čísla popisná v Čechách jsou od 1770 (tereziánské číslování) zpravidla stálá, přečíslování jen místně (ověřit v obecní kronice) –
 přesto čísla domů přes přečíslování nejsou oporou ztotožnění osoby bez dalšího dokladu.
 Tabulku čísel domů veď v projektu na jednom místě (plugin ji nezná). U nás to byl do 11. 11. 2026 vlastní soubor `data/rozsireni/domy.json`;

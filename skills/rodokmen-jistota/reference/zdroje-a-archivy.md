@@ -24,6 +24,8 @@ Dokumentaci služby ber jen z webu provozovatele a uveď URL a datum.
 | Nedoporučeno 2026: RadixIndex (prodej zastaven 2022), SGHS (domény u kasina), MACSE (obsah neověřen, Maďarsko) | | | |
 
 ## USA (vystěhovalci)
+Kde začít, čísla sbírek a pasti: `usa.md`; tabulka níž je přehled přístupů a cen.
+
 | Zdroj | Co dává | Přístup |
 |---|---|---|
 | Statue of Liberty–Ellis Island Foundation (heritage.statueofliberty.org) | lodní seznamy 1892–1957, obrázek lodi | účet zdarma |
@@ -44,6 +46,14 @@ Viz `cisla-domu-a-mapy.md`. Zdarma: ZBGIS, Mapster (nekomerčně), NYPL/Commons 
 placené: Arcanum Maps (1. a 2. vojenské mapování v detailu).
 
 ## Čechy
+**Než otevřeš novou knihu (od 19. 12. 2026):** nejdřív společný přehled pluginu (`tools/fary.py`, `tools/knihy.py`, od verze 0.13.0),
+pak dvě veřejné pomůcky – Mapa matrik (O. Nový, `ondrnovy.github.io/mapa-matrik/v1/`: který snímek je který rok a ves, kde je rejstřík)
+a Index matrik (P. Panuška, `github.com/pe-pan/matriky-index`: přečtené zápisy a strojový text). Číst jen kopii mimo svůj projekt a cizí
+skripty nespouštět. Bod mapy od jednoho přispěvatele je jen nápověda, kam skočit (dva přispěvatelé potvrdili 0,7 % bodů, 19. 12. 2026);
+u knihy řazené po vsích ber jen body téže vsi. Co nám daly: Mapa znala 43 z našich 283 knih a z 235 zápisů v nich by nás k dvěma
+snímkům od cíle dovedla u 17; vlastní zápisy z týchž knih u 45. Zápis z Indexu je kandidát k ověření na snímku
+a jistotu nezvedá (`validace-druhym-modelem.md`, oddíl Cizí čtení).
+
 | Zdroj | Co dává | Přístup | Pasti |
 |---|---|---|---|
 | **SOA Hradec Králové (dřív Zámrsk) – portál ARON** (aron.vychodoceskearchivy.cz) | matriky východních Čech (narození do ~1916–1925, sňatky do ~1931, úmrtí do ~1935 podle farnosti), indexy, sčítání (popsána 1880–1911), gruntovní knihy velkostatků | zdarma, bez registrace; webová aplikace bývá pomalá, veřejné rozhraní funguje | archiv 2026 přebírá knihy sňatků a úmrtí do 1949 (Jičín 4/2026, Trutnov 9/2026, Náchod 10/2026) – před žádostí na úřad ověřit, kde kniha je |
@@ -55,8 +65,9 @@ placené: Arcanum Maps (1. a 2. vojenské mapování v detailu).
 | **Matriční úřady** (zákon 301/2000 Sb.) | zápisy mladší 100/75/75 let; **doslovný výpis** = celý zápis i s poznámkami (lepší než rodný list) | člen rodiny vč. pravnuků (§ 8a odst. 6, § 25); list 300 Kč, nahlédnutí 50 Kč/zápis, hledání 200 Kč/h; datová schránka; do 30 dnů | od 1. 1. 2027 list vydá kterýkoli úřad, doslovný výpis jen úřad s knihou; kdokoli smí zápis vidět po 100/75/30 letech; podle pluginu 0.10.2 (`reference/matriky.md` → Lhůty, § 25b; znění zákona jsme neověřili) se lhůta počítá **u každého zápisu zvlášť** – starší zápis vydá úřad komukoli i ze svazku, který je ještě na úřadě; chybí-li originál v archivu, zkus **druhopis** (může končit dřív, a být tak už v archivu) |
 | **Evidence obyvatel (MV)** | datum a místo úmrtí předků (i před 2000, neúplně) | žádost člena rodiny | – |
 | **Četnictvo / vojáci** | NA fond Zemské četnické velitelství (kartotéky četníků), ABS (SNB po 1945, ročníky 1910+), VÚA–VHA Praha (kmenové listy do ročníku 1910; 1911–1920 Bratislava, 1921+ Trnava) | žádost | – |
-| **Kramerius (NDK, SVK HK)** | regionální tisk, parte | zdarma (část jen v knihovně) | – |
-| **ÚAZK (archivnimapy.cuzk.cz), oldmaps.geolab.cz** | císařské otisky stabilního katastru s čísly popisnými, vojenská mapování | zdarma | – |
+| **Kramerius (NDK, SVK HK)** | regionální tisk, parte | zdarma (část jen v knihovně) | zkomoleniny ze strojového čtení fraktury a ročníky bez fulltextového indexu – `negativ-a-opakovani.md`, pravidlo 4 |
+| **Josefský katastr 1785–1789** | držitel každého čísla domu, pozemky; vložené listy zachycují převody | podle cizího skillu má SOA Třeboň josefský katastr online (fond NAD 70, digi.ceskearchivy.cz, jeden arch na dům) – **u nás neověřeno** | „josefský katastr online není“ až po druhé cestě: katalog krajského archivu obce a strom fondu velkostatku, ne jeden dotaz |
+| **ÚAZK (ags.cuzk.gov.cz/archiv), oldmaps.geolab.cz** | císařské otisky a originální mapy stabilního katastru (jen čísla parcel), indikační skici (čísla popisná, zápis podle kraje), vojenská mapování | zdarma | které číslo je které, urči na každé skice srovnáním s otiskem – `cisla-domu-a-mapy.md`, oddíl Čechy |
 | Pomůcky čtení | genea.cz slovníčky, FamilySearch Czech Genealogical Word List, kurzy ČGHS, suetterlinschrift.de (kurent) | zdarma | archiv za badatele nečte ani nepřekládá |
 
 ## Registrace – pořadí podle přínosu (stav 29. 10. 2026)

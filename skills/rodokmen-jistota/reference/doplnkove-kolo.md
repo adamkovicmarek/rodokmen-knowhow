@@ -29,8 +29,10 @@ zatím nezkoušené – před prvním použitím ověřit a přepsat sem výsled
 - **Sčítání:** údaje o domě a obyvatelé bývají na různých snímcích. 1921: sběrný arch domovní → prázdný list → sčítací arch;
   1910: titulní list s vlastníkem, osoby na dalším snímku. Vždy stáhnout i 1–3 následující snímky. Vlastníka domu uvádí až 1910
   a 1921; v letech 1890 a 1900 je „majitel bytu“ hlava domácnosti, ne vlastník. Sčítání 1857–1880 nebývá online pro každý okres.
-- **Indikační skica:** v budově je **červeně číslo popisné a černě číslo stavební parcely** – opačně než na originální mapě, kde
-  červená čísla znamenají pozdější opravu. Při záměně se čte celá ves obráceně. Skici patří Národnímu archivu (vodoznak
+- **Indikační skica** (doplněno 19. 12. 2026 z vlastních map): na skicách Bydžovského kraje 1841–1842 je v budově **červeně číslo popisné
+  a černě číslo stavební parcely**, na skice Klatovského kraje z roku 1837 je číslo popisné černě v kroužku. Originální mapa a otisk
+  čísla popisná nenesou, jen parcely. Na každé skice urči znovu, které číslo je které – to, které se shoduje se stavební parcelou na
+  otisku, je parcela (`cisla-domu-a-mapy.md`, oddíl Čechy). Při záměně se čte celá ves obráceně. Skici patří Národnímu archivu (vodoznak
   „NA + ZA“): číst ano, výřez mimo soukromé použití jen se souhlasem archivu.
 - **Originální mapa:** růžová budova = zděná, žlutá = dřevěná; červeně šrafované budovy a červená čísla jsou dokreslené při
   opravě mapy 1869–1882 – psát „dokresleno při opravě“, ne „stál už při mapování“. Malá ves bývá v katastru sousední obce.

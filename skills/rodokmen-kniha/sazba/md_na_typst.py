@@ -15,8 +15,10 @@ Hlavička kapitoly (hned pod `# Název`, nejdřív nepovinný podtitul `*…*`):
   obdobi: 1848–1914           nesází se, čte ho kontrola znaků
 Bloky: odstavec; `## Oddíl`; `![popisek](cesta){atributy}`; `::: druh …` … `:::` (seznam DRUHY); `[^a]: text` poznámka
 (značka poznámky je její jméno: `[^a]` → a). Atributy `{nahore=4mm dole=4mm}` za `## Oddíl`, za obrázkem a za řádkem `::: druh`
-mění okraj bloku. Na postranní sloupec jdou glosa, vypravi, ramecek-okraj a strom-okraj; obrázek a mapa se `sirka=170mm` jdou
-přes celou šíři, ostatní do hlavního sloupce. Řádkové značky: `**tučně**` (v odstavci s iniciálou kapitálky), `*kurzíva*`,
+mění okraj bloku. Na postranní sloupec jdou glosa, vypravi, ramecek-okraj a strom-okraj, vedle úseku, u kterého v rukopisu
+stojí; obrázek, mapa, letopis a fotky se `sirka=170mm` jdou přes celou šíři, ostatní do hlavního sloupce. Obrázek
+`{strana=zbytek}` vyplní zbytek strany (s `vyrez=50` se ořízne), `{strana=nalezato}` se otočí o čtvrt kruhu. Řádkové
+značky: `**tučně**` (v odstavci s iniciálou kapitálky), `*kurzíva*` (nezavřená hvězdička před číslicí, `*1801`, je značka narození),
 `[^a]` odkaz na poznámku, `^a^` horní index, `{{1}}` číslo špendlíku, `{{ikona cesta.svg [4.2mm]}}`, `\\` na konci řádku.
 `<!-- … -->` je kotva (nesází se); oddíl `## Pro řídící session` a vše za ním se nesází.
 Chyba rukopisu (neznámá značka, neuzavřený blok, poznámka bez definice …) převod zastaví s číslem řádku.
@@ -46,13 +48,27 @@ RE_PODTITUL = re.compile(r"^\*[^*].*\*$")
 
 JEDNORADKOVE = {"vineta", "znak"}
 DRUHY = {"cast", "citat", "glosa", "vypravi", "ramecek", "ramecek-okraj", "rodinny-list", "osa", "cesta", "strom",
-         "strom-okraj", "legenda", "barvy", "galerie", "poznamka", "tabulka", "mapa", "dvojice"} | JEDNORADKOVE
+         "strom-okraj", "legenda", "barvy", "galerie", "poznamka", "tabulka", "mapa", "dvojice", "letopis",
+         "fotky"} | JEDNORADKOVE
+S_TEXTEM = {"cast", "glosa", "ramecek", "ramecek-okraj", "mapa"} | JEDNORADKOVE   # za názvem bloku stojí nadpis nebo soubor
 NA_OKRAJ = {"glosa", "vypravi", "ramecek-okraj", "strom-okraj"}
-ATRIBUTY_OBRAZKU = {"sirka", "vyska", "vyrez", "nahore", "dole"}
+ATRIBUTY_OBRAZKU = {"sirka", "vyska", "vyrez", "nahore", "dole", "strana"}
 
 
 class ChybaRukopisu(ValueError):
     """Rukopis nejde převést; zpráva začíná „Řádek N:“, když je jasné kde."""
+
+
+def nacti_text(cesta) -> str:
+    """Obsah souboru v UTF-8 (i se značkou BOM na začátku); chybějící soubor nebo jiné kódování je chyba s radou."""
+    try:
+        return Path(cesta).read_text(encoding="utf-8-sig")
+    except FileNotFoundError:
+        raise ChybaRukopisu(f"soubor neexistuje: {cesta}") from None
+    except UnicodeDecodeError:
+        raise ChybaRukopisu(f"soubor není v kódování UTF-8, ulož ho znovu jako UTF-8: {cesta}") from None
+    except OSError as e:
+        raise ChybaRukopisu(f"soubor nejde otevřít: {cesta} ({e.strerror})") from None
 
 
 # --- šablona ---------------------------------------------------------------------------------------------------
@@ -71,6 +87,19 @@ def barva(sablona: str, nazev: str) -> str:
     if not hodnoty:
         raise ChybaRukopisu(f"V sablona.typ chybí barva {nazev}.")
     return hodnoty[-1]
+
+
+def formaty(sablona: str) -> dict:
+    """Formáty strany ze slovníku FORMATY v sablona.typ: jméno → (šířka ořezu, výška ořezu, spadávka) v mm."""
+    m = re.search(r"#let FORMATY = \((.*?)\n\)", sablona, re.S)
+    if not m:
+        raise ChybaRukopisu("V sablona.typ chybí slovník FORMATY: šablona je ze starší verze (do 1.4.0) než skripty – přenes i novou "
+                            "sablona.typ a vlastní barvy rodů do ní zapiš znovu.")
+    radky = re.findall(r'"([^"]+)":\s*\(sirka: ([\d.]+)mm, vyska: ([\d.]+)mm, spadavka: ([\d.]+)mm\)', m.group(1))
+    if len(radky) != m.group(1).count("sirka:"):
+        raise ChybaRukopisu("Slovník FORMATY v sablona.typ má mít na řádku „\"jméno\": (sirka: 210mm, vyska: 297mm, "
+                            "spadavka: 0mm),“ – rozměry piš v milimetrech a v tomhle pořadí.")
+    return {jmeno: tuple(float(x) for x in rozmery) for jmeno, *rozmery in radky}
 
 
 # --- text --------------------------------------------------------------------------------------------------------
@@ -117,7 +146,12 @@ def odtrhni_atributy(text: str, radek: int, povolene: set) -> tuple:
 
 # --- řádkový obsah: běhy (druh, hodnota, obaly) -------------------------------------------------------------------
 # druh "t" text, "k" hotový kód Typstu, "br" zalomení řádku; obaly = jména funkcí šablony (kurziva_, kap_ …)
-RE_RADKOVE = re.compile(r"\*\*(?P<b>.+?)\*\*|\*(?P<i>[^*\s](?:[^*]*[^*\s])?)\*|\[\^(?P<fn>[^\]]+)\]|\^(?P<sup>[a-z0-9]+)\^"
+# Hvězdička před číslicí na začátku, po mezeře a po závorce je značka narození (*1801): kurzívu nezačíná ani nekončí.
+# Výjimka: zavírá-li ji nejbližší další hvězdička hned za slovem (*1848*, *3. března 1801*), je to kurzíva.
+NAROZENI = r"(?<![^\s(\[])\*(?=\d)"
+ZAVRENA = r"(?=\*[^*]*[^*\s(\[]\*(?![\d*]))"
+RE_RADKOVE = re.compile(r"\*\*(?P<b>.+?)\*\*|(?:(?!" + NAROZENI + r")|" + ZAVRENA + r")\*(?P<i>[^*\s](?:(?:[^*]|" + NAROZENI + r")*[^*\s(\[])?)\*"
+                        r"|\[\^(?P<fn>[^\]]+)\]|\^(?P<sup>[a-z0-9]+)\^"
                         r"|\{\{ikona (?P<ik>[^}\s]+)(?:\s+(?P<ikv>[\d.]+mm))?\}\}|\{\{(?P<pin>\d+)\}\}|(?P<br>\\\n)")
 TUCNE = {"glosa": "gb", "popisek": "fb", "osa": "rodb", "cs": "kurziva", "iniciala": "kap"}
 
@@ -258,12 +292,15 @@ def polozky(md: str) -> list:
             text, attr = odtrhni_atributy(s[3:].strip(), n, {"nahore", "dole"})
             ven.append(("nadpis", (text, attr), n))
             i += 1
-        elif RE_OBRAZEK.match(s):
+        elif s.startswith("!["):      # odstavec níž na „![“ a „[^“ končí: co nemá správný tvar, musí skončit chybou tady
             ven.append(("obrazek", obrazek(s, n), n))
             i += 1
-        elif RE_POZNAMKA.match(s):
-            jmeno, text = RE_POZNAMKA.match(s).groups()
-            ven.append(("poznamka", (jmeno, text), n))
+        elif s.startswith("[^"):
+            m = RE_POZNAMKA.match(s)
+            if not m:
+                raise ChybaRukopisu(f"Řádek {n}: poznámka „{s}“ nejde přečíst – čekám „[^a]: text“. Odkaz na poznámku "
+                                    f"v odstavci nesmí stát na začátku řádku, připoj ho na konec předchozího.")
+            ven.append(("poznamka", m.groups(), n))
             i += 1
         elif s.startswith(":::"):
             m = RE_BLOK.match(s)
@@ -271,6 +308,9 @@ def polozky(md: str) -> list:
                 raise ChybaRukopisu(f"Řádek {n}: neznámá značka „{s}“ – povolené: {', '.join('::: ' + d for d in sorted(DRUHY))}.")
             druh = m.group(1)
             arg, attr = odtrhni_atributy(m.group(2), n, {"nahore", "dole", "sirka"})
+            if arg and druh not in S_TEXTEM:
+                raise ChybaRukopisu(f"Řádek {n}: blok „::: {druh}“ nadpis nemá, text „{arg}“ by se nevytiskl – dej ho nad blok "
+                                    f"jako „## {arg}“.")
             if druh == "cast":
                 hlavicka = False
             obsah = []
@@ -299,7 +339,11 @@ def polozky(md: str) -> list:
 
 
 def obrazek(s: str, n: int) -> dict:
-    popisek, cesta, attr = RE_OBRAZEK.match(s).groups()
+    m = RE_OBRAZEK.match(s)
+    if not m:
+        raise ChybaRukopisu(f"Řádek {n}: obrázek „{s}“ nejde přečíst – čekám ![popisek](cesta){{atributy}} na vlastním řádku; "
+                            f"cesta je bez mezer a kulatých závorek (soubor přejmenuj).")
+    popisek, cesta, attr = m.groups()
     a = atributy(attr or "", n, ATRIBUTY_OBRAZKU)
     if "sirka" in a and a["sirka"] not in ("170mm", "120mm"):
         raise ChybaRukopisu(f"Řádek {n}: sirka={a['sirka']} – obrázek je buď přes celou šíři (sirka=170mm), nebo v hlavním "
@@ -307,9 +351,18 @@ def obrazek(s: str, n: int) -> dict:
     for k in ("vyska", "nahore", "dole"):
         if k in a:
             mm(a[k], n, k)
-    if "vyrez" in a and not re.fullmatch(r"\d{1,3}", a["vyrez"]):
+    if "vyrez" in a and not re.fullmatch(r"\d{1,2}|100", a["vyrez"]):
         raise ChybaRukopisu(f"Řádek {n}: vyrez={a['vyrez']} – čekám polohu výřezu v procentech výšky snímku 0–100.")
-    if "vyrez" in a and "vyska" not in a:
+    if "strana" in a:
+        if a["strana"] not in ("zbytek", "nalezato"):
+            raise ChybaRukopisu(f"Řádek {n}: strana={a['strana']} – čekám zbytek (obraz vyplní zbytek strany) nebo "
+                                f"nalezato (ležatý obraz otočený na výšku strany).")
+        if "vyska" in a or a.get("sirka") == "120mm":
+            raise ChybaRukopisu(f"Řádek {n}: obraz se strana={a['strana']} jde přes celou šíři a výšku si bere sám; "
+                                f"atributy vyska a sirka=120mm k němu nepatří.")
+        if a["strana"] == "nalezato" and "vyrez" in a:
+            raise ChybaRukopisu(f"Řádek {n}: obraz naležato se neořezává (vyrez k němu nepatří).")
+    if "vyrez" in a and "vyska" not in a and "strana" not in a:
         raise ChybaRukopisu(f"Řádek {n}: vyrez potřebuje i vyska (obrázek oříznutý na pevnou výšku).")
     return {"popisek": popisek, "cesta": cesta, "attr": a, "radek": n}
 
@@ -363,6 +416,12 @@ class Sazec:
     # -- obrázky
     def figura(self, o: dict, sirka_sloupce: bool = True) -> str:
         a, c = o["attr"], cesta_obr(o["cesta"])
+        popisek = self.r(o["popisek"], "popisek", o["radek"]) if o["popisek"].strip() else "none"
+        if a.get("strana") == "nalezato":
+            return f"obraz_nalezato({c}, {popisek})"
+        if a.get("strana") == "zbytek":
+            vy = f', vyrez_y: {int(a["vyrez"]) / 100}' if "vyrez" in a else ""
+            return f"obraz_zbytek({c}, {popisek}{vy})"
         if "vyska" in a and "vyrez" in a:
             telo = f'vyrez({c}, {a["vyska"]}, 0.5, {int(a["vyrez"]) / 100})'
         elif "vyska" in a and "sirka" in a:
@@ -371,7 +430,6 @@ class Sazec:
             telo = f'align(center, obr({c}, height: {a["vyska"]}))'
         else:
             telo = f"obr({c}, width: 100%)"
-        popisek = self.r(o["popisek"], "popisek", o["radek"]) if o["popisek"].strip() else "none"
         return f"figura({telo}, {popisek})"
 
     def mapa(self, arg: str, obsah: list, n: int) -> str:
@@ -384,6 +442,9 @@ class Sazec:
                 c = s[4:].split()
                 if len(c) != 3:
                     raise ChybaRukopisu(f"Řádek {r}: špendlík „{s}“ – čekám „bod: x y číslo“ (x a y v procentech šířky a výšky).")
+                if not all(re.fullmatch(r"\d+(\.\d+)?", x) for x in c[:2]):
+                    raise ChybaRukopisu(f"Řádek {r}: špendlík „{s}“ – x a y jsou čísla v procentech s desetinnou tečkou, "
+                                        f"např. „bod: 10.5 20 1“.")
                 body.append(f"(x: {float(c[0]) / 100}, y: {float(c[1]) / 100}, c: {q(c[2])})")
             elif s.startswith("znak:"):
                 soubor, text = pole(s[5:], r, (2,), "znak v rohu mapy")
@@ -474,15 +535,27 @@ class Sazec:
                 kod = f"osa_pozn({pozn}) + v(2mm) + {kod}"
             return (*okraje(attr, (2, 2), n)[:1], kod, okraje(attr, (2, 2), n)[1])
         if druh == "cesta":
-            kusy = []
+            kusy, nadpis = [], ""
             for r, t in obsah:
                 s = t.strip()
                 if not s:
                     continue
+                if s.startswith("nadpis:"):
+                    if nadpis:
+                        raise ChybaRukopisu(f"Řádek {r}: v bloku „::: cesta“ smí být řádek „nadpis:“ jen jednou.")
+                    text = s[7:].strip().rstrip(":").strip()
+                    if not text:
+                        raise ChybaRukopisu(f"Řádek {r}: „nadpis:“ v bloku „::: cesta“ je prázdný – napiš např. „nadpis: Cesta "
+                                            f"k Janovi“, nebo řádek smaž (pak se vysází „Cesta k autorovi knihy:“).")
+                    nadpis = f", nadpis: {self.r(text + ':', 'cesta', r)}"
+                    continue
                 if kusy:
                     kusy.append(q("⚭") if s.startswith("⚭") else q("–"))
                 kusy.append(self.r(s.lstrip("⚭").strip(), "cesta", r))
-            return (*okraje(attr, (0, 5), n)[:1], f"cesta(rod, ({', '.join(kusy)},))", okraje(attr, (0, 5), n)[1])
+            if not kusy:
+                raise ChybaRukopisu(f"Řádek {n}: blok „::: cesta“ nemá žádné jméno – piš každou osobu na vlastní řádek, "
+                                    f"od předka k osobě č. 1.")
+            return (*okraje(attr, (0, 5), n)[:1], f"cesta(rod, ({', '.join(kusy)},){nadpis})", okraje(attr, (0, 5), n)[1])
         if druh in ("strom", "strom-okraj"):
             natah = druh == "strom-okraj"
             rady = []
@@ -567,9 +640,70 @@ class Sazec:
             obr_ = [obrazek(t.strip(), r) for r, t in obsah if t.strip()]
             if len(obr_) != 2:
                 raise ChybaRukopisu(f"Řádek {n}: „::: dvojice“ nese právě dva obrázky.")
+            for o in obr_:
+                if "strana" in o["attr"]:
+                    raise ChybaRukopisu(f"Řádek {o['radek']}: strana={o['attr']['strana']} patří k samostatnému obrázku, "
+                                        f"ne do „::: dvojice“.")
             bunky = [f"{self.figura(o)} + v({okraje(o['attr'], (0, 3), o['radek'])[1]}mm)" for o in obr_]
             return (*okraje(attr, (0, 0), n)[:1], f"grid(columns: (1fr, 1fr), column-gutter: 6mm, align: top, {', '.join(bunky)})",
                     okraje(attr, (0, 0), n)[1])
+        if druh in ("letopis", "fotky") and attr.get("sirka", "170mm") not in ("170mm", "120mm"):
+            raise ChybaRukopisu(f"Řádek {n}: sirka={attr['sirka']} – „::: {druh}“ je buď přes celou šíři (sirka=170mm), nebo "
+                                f"v hlavním sloupci (sirka=120mm nebo bez atributu).")
+        if druh == "letopis":
+            # řádky „rok | obec ~~ pramen | rodina ~~ pramen“, první „hlava: Rok | V obci | V rodině“; prázdná část = nic
+            radky, hlava = [], None
+            for r, t in obsah:
+                s = t.strip()
+                if not s:
+                    continue
+                if s.startswith("hlava:"):
+                    if hlava:
+                        raise ChybaRukopisu(f"Řádek {r}: v bloku „::: letopis“ smí být řádek „hlava:“ jen jednou.")
+                    hlava = [self.r(h, "letopis", r) for h in pole(s[6:], r, (3,), "záhlaví letopisu")]
+                    continue
+                rok, *sloupce = pole(s, r, (3,), "řádek letopisu (rok | obec | rodina)")
+                bunky = [q(nbsp(rok))]
+                for sloupec in sloupce:
+                    text, _, pramen = (x.strip() for x in sloupec.partition("~~"))
+                    if pramen and not text:
+                        raise ChybaRukopisu(f"Řádek {r}: pramen „{pramen}“ v letopisu nemá před „~~“ žádný text.")
+                    bunky += [self.r(x, "letopis", r) if x else "none" for x in (text, pramen)]
+                radky.append(f"({', '.join(bunky)})")
+            if not hlava or not radky:
+                raise ChybaRukopisu(f"Řádek {n}: „::: letopis“ potřebuje řádek „hlava: Rok | V obci | V rodině“ a pod ním aspoň "
+                                    f"jeden řádek „1790 | co se stalo v obci ~~ pramen | co v rodině ~~ pramen“.")
+            return (*okraje(attr, (3, 3), n)[:1], f"letopis(rod, ({', '.join(hlava)},), ({', '.join(radky)},))",
+                    okraje(attr, (3, 3), n)[1])
+        if druh == "fotky":
+            # řady obrázků „![popisek](cesta)“ oddělené řádkem „--“; „strop: 80mm“ = nejvyšší výška řad (bez něj 120 mm)
+            rady, tady, strop = [], [], ""
+            for r, t in obsah + [(0, "--")]:
+                s = t.strip()
+                if not s:
+                    continue
+                if s.startswith("strop:"):
+                    if not mm(s[6:].strip(), r, "strop"):
+                        raise ChybaRukopisu(f"Řádek {r}: {s} – výška řady musí být větší než nula.")
+                    strop = f", strop: {s[6:].strip()}"
+                elif s == "--":
+                    if tady:
+                        rady.append(f"({', '.join(tady)},)")
+                    tady = []
+                elif s.startswith("!["):
+                    o = obrazek(s, r)
+                    if o["attr"]:
+                        raise ChybaRukopisu(f"Řádek {r}: obrázek v bloku „::: fotky“ nemá atributy – výšku řady počítá šablona "
+                                            f"(nejvyšší dovolenou dá řádek „strop: 80mm“).")
+                    popisek = self.r(o["popisek"], "popisek", r) if o["popisek"].strip() else "none"
+                    tady.append(f"({cesta_obr(o['cesta'])}, {popisek})")
+                else:
+                    raise ChybaRukopisu(f"Řádek {r}: v bloku „::: fotky“ čekám obrázek ![popisek](cesta), předěl řad „--“ nebo "
+                                        f"„strop: 80mm“, ne „{s}“.")
+            if not rady:
+                raise ChybaRukopisu(f"Řádek {n}: „::: fotky“ potřebuje aspoň jeden obrázek.")
+            return (*okraje(attr, (2, 2), n)[:1], " + v(4mm) + ".join(f"fotky_rada({rada}{strop})" for rada in rady),
+                    okraje(attr, (2, 2), n)[1])
         if druh == "vineta":
             znak = f", znak: {cesta_obr(arg)}" if arg else ""
             return (*okraje(attr, (8, 0), n)[:1], f"vineta(rod{znak})", okraje(attr, (8, 0), n)[1])
@@ -577,8 +711,9 @@ class Sazec:
 
 
 # --- strany ------------------------------------------------------------------------------------------------------
-def tok(polozky_: list, je_okraj: bool = False) -> str:
-    """Položky (nahoře, kód, dole) pod sebou; sousední okraje se slévají (větší vyhrává), krajní zůstávají uvnitř."""
+def tok(polozky_: list, je_okraj: bool = False, cela_vyska: bool = False) -> str:
+    """Položky (nahoře, kód, dole) pod sebou; sousední okraje se slévají (větší vyhrává), krajní zůstávají uvnitř.
+    cela_vyska = blok přes celou výšku strany (obraz, který vyplní zbytek)."""
     ven, pred_dole = [], None
     for nah, k, dol in polozky_:
         mez = nah if pred_dole is None else max(nah, pred_dole)
@@ -588,7 +723,8 @@ def tok(polozky_: list, je_okraj: bool = False) -> str:
         pred_dole = dol
     if pred_dole:
         ven.append(f"v({pred_dole}mm)")
-    return "block(width: 100%, {\n" + "\n".join(ven) + "\n})"
+    vyska = ", height: 100%" if cela_vyska else ""
+    return f"block(width: 100%{vyska}, {{\n" + "\n".join(ven) + "\n})"
 
 
 class Strana:
@@ -614,6 +750,8 @@ def klic_hlavicky(kap: dict, klic: str, hodnota: str, n: int, rody: dict) -> Non
         kap["zahlavi"] = pole(hodnota, n, (2,), "záhlaví (vlevo | vpravo)")
     elif klic == "ikona":
         c = hodnota.split()
+        if not c:
+            raise ChybaRukopisu(f"Řádek {n}: „ikona:“ je prázdná – doplň cestu k obrázku SVG, nebo řádek smaž.")
         vel = mm(c[1], n, "velikost ikony") if len(c) > 1 else 3.6
         kap["ikona"] = f"ikona({cesta_obr(c[0])}, rod, height: {vel}mm)"
     elif klic in ("okraj", "iniciala"):
@@ -681,8 +819,8 @@ def rozdel_na_strany(pol: list, rody: dict) -> list:
 
 def je_sire(druh: str, data) -> bool:
     if druh == "obrazek":
-        return data["attr"].get("sirka") == "170mm"
-    return druh == "blok" and data[0] == "mapa" and data[2].get("sirka") == "170mm"
+        return data["attr"].get("sirka") == "170mm" or "strana" in data["attr"]
+    return druh == "blok" and data[0] in ("mapa", "letopis", "fotky") and data[2].get("sirka") == "170mm"
 
 
 def sazej_stranu(sazec: Sazec, s: Strana) -> str:
@@ -721,13 +859,14 @@ def sazej_stranu(sazec: Sazec, s: Strana) -> str:
     prvni_odstavec = s.druh in ("kapitola", "cast") and kap["iniciala"]
 
     def zavri_sloupce():
-        nonlocal hlavni, okraj_hotov
+        nonlocal hlavni, okraj, okraj_hotov
         if not hlavni:
             return
         if okraj_na_strane:
+            # poznámky na okraji patří k úseku, u kterého v rukopisu stojí: úsek pod širokým obrazem má vlastní okraj
             polozky_strany.append((0, f"sloupce({tok(hlavni)}, {tok(okraj)}, okraj_nahore: {kap['okraj_nahore']})"
-                                  if not okraj_hotov else f"sloupce({tok(hlavni)}, [])", 0))
-            okraj_hotov = True
+                                  if not okraj_hotov else f"sloupce({tok(hlavni)}, {tok(okraj) if okraj else '[]'})", 0))
+            okraj, okraj_hotov = [], True
         else:
             polozky_strany.extend(hlavni)
         hlavni = []
@@ -760,7 +899,7 @@ def sazej_stranu(sazec: Sazec, s: Strana) -> str:
             polozky_strany.append(polozka)
         else:
             hlavni.append(polozka)
-    if okraj and not okraj_hotov and not hlavni:
+    if okraj and not hlavni:
         hlavni = [(0, "[]", 0)]
     zavri_sloupce()
 
@@ -768,15 +907,17 @@ def sazej_stranu(sazec: Sazec, s: Strana) -> str:
         pozn = ", ".join(f'({q(j)}, {sazec.r(ctx.definice[j][0], "pata", ctx.definice[j][1])})' for j in sorted(ctx.na_strane))
         polozky_strany.append((4, f"pata(rod, ({pozn},))", 0))
     suda = "true" if (s.cislo % 2 == 0 if s.suda is None else s.suda) else "false"
+    zbytek_strany = any(druh == "obrazek" and "strana" in data["attr"] for druh, data, _ in s.bloky)
     return (f"// ===== strana {s.cislo} (řádek {s.radek}) =====\n"
-            f'#strana({suda}, "{s.cislo}", {{\nlet rod = BARVY_RODU.at({q(kap["rod"])})\n{tok(polozky_strany)}\n}})\n')
+            f'#strana({suda}, "{s.cislo}", {{\nlet rod = BARVY_RODU.at({q(kap["rod"])})\n'
+            f'{tok(polozky_strany, cela_vyska=zbytek_strany)}\n}})\n')
 
 
 def iniciala_kod(sazec: Sazec, text: str, n: int, odsad: bool) -> str:
     b = behy(text, "iniciala", sazec.ctx, n)
     sl = slova(b)
     b0 = srovnej(b)
-    if not sl or b0[0][0] != "t":
+    if not sl or b0[0][0] != "t" or b0[0][1].startswith("*"):
         raise ChybaRukopisu(f"Řádek {n}: první odstavec kapitoly má začínat písmenem (iniciála).")
     prvni_slovo = b0[0][1].split(" ")[0]
     pismeno = prvni_slovo[0]
@@ -818,6 +959,8 @@ def preved(md: str, rody: dict = None) -> str:
         rody = barvy_rodu((Path(__file__).resolve().parent / "sablona.typ").read_text(encoding="utf-8"))
     sazec = Sazec(rody)
     strany = rozdel_na_strany(polozky(md), rody)
+    if not strany:
+        raise ChybaRukopisu("Rukopis nemá žádnou stranu – začni řádkem „# Název kapitoly“ nebo blokem „::: cast Název“.")
     kod = ['#import "sablona.typ": *', ""] + [sazej_stranu(sazec, s) for s in strany]
     for ctx in {id(s.ctx): s.ctx for s in strany}.values():
         nepouzite = sorted((n, j) for j, (_, n) in ctx.definice.items() if j not in ctx.pouzite)
@@ -833,11 +976,15 @@ def main(argv: list) -> int:
     parser.add_argument("--sablona", default=str(Path(__file__).resolve().parent / "sablona.typ"))
     arg = parser.parse_args(argv[1:])
     try:
-        typ = preved(Path(arg.rukopis).read_text(encoding="utf-8"), barvy_rodu(Path(arg.sablona).read_text(encoding="utf-8")))
+        typ = preved(nacti_text(arg.rukopis), barvy_rodu(nacti_text(arg.sablona)))
     except ChybaRukopisu as e:
         print(f"CHYBA {arg.rukopis}: {e}", file=sys.stderr)
         return 1
-    Path(arg.vystup).write_text(typ, encoding="utf-8")
+    try:
+        Path(arg.vystup).write_text(typ, encoding="utf-8")
+    except OSError as e:
+        print(f"CHYBA {arg.rukopis}: výstup nejde zapsat: {arg.vystup} ({e.strerror})", file=sys.stderr)
+        return 1
     return 0
 
 

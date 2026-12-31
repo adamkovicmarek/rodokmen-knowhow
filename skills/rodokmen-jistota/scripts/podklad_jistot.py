@@ -11,10 +11,9 @@ Spouštění (bez -I; místo --data jde nastavit proměnnou RODOKMEN_DATA):
 """
 from __future__ import annotations
 
-import json
 import sys
 
-from spolecne import ChybaDat, nacti_py, slozka_dat
+from spolecne import ChybaDat, nacti_json, nacti_osoby, nacti_zaznamy, slozka_dat
 
 
 def okruh_osoby(k: int) -> set[int]:
@@ -61,7 +60,9 @@ def zbyva(osoby: dict[int, dict]) -> list[int]:
 def main(argv: list[str]) -> int:
     try:
         data, argv = slozka_dat(argv)
-        osoby = nacti_py(data / "osoby.py")["P"]
+        osoby = nacti_osoby(data)
+        potrebuje_zapisy = bool(argv) and argv != ["--zbyva"]
+        zaznamy, prepisy = (nacti_zaznamy(data), nacti_json(data / "prepisy.json")) if potrebuje_zapisy else ([], {})
     except ChybaDat as chyba:
         print(f"CHYBA: {chyba}", file=sys.stderr)
         return 2
@@ -72,8 +73,6 @@ def main(argv: list[str]) -> int:
         cisla = zbyva(osoby)
         print(f"Bez stavů jistoty zbývá {len(cisla)} ze {len(osoby)} osob: {' '.join(str(c) for c in cisla)}")
         return 0
-    zaznamy = json.loads((data / "zaznamy.json").read_text(encoding="utf-8"))
-    prepisy = json.loads((data / "prepisy.json").read_text(encoding="utf-8"))
     try:
         cisla = [int(a) for a in argv]
         print("\n\n".join(podklad(k, osoby, zaznamy, prepisy) for k in cisla))

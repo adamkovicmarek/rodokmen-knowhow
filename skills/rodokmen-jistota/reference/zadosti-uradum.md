@@ -1,4 +1,4 @@
-# Žádosti a e-maily matrikám, archivům a obcím
+# Žádosti a e-maily matrikám, archivům, obcím a cizím institucím
 
 Založeno 29. 11. 2026 ze dvou kol konceptů (26. a 28. 11. 2026). Agent píše jen koncepty; odesílá uživatel. Žádost vzniká až po
 negativu stupně 2 (`negativ-a-opakovani.md`).
@@ -25,6 +25,11 @@ negativu stupně 2 (`negativ-a-opakovani.md`).
 - **Odpověď úřadu → koncept na jeho poslední zprávu ve vlákně**, ne na původní e-mail uživatele; před předáním konceptu
   ověř celé vlákno (11. 12. 2026 koncept citoval e-mail o den starší než poslední zprávu úřadu).
 - **Texty žádostí s rodinnými daty nejdou ke kontrole jinému poskytovateli** (GPT) – kontroluje jen kritik.
+- **Než v textu ven nabídneš prameny, projdi, co z nich smíš poslat** (od 23. 12. 2026): zjištěné vztahy, jména a data ano; matriční
+  zápisy, lodní listiny a úřední doklady jen ty, které máš uložené jako soubor a smíš je šířit. Dopisy zahraničním institucím
+  u nás slibovaly doklady, které jsme jako předatelné listiny neměli; našel to uživatel.
+- **O pisateli jen to, co o sobě řekl.** Bydliště, věk nebo povolání uživatele se do dopisu nebere z dat o předcích: 23. 12. 2026
+  jsme místo úmrtí předka vydali za bydliště pisatele.
 
 ## Evidence
 Každá žádost má řádek v seznamu žádostí projektu (adresát, věc, datum konceptu; sloupec Odesláno vyplní uživatel po odeslání).

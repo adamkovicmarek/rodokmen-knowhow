@@ -1,5 +1,6 @@
 // Šablona knihy rodu podle schválené ukázky podoby (znalosti kniha-sazba/ukazka-podoby, index.html a ukazka-podoby.pdf).
-// Strana A4 je blok pevné výšky: sazba strany nikdy nepřeteče na další stranu, přetečení chytí mereni.py.
+// Strana (A4, nebo fotokniha se spadávkou – FORMATY níž) je blok pevné výšky: sazba strany nikdy nepřeteče na další
+// stranu, přetečení chytí mereni.py.
 // Sazební obrazec 170 mm (vnitřní okraj 24 mm, vnější 16 mm, nahoře 17 mm, dole 16 mm); v něm hlavní sloupec 120 mm
 // a postranní sloupec 42 mm vpravo (glosy, rámečky a stromek na okraji), nebo celá šíře 170 mm.
 // Míry, písma a barvy jsou opsané ze stylu ukázky; svislé mezery mezi bloky píše md_na_typst.py výslovně (jako okraje CSS).
@@ -11,6 +12,24 @@
 
 #let BEZ_OBRAZKU = sys.inputs.at("bez-obrazku", default: "0") == "1"
 #let VOLNE_PISMO = sys.inputs.at("pismo", default: "mac") == "volne"
+
+// --- formát strany ------------------------------------------------------------------------------------------
+// `--input format=a4` (výchozí, i při prázdné hodnotě) = A4 bez spadávky; `--input format=fotokniha` = ořez 210 × 280 mm
+// a spadávka 3 mm na každé straně (fotokniha na výšku). Přesný ořez a spadávku odečti v programu tiskárny a změň je tady,
+// mereni.py si je čte odsud. Šířka ořezu zůstává 210 mm: sloupce 120 + 8 + 42 mm a okraje 24 + 16 mm jsou pevné.
+// Okraje sazebního obrazce se měří od ořezu, spadávka se k nim přičte.
+#let FORMATY = (
+  "a4": (sirka: 210mm, vyska: 297mm, spadavka: 0mm),
+  "fotokniha": (sirka: 210mm, vyska: 280mm, spadavka: 3mm),
+)
+#let FORMAT = {
+  let f = sys.inputs.at("format", default: "")
+  if f == "" { "a4" } else { f }
+}
+#let ROZMER = {
+  if FORMAT not in FORMATY { panic("Formát „" + FORMAT + "“ šablona nezná; povolené: " + FORMATY.keys().join(", ")) }
+  FORMATY.at(FORMAT)
+}
 
 #let PISMO = if VOLNE_PISMO { ("Libertinus Serif",) } else { ("Iowan Old Style", "Apple Symbols") }
 #let PISMO_INICIALY = if VOLNE_PISMO { "Libertinus Serif" } else { "Hoefler Text" }
@@ -76,12 +95,16 @@
   align(center + horizon, text(size: 7pt, fill: BILA, top-edge: "cap-height", bottom-edge: "baseline", c)))
 
 // --- obrázky ------------------------------------------------------------------------------------------------
-// V sazbě bez obrázků zůstane místo téže velikosti (hide), aby se nic neposunulo.
-#let obr(cesta, ..args) = if BEZ_OBRAZKU { hide(image(cesta, ..args)) } else { image(cesta, ..args) }
+// V sazbě bez obrázků zůstane místo téže velikosti (hide), aby se nic neposunulo, vyplněné značkovací barvou: mereni.py podle ní
+// najde obdélník obrázku a změří, jestli nepřečnívá ze sazebního obrazce. V knize se ta barva neobjeví.
+#let ZNACKA_OBRAZKU = rgb("#ff00ff")
+// (breakable: false – dělitelný blok by se u spodního okraje zkrátil na zbylou výšku a přečnívání by nebylo vidět)
+#let misto(telo) = block(fill: ZNACKA_OBRAZKU, breakable: false, hide(telo))
+#let obr(cesta, ..args) = if BEZ_OBRAZKU { misto(image(cesta, ..args)) } else { image(cesta, ..args) }
 // Ikona SVG kreslená barvou currentColor v barvě rodu.
 #let ikona(cesta, rod, ..args) = {
   let svg = bytes(read(cesta).replace("currentColor", rod.to-hex()))
-  if BEZ_OBRAZKU { hide(image(svg, format: "svg", ..args)) } else { image(svg, format: "svg", ..args) }
+  if BEZ_OBRAZKU { misto(image(svg, format: "svg", ..args)) } else { image(svg, format: "svg", ..args) }
 }
 // Obrázek oříznutý na pevnou výšku (jako object-fit: cover); px, py = poloha výřezu 0–1.
 // Poměr stran se měří až na obrázku otočeném podle příznaku EXIF (measure), jinak by výřez ukázal jinou část snímku.
@@ -90,8 +113,10 @@
   let pomer = m.width / m.height
   let w = sz.width
   let (iw, ih) = if w / vyska > pomer { (w, w / pomer) } else { (vyska * pomer, vyska) }
-  box(width: w, height: vyska, clip: true, place(top + left, dx: (w - iw) * px, dy: (vyska - ih) * py,
-    obr(cesta, width: iw, height: ih)))
+  if BEZ_OBRAZKU { box(width: w, height: vyska, fill: ZNACKA_OBRAZKU) } else {   // měří se výřez, ne celý snímek za jeho okrajem
+    box(width: w, height: vyska, clip: true, place(top + left, dx: (w - iw) * px, dy: (vyska - ih) * py,
+      image(cesta, width: iw, height: ih)))
+  }
 })
 // Mapa s očíslovanými špendlíky; znacky: (x: 0–1, y: 0–1, c: "1") nebo (vpravo:, nahore:, co:) pro znak v rohu.
 #let mapa(cesta, rod, znacky) = layout(sz => {
@@ -121,12 +146,46 @@
   }
 })
 
+// Obraz přes zbytek strany: vyplní místo, které na straně zbylo pod textem; popisek stojí pod obrazem. Bez výřezu se obraz
+// vejde celý (užší než obrazec se vystředí); vyrez_y = 0–1 ho ořízne na celou šíři i výšku zbytku. Obsah strany s takovým
+// obrazem je v bloku výšky 100 % (zařídí md_na_typst.py), proto tu platí výška 1fr.
+#let NEJMENSI_ZBYTEK = 30mm
+#let zbyva_na_obraz(cesta, zbyva) = if zbyva < NEJMENSI_ZBYTEK {
+  panic("Obraz " + cesta + " má vyplnit zbytek strany, ale zbývá na něj jen " + str(calc.round(zbyva / 1mm, digits: 1))
+    + " mm výšky. Zkrať text strany, nebo dej obraz na další stranu (předěl ---).")
+}
+#let obraz_zbytek(cesta, popisek, vyrez_y: none) = block(width: 100%, height: 1fr, layout(sz => {
+  let pop = if popisek != none { v(1.4mm) + tb(8.3pt, 1.4, popisek, fill: POPIS) } else { [] }
+  let hmax = sz.height - measure(block(width: sz.width, pop)).height
+  zbyva_na_obraz(cesta, hmax)
+  if vyrez_y != none {
+    block(width: sz.width, vyrez(cesta, hmax, 0.5, vyrez_y)) + pop
+  } else {
+    let m = measure(image(cesta))
+    let w = calc.min(sz.width, hmax * (m.width / m.height))
+    align(center, obr(cesta, width: w)) + pop
+  }
+}))
+// Obraz naležato: ležatý obraz otočený o čtvrt kruhu, aby vyplnil stranu na výšku. Horní hrana obrazu je u levého kraje
+// strany (čtenář otočí knihu po směru hodin), popisek je otočený s obrazem a stojí pod ním.
+#let obraz_nalezato(cesta, popisek) = block(width: 100%, height: 1fr, layout(sz => {
+  let (sirka, vyska) = (sz.height, sz.width)
+  zbyva_na_obraz(cesta, sirka)
+  let pop = if popisek != none { v(1.4mm) + tb(8.3pt, 1.4, popisek, fill: POPIS) } else { [] }
+  let hmax = vyska - measure(block(width: sirka, pop)).height
+  let m = measure(image(cesta))
+  let w = calc.min(sirka, hmax * (m.width / m.height))
+  align(center + horizon, rotate(-90deg, reflow: true, block(width: sirka, align(center, obr(cesta, width: w)) + pop)))
+}))
+
 // --- strana ------------------------------------------------------------------------------------------------
 // Blok pevné výšky; sudá strana má vnitřní okraj vpravo. Číslo strany 8 mm od spodního kraje.
 #let strana(suda, cislo, telo) = page(
-  width: 210mm, height: 297mm, fill: if BEZ_OBRAZKU { none } else { PAPIR },
-  margin: (top: 17mm, bottom: 16mm, left: if suda { 16mm } else { 24mm }, right: if suda { 24mm } else { 16mm }),
-  foreground: place(bottom + center, dy: -8mm, tx(9pt, 1.365, text(font: PISMO, fill: SEDA, cislo))),
+  width: ROZMER.sirka + 2 * ROZMER.spadavka, height: ROZMER.vyska + 2 * ROZMER.spadavka,
+  fill: if BEZ_OBRAZKU { none } else { PAPIR },
+  margin: (top: 17mm + ROZMER.spadavka, bottom: 16mm + ROZMER.spadavka,
+    left: (if suda { 16mm } else { 24mm }) + ROZMER.spadavka, right: (if suda { 24mm } else { 16mm }) + ROZMER.spadavka),
+  foreground: place(bottom + center, dy: -8mm - ROZMER.spadavka, tx(9pt, 1.365, text(font: PISMO, fill: SEDA, cislo))),
   {
     set text(font: PISMO, lang: "cs", fill: INKOUST, hyphenate: false)
     set par(leading: 0pt, spacing: 0pt, justify: false)
@@ -192,7 +251,8 @@
     block(width: 100%, {
       place(top + left, dy: 32.77pt - ph, P)
       pad(left: sw, odstavec(sloz(0, k) + if k < n { linebreak(justify: true) }))
-      if k < n { odstavec(sloz(k, n)) }
+      // odstavec kratší než iniciála: dorovnat výšku, ať ji nezakryje, co stojí pod ním
+      if k < n { odstavec(sloz(k, n)) } else { v(calc.max(0pt, 32.77pt - vys(n))) }
     })
   })
 }
@@ -209,7 +269,7 @@
 })
 // Vzpomínka z nahrávky, odlišená od dokladů: citát kurzívou a kdo ji řekl.
 #let vypravi(rod, citat, kdo) = linka_nad(rod, tb(9.4pt, 1.42, kap4_(rod, "Vypráví rodina"), fill: rod) + v(0.4mm)
-  + tb(9.6pt, 1.35, ["„] + citat + ["“], styl: "italic", fill: POPIS) + v(0.8mm)
+  + tb(9.6pt, 1.35, [„] + citat + [“], styl: "italic", fill: POPIS) + v(0.8mm)
   + tb(7.6pt, 1.42, kdo, fill: SEDA))
 
 // --- bloky hlavního textu -------------------------------------------------------------------------------------
@@ -252,9 +312,10 @@
   })
 }
 
-// Cesta od předka k autorovi: kusy = (jméno, oddělovač, jméno, …); poslední jméno je autor.
-#let cesta(rod, kusy) = tb(9pt, 1.45, {
-  text(style: "italic", fill: rod, "Cesta k\u{a0}autorovi knihy:") + h(0.6mm)
+// Cesta od předka k autorovi: kusy = (jméno, oddělovač, jméno, …); poslední jméno je autor. nadpis = popisek před cestou
+// i s dvojtečkou (v tištěné knize jméno autora, např. „Cesta k Janovi:“).
+#let cesta(rod, kusy, nadpis: "Cesta k\u{a0}autorovi knihy:") = tb(9pt, 1.45, {
+  text(style: "italic", fill: rod, nadpis) + h(0.6mm)
   for (i, k) in kusy.enumerate() {
     if calc.odd(i) { h(0.6mm) + text(fill: SEDA, k) + h(0.6mm) + sym.zws }
     else if i == kusy.len() - 1 { box(kap4_(rod, k)) }
@@ -270,6 +331,38 @@
   }
 })
 #let osa_pozn(x) = tb(8.3pt, 1.5, x, fill: SEDA, do_bloku: true, deleni: true)
+
+// Letopis obce a rodiny: rok vlevo, vedle sebe sloupec obce a sloupec rodiny, prameny drobně šedě pod textem.
+// radky = (rok, obec, pramen obce, rodina, pramen rodiny); prázdná buňka = none.
+#let letopis(rod, hlava, radky) = block(width: 100%, stroke: (top: 0.45mm + rod, bottom: 0.25mm + rod),
+  inset: (top: 0.45mm, bottom: 0.25mm), {
+  let bunka(t, p) = if t == none { [] } else {
+    tb(8.9pt, 1.38, t) + if p != none { v(0.3mm) + tb(7.2pt, 1.35, p, fill: SEDA) }
+  }
+  grid(columns: (17mm, 1fr, 1fr), column-gutter: 4mm, align: top + left,
+    ..hlava.map(z => grid.cell(stroke: (bottom: 0.2mm + rod), pad(top: 0.9mm, bottom: 0.8mm,
+      ti(8.9pt, 1.35, kap6_(rod, z), fill: rod)))),
+    ..radky.enumerate().map(((i, r)) => {
+      let cara = if i == radky.len() - 1 { none } else { (bottom: 0.2mm + LINKA) }
+      (grid.cell(stroke: cara, pad(top: 0.8mm, bottom: 0.9mm, tb(8.9pt, 1.38, r.at(0), fill: rod))),
+       grid.cell(stroke: cara, pad(top: 0.8mm, bottom: 0.9mm, bunka(r.at(1), r.at(2)))),
+       grid.cell(stroke: cara, pad(top: 0.8mm, bottom: 0.9mm, bunka(r.at(3), r.at(4)))))
+    }).flatten())
+})
+
+// Řada fotografií zarovnaná do šířky: všechny snímky řady mají stejnou výšku, šířky podle poměru stran, popisek pod každým.
+// polozky = ((cesta, popisek), …); strop = nejvyšší dovolená výška řady (řada, která na něj narazí, je užší a vystředěná).
+#let fotky_rada(polozky, strop: 120mm, mezera: 4mm) = layout(sz => {
+  let pomery = polozky.map(((c, p)) => { let m = measure(image(c)); m.width / m.height })
+  let volno = sz.width - mezera * (polozky.len() - 1)
+  let h = calc.min(volno / pomery.sum(), strop)
+  let sirky = pomery.map(x => x * h)
+  align(center, grid(columns: sirky, column-gutter: mezera, align: top + left,
+    ..polozky.enumerate().map(((i, (c, p))) => block(width: sirky.at(i), {
+      obr(c, width: sirky.at(i), height: h)
+      if p != none { v(1.2mm) + tb(7.9pt, 1.36, p, fill: POPIS) }
+    }))))
+})
 
 // Tabulka: horní linka 0,45 mm, spodní 0,25 mm v barvě rodu, záhlaví kapitálkami.
 // sirky = šířky sloupců (poslední "auto" se nezalamuje), zahlavi a radky = obsah buněk.

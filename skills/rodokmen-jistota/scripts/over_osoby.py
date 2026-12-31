@@ -55,16 +55,19 @@ def opakovane_klice(zdroj: str) -> list[str]:
 
 
 def main(argv: list[str]) -> int:
-    from spolecne import ChybaDat, slozka_dat
+    from spolecne import ChybaDat, cti_text, slozka_dat
 
     try:
         data, _ = slozka_dat(argv)
+        zdroj = cti_text(data / "osoby.py")
     except ChybaDat as chyba:
         print(f"CHYBA: {chyba}", file=sys.stderr)
         return 2
     osoby = data / "osoby.py"
-    zdroj = osoby.read_text(encoding="utf-8")
-    nalezy = nepovolene(zdroj) + opakovane_klice(zdroj)
+    try:
+        nalezy = nepovolene(zdroj) + opakovane_klice(zdroj)
+    except SyntaxError as chyba:
+        nalezy = [f"ř. {chyba.lineno}: chyba zápisu ({chyba.msg}) – zkontroluj na tom řádku a nad ním závorky, uvozovky a čárky"]
     if nalezy:
         print(f"CHYBA: {osoby} není čistý soubor dat – nespouštím ho:", file=sys.stderr)
         print("\n".join(nalezy[:30]), file=sys.stderr)
